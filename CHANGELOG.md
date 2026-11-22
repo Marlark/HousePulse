@@ -1,0 +1,62 @@
+# Changelog
+
+All notable changes to HousePulse. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+
+The text shown in the Homey App Store is kept separately, per language, in `.homeychangelog.json`.
+
+## [Unreleased]
+
+## [1.1.0] – 2026-11-22
+
+### Added
+
+- **Self-repair.** HousePulse keeps working when the apps behind your devices restart or lose their devices:
+  - A removed device is shown as missing but keeps today's totals. HousePulse looks for it again every 5 minutes and continues when it is back.
+  - A value that is missing when HousePulse connects (the app is still setting up its devices) is picked up as soon as it appears.
+  - When a device's app stops and runs again, HousePulse listens to that app's devices afresh.
+- **Watchdog.** Every 5 minutes each device is compared with a fresh copy from Homey:
+  - Updates HousePulse missed lead to a reconnect; twice in a row renews the whole connection to Homey.
+  - A device that updates none of its values for 15 minutes, while its app runs, is reconnected first.
+- **Flow cards** *An energy device stopped reporting* and *An energy device reports again*, with the device, app and minutes as tags. Devices that only report a battery level (cars) are never called silent.
+- **Event log** in the diagnostics report: the last 50 events (device missing, back, unavailable, silent, reconnected; other apps stopping and starting). Kept across restarts; names hidden when the report is anonymised.
+- **Solar production at night check.** When the solar device reports production while the sun is down (calculated from Homey's location), the widget suggests choosing the inverter's PV input instead. A hybrid inverter's own power and kWh meter often include the battery.
+- New permission `homey:manager:geolocation`, used only on the Homey for the night check.
+
+### Changed
+
+- **Self-sufficiency and solar self-use are counted moment by moment** with one energy mix, shared by the widget's "now" figures and the app's "today" totals. The battery remembers how much of its contents came from solar, so energy bought from the grid and stored no longer counts as self-sufficient, and an EV charged from a solar-filled battery counts as solar.
+- *Self-sufficiency* now means the share of the house's use (home + EV) covered by solar, directly or through the battery.
+- *Charged from solar* uses the same energy mix: an EV charged from the battery gets the battery's solar share instead of counting as not solar.
+- The "today" figures need only grid and solar; EV and battery are optional.
+- Automatic suggestions prefer a hybrid inverter's separate solar value (for example a dongle's *Solar Input Power*) over the inverter itself.
+- State is saved every 15 minutes instead of every 5, plus right after midnight and when the app stops: about 100 writes a day to Homey's flash storage instead of about 290.
+- The widget pauses its background work and flow animation while the dashboard is not visible, and catches up at once when it is shown again.
+- `app.js` is split into modules by responsibility under `lib/app/`.
+
+### Fixed
+
+- Self-sufficiency today showed 0 % on most days with a battery that trades with the grid (buys at night, sells later). The old formula, 1 − bought ÷ consumption from the day's totals, broke down because that energy is bought without being used.
+- Solar self-use today showed 0 % when the battery sold more to the grid than the panels produced.
+- A source that found nothing to read when HousePulse connected stayed empty until HousePulse was restarted.
+- A device that was removed and added again lost today's totals and was only picked up again when a dashboard was open.
+
+## [1.0.0] – 2026-11-10
+
+First build, uploaded to the Homey developer portal for testing (not published in the App Store). Renamed to app id `io.github.marlark.housepulse` the same day.
+
+### Added
+
+- **Energy Flow dashboard widget:** grid, solar, EV charger and home battery around the home's consumption, with an optional extra consumer (heat pump, sauna, pool…) and the state of charge of the battery and car.
+- **Today's totals:** solar production, energy bought and sold, EV and battery charging, the extra consumer, self-sufficiency and solar self-use, and how much of the EV and battery charging came from solar.
+- **Today's kWh from the devices' own meters** when they have them, otherwise calculated from power (marked ≈). Robust against meter noise, bogus readings, resets and midnight, and kept across restarts.
+- **Works with most brands:** devices are recognised through Homey's energy settings, and hybrid inverters can use a single sub-value (solar, grid, battery).
+- **Sets itself up:** without configuration the widget suggests the energy devices automatically.
+- **Wait for apps at startup:** the settings page lists the apps behind the widget's devices, and HousePulse waits for them before it starts listening.
+- **Hints:** values that haven't been updated, offline devices, and likely wrong sign settings.
+- **Settings page:** the apps to wait for (tiered list with search) and a diagnostics report to copy.
+- Light and dark mode; English, Swedish, Norwegian, Danish, German and Dutch.
+- Tests (node:test and jsdom) and a GitHub Actions workflow running them and Homey's publish validation.
+
+[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Marlark/HousePulse/compare/6c2afc3...v1.1.0
+[1.0.0]: https://github.com/Marlark/HousePulse/compare/ce168dc...6c2afc3

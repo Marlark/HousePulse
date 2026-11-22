@@ -167,40 +167,50 @@ test('signHintKind: points at the setting that would fix a negative consumption'
   assert.strictEqual(F.signHintKind(F.calcHome(batteryWrong), batteryWrong), 'battery');
 });
 
-test('self-sufficiency now and today', () => {
-  assert.strictEqual(F.selfSufficiencyNow({ grid: -1850, ev: 3680, battery: 1200 }, 690), 1);
-  close(F.selfSufficiencyNow({ grid: 1000, ev: 0, battery: 0 }, 4000), 0.75);
-  assert.strictEqual(F.selfSufficiencyNow({ grid: 0, ev: 0, battery: 0 }, 5), null, 'no meaningful consumption');
-  assert.strictEqual(F.selfSufficiencyNow({ grid: null }, 500), null);
+test('energy mix: every consumer gets the same share of solar', () => {
+  // 3 kW solar + 2 kW import → 60 % solar
+  const m = F.energyMix({ grid: 2000, solar: 3000, ev: 1000, battery: 0 });
+  close(m.solarShare, 0.6);
+  assert.strictEqual(m.home, 4000);
+  // The battery's solar share comes along when it discharges
+  close(F.energyMix({ grid: 0, solar: 0, battery: -2000 }, 0.75).solarShare, 0.75);
+  close(F.energyMix({ grid: 1000, solar: 1000, battery: -2000 }, 0.5).solarShare, 0.5);
+  assert.strictEqual(F.energyMix({ grid: -500, solar: 0, battery: 0 }).solarShare, 0, 'nothing flows in');
+});
 
-  // 1 - 6.4 / (6.4 + 28.4 - 9.1 + (6.1 - 8.3)) = 1 - 6.4 / 23.5
-  close(F.selfSufficiencyToday({
-    grid: { in: 6.4, out: 9.1 }, solar: { in: 28.4, out: 0 }, battery: { in: 8.3, out: 6.1 },
-  }), 1 - 6.4 / 23.5);
-  assert.strictEqual(F.selfSufficiencyToday({ grid: { in: 1, out: 0 }, solar: null }), null);
+test('self-sufficiency now and today', () => {
+  assert.strictEqual(F.selfSufficiencyNow({ grid: -1850, solar: 7000, ev: 3680, battery: 1200 }), 1, 'exporting');
+  close(F.selfSufficiencyNow({ grid: 1000, solar: 3000, ev: 0, battery: 0 }), 0.75);
+  assert.strictEqual(F.selfSufficiencyNow({ grid: 0, solar: 0, ev: 0, battery: -2000 }), 0, 'battery charged from the grid');
+  assert.strictEqual(F.selfSufficiencyNow({ grid: 0, solar: 0, ev: 0, battery: -2000 }, 1), 1, 'battery charged from solar');
+  assert.strictEqual(F.selfSufficiencyNow({ grid: 0, solar: 5, ev: 0, battery: 0 }), null, 'no meaningful use');
+  assert.strictEqual(F.selfSufficiencyNow({ grid: null, solar: 500 }), null);
+
+  close(F.selfSufficiencyToday({ useKwh: 20, useSolarKwh: 5 }), 0.25);
+  assert.strictEqual(F.selfSufficiencyToday({ useKwh: 0.05, useSolarKwh: 0 }), null);
+  assert.strictEqual(F.selfSufficiencyToday(null), null);
 });
 
 test('solar self-consumption now and today', () => {
   // 4 kW solar, selling 1 kW: 75 % used in the house
   close(F.selfConsumptionNow({ grid: -1000, solar: 4000 }), 0.75);
   assert.strictEqual(F.selfConsumptionNow({ grid: 500, solar: 3000 }), 1, 'buying: all solar used');
-  assert.strictEqual(F.selfConsumptionNow({ grid: -6000, solar: 4000 }), 0, 'battery also exporting: clamped');
+  // A grid-charged battery sells 6 kW alongside 4 kW solar: the sale is 40 % solar
+  close(F.selfConsumptionNow({ grid: -6000, solar: 4000, battery: -6000 }), 1 - (6000 * 0.4) / 4000);
   assert.strictEqual(F.selfConsumptionNow({ grid: -100, solar: 5 }), null, 'no meaningful production');
   assert.strictEqual(F.selfConsumptionNow({ grid: null, solar: 3000 }), null);
 
-  close(F.selfConsumptionToday({ grid: { in: 6.4, out: 9.1 }, solar: { in: 28.4, out: 0 } }), 1 - 9.1 / 28.4);
-  assert.strictEqual(F.selfConsumptionToday({ grid: { in: 1, out: 0 }, solar: { in: 0.05, out: 0 } }), null, 'night');
-  assert.strictEqual(F.selfConsumptionToday({ grid: null, solar: { in: 5, out: 0 } }), null);
+  close(F.selfConsumptionToday({ solarKwh: 28.4, solarSoldKwh: 9.1 }), 1 - 9.1 / 28.4);
+  assert.strictEqual(F.selfConsumptionToday({ solarKwh: 0.05, solarSoldKwh: 0 }), null, 'night');
+  assert.strictEqual(F.selfConsumptionToday(null), null);
 });
 
-test('animation helpers stay within their ranges', () => {
-  assert.ok(F.flowDuration(0) <= 2.8 && F.flowDuration(50000) >= 0.6);
-  assert.ok(F.flowDuration(5000) < F.flowDuration(500));
-  assert.strictEqual(F.flowWeight(0), 2);
-  assert.strictEqual(F.flowWeight(100000), 6);
+test('solar at night: hinted once it adds up', () => {
+  assert.strictEqual(F.solarAtNight({ nightSolarKwh: 0.1 }), false);
+  assert.strictEqual(F.solarAtNight({ nightSolarKwh: 0.3 }), false, 'dusk readings are not enough');
+  assert.strictEqual(F.solarAtNight({ nightSolarKwh: 1.2 }), true);
+  assert.strictEqual(F.solarAtNight(null), false);
 });
-
-/* ---------------- Extra consumer node ---------------- */
 
 test('extra node: never suggested, flows away from Home, shown as "consuming"', () => {
   const { roles, autoUsedRoles } = F.pickSources({ extra_device: { id: 'hp', name: 'Heat pump' } }, {
@@ -225,7 +235,7 @@ test('extra node: Home shows the rest of the house; self-sufficiency still uses 
   assert.strictEqual(F.homeRest(total, null), 3000);
   assert.strictEqual(F.homeRest(500, 1800), 0, 'never negative');
   assert.strictEqual(F.homeRest(null, 1800), null);
-  assert.strictEqual(F.selfSufficiencyNow(powers, total), 0);
+  assert.strictEqual(F.selfSufficiencyNow(powers), 0, 'all from the grid, extra consumer included');
 });
 
 test('only grid, solar, EV, battery and car are ever filled automatically', () => {

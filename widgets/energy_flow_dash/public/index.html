@@ -177,6 +177,9 @@
   <!-- Shown when the calculated home consumption stays negative (likely a sign setting) -->
   <p id="sign-hint" class="sign-hint" hidden></p>
 
+  <!-- Shown when the solar device produced while the sun was down (value includes the battery) -->
+  <p id="solar-hint" class="sign-hint" hidden></p>
+
   <!-- Shown while the widget uses automatically suggested devices (nothing configured yet) -->
   <p id="auto-note" class="auto-note" hidden></p>
 
@@ -235,6 +238,7 @@
         signHint: 'Consumption comes out negative. Check the sign settings for grid and battery in the widget settings.',
         signHintGrid: 'Consumption comes out negative. Try "Invert grid sign" in the widget settings.',
         signHintBattery: 'Consumption comes out negative. Try "Invert battery sign" in the widget settings.',
+        solarNightHint: 'The solar device reports production when the sun is down, so its value probably includes the battery. Choose the inverter’s PV input (for example "Solar Input Power") as the solar device.',
       },
       sv: {
         searchingTitle: 'Letar efter energienheter…',
@@ -256,6 +260,7 @@
         signHint: 'Förbrukningen blir negativ. Kontrollera teckeninställningarna för nät och batteri i widgetens inställningar.',
         signHintGrid: 'Förbrukningen blir negativ. Prova "Invertera tecken för nät" i widgetens inställningar.',
         signHintBattery: 'Förbrukningen blir negativ. Prova "Invertera tecken för batteri" i widgetens inställningar.',
+        solarNightHint: 'Solenheten rapporterar produktion när solen är nere, så värdet räknar troligen med batteriet. Välj växelriktarens solcellsingång (till exempel "Solar Input Power") som solenhet.',
       },
       no: {
         searchingTitle: 'Leter etter energienheter…',
@@ -277,6 +282,7 @@
         signHint: 'Forbruket blir negativt. Sjekk fortegnsinnstillingene for nett og batteri i widgetens innstillinger.',
         signHintGrid: 'Forbruket blir negativt. Prøv "Inverter fortegn for nett" i widgetens innstillinger.',
         signHintBattery: 'Forbruket blir negativt. Prøv "Inverter fortegn for batteri" i widgetens innstillinger.',
+        solarNightHint: 'Solenheten rapporterer produksjon når solen er nede, så verdien inkluderer trolig batteriet. Velg vekselretterens solcelleinngang (for eksempel "Solar Input Power") som solenhet.',
       },
       da: {
         searchingTitle: 'Leder efter energienheder…',
@@ -298,6 +304,7 @@
         signHint: 'Forbruget bliver negativt. Tjek fortegnsindstillingerne for net og batteri i widgettens indstillinger.',
         signHintGrid: 'Forbruget bliver negativt. Prøv "Vend fortegn for net" i widgettens indstillinger.',
         signHintBattery: 'Forbruget bliver negativt. Prøv "Vend fortegn for batteri" i widgettens indstillinger.',
+        solarNightHint: 'Solenheden rapporterer produktion, når solen er nede, så værdien medregner sandsynligvis batteriet. Vælg inverterens solcelleindgang (for eksempel "Solar Input Power") som solenhed.',
       },
       de: {
         searchingTitle: 'Suche nach Energiegeräten…',
@@ -319,6 +326,7 @@
         signHint: 'Der Verbrauch wird negativ. Prüfe die Vorzeichen-Einstellungen für Netz und Speicher in den Widget-Einstellungen.',
         signHintGrid: 'Der Verbrauch wird negativ. Probiere "Vorzeichen Netz umkehren" in den Widget-Einstellungen.',
         signHintBattery: 'Der Verbrauch wird negativ. Probiere "Vorzeichen Speicher umkehren" in den Widget-Einstellungen.',
+        solarNightHint: 'Das Solargerät meldet Erzeugung, während die Sonne untergegangen ist – der Wert enthält wahrscheinlich den Speicher. Wähle den PV-Eingang des Wechselrichters (zum Beispiel "Solar Input Power") als Solargerät.',
       },
       nl: {
         searchingTitle: 'Zoeken naar energieapparaten…',
@@ -340,6 +348,7 @@
         signHint: 'Het verbruik wordt negatief. Controleer de teken-instellingen voor net en batterij in de widget-instellingen.',
         signHintGrid: 'Het verbruik wordt negatief. Probeer "Teken net omkeren" in de widget-instellingen.',
         signHintBattery: 'Het verbruik wordt negatief. Probeer "Teken batterij omkeren" in de widget-instellingen.',
+        solarNightHint: 'Het zonne-apparaat meldt opwek terwijl de zon onder is, dus de waarde bevat waarschijnlijk de batterij. Kies de PV-ingang van de omvormer (bijvoorbeeld "Solar Input Power") als zonne-apparaat.',
       },
     };
 
@@ -466,6 +475,7 @@
         today: $('today'),
         autoNote: $('auto-note'),
         signHint: $('sign-hint'),
+        solarHint: $('solar-hint'),
         debug: $('debug'),
         nodes: {},
         conns: {},
@@ -520,6 +530,7 @@
         setHidden(els.today, true);
         setHidden(els.autoNote, true);
         setHidden(els.signHint, true);
+        setHidden(els.solarHint, true);
       }
 
       function showFlow() {
@@ -679,7 +690,11 @@
         return ` · ${Math.round(share * 100)} % ${t.fromSolar}`;
       }
 
-      function renderToday(powers, home) {
+      function renderToday(powers) {
+        // Shown also when the totals are hidden: the solar value itself is wrong.
+        setText(els.solarHint, t.solarNightHint);
+        setHidden(els.solarHint, !FlowLogic.solarAtNight(split));
+
         if (!showToday) {
           setHidden(els.today, true);
           return;
@@ -699,23 +714,26 @@
         const extra = roleToday('extra');
         setTodayItem('extra', extra ? formatKwh(extra.in + extra.out, extra.approximate) : null);
 
-        // Self-sufficiency: share of consumption not covered by grid import.
+        // Self-sufficiency: share of the house's use covered by solar (directly or via the battery).
+        // "Today" is counted moment by moment by the app (split), see lib/SolarSplit.js.
+        const batteryShare = split ? split.batterySolarShare || 0 : 0;
         const parts = [];
-        const shareNow = FlowLogic.selfSufficiencyNow(powers, home);
+        const shareNow = FlowLogic.selfSufficiencyNow(powers, batteryShare);
         if (shareNow !== null) parts.push(`${Math.round(shareNow * 100)} % ${t.now}`);
-        const shareToday = FlowLogic.selfSufficiencyToday({ grid, solar, battery });
+        const shareToday = FlowLogic.selfSufficiencyToday(split);
         if (shareToday !== null) parts.push(`${Math.round(shareToday * 100)} % ${t.todayShort}`);
         setTodayItem('self', parts.length ? parts.join(' · ') : null);
 
         // Self-consumption: share of the solar production used at home instead of sold.
         const useParts = [];
-        const useNow = FlowLogic.selfConsumptionNow(powers);
+        const useNow = FlowLogic.selfConsumptionNow(powers, batteryShare);
         if (useNow !== null) useParts.push(`${Math.round(useNow * 100)} % ${t.now}`);
-        const useToday = FlowLogic.selfConsumptionToday({ grid, solar });
+        const useToday = FlowLogic.selfConsumptionToday(split);
         if (useToday !== null) useParts.push(`${Math.round(useToday * 100)} % ${t.todayShort}`);
         setTodayItem('selfUse', useParts.length ? useParts.join(' · ') : null);
 
         setHidden(els.today, Object.values(els.todayItems).every((item) => item.root.hidden));
+
       }
 
       function render() {
@@ -739,8 +757,8 @@
           renderNode(role, info, info.power);
           renderConnector(role, info, info.power);
         }
-        const home = renderHome(powers, now);
-        renderToday(powers, home);
+        renderHome(powers, now);
+        renderToday(powers);
         positionExtraConnector();
         renderDebug();
       }
@@ -1014,10 +1032,37 @@
       // so the app doesn't release and re-add the suggested devices).
       if (suggestionPending) loadSuggestions();
       else subscribe();
-      // Keep the backend subscription alive, and retry if the first attempt failed.
-      setInterval(subscribe, RESUBSCRIBE_INTERVAL_MS);
-      // Re-evaluate "old value" markers even when nothing new arrives.
-      setInterval(render, STALE_CHECK_INTERVAL_MS);
+      // Background work: keep the backend subscription alive (and retry if the first attempt
+      // failed), and re-evaluate "old value" markers even when nothing new arrives. Paused while
+      // the dashboard is not visible (screen off, another app or tab), together with the flow
+      // animation; caught up at once when it is shown again.
+      let subscribeTimer = null;
+      let staleTimer = null;
+      function startBackground() {
+        if (subscribeTimer) return;
+        subscribeTimer = setInterval(subscribe, RESUBSCRIBE_INTERVAL_MS);
+        staleTimer = setInterval(render, STALE_CHECK_INTERVAL_MS);
+      }
+      function stopBackground() {
+        clearInterval(subscribeTimer);
+        clearInterval(staleTimer);
+        subscribeTimer = null;
+        staleTimer = null;
+      }
+      function onVisibilityChange() {
+        const hidden = document.visibilityState === 'hidden';
+        document.documentElement.classList.toggle('is-paused', hidden);
+        if (hidden) {
+          stopBackground();
+          return;
+        }
+        startBackground();
+        subscribe();
+        render();
+      }
+      document.addEventListener('visibilitychange', onVisibilityChange);
+      if (document.visibilityState === 'hidden') document.documentElement.classList.add('is-paused');
+      else startBackground();
     }
   </script>
 </body>

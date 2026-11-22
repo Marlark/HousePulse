@@ -27,3 +27,9 @@ HousePulse is a dashboard widget that visualises the energy flows in a home: gri
 **Diagnostics**
 
 The app settings page shows a diagnostics report (device classes, energy metadata and chosen meters) so users of other brands can report problems. It is only shown to the user, never sent anywhere, and can hide device and zone names.
+
+---
+
+## `homey:manager:geolocation`
+
+HousePulse reads the Homey's latitude and longitude to calculate the sun's position on the Homey itself. When the device chosen as "solar" reports production while the sun is down, its value most likely includes a home battery (common for hybrid inverters), and the widget tells the user to choose the inverter's PV input instead. The location is only used for this calculation: it is not stored and never leaves the Homey.

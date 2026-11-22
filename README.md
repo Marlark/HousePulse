@@ -20,6 +20,7 @@ See how electricity flows through your home, live on your Homey dashboard: grid,
 - [Today's totals](#todays-totals)
 - [How data is kept up to date](#how-data-is-kept-up-to-date)
 - [Waiting for other apps at startup](#waiting-for-other-apps-at-startup)
+- [When devices disappear or go quiet](#when-devices-disappear-or-go-quiet)
 - [Diagnostics](#diagnostics)
 - [Privacy and permissions](#privacy-and-permissions)
 - [Good to know](#good-to-know)
@@ -67,22 +68,28 @@ The widget shows five nodes: **Solar** at the top, **Grid** on the left, **Home*
 
 ### Self-sufficiency and self-consumption
 
-Two different questions: **self-sufficiency** is how much of what you used did not come from the grid; **self-consumption** (Solar self-use) is how much of the solar you produced you used yourself instead of selling it.
+Two different questions: **self-sufficiency** is how much of what the house used (home + EV) came from your own solar, directly or through the battery; **self-consumption** (Solar self-use) is how much of the solar you produced you used yourself instead of selling it.
+
+All of these figures, and *charged from solar* below, come from one **energy mix**. At every moment the power flowing into the house comes from solar, grid import and battery discharge, and every consumer (home, EV, battery charging, export) gets the same mix. When you import 2 kW while the panels give 3 kW, everything in the house is 60 % solar; when you export, it is 100 %.
+
+The battery remembers how much of what it holds came from solar, and its discharge brings that share along. A battery charged from the grid at night therefore does not make you self-sufficient the next morning, while one charged from the panels does.
 
 | Figure | How it is calculated |
 |---|---|
-| Self-sufficiency now | Share of the current consumption (home + EV charging + battery charging) not covered by grid import |
-| Self-sufficiency today | 1 − bought ÷ today's consumption, where consumption = bought + solar − sold + battery discharged − battery charged |
-| Self-consumption now | 1 − current export ÷ current solar production |
-| Self-consumption today | 1 − sold ÷ today's solar production |
+| Self-sufficiency now | The solar share of the mix right now |
+| Self-sufficiency today | Home + EV use × solar share, added up over the day ÷ home + EV use |
+| Self-consumption now | 1 − (export × solar share) ÷ solar production |
+| Self-consumption today | 1 − solar sold ÷ solar produced, both added up over the day |
+
+The "today" figures are counted moment by moment by the app, also while no dashboard is open, and start over at midnight. Counting from the day's totals instead (1 − bought ÷ consumption) breaks down when a battery trades with the grid: energy bought at night and sold later is neither used nor solar, and with such a battery the old formula showed 0 % on most days.
 
 ### Charged from solar
 
-The EV and battery items show how much of today's charging came from your solar panels, for example *EV 12.4 kWh · 68 % solar*.
+The EV and battery items show how much of today's charging came from your solar panels, for example *EV 12.4 kWh · 68 % solar*. It uses the same mix: an EV charged from a battery that was filled by the panels counts as solar.
 
-At every moment, the power flowing into the house comes from solar, grid import and battery discharge, and every consumer gets the same mix. So when you export, all charging is solar; when you import 2 kW while the panels give 3 kW, 60 % is solar. The app adds this up all day, also while no dashboard is open, and starts over at midnight.
+### Solar production at night
 
-It needs grid, solar, and an EV charger or a home battery. Energy the battery discharges counts as *not* solar, even if it was charged from solar earlier, so for an EV charged from a home battery the figure is a lower bound.
+If the solar device reports production while the sun is down (from Homey's location), the widget says so. A hybrid inverter's own power and kWh meter often count everything the inverter delivers, including the battery, so "solar" would include the battery. Choose the inverter's PV input instead (for example a *Solar Input Power* value of the inverter or its dongle). The automatic suggestions already prefer that value when a device reports solar and battery separately.
 
 ## Widget settings
 
@@ -151,10 +158,10 @@ Today's kWh are counted by the app, per device and direction, and reset at midni
 |---|---|
 | Live values | Pushed to the widget as soon as a device reports them, at most once per second per value (the newest value always arrives; today's kWh use every report) |
 | Availability | Devices going offline, coming back or being deleted are shown right away |
-| Widget refresh | Every minute the widget checks in with the app and gets a fresh snapshot |
-| Old values | Re-evaluated every 30 seconds |
+| Widget refresh | Every minute the widget checks in with the app and gets a fresh snapshot. Paused while the dashboard is not visible (screen off, another app), together with the flow animation; caught up at once when shown again |
+| Old values | Re-evaluated every 30 seconds (while visible) |
 | Device list for pickers and suggestions | Cached for 30 seconds |
-| Saved state | Every 5 minutes, and only when something changed |
+| Saved state | Every 15 minutes, right after midnight and when the app stops, and only when something changed (fewer writes to Homey's flash storage) |
 
 The app only listens to the capabilities it needs from the devices your widgets show. A device you remove from a widget is released right away (today's total is kept until the end of the day, in case you add it back); devices no widget has asked for in 7 days are released as well.
 
@@ -170,9 +177,25 @@ Under **Apps → HousePulse → Settings → Wait for apps at startup** you tick
 - Apps that are not installed or are disabled are skipped: they will never start.
 - After at most 10 minutes HousePulse starts anyway, and the settings page shows which apps did not run.
 
+## When devices disappear or go quiet
+
+The devices in the widget belong to other apps, and those apps sometimes lose their devices for a while: they crash and restart, re-create their devices, or lose contact with the hardware. HousePulse repairs itself instead of staying empty until you restart it.
+
+| What happens | What HousePulse does |
+|---|---|
+| A device is removed | Shows it as missing but keeps today's totals, looks for it again every 5 minutes, and continues when it is back (same device). Forgotten only after 7 days without a widget showing it. |
+| A value is missing when HousePulse connects (the app is still setting up its devices) | Listens again as soon as the device gets the value. |
+| The device's app stops and runs again | Notices within a minute and listens to that app's devices afresh. |
+| Homey has newer values than HousePulse received | Reconnects to the device; if that happens twice in a row, renews its whole connection to Homey. |
+| A device has updated none of its values for 15 minutes, although its app runs | Reconnects first. If it stays quiet, the flow card **An energy device stopped reporting** runs once; **An energy device reports again** runs when it is back. |
+
+The flow cards have the device name, the app id and the number of minutes as tags. Use them for a notification, or to restart the device's app from a flow when its connection to the hardware hangs. Devices that only report a battery level (cars) are never called quiet: they sleep for hours.
+
+Everything that happens is listed under **Events** in the diagnostics report (the last 50, newest first), so you can see afterwards why the widget had no data.
+
 ## Diagnostics
 
-Open **Apps → HousePulse → Settings** for a diagnostics report: how the app sees your energy devices (class, Homey energy settings, chosen kWh meters, driver), which devices the widgets use and their values, today's totals, the automatic suggestions, Homey's live energy figures, memory use and the most recent errors.
+Open **Apps → HousePulse → Settings** for a diagnostics report: how the app sees your energy devices (class, Homey energy settings, chosen kWh meters, driver), which devices the widgets use and their values, today's totals, the automatic suggestions, Homey's live energy figures, memory use, the most recent errors and events (devices missing, back, quiet, reconnected; other apps stopping and starting).
 
 - **Hide device and zone names** is on by default, so the report can be shared as it is.
 - **Copy report** copies it to the clipboard (or selects the text when copying isn't allowed).
@@ -183,6 +206,8 @@ Include this report when you ask about a device that isn't recognised or shows w
 ## Privacy and permissions
 
 HousePulse needs the `homey:manager:api` permission, because the values it shows belong to devices of other apps. It uses it to **read** devices, zones and Homey's live energy report.
+
+It also uses `homey:manager:geolocation` to know when the sun is down at your Homey's location, to spot a solar value that includes the battery. The location never leaves the Homey.
 
 - It never controls devices or changes anything in Homey.
 - It makes no network requests: all data stays on your Homey.
@@ -198,9 +223,9 @@ The full justification for Athom's review is in [`docs/PERMISSIONS.md`](docs/PER
 - **≈ means calculated.** A total marked ≈ is calculated from power because the device has no kWh meter. Totals from a kWh meter are exact.
 - **The extra consumer is part of Home.** It is fed from Home, so its power is subtracted and Home shows the rest of the house. This assumes your home consumption meter (if you use one) measures the whole house, including the extra consumer. Self-sufficiency always uses the whole consumption.
 - **Two devices per role are added up.** Power and today's kWh are summed; the state of charge of two batteries is averaged.
-- **Self-sufficiency today needs grid and solar.** Without a solar device, only the figure for right now is shown. Self-consumption needs both grid and solar, and is hidden while the solar panels produce nothing.
-- **Self-consumption counts everything sold as solar.** If your home battery also sells to the grid, the figure is a little too low (never below 0 %).
-- **Charged from solar is calculated from power.** It uses the live power of grid, solar, EV and battery, so it is an estimate even when the kWh totals come from meters. Devices that haven't reported for 30 minutes are left out.
+- **The "today" figures need grid and solar.** Without a solar device only the figures for right now are shown. Self-consumption is hidden while the solar panels produce nothing.
+- **Self-sufficiency, self-consumption and charged from solar are calculated from power.** They use the live power of grid, solar, EV and battery, so they are estimates even when the kWh totals come from meters. Devices that haven't reported for 30 minutes are left out. After an update or a new setup they start counting from that moment.
+- **The battery's solar share is an estimate.** The app counts what goes in and out (at most 40 kWh), without knowing the battery's real contents or losses.
 - **Not a billing meter.** Figures come from your devices and may differ slightly from your electricity company's.
 
 ## Troubleshooting
@@ -223,16 +248,23 @@ The app does not use Homey Compose: `app.json` is edited directly.
 | What | Where |
 |---|---|
 | App manifest, widget settings and APIs | `app.json` |
-| Device listeners, sources, live updates, saving, diagnostics | `app.js` |
+| App life cycle (start, tick, save), logging, the widget's subscribe call | `app.js` |
+| Device listeners, sources, live values, availability | `lib/app/watchers.js` |
+| Today's totals and energy mix pushed to the widgets | `lib/app/totals.js` |
+| Homey Web API, device pickers, suggestions | `lib/app/devices.js` |
+| Waiting for apps at startup, app list for the settings page | `lib/app/startup.js`, `lib/AppDependencies.js` |
+| Diagnostics report, debug logging | `lib/app/diagnostics.js` |
+| Shared constants (timings, event names, picker labels) | `lib/app/constants.js` |
 | App API (diagnostics, apps to wait for) | `api.js` |
 | Role recognition, kWh meter choice, picker entries, suggestions | `lib/EnergyRoles.js` |
 | Today's kWh (meters, calculation, midnight) | `lib/EnergyLedger.js` |
-| Charged from solar | `lib/SolarSplit.js` |
+| Energy mix: self-sufficiency, self-consumption, charged from solar | `lib/SolarSplit.js`, `energyMix` in `flow-logic.js` |
+| Sun position (night check) | `lib/Sun.js` |
 | Widget API (`/subscribe`, `/suggest`) | `widgets/energy_flow_dash/api.js` |
 | Widget view and texts | `widgets/energy_flow_dash/public/index.html` |
 | Widget calculations (no DOM, shared with the tests) | `widgets/energy_flow_dash/public/js/flow-logic.js` |
 | Widget styling | `widgets/energy_flow_dash/public/css/style.css` |
-| Waiting for other apps at startup | `lib/AppDependencies.js` |
+| Self-repair, watchdog, event log | `lib/app/watchdog.js`, `lib/DeviceHealth.js`, `lib/EventLog.js` |
 | Settings page (apps to wait for, diagnostics) | `settings/index.html`, `settings/settings.js` |
 
 `homey app run --remote` runs the app on your Homey, `homey app install` installs it permanently and `homey app validate --level publish` checks it before publishing.
@@ -255,7 +287,7 @@ All texts exist in English, Swedish, Norwegian, Danish, German and Dutch:
 |---|---|
 | Widget | `STRINGS` in `widgets/energy_flow_dash/public/index.html` |
 | Widget name, settings and hints | `app.json` |
-| Device pickers (*— None —*, *State of charge only*) | `LABELS` in `app.js` |
+| Device pickers (*— None —*, *State of charge only*) | `LABELS` in `lib/app/constants.js` |
 | Diagnostics page | `locales/*.json` |
 | App Store description | `README.txt` / `README.<lang>.txt` |
 | Changelog | `.homeychangelog.json` |

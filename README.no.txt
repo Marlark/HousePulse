@@ -16,6 +16,7 @@ Funksjoner
 - Markerer verdier som ikke er oppdatert på en stund, og enheter som er frakoblet
 - Gir et hint når en fortegnsinnstilling sannsynligvis er feil
 - Lyst og mørkt tema, tilpasser høyden til dashbordet
+- Reparerer seg selv når appene bak enhetene dine starter på nytt eller mister enhetene sine, med flytkort når en enhet slutter å rapportere
 
 Kom i gang
 Legg til widgeten Energiflyt på et dashbord. Den velger enhetene dine automatisk. Rediger widgeten for å velge andre enheter, eller velg "Ingen" for å fjerne en.

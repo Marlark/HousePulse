@@ -452,6 +452,8 @@ body {
 
 /* Stagger the three dots evenly along the connector */
 .conn.is-active .conn__dot:nth-child(3) { animation-delay: calc(var(--flow-duration) * -0.333); }
+/* Not visible (screen off, other app): no animation work. See onVisibilityChange. */
+.is-paused .conn__dot { animation-play-state: paused; }
 .conn.is-active .conn__dot:nth-child(4) { animation-delay: calc(var(--flow-duration) * -0.666); }
 
 @keyframes flow-x {

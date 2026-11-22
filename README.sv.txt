@@ -16,6 +16,7 @@ Funktioner
 - Markerar värden som inte uppdaterats på ett tag, och enheter som är offline
 - Tipsar när en teckeninställning troligen är fel
 - Ljust och mörkt läge, anpassar höjden efter dashboarden
+- Reparerar sig själv när apparna bakom dina enheter startar om eller tappar sina enheter, med flödeskort när en enhet slutar rapportera
 
 Kom igång
 Lägg till widgeten Energiflöde på en dashboard. Den väljer dina enheter automatiskt. Redigera widgeten för att välja andra enheter, eller välj "Ingen" för att ta bort en.

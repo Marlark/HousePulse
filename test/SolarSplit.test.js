@@ -26,12 +26,90 @@ function setup(config = CONFIG) {
   };
 }
 
-test('needs grid, solar and an EV or a battery', () => {
+test('needs grid and solar; EV and battery are optional', () => {
   const split = new SolarSplit({ today });
-  assert.strictEqual(split.configure({ grid: ['g'], solar: ['s'] }, T0), null);
+  assert.ok(split.configure({ grid: ['g'], solar: ['s'] }, T0));
   assert.strictEqual(split.configure({ grid: [], solar: ['s'], ev: ['e'] }, T0), null);
+  assert.strictEqual(split.configure({ grid: ['g'], ev: ['e'] }, T0), null);
   assert.strictEqual(split.configure(null, T0), null);
-  assert.ok(split.configure({ grid: ['g'], solar: ['s'], ev: ['e'] }, T0));
+});
+
+/** Run hourly steps of { grid, sun, ev, bat } (W) through a split; returns the totals. */
+function runHours(hours, { isNight = () => false } = {}) {
+  const split = new SolarSplit({ today: () => '2026-11-10', isNight });
+  const key = split.configure(CONFIG, T0);
+  // Devices report every 5 minutes; each hour holds its values.
+  let current = hours[0];
+  const report = (now) => ({
+    grid: current.grid, sun: current.sun || 0, ev: current.ev || 0, bat: current.bat || 0,
+  });
+  const step = (now) => {
+    const values = report(now);
+    split.update((id) => ({ value: values[id], ts: now }), now);
+  };
+  hours.forEach((h, i) => {
+    current = h;
+    for (let m = 0; m < 60; m += 5) step(T0 + (i * 60 + m) * MIN);
+  });
+  step(T0 + hours.length * 60 * MIN);
+  return { split, key, totals: split.get(key, T0) };
+}
+
+test('battery trading: bought at night, sold later, does not count as used or as solar', () => {
+  // 1 h: home 1 kW from the grid while the battery buys 10 kW. 1 h: the battery sells 9 kW
+  // and covers the home. 1 h: 4 kW sun, home 1 kW, 3 kW sold.
+  const { totals } = runHours([
+    { grid: 11000, bat: 10000 },
+    { grid: -9000, bat: -10000 },
+    { grid: -3000, sun: 4000 },
+  ]);
+  close(totals.useKwh, 3, 'home used 3 kWh');
+  close(totals.useSolarKwh, 1, 'only the sunny hour was solar');
+  close(totals.solarKwh, 4);
+  close(totals.solarSoldKwh, 3, 'the battery\'s sale was grid energy, not solar');
+  // The old daily-total formula: 1 − bought ÷ (bought + solar − sold + discharged − charged)
+  // = 1 − 11 ÷ (11 + 4 − 12 + 10 − 10) = 1 − 11/3 → clamped to 0 %. Now 33 %.
+  close(totals.useSolarKwh / totals.useKwh, 1 / 3);
+  close(1 - totals.solarSoldKwh / totals.solarKwh, 0.25, 'solar self-use: 1 of 4 kWh used at home');
+});
+
+test('the battery brings the solar share of its contents to the EV and the home', () => {
+  const { totals, split, key } = runHours([
+    { grid: -1000, sun: 6000, bat: 5000 }, // charges 5 kWh, all solar
+    { grid: 1000, ev: 4000, bat: -3000 }, // night: EV 4 kW from battery 3 + grid 1
+  ]);
+  close(totals.batterySolarKwh, 5);
+  close(totals.evKwh, 4);
+  close(totals.evSolarKwh, 3, '3 of 4 kWh came from the solar-charged battery');
+  close(split.get(key, T0).batterySolarShare, 1, 'what is left is still solar');
+});
+
+test('a grid-charged battery dilutes its solar share', () => {
+  const { split, key } = runHours([
+    { grid: -1000, sun: 6000, bat: 5000 }, // 5 kWh solar
+    { grid: 5000, bat: 5000 }, // 5 kWh from the grid
+  ]);
+  close(split.get(key, T0).batterySolarShare, 0.5);
+});
+
+test('solar production while the sun is down is noted', () => {
+  const night = (t) => t >= T0 + 60 * MIN;
+  const { totals } = runHours([
+    { grid: 0, sun: 2000 }, // day
+    { grid: -500, sun: 3000, bat: -3000 }, // "solar" at night = really the battery
+    { grid: 0, sun: 20 }, // standby reading: ignored
+  ], { isNight: night });
+  close(totals.nightSolarKwh, 3);
+});
+
+test('the battery\'s contents are capped, keeping the share, and survive a restart', () => {
+  const hours = Array.from({ length: 10 }, () => ({ grid: -1000, sun: 11000, bat: 10000 }));
+  const { split, key } = runHours(hours);
+  const entry = split.entries.get(key);
+  close(entry.store.kwh, SolarSplit.BATTERY_STORE_MAX_KWH);
+  close(split.get(key, T0).batterySolarShare, 1);
+  const restored = new SolarSplit({ today: () => '2026-11-10', data: JSON.parse(JSON.stringify(split.toJSON())) });
+  close(restored.entries.get(key).store.kwh, SolarSplit.BATTERY_STORE_MAX_KWH);
 });
 
 test('the same roles in another order give the same entry', () => {

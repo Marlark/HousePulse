@@ -16,6 +16,7 @@ Features
 - Marks values that have not been updated for a while, and devices that are offline
 - Hints when a sign setting is likely wrong
 - Light and dark mode, adapts its height to the dashboard
+- Repairs itself when the apps behind your devices restart or lose their devices, with flow cards when a device stops reporting
 
 Getting started
 Add the Energy Flow widget to a dashboard. It picks your devices automatically. Edit the widget to choose other devices, or select "None" to remove one.

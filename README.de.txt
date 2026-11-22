@@ -16,6 +16,7 @@ Funktionen
 - Markiert veraltete Werte und Geräte, die offline sind
 - Weist darauf hin, wenn eine Vorzeichen-Einstellung wahrscheinlich falsch ist
 - Heller und dunkler Modus, passt seine Höhe an das Dashboard an
+- Repariert sich selbst, wenn die Apps hinter deinen Geräten neu starten oder ihre Geräte verlieren, mit Flow-Karten, wenn ein Gerät keine Werte mehr meldet
 
 Erste Schritte
 Füge das Widget Energiefluss zu einem Dashboard hinzu. Es wählt deine Geräte automatisch. Bearbeite das Widget, um andere Geräte zu wählen, oder wähle "Keine", um eines zu entfernen.

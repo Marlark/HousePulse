@@ -226,15 +226,44 @@ test('"charged from solar" is shown on the EV item and updated live', async () =
   assert.strictEqual(w.text('[data-today="ev"] [data-value]'), '10,0 kWh · 75 % sol', 'other widgets\' keys are ignored');
 });
 
-test('solar self-consumption today is shown next to self-sufficiency', async () => {
-  const w = loadWidget({ api: api(), language: 'sv' });
+/** A widget whose subscribe also returns the app's moment-by-moment totals. */
+function withSplit(split, language = 'sv') {
+  const base = api();
+  return loadWidget({
+    language,
+    api: async (apiPath, body) => {
+      const result = await base(apiPath, body);
+      return apiPath === '/subscribe' ? { ...result, split: { key: 'k1', ...split } } : result;
+    },
+  });
+}
+
+test('self-sufficiency and solar self-use today come from the app\'s moment-by-moment totals', async () => {
+  const w = withSplit({
+    useKwh: 20, useSolarKwh: 5, solarKwh: 10, solarSoldKwh: 3, batterySolarShare: 0,
+  });
   await wait(50);
-  w.emit('energy_today', { sourceId: 'grid', inKwh: 2, outKwh: 3, inSource: 'meter', outSource: 'meter' });
-  w.emit('energy_today', { sourceId: 'solar', inKwh: 10, outKwh: 0, inSource: 'meter', outSource: 'meter' });
-  await wait(40);
   assert.strictEqual(w.text('[data-today="selfUse"] [data-label]'), 'Egenanvändning sol');
-  const value = w.text('[data-today="selfUse"] [data-value]');
-  assert.ok(value.includes('70 % idag'), value);
+  const selfUse = w.text('[data-today="selfUse"] [data-value]');
+  assert.ok(selfUse.includes('70 % idag'), selfUse);
+  const self = w.text('[data-today="self"] [data-value]');
+  assert.ok(self.includes('25 % idag'), self);
+
+  w.emit('energy_split', {
+    key: 'k1', useKwh: 20, useSolarKwh: 10, solarKwh: 10, solarSoldKwh: 3, batterySolarShare: 0,
+  });
+  await wait(40);
+  assert.ok(w.text('[data-today="self"] [data-value]').includes('50 % idag'));
+});
+
+test('a solar device that produces at night gets a hint', async () => {
+  const w = withSplit({ nightSolarKwh: 0, solarKwh: 5 }, 'en');
+  await wait(50);
+  assert.strictEqual(w.isHidden('solar-hint'), true);
+  w.emit('energy_split', { key: 'k1', nightSolarKwh: 2.5, solarKwh: 5 });
+  await wait(40);
+  assert.strictEqual(w.isHidden('solar-hint'), false);
+  assert.ok(w.text('#solar-hint').includes('PV input'));
 });
 
 test('the car\'s state of charge is shown on the EV charger', async () => {
@@ -359,4 +388,23 @@ test('while the app waits for other apps at startup, the widget says so and asks
   assert.ok(w.subscribes().length >= 2, 'asked again');
   assert.strictEqual(w.isHidden('message'), true);
   assert.strictEqual(w.value('grid'), '800 W');
+});
+
+test('the widget pauses while not visible and catches up when shown again', async () => {
+  const w = loadWidget({ api: api() });
+  await wait(50);
+  const doc = w.dom.window.document;
+  const setVisibility = (state) => {
+    Object.defineProperty(doc, 'visibilityState', { value: state, configurable: true });
+    doc.dispatchEvent(new w.dom.window.Event('visibilitychange'));
+  };
+
+  setVisibility('hidden');
+  assert.ok(doc.documentElement.classList.contains('is-paused'), 'flow animation paused');
+
+  const before = w.subscribes().length;
+  setVisibility('visible');
+  await wait(20);
+  assert.ok(!doc.documentElement.classList.contains('is-paused'));
+  assert.strictEqual(w.subscribes().length, before + 1, 'fresh values at once');
 });

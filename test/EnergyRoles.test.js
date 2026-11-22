@@ -96,3 +96,18 @@ test('grid: a live report that matches no meter does not override the heuristics
   // Homey reports 4010 W → the clamp matches Homey's own figure and wins
   assert.deepStrictEqual(R.suggest(devices, { totalCumulative: { W: 4010 } }).grid.map((s) => s.id), ['clamp']);
 });
+
+test('hybrid inverter + dongle: the dongle\'s solar value is suggested, not the inverter (which includes the battery)', () => {
+  // Like Huawei: the SUN2000 inverter is a "solarpanel" whose power and kWh meter are AC output
+  // including the battery; the SDongle reports PV input and battery separately.
+  const sun2000 = dev('inv', 'SUN2000 Inverter', 'solarpanel', ['measure_power', 'meter_power']);
+  const dongle = dev('dongle', 'SDongle A', 'sensor',
+    ['measure_power', 'measure_power.solar', 'measure_power.grid_active_power', 'measure_power.battery']);
+  const luna = dev('luna', 'LUNA2000 Battery', 'battery', ['measure_power', 'measure_battery'], { homeBattery: true });
+  const sug = R.suggest([sun2000, dongle, luna], null);
+  assert.deepStrictEqual(sug.solar.map((s) => s.id), ['dongle|measure_power.solar']);
+  assert.deepStrictEqual(sug.battery.map((s) => s.id), ['luna'], 'the battery device itself is still preferred');
+
+  // A plain inverter without a hybrid device stays the suggestion
+  assert.deepStrictEqual(R.suggest([sun2000, luna], null).solar.map((s) => s.id), ['inv']);
+});

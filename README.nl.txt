@@ -16,6 +16,7 @@ Functies
 - Markeert verouderde waarden en apparaten die offline zijn
 - Geeft een hint als een tekeninstelling waarschijnlijk verkeerd is
 - Lichte en donkere modus, past de hoogte aan het dashboard aan
+- Herstelt zichzelf wanneer de apps achter je apparaten herstarten of hun apparaten kwijtraken, met flowkaarten wanneer een apparaat niets meer meldt
 
 Aan de slag
 Voeg de widget Energiestroom toe aan een dashboard. Hij kiest je apparaten automatisch. Bewerk de widget om andere apparaten te kiezen, of kies "Geen" om er een te verwijderen.

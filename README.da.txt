@@ -16,6 +16,7 @@ Funktioner
 - Markerer værdier, der ikke er opdateret i et stykke tid, og enheder, der er offline
 - Giver et hint, når en fortegnsindstilling sandsynligvis er forkert
 - Lyst og mørkt tema, tilpasser højden til dashboardet
+- Reparerer sig selv, når apps bag dine enheder genstarter eller mister deres enheder, med flowkort når en enhed holder op med at rapportere
 
 Kom i gang
 Tilføj widgetten Energiflow til et dashboard. Den vælger dine enheder automatisk. Rediger widgetten for at vælge andre enheder, eller vælg "Ingen" for at fjerne en.

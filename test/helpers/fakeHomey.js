@@ -74,6 +74,20 @@ class FakeDevice extends EventEmitter {
     }
   }
 
+  /** Homey has a newer value, but our listener is not told (a listener that stopped working). */
+  updateSilently(capabilityId, value, at = new Date()) {
+    this.capabilitiesObj[capabilityId] = { ...this.capabilitiesObj[capabilityId], value, lastUpdated: at };
+  }
+
+  /** The app changes the device's capabilities (e.g. after it restarted). */
+  setCapabilities(capabilities) {
+    for (const [cap, value] of Object.entries(capabilities)) {
+      if (!this.capabilitiesObj[cap]) this.capabilitiesObj[cap] = { value, lastUpdated: new Date(), title: cap };
+    }
+    this.capabilities = Object.keys(capabilities);
+    this.emit('update', { capabilities: this.capabilities });
+  }
+
   setAvailable(available) {
     this.available = available;
     this.emit('update', { available });
@@ -119,6 +133,7 @@ async function createApp({
   };
 
   const realtime = [];
+  const flowTriggers = [];
   const autocomplete = {};
   const settingsWrites = [];
   const timeouts = new Map(); // id -> fn; run with runTimeouts()
@@ -136,8 +151,14 @@ async function createApp({
       },
     },
     clock: { getTimezone: () => 'Europe/Stockholm' },
+    geolocation: { getLatitude: () => 55.43, getLongitude: () => 13.82 },
     i18n: { getLanguage: () => language },
     api: { realtime: (event, data) => realtime.push({ event, data }) },
+    flow: {
+      getTriggerCard: (id) => ({
+        trigger: async (tokens) => { flowTriggers.push({ id, tokens }); },
+      }),
+    },
     dashboards: {
       getWidget: () => ({ registerSettingAutocompleteListener: (id, fn) => { autocomplete[id] = fn; } }),
     },
@@ -167,7 +188,7 @@ async function createApp({
   await app.onInit();
   await flush();
   return {
-    app, homey, devices: byId, realtime, autocomplete, store, settingsWrites, apiCalls, runTimeouts, pendingTimeouts: timeouts,
+    app, homey, devices: byId, realtime, autocomplete, store, settingsWrites, apiCalls, runTimeouts, pendingTimeouts: timeouts, flowTriggers,
   };
 }
 

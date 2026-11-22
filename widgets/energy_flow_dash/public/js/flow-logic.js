@@ -27,13 +27,16 @@
   const ALL_ROLES = Object.keys(ROLE_SETTINGS);
   // Roles the app can suggest devices for. Home and the extra node are always the user's choice.
   const SUGGESTED_ROLES = ['grid', 'solar', 'ev', 'battery', 'car'];
-  // "— None —" entry in the device pickers (see NONE_ID in app.js): means no device.
+  // "— None —" entry in the device pickers (see NONE_ID in lib/app/constants.js): means no device.
   const NONE_ID = '__none__';
 
   const IDLE_THRESHOLD_W = 10;
   const HOME_CALC_WARNING_W = -100;
   // "≈" is shown when an estimated (integrated) direction contributed at least this much.
   const APPROXIMATE_MIN_KWH = 0.005;
+  // Solar production while the sun is down (kWh today) before the widget says the solar value
+  // most likely includes the battery.
+  const SOLAR_AT_NIGHT_KWH = 0.5;
 
   const sum = (values) => values.reduce((a, b) => a + b, 0);
   const clamp01 = (x) => Math.max(0, Math.min(1, x));
@@ -229,39 +232,67 @@
     return 'unknown';
   }
 
-  /** Share (0–1) of the current consumption not covered by grid import, or null. */
-  function selfSufficiencyNow(powers, home) {
-    if (powers.grid === null || powers.grid === undefined || home === null) return null;
-    const consumption = home + (powers.ev || 0) + Math.max(0, powers.battery || 0);
-    if (consumption < IDLE_THRESHOLD_W) return null;
-    return clamp01(1 - Math.max(0, powers.grid) / consumption);
+  /*
+   * Self-sufficiency and solar self-use are counted with one energy mix: at every moment the
+   * energy flowing into the house comes from solar, grid import and battery discharge, and every
+   * consumer (home, EV, battery charging, export) gets the same mix. A battery brings the solar
+   * share of what it holds (the app keeps track of it, see lib/SolarSplit.js), so energy bought
+   * at night and stored does not count as own energy.
+   */
+
+  /**
+   * The energy mix right now from role powers (W): the flows and `solarShare`, the solar part
+   * (0–1) of what flows into the house. `batteryShare` is the solar share of the battery's contents.
+   */
+  function energyMix({ grid, solar, ev, battery }, batteryShare = 0) {
+    const sun = Math.max(0, solar || 0);
+    const imp = Math.max(0, grid || 0);
+    const exp = Math.max(0, -(grid || 0));
+    const charge = Math.max(0, battery || 0);
+    const discharge = Math.max(0, -(battery || 0));
+    const car = Math.max(0, ev || 0);
+    const supply = sun + imp + discharge;
+    const solarShare = supply > 0 ? Math.min(1, (sun + discharge * clamp01(batteryShare || 0)) / supply) : 0;
+    return {
+      sun, imp, exp, charge, discharge, car, supply, solarShare,
+      home: Math.max(0, supply - charge - car - exp),
+    };
   }
 
-  /** Share (0–1) of today's consumption not bought from the grid, or null. */
-  function selfSufficiencyToday({ grid, solar, battery }) {
-    if (!grid || !solar) return null;
-    const consumption = grid.in + (solar.in + solar.out) - grid.out + (battery ? battery.out - battery.in : 0);
-    if (consumption < 0.1) return null;
-    return clamp01(1 - grid.in / consumption);
+  /** Self-sufficiency now: share (0–1) of the house's use (home + EV) covered by solar, or null. */
+  function selfSufficiencyNow(powers, batteryShare = 0) {
+    if (powers.grid === null || powers.grid === undefined) return null;
+    const m = energyMix(powers, batteryShare);
+    if (m.home + m.car < IDLE_THRESHOLD_W) return null;
+    return m.solarShare;
+  }
+
+  /** Self-sufficiency today from the app's totals (see lib/SolarSplit.js), or null. */
+  function selfSufficiencyToday(totals) {
+    if (!totals || !(totals.useKwh >= 0.1)) return null;
+    return clamp01(totals.useSolarKwh / totals.useKwh);
+  }
+
+  /** Solar self-use now: share (0–1) of the solar production not sold, or null. */
+  function selfConsumptionNow(powers, batteryShare = 0) {
+    if (powers.grid === null || powers.grid === undefined) return null;
+    const m = energyMix(powers, batteryShare);
+    if (m.sun < IDLE_THRESHOLD_W) return null;
+    return clamp01(1 - (m.exp * m.solarShare) / m.sun);
+  }
+
+  /** Solar self-use today from the app's totals, or null. */
+  function selfConsumptionToday(totals) {
+    if (!totals || !(totals.solarKwh >= 0.1)) return null;
+    return clamp01(1 - totals.solarSoldKwh / totals.solarKwh);
   }
 
   /**
-   * Self-consumption: share (0–1) of the current solar production used in the house (home, EV,
-   * battery) instead of being sold, or null without meaningful production.
+   * The solar device reported production while the sun was down: its value most likely
+   * includes the battery (common for a hybrid inverter's own power and kWh meter).
    */
-  function selfConsumptionNow(powers) {
-    if (powers.grid === null || powers.grid === undefined) return null;
-    const solar = powers.solar || 0;
-    if (solar < IDLE_THRESHOLD_W) return null;
-    return clamp01(1 - Math.max(0, -powers.grid) / solar);
-  }
-
-  /** Share (0–1) of today's solar production not sold to the grid, or null. */
-  function selfConsumptionToday({ grid, solar }) {
-    if (!grid || !solar) return null;
-    const produced = solar.in + solar.out;
-    if (produced < 0.1) return null;
-    return clamp01(1 - grid.out / produced);
+  function solarAtNight(totals) {
+    return Boolean(totals && totals.nightSolarKwh >= SOLAR_AT_NIGHT_KWH);
   }
 
   /* ---------------- Animation ---------------- */
@@ -298,10 +329,12 @@
     calcHome,
     homeRest,
     signHintKind,
+    energyMix,
     selfSufficiencyNow,
     selfSufficiencyToday,
     selfConsumptionNow,
     selfConsumptionToday,
+    solarAtNight,
     flowDuration,
     flowWeight,
   };

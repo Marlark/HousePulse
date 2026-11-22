@@ -4,7 +4,7 @@
  * Widget backend API. Each exported function name matches a key in the widget's "api"
  * block in app.json, and is called from the widget frontend via Homey.api(method, path, body).
  *
- * The logic lives in app.js so device listeners can be shared between several widget
+ * The logic lives in the app (app.js, lib/app/) so device listeners can be shared between several widget
  * instances that show the same devices.
  */
 module.exports = {

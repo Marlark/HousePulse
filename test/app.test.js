@@ -115,16 +115,17 @@ test('offline and back online are pushed to the widget', async () => {
   assert.deepStrictEqual(events(realtime, 'energy_status').at(-1), { deviceId: 'grid', available: true, missing: false });
 });
 
-test('a deleted device is reported as missing and forgotten', async () => {
+test('a deleted device is reported as missing, but its source and today\'s kWh are kept', async () => {
   const { app, devices, realtime } = await createApp({ devices: [gridMeter()] });
   await app.subscribeWidget({ instanceId: 'w1', sourceIds: ['grid'] });
+  devices.grid.report('meter_power', 1001.5);
 
   devices.grid.remove();
   await flush();
   assert.deepStrictEqual(events(realtime, 'energy_status').at(-1), { deviceId: 'grid', available: false, missing: true });
-  assert.ok(!('grid' in app.tracked));
-  assert.strictEqual(app.ledger.get('grid'), null);
-  assert.strictEqual(devices.grid.activeInstances().length, 0);
+  assert.ok('grid' in app.tracked, 'still tracked, so it is looked for again');
+  assert.ok(app.ledger.get('grid').inKwh > 1.4, 'today kept');
+  assert.strictEqual(devices.grid.activeInstances().length, 0, 'listeners released');
 });
 
 test('an unknown device gives a "missing" snapshot and is logged, without failing', async () => {
@@ -291,8 +292,25 @@ test('"charged from solar" is counted for the widget\'s roles and pushed', async
   assert.ok(Math.abs(pushed.evKwh - 0.45) < 0.01, String(pushed.evKwh));
   assert.ok(Math.abs(pushed.evSolarKwh - pushed.evKwh) < 1e-9, 'exporting: all solar');
 
-  const again = await app.subscribeWidget({ instanceId: 'w2', sourceIds: ['grid', 'sun'], split: { grid: ['grid'], solar: ['sun'] } });
-  assert.strictEqual(again.split, null, 'nothing to split without an EV or battery');
+  const gridAndSolar = await app.subscribeWidget({ instanceId: 'w2', sourceIds: ['grid', 'sun'], split: { grid: ['grid'], solar: ['sun'] } });
+  assert.ok(gridAndSolar.split, 'grid and solar are enough for self-sufficiency and self-use');
+  const noSolar = await app.subscribeWidget({ instanceId: 'w3', sourceIds: ['grid', 'ev'], split: { grid: ['grid'], ev: ['ev'] } });
+  assert.strictEqual(noSolar.split, null, 'nothing to count without solar');
+});
+
+test('state is saved right after midnight, not only on the 15-minute timer', async () => {
+  const { app, devices, settingsWrites } = await createApp({ devices: [gridMeter()] });
+  await app.subscribeWidget({ instanceId: 'w1', sourceIds: ['grid'] });
+  let date = '2026-11-22';
+  app.ledger.today = () => date;
+  app.onTick();
+  devices.grid.report('meter_power', 1001);
+  const before = settingsWrites.length;
+  app.onTick();
+  assert.strictEqual(settingsWrites.length, before, 'same day: waits for the timer');
+  date = '2026-11-23';
+  app.onTick();
+  assert.ok(settingsWrites.length > before, 'new day: saved at once');
 });
 
 test('state is only written to storage when it changed', async () => {
