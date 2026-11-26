@@ -3,3 +3,5 @@ test/
 .gitignore
 .github/
 docs/
+tools/
+.claude/

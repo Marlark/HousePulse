@@ -14,5 +14,13 @@
     "da": "Reparerer sig selv, når apps bag dine enheder genstarter eller mister deres enheder, med flowkort når en enhed holder op med eller begynder at rapportere igen. Selvforsyning og egetforbrug af solstrøm tælles nu øjeblik for øjeblik og bliver rigtige, også med et batteri der handler med nettet. Advarer, når solværdien medregner batteriet (produktion om natten). Færre skrivninger til lageret, og widgetten holder pause, når den ikke er synlig.",
     "de": "Repariert sich selbst, wenn die Apps hinter deinen Geräten neu starten oder ihre Geräte verlieren, mit Flow-Karten, wenn ein Gerät keine Werte mehr oder wieder Werte meldet. Autarkie und Solar-Eigenverbrauch werden jetzt laufend berechnet und stimmen auch mit einem Speicher, der mit dem Netz handelt. Warnt, wenn der Solarwert den Speicher enthält (Erzeugung in der Nacht). Weniger Schreibvorgänge im Speicher, und das Widget pausiert, wenn es nicht sichtbar ist.",
     "nl": "Herstelt zichzelf wanneer de apps achter je apparaten herstarten of hun apparaten kwijtraken, met flowkaarten wanneer een apparaat stopt of weer begint met melden. Zelfvoorziening en eigen verbruik van zonnestroom worden nu doorlopend berekend en kloppen ook met een batterij die met het net handelt. Waarschuwt wanneer de zonnewaarde de batterij bevat (opwek in de nacht). Minder schrijfacties naar de opslag, en de widget pauzeert wanneer hij niet zichtbaar is."
+  },
+  "1.1.1": {
+    "en": "Updated store texts and widget previews. Dashboard widgets require firmware 12.3.0 or later.",
+    "sv": "Uppdaterade butikstexter och förhandsvisningar av widgeten. Dashboard-widgetar kräver firmware 12.3.0 eller senare.",
+    "no": "Oppdaterte butikktekster og forhåndsvisninger av widgeten. Dashbord-widgeter krever fastvare 12.3.0 eller nyere.",
+    "da": "Opdaterede butikstekster og forhåndsvisninger af widgetten. Dashboard-widgets kræver firmware 12.3.0 eller nyere.",
+    "de": "Store-Texte und Widget-Vorschauen aktualisiert. Dashboard-Widgets benötigen Firmware 12.3.0 oder neuer.",
+    "nl": "Winkelteksten en widgetvoorbeelden bijgewerkt. Dashboardwidgets vereisen firmware 12.3.0 of nieuwer."
   }
 }

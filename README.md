@@ -4,7 +4,7 @@ See how electricity flows through your home, live on your Homey dashboard: grid,
 
 ![HousePulse for Homey](assets/images/xlarge.png)
 
-**App ID:** `io.github.marlark.housepulse` · **SDK:** Homey Apps SDK v3 · **Homey:** Homey Pro, firmware ≥ 12.1.0 · **License:** MIT · **Languages:** English, Svenska, Norsk, Dansk, Deutsch, Nederlands
+**App ID:** `io.github.marlark.housepulse` · **SDK:** Homey Apps SDK v3 · **Homey:** Homey Pro, firmware ≥ 12.3.0 · **License:** MIT · **Languages:** English, Svenska, Norsk, Dansk, Deutsch, Nederlands
 
 ---
 
@@ -38,7 +38,7 @@ HousePulse doesn't connect to any hardware or cloud service itself. It reads the
 
 ## Requirements
 
-- Homey Pro with firmware 12.1.0 or later (needed for dashboard widgets)
+- Homey Pro with firmware 12.3.0 or later (needed for dashboard widgets)
 - At least one energy device in Homey that reports power (`measure_power`), for example an electricity meter (P1/HAN), a solar inverter, an EV charger or a home battery
 - Optional: an electric car in Homey that reports its battery level (`measure_battery`)
 

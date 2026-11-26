@@ -6,6 +6,21 @@ The text shown in the Homey App Store is kept separately, per language, in `.hom
 
 ## [Unreleased]
 
+## [1.1.1] – 2026-11-26
+
+Fixes for the Homey App Store review.
+
+### Changed
+
+- App description is now a short tagline, in all six languages.
+- Store texts (`README*.txt`) are two plain-text paragraphs, without headings, lists or links.
+- Widget previews are simplified drawings without text, on a transparent background, in light and dark mode (`tools/make-previews.js`).
+- Clearer wording in two setting hints and one German widget hint.
+
+### Fixed
+
+- The app now requires Homey firmware 12.3.0 or later, which dashboard widgets need.
+
 ## [1.1.0] – 2026-11-22
 
 ### Added
@@ -57,6 +72,7 @@ First build, uploaded to the Homey developer portal for testing (not published i
 - Light and dark mode; English, Swedish, Norwegian, Danish, German and Dutch.
 - Tests (node:test and jsdom) and a GitHub Actions workflow running them and Homey's publish validation.
 
-[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/Marlark/HousePulse/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Marlark/HousePulse/compare/6c2afc3...v1.1.0
 [1.0.0]: https://github.com/Marlark/HousePulse/compare/ce168dc...6c2afc3

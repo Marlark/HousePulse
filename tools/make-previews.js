@@ -1,0 +1,173 @@
+'use strict';
+
+/**
+ * Draws the widget previews for the Homey App Store (guideline 1.10): simple shapes only,
+ * no text, no screenshot, transparent background, 1024×1024, a light and a dark version.
+ *
+ *   node tools/make-previews.js
+ *
+ * Writes widgets/energy_flow_dash/preview-{light,dark}.png, using a local Chrome or Edge to
+ * turn the SVG into PNG. Set CHROME_PATH if your browser is somewhere else.
+ */
+
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const zlib = require('zlib');
+const { execFileSync } = require('child_process');
+const { pathToFileURL } = require('url');
+
+const SIZE = 1024;
+const OUT = path.join(__dirname, '..', 'widgets', 'energy_flow_dash');
+
+// Few colours: one neutral, plus the brand green and the solar orange as accents.
+const THEMES = {
+  light: {
+    disc: '#ffffff', neutral: '#c3c8d0', faint: '#e3e6ea', shadow: 0.16,
+  },
+  dark: {
+    disc: '#2c2c2e', neutral: '#6b7079', faint: '#45474d', shadow: 0.45,
+  },
+};
+const GREEN = '#1e9e6a';
+const ORANGE = '#f5a524';
+
+const NODES = {
+  solar: { x: 512, y: 150, color: ORANGE },
+  grid: { x: 176, y: 460, color: null },
+  home: { x: 512, y: 460, color: GREEN },
+  battery: { x: 848, y: 460, color: GREEN },
+  ev: { x: 512, y: 770, color: null },
+};
+const RADIUS = 100;
+
+/** An icon built from basic shapes, centred on (0, 0). */
+function icon(name, color) {
+  const stroke = `fill="none" stroke="${color}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"`;
+  switch (name) {
+    case 'solar': {
+      const rays = Array.from({ length: 8 }, (_, i) => {
+        const a = (i * Math.PI) / 4;
+        const p = (r) => `${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`;
+        return `M${p(38)}L${p(52)}`;
+      }).join('');
+      return `<circle r="21" fill="${color}"/><path d="${rays}" ${stroke}/>`;
+    }
+    case 'grid':
+      return `<path d="M12 -56L-34 10H-4L-14 56L34 -12H2Z" fill="${color}"/>`;
+    case 'home':
+      return `<path d="M-48 -4L0 -46L48 -4M-32 -10V42H32V-10" ${stroke}/>`;
+    case 'battery':
+      return `<rect x="-28" y="-36" width="56" height="84" rx="10" ${stroke}/>`
+        + `<rect x="-12" y="-52" width="24" height="12" rx="4" fill="${color}"/>`
+        + `<rect x="-14" y="2" width="28" height="30" rx="4" fill="${color}"/>`;
+    case 'ev':
+      return `<path d="M-46 24V0L-30 -32H30L46 0V24Z" ${stroke}/>`
+        + `<circle cx="-24" cy="38" r="11" fill="${color}"/><circle cx="24" cy="38" r="11" fill="${color}"/>`;
+    default:
+      throw new Error(`No icon: ${name}`);
+  }
+}
+
+/** A line from a node to Home with two dots on it. */
+function connector(from, theme) {
+  const to = NODES.home;
+  const a = NODES[from];
+  const length = Math.hypot(to.x - a.x, to.y - a.y);
+  const at = (d) => ({ x: a.x + ((to.x - a.x) * d) / length, y: a.y + ((to.y - a.y) * d) / length });
+  const start = at(RADIUS + 18);
+  const end = at(length - RADIUS - 18);
+  const color = a.color || theme.neutral;
+  const dots = [0.22, 0.78].map((f) => {
+    const x = start.x + (end.x - start.x) * f;
+    const y = start.y + (end.y - start.y) * f;
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${color}"/>`;
+  }).join('');
+  return `<line x1="${start.x}" y1="${start.y}" x2="${end.x}" y2="${end.y}" stroke="${theme.faint}" stroke-width="12" stroke-linecap="round"/>${dots}`;
+}
+
+function node(name, theme) {
+  const { x, y, color } = NODES[name];
+  const accent = color || theme.neutral;
+  return `<g transform="translate(${x} ${y})">`
+    + `<circle r="${RADIUS}" fill="${theme.disc}" filter="url(#shadow)"/>`
+    + `<circle r="${RADIUS - 8}" fill="none" stroke="${accent}" stroke-width="16"/>`
+    + `${icon(name, accent)}</g>`;
+}
+
+/** The "today" row under the flow, as rounded bars. */
+function summary(theme) {
+  const rows = [
+    { y: 920, widths: [150, 190, 150] },
+    { y: 964, widths: [200, 170] },
+  ];
+  const gap = 56;
+  return rows.map(({ y, widths }) => {
+    let x = (SIZE - widths.reduce((s, w) => s + w, 0) - gap * (widths.length - 1)) / 2;
+    return widths.map((w, i) => {
+      const dot = [ORANGE, theme.neutral, GREEN][i];
+      const bar = `<circle cx="${x + 10}" cy="${y}" r="10" fill="${dot}"/>`
+        + `<rect x="${x + 30}" y="${y - 9}" width="${w - 30}" height="18" rx="9" fill="${theme.neutral}"/>`;
+      x += w + gap;
+      return bar;
+    }).join('');
+  }).join('');
+}
+
+function svg(theme) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">`
+    + '<defs><filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">'
+    + `<feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#000000" flood-opacity="${theme.shadow}"/></filter></defs>`
+    + `${['solar', 'grid', 'battery', 'ev'].map((n) => connector(n, theme)).join('')}`
+    + `${Object.keys(NODES).map((n) => node(n, theme)).join('')}`
+    + `${summary(theme)}</svg>`;
+}
+
+function findBrowser() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    'C:/Program Files/Google/Chrome/Application/chrome.exe',
+    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/usr/bin/google-chrome',
+    '/usr/bin/chromium',
+  ];
+  const found = candidates.find((p) => p && fs.existsSync(p));
+  if (!found) throw new Error('No Chrome or Edge found. Set CHROME_PATH.');
+  return found;
+}
+
+/** Size, colour type and the alpha of the top-left pixel of a PNG. */
+function inspectPng(file) {
+  const png = fs.readFileSync(file);
+  const idat = [];
+  for (let at = 8; at < png.length;) {
+    const length = png.readUInt32BE(at);
+    if (png.toString('ascii', at + 4, at + 8) === 'IDAT') idat.push(png.subarray(at + 8, at + 8 + length));
+    at += length + 12;
+  }
+  const colorType = png[25];
+  // For the first pixel of the first row every PNG filter leaves the bytes unchanged.
+  const pixels = zlib.inflateSync(Buffer.concat(idat));
+  return {
+    width: png.readUInt32BE(16), height: png.readUInt32BE(20), colorType, cornerAlpha: colorType === 6 ? pixels[4] : 255,
+  };
+}
+
+const browser = findBrowser();
+const work = fs.mkdtempSync(path.join(os.tmpdir(), 'housepulse-preview-'));
+for (const [name, theme] of Object.entries(THEMES)) {
+  const page = path.join(work, `${name}.svg`);
+  const target = path.join(OUT, `preview-${name}.png`);
+  fs.writeFileSync(page, svg(theme));
+  execFileSync(browser, [
+    '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+    `--window-size=${SIZE},${SIZE}`, '--default-background-color=00000000',
+    `--screenshot=${target}`, pathToFileURL(page).href,
+  ], { stdio: 'ignore' });
+  const info = inspectPng(target);
+  if (info.width !== SIZE || info.height !== SIZE || info.colorType !== 6 || info.cornerAlpha !== 0) {
+    throw new Error(`${target} is not a ${SIZE}×${SIZE} transparent PNG: ${JSON.stringify(info)}`);
+  }
+  console.log(`preview-${name}.png: ${info.width}×${info.height}, transparent background`);
+}
