@@ -1432,6 +1432,107 @@
     }
   ],
   "widgets": {
+    "battery_flow": {
+      "name": {
+        "en": "Battery Flows",
+        "sv": "Batteriets flöden",
+        "no": "Batteriflyt",
+        "da": "Batteriflow",
+        "de": "Batterieflüsse",
+        "nl": "Batterijstromen",
+        "fr": "Flux de batterie",
+        "es": "Flujos de la batería",
+        "it": "Flussi della batteria",
+        "pl": "Przepływy baterii"
+      },
+      "height": 380,
+      "transparent": false,
+      "settings": [
+        {
+          "id": "period",
+          "type": "dropdown",
+          "title": {
+            "en": "Period shown first",
+            "sv": "Period som visas först",
+            "no": "Periode som vises først",
+            "da": "Periode der vises først",
+            "de": "Zuerst angezeigter Zeitraum",
+            "nl": "Eerst getoonde periode",
+            "fr": "Période affichée en premier",
+            "es": "Periodo mostrado primero",
+            "it": "Periodo mostrato per primo",
+            "pl": "Okres pokazywany najpierw"
+          },
+          "hint": {
+            "en": "The widget starts on this period. You can switch in the widget.",
+            "sv": "Widgeten startar på den här perioden. Du kan byta i widgeten.",
+            "no": "Widgeten starter på denne perioden. Du kan bytte i widgeten.",
+            "da": "Widgetten starter på denne periode. Du kan skifte i widgetten.",
+            "de": "Das Widget startet mit diesem Zeitraum. Du kannst im Widget wechseln.",
+            "nl": "De widget begint met deze periode. Je kunt in de widget wisselen.",
+            "fr": "Le widget démarre sur cette période. Vous pouvez en changer dans le widget.",
+            "es": "El widget empieza en este periodo. Puedes cambiarlo en el widget.",
+            "it": "Il widget si apre su questo periodo. Puoi cambiarlo nel widget.",
+            "pl": "Widżet zaczyna od tego okresu. Można go zmienić w widżecie."
+          },
+          "value": "today",
+          "values": [
+            {
+              "id": "today",
+              "title": {
+                "en": "Today",
+                "sv": "I dag",
+                "no": "I dag",
+                "da": "I dag",
+                "de": "Heute",
+                "nl": "Vandaag",
+                "fr": "Aujourd'hui",
+                "es": "Hoy",
+                "it": "Oggi",
+                "pl": "Dziś"
+              }
+            },
+            {
+              "id": "week",
+              "title": {
+                "en": "7 days",
+                "sv": "7 dagar",
+                "no": "7 dager",
+                "da": "7 dage",
+                "de": "7 Tage",
+                "nl": "7 dagen",
+                "fr": "7 jours",
+                "es": "7 días",
+                "it": "7 giorni",
+                "pl": "7 dni"
+              }
+            },
+            {
+              "id": "month",
+              "title": {
+                "en": "30 days",
+                "sv": "30 dagar",
+                "no": "30 dager",
+                "da": "30 dage",
+                "de": "30 Tage",
+                "nl": "30 dagen",
+                "fr": "30 jours",
+                "es": "30 días",
+                "it": "30 giorni",
+                "pl": "30 dni"
+              }
+            }
+          ]
+        }
+      ],
+      "api": {
+        "getFlow": {
+          "method": "GET",
+          "path": "/flow"
+        }
+      },
+      "id": "battery_flow"
+    },
     "energy_flow_dash": {
       "name": {
         "en": "Energy Flow",

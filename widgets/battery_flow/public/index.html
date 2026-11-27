@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- homey-widget-full: no Homey padding; the widget has its own spacing (and auto height measures it) -->
+<body class="homey-widget-full">
+<main id="root">
+
+  <p id="message" class="message" hidden></p>
+
+  <div id="content" hidden>
+    <div id="tabs" class="tabs">
+      <button type="button" class="tab" data-period="today"></button>
+      <button type="button" class="tab" data-period="week"></button>
+      <button type="button" class="tab" data-period="month"></button>
+    </div>
+
+    <div id="figures">
+      <div class="heads"><span id="from"></span><span id="to"></span></div>
+      <svg id="drawing" class="drawing" role="img"></svg>
+      <div class="totals">
+        <span class="total" id="charged"></span>
+        <span class="total" id="difference"></span>
+        <span class="total" id="discharged"></span>
+      </div>
+    </div>
+
+    <p id="empty" class="message" hidden></p>
+    <p id="note" class="note"></p>
+  </div>
+
+</main>
+
+  <script src="js/battery-flow.js"></script>
+  <script>
+    'use strict';
+
+    const REFRESH_MS = 60 * 1000;
+    const API_TIMEOUT_MS = 10 * 1000;
+    const STARTING_RETRY_MS = 5 * 1000;
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    // The side columns of the drawing hold the labels.
+    const LABEL_WIDTH = 82;
+    const NODE_WIDTH = 7;
+
+    // Languages follow Homey's language codes (see test/helpers/languages.js).
+    const STRINGS = {
+      en: {
+        loading: 'Loading battery flows…', starting: 'HousePulse is starting…', error: 'Could not load the battery flows. Retrying shortly…',
+        noBattery: 'Choose a grid meter and a home battery in the Energy Flow widget. This widget follows its devices.',
+        noSolar: 'The battery flows also need a solar inverter chosen in the Energy Flow widget.',
+        today: 'Today', week: '7 days', month: '30 days', from: 'Came from', to: 'Went to',
+        solar: 'Solar', grid: 'Grid', home: 'Home', ev: 'EV', sold: 'Sold',
+        charged: 'Charged', discharged: 'Discharged', difference: 'Difference', fromSolar: '{value} solar',
+        empty: 'No battery energy counted yet for this period.', counted: 'Days counted: {days} of {wanted}.',
+        note: 'Estimated from power. The difference is what stayed in the battery or was lost, or, when negative, came from earlier.',
+        now: "now", noPower: "The flows are counted from power. Choose a home battery that reports power in the Energy Flow widget.",
+        incomplete: "Days that may be missing their last part: {days}.",
+      },
+      sv: {
+        loading: 'Hämtar batteriets flöden…', starting: 'HousePulse startar…', error: 'Kunde inte hämta batteriets flöden. Försöker igen strax…',
+        noBattery: 'Välj en elmätare och ett hembatteri i widgeten Energiflöde. Den här widgeten följer dess enheter.',
+        noSolar: 'Batteriets flöden kräver också en solcellsväxelriktare vald i widgeten Energiflöde.',
+        today: 'I dag', week: '7 dagar', month: '30 dagar', from: 'Kom från', to: 'Gick till',
+        solar: 'Sol', grid: 'Nät', home: 'Huset', ev: 'Bilen', sold: 'Sålt',
+        charged: 'Laddat', discharged: 'Urladdat', difference: 'Skillnad', fromSolar: '{value} sol',
+        empty: 'Ingen batterienergi har räknats för perioden ännu.', counted: 'Räknade dagar: {days} av {wanted}.',
+        note: 'Uppskattat från effekten. Skillnaden är det som finns kvar i batteriet eller gått förlorat, eller, om den är negativ, kommer från tidigare.',
+        now: "nu", noPower: "Flödena räknas från effekten. Välj ett hembatteri som rapporterar effekt i widgeten Energiflöde.",
+        incomplete: "Dagar där slutet kan saknas: {days}.",
+      },
+      no: {
+        loading: "Henter batteriets flyt…",
+        starting: "HousePulse starter…",
+        error: "Kunne ikke hente batteriets flyt. Prøver igjen snart…",
+        noBattery: "Velg en strømmåler og et hjemmebatteri i widgeten Energiflyt. Denne widgeten følger enhetene der.",
+        noSolar: "Batteriets flyt krever også en solcelleomformer valgt i widgeten Energiflyt.",
+        today: "I dag",
+        week: "7 dager",
+        month: "30 dager",
+        from: "Kom fra",
+        to: "Gikk til",
+        solar: "Solceller",
+        grid: "Nett",
+        home: "Hjem",
+        ev: "Elbil",
+        sold: "Solgt",
+        charged: "Ladet",
+        discharged: "Utladet",
+        difference: "Differanse",
+        fromSolar: "{value} sol",
+        empty: "Ingen batteri-energi er talt for denne perioden ennå.",
+        counted: "Dager talt: {days} av {wanted}.",
+        note: "Anslått ut fra effekten. Differansen er det som ble igjen i batteriet eller gikk tapt, eller, når den er negativ, kom fra tidligere.",
+        now: "nå", noPower: "Flytene regnes ut fra effekten. Velg et hjemmebatteri som rapporterer effekt i widgeten Energiflyt.",
+        incomplete: "Dager der slutten kan mangle: {days}.",
+      },
+      da: {
+        loading: "Henter batteriets flow…",
+        starting: "HousePulse starter…",
+        error: "Kunne ikke hente batteriets flow. Prøver igen om lidt…",
+        noBattery: "Vælg en elmåler og et hjemmebatteri i widgetten Energiflow. Denne widget følger dens enheder.",
+        noSolar: "Batteriets flow kræver også en solcelleinverter valgt i widgetten Energiflow.",
+        today: "I dag",
+        week: "7 dage",
+        month: "30 dage",
+        from: "Kom fra",
+        to: "Gik til",
+        solar: "Solceller",
+        grid: "Net",
+        home: "Hjem",
+        ev: "Elbil",
+        sold: "Solgt",
+        charged: "Opladet",
+        discharged: "Afladet",
+        difference: "Forskel",
+        fromSolar: "{value} sol",
+        empty: "Ingen batteri-energi er talt for perioden endnu.",
+        counted: "Dage talt: {days} af {wanted}.",
+        note: "Anslået ud fra effekten. Forskellen er det, der blev i batteriet eller gik tabt, eller, når den er negativ, kom fra tidligere.",
+        now: "nu", noPower: "Flowene beregnes ud fra effekten. Vælg et hjemmebatteri, der rapporterer effekt, i widgetten Energiflow.",
+        incomplete: "Dage, hvor slutningen kan mangle: {days}.",
+      },
+      de: {
+        loading: "Batterieflüsse werden geladen…",
+        starting: "HousePulse startet…",
+        error: "Batterieflüsse konnten nicht geladen werden. Neuer Versuch in Kürze…",
+        noBattery: "Wähle im Widget Energiefluss einen Netzzähler und einen Heimspeicher. Dieses Widget folgt dessen Geräten.",
+        noSolar: "Die Batterieflüsse brauchen außerdem einen Solar-Wechselrichter, der im Widget Energiefluss gewählt ist.",
+        today: "Heute",
+        week: "7 Tage",
+        month: "30 Tage",
+        from: "Kam von",
+        to: "Ging an",
+        solar: "Solar",
+        grid: "Netz",
+        home: "Haus",
+        ev: "Auto",
+        sold: "Eingespeist",
+        charged: "Geladen",
+        discharged: "Entladen",
+        difference: "Differenz",
+        fromSolar: "{value} Solar",
+        empty: "Für diesen Zeitraum wurde noch keine Speicherenergie gezählt.",
+        counted: "Gezählte Tage: {days} von {wanted}.",
+        note: "Aus der Leistung geschätzt. Die Differenz ist, was im Speicher blieb oder verloren ging, oder, wenn sie negativ ist, aus früher stammt.",
+        now: "jetzt", noPower: "Die Flüsse werden aus der Leistung berechnet. Wähle im Widget Energiefluss einen Heimspeicher, der Leistung meldet.",
+        incomplete: "Tage, bei denen das Ende fehlen kann: {days}.",
+      },
+      nl: {
+        loading: "Batterijstromen laden…",
+        starting: "HousePulse start…",
+        error: "Kon de batterijstromen niet laden. Zo meteen opnieuw…",
+        noBattery: "Kies in de widget Energiestroom een netmeter en een thuisbatterij. Deze widget volgt die apparaten.",
+        noSolar: "De batterijstromen vragen ook om een omvormer voor zonnepanelen, gekozen in de widget Energiestroom.",
+        today: "Vandaag",
+        week: "7 dagen",
+        month: "30 dagen",
+        from: "Kwam van",
+        to: "Ging naar",
+        solar: "Zon",
+        grid: "Net",
+        home: "Huis",
+        ev: "Auto",
+        sold: "Verkocht",
+        charged: "Geladen",
+        discharged: "Ontladen",
+        difference: "Verschil",
+        fromSolar: "{value} zon",
+        empty: "Nog geen batterij-energie geteld voor deze periode.",
+        counted: "Dagen geteld: {days} van {wanted}.",
+        note: "Geschat uit het vermogen. Het verschil is wat in de batterij bleef of verloren ging, of, als het negatief is, van eerder kwam.",
+        now: "nu", noPower: "De stromen worden uit het vermogen berekend. Kies in de widget Energiestroom een thuisbatterij die vermogen meldt.",
+        incomplete: "Dagen waarvan het einde kan ontbreken: {days}.",
+      },
+      fr: {
+        loading: "Chargement des flux de la batterie…",
+        starting: "HousePulse démarre…",
+        error: "Impossible de charger les flux de la batterie. Nouvel essai bientôt…",
+        noBattery: "Choisissez un compteur réseau et une batterie domestique dans le widget Flux énergétique. Ce widget suit ses appareils.",
+        noSolar: "Les flux de la batterie demandent aussi un onduleur solaire choisi dans le widget Flux énergétique.",
+        today: "Aujourd'hui",
+        week: "7 jours",
+        month: "30 jours",
+        from: "Venu de",
+        to: "Allé vers",
+        solar: "Solaire",
+        grid: "Réseau",
+        home: "Domicile",
+        ev: "Voiture",
+        sold: "Vendu",
+        charged: "Chargée",
+        discharged: "Déchargée",
+        difference: "Différence",
+        fromSolar: "{value} solaire",
+        empty: "Aucune énergie de batterie n'est encore comptée pour cette période.",
+        counted: "Jours comptés : {days} sur {wanted}.",
+        note: "Estimé à partir de la puissance. La différence est ce qui est resté dans la batterie ou a été perdu, ou, si elle est négative, venait d'avant.",
+        now: "actuel", noPower: "Les flux sont calculés à partir de la puissance. Choisissez dans le widget Flux énergétique une batterie domestique qui indique sa puissance.",
+        incomplete: "Jours dont la fin peut manquer : {days}.",
+      },
+      es: {
+        loading: "Cargando flujos de la batería…",
+        starting: "HousePulse arranca…",
+        error: "No se pudieron cargar los flujos de la batería. Reintentando en breve…",
+        noBattery: "Elige un contador de red y una batería de casa en el widget Flujo de energía. Este widget sigue sus dispositivos.",
+        noSolar: "Los flujos de la batería también necesitan un inversor solar elegido en el widget Flujo de energía.",
+        today: "Hoy",
+        week: "7 días",
+        month: "30 días",
+        from: "Venía de",
+        to: "Fue a",
+        solar: "Solar",
+        grid: "Red",
+        home: "Casa",
+        ev: "Coche",
+        sold: "Vendido",
+        charged: "Cargada",
+        discharged: "Descargada",
+        difference: "Diferencia",
+        fromSolar: "{value} solar",
+        empty: "Todavía no se ha contado energía de batería para este periodo.",
+        counted: "Días contados: {days} de {wanted}.",
+        note: "Estimado a partir de la potencia. La diferencia es lo que quedó en la batería o se perdió, o, si es negativa, vino de antes.",
+        now: "ahora", noPower: "Los flujos se calculan a partir de la potencia. Elige en el widget Flujo de energía una batería de casa que informe de la potencia.",
+        incomplete: "Días en los que puede faltar el final: {days}.",
+      },
+      it: {
+        loading: "Caricamento dei flussi della batteria…",
+        starting: "HousePulse si avvia…",
+        error: "Impossibile caricare i flussi della batteria. Riprovo tra poco…",
+        noBattery: "Scegli un contatore di rete e una batteria di casa nel widget Flusso energetico. Questo widget segue i suoi dispositivi.",
+        noSolar: "I flussi della batteria richiedono anche un inverter fotovoltaico scelto nel widget Flusso energetico.",
+        today: "Oggi",
+        week: "7 giorni",
+        month: "30 giorni",
+        from: "Arrivata da",
+        to: "Andata a",
+        solar: "Solare",
+        grid: "Rete",
+        home: "Casa",
+        ev: "Auto",
+        sold: "Venduto",
+        charged: "Caricata",
+        discharged: "Scaricata",
+        difference: "Differenza",
+        fromSolar: "{value} solare",
+        empty: "Nessuna energia della batteria è ancora conteggiata per questo periodo.",
+        counted: "Giorni conteggiati: {days} su {wanted}.",
+        note: "Stimato dalla potenza. La differenza è ciò che è rimasto nella batteria o è andato perso, oppure, se è negativa, arriva da prima.",
+        now: "ora", noPower: "I flussi si calcolano dalla potenza. Scegli nel widget Flusso energetico una batteria di casa che invii la potenza.",
+        incomplete: "Giorni in cui può mancare la parte finale: {days}.",
+      },
+      pl: {
+        loading: "Wczytuję przepływy baterii…",
+        starting: "HousePulse się uruchamia…",
+        error: "Nie udało się wczytać przepływów baterii. Ponawiam wkrótce…",
+        noBattery: "Wybierz licznik sieci i baterię domową w widżecie Przepływ energii. Ten widżet śledzi jego urządzenia.",
+        noSolar: "Przepływy baterii wymagają też falownika fotowoltaicznego wybranego w widżecie Przepływ energii.",
+        today: "Dziś",
+        week: "7 dni",
+        month: "30 dni",
+        from: "Pochodziło z",
+        to: "Trafiło do",
+        solar: "Fotowolt.",
+        grid: "Sieć",
+        home: "Dom",
+        ev: "Auto",
+        sold: "Sprzedane",
+        charged: "Naładowano",
+        discharged: "Rozładowano",
+        difference: "Różnica",
+        fromSolar: "{value} PV",
+        empty: "Dla tego okresu nie policzono jeszcze energii baterii.",
+        counted: "Policzone dni: {days} z {wanted}.",
+        note: "Szacowane na podstawie mocy. Różnica to energia, która została w baterii lub została utracona, a gdy jest ujemna, pochodzi z wcześniej.",
+        now: "teraz", noPower: "Przepływy są liczone z mocy. Wybierz w widżecie Przepływ energii baterię domową, która zgłasza moc.",
+        incomplete: "Dni, w których może brakować końcówki: {days}.",
+      },
+    };
+
+    function pickLanguage(Homey) {
+      let lang = null;
+      try {
+        if (Homey.i18n && typeof Homey.i18n.getLanguage === 'function') lang = Homey.i18n.getLanguage();
+      } catch (err) { /* fall through */ }
+      lang = String(lang || navigator.language || 'en').slice(0, 2).toLowerCase();
+      if (lang === 'nb' || lang === 'nn') lang = 'no'; // browser codes for Norwegian
+      return STRINGS[lang] ? lang : 'en';
+    }
+
+    function withTimeout(promise, ms) {
+      let timer;
+      return Promise.race([
+        promise,
+        new Promise((resolve, reject) => {
+          timer = setTimeout(() => reject(new Error(`Timed out after ${ms} ms`)), ms);
+        }),
+      ]).finally(() => clearTimeout(timer));
+    }
+
+    // eslint-disable-next-line no-unused-vars
+    async function onHomeyReady(Homey) {
+      const { periodTotals, layout, PERIODS } = window.BatteryFlow;
+      const lang = pickLanguage(Homey);
+      const t = STRINGS[lang];
+      const settings = (await Promise.resolve(Homey.getSettings())) || {};
+      let period = PERIODS[settings.period] ? settings.period : 'today';
+      let data = null;
+      let reportedHeight = 0;
+
+      const oneDecimal = new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      const noDecimals = new Intl.NumberFormat(lang, { maximumFractionDigits: 0 });
+      const signed = new Intl.NumberFormat(lang, { maximumFractionDigits: 1, minimumFractionDigits: 1, signDisplay: 'exceptZero' });
+      const kwh = (value) => `${(value >= 100 ? noDecimals : oneDecimal).format(value)} kWh`;
+      const percent = (value) => `${noDecimals.format(value)} %`;
+
+      const $ = (id) => document.getElementById(id);
+      const tabs = [...document.querySelectorAll('[data-period]')];
+      for (const tab of tabs) {
+        tab.textContent = t[tab.dataset.period];
+        tab.addEventListener('click', () => {
+          period = tab.dataset.period;
+          render();
+          updateHeight();
+        });
+      }
+      $('from').textContent = t.from;
+      $('to').textContent = t.to;
+
+      function svgEl(tag, attributes, text) {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      /** A band of thickness h from (x0, y0) to (x1, y1). */
+      function bandPath(x0, y0, x1, y1, h) {
+        const m = (x0 + x1) / 2;
+        return `M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}V${y1 + h}C${m} ${y1 + h} ${m} ${y0 + h} ${x0} ${y0 + h}Z`;
+      }
+
+      function nodeParts(node, isSource, width, battery) {
+        const series = `series--${node.id}`;
+        const nodeX = isSource ? LABEL_WIDTH : width - LABEL_WIDTH - NODE_WIDTH;
+        const band = isSource
+          ? bandPath(nodeX + NODE_WIDTH, node.y, battery.x, node.batteryY, node.band)
+          : bandPath(battery.x + battery.width, node.batteryY, nodeX, node.y, node.band);
+        const labelX = isSource ? nodeX - 6 : nodeX + NODE_WIDTH + 6;
+        const anchor = isSource ? 'end' : 'start';
+        const middle = node.slotY + node.slotHeight / 2;
+        // A part that is shown but rounds to nothing is not "0 %".
+        const share = node.share === 0 ? `<${percent(1)}` : percent(node.share);
+        const title = `${t[node.id]}: ${kwh(node.kwh)} (${share})`;
+        const group = svgEl('g', { class: series, 'data-node': node.id });
+        group.append(
+          svgEl('title', {}, title),
+          svgEl('path', { class: 'band', d: band }),
+          svgEl('rect', {
+            class: 'node', x: nodeX, y: node.y, width: NODE_WIDTH, height: node.band, rx: 2,
+          }),
+          // Three short lines: the side columns are narrow, and some names are long.
+          svgEl('text', {
+            class: 'label label--name', x: labelX, y: middle - 9, 'text-anchor': anchor,
+          }, t[node.id]),
+          svgEl('text', {
+            class: 'label', x: labelX, y: middle + 4, 'text-anchor': anchor,
+          }, kwh(node.kwh)),
+          svgEl('text', {
+            class: 'label label--muted', x: labelX, y: middle + 16, 'text-anchor': anchor,
+          }, share),
+        );
+        return group;
+      }
+
+      function batteryParts(box, middle) {
+        const parts = [
+          svgEl('rect', {
+            class: 'battery-cap', x: box.x + box.width * 0.3, y: box.y - 6, width: box.width * 0.4, height: 6, rx: 2,
+          }),
+        ];
+        if (data.soc !== null) {
+          const level = Math.max(0, Math.min(100, data.soc)) / 100;
+          const inner = box.height - 6;
+          parts.push(svgEl('rect', {
+            class: 'battery-level', x: box.x + 3, y: box.y + 3 + inner * (1 - level), width: box.width - 6, height: inner * level, rx: 4,
+          }));
+        }
+        parts.push(svgEl('rect', {
+          class: 'battery', x: box.x, y: box.y, width: box.width, height: box.height, rx: 7,
+        }));
+        // The level and the solar share are those of this moment, whatever period is shown.
+        parts.push(svgEl('text', {
+          class: 'label label--muted', x: box.x + box.width / 2, y: middle - 14, 'text-anchor': 'middle',
+        }, t.now));
+        parts.push(svgEl('text', {
+          class: 'battery-text', x: box.x + box.width / 2, y: middle + 5, 'text-anchor': 'middle',
+        }, data.soc === null ? '—' : percent(data.soc)));
+        if (data.solarShare !== null) {
+          parts.push(svgEl('text', {
+            // Under the battery: it is wider than the battery in some languages.
+            class: 'label label--muted', x: box.x + box.width / 2, y: box.y + box.height + 14, 'text-anchor': 'middle',
+          }, t.fromSolar.replace('{value}', percent(data.solarShare * 100))));
+        }
+        return parts;
+      }
+
+      function renderDrawing(totals) {
+        const svg = $('drawing');
+        const width = Math.max(260, $('content').clientWidth || 300);
+        const place = layout(totals);
+        const top = 8; // room for the battery's cap
+        const height = Math.max(place.height, place.battery.y + place.battery.height + 18) + top + 2;
+        const batteryWidth = Math.min(58, Math.max(46, width - 2 * (LABEL_WIDTH + NODE_WIDTH) - 70));
+        const box = {
+          x: (width - batteryWidth) / 2, y: place.battery.y, width: batteryWidth, height: place.battery.height,
+        };
+        svg.setAttribute('viewBox', `0 ${-top} ${width} ${height}`);
+        svg.setAttribute('height', height);
+        const described = [...place.sources, ...place.targets].map((n) => `${t[n.id]} ${kwh(n.kwh)}`).join(', ');
+        svg.setAttribute('aria-label', described);
+        svg.replaceChildren(
+          ...place.sources.map((node) => nodeParts(node, true, width, box)),
+          ...place.targets.map((node) => nodeParts(node, false, width, box)),
+          ...batteryParts(box, place.height / 2),
+        );
+      }
+
+      function renderTotal(id, label, text) {
+        const value = document.createElement('b');
+        value.textContent = text;
+        $(id).replaceChildren(label, value);
+      }
+
+      function showMessage(text) {
+        $('message').textContent = text;
+        $('message').hidden = false;
+        $('content').hidden = true;
+      }
+
+      function measureHeight() {
+        const style = window.getComputedStyle(document.body);
+        const padding = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
+        return Math.ceil($('root').getBoundingClientRect().height + padding);
+      }
+      function updateHeight() {
+        const height = measureHeight();
+        if (height <= 0 || Math.abs(height - reportedHeight) < 2) return;
+        reportedHeight = height;
+        if (typeof Homey.setHeight === 'function') Homey.setHeight(height);
+      }
+
+      function render() {
+        if (!data) return;
+        if (data.starting) {
+          showMessage(t.starting);
+          return;
+        }
+        if (!data.hasBattery) {
+          showMessage(t.noBattery);
+          return;
+        }
+        if (data.noPower) {
+          showMessage(t.noPower);
+          return;
+        }
+        if (!data.hasSolar) {
+          showMessage(t.noSolar);
+          return;
+        }
+        $('message').hidden = true;
+        $('content').hidden = false;
+        for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.period === period));
+
+        const totals = periodTotals(data.days, period);
+        const shown = Boolean(totals && (totals.charged >= 0.05 || totals.discharged >= 0.05));
+        $('figures').hidden = !shown;
+        $('empty').hidden = shown;
+        $('empty').textContent = t.empty;
+        const note = [];
+        if (shown && totals.days < totals.wanted) {
+          note.push(t.counted.replace('{days}', totals.days).replace('{wanted}', totals.wanted));
+        }
+        if (shown && totals.incomplete) note.push(t.incomplete.replace('{days}', totals.incomplete));
+        if (shown) note.push(t.note);
+        $('note').textContent = note.join(' ');
+        if (!shown) return;
+        renderDrawing(totals);
+        renderTotal('charged', t.charged, kwh(totals.charged));
+        const difference = totals.charged - totals.discharged;
+        renderTotal('difference', t.difference, `${signed.format(Math.abs(difference) < 0.05 ? 0 : difference)} kWh`);
+        renderTotal('discharged', t.discharged, kwh(totals.discharged));
+      }
+
+      let retryTimer = null;
+      let loading = false;
+      /** Ask again soon (the app is starting, or the first answer failed), while visible. */
+      function retrySoon() {
+        if (retryTimer) return;
+        retryTimer = setTimeout(() => {
+          retryTimer = null;
+          if (document.visibilityState !== 'hidden') load();
+        }, STARTING_RETRY_MS);
+      }
+      async function load() {
+        if (loading) return;
+        loading = true;
+        try {
+          data = await withTimeout(Homey.api('GET', '/flow'), API_TIMEOUT_MS);
+          render();
+          if (data.starting) retrySoon();
+        } catch (err) {
+          console.error('HousePulse: could not load the battery flows', err);
+          if (!data || data.starting) {
+            showMessage(t.error);
+            retrySoon();
+          }
+        } finally {
+          loading = false;
+        }
+        updateHeight();
+      }
+
+      // Tell Homey the widget is ready before talking to the app, which may still be starting.
+      showMessage(t.loading);
+      reportedHeight = measureHeight();
+      Homey.ready({ height: reportedHeight || undefined });
+      load();
+
+      if (typeof ResizeObserver === 'function') {
+        let width = 0;
+        // Redraw when the column width changes.
+        new ResizeObserver(() => requestAnimationFrame(() => {
+          const now = $('root').clientWidth;
+          if (now !== width) {
+            width = now;
+            render();
+          }
+          updateHeight();
+        })).observe($('root'));
+      }
+
+      // Paused while the dashboard is not visible; caught up when it is shown again.
+      let timer = null;
+      const start = () => { if (!timer) timer = setInterval(load, REFRESH_MS); };
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          clearInterval(timer);
+          timer = null;
+          return;
+        }
+        start();
+        load();
+      });
+      if (document.visibilityState !== 'hidden') start();
+    }
+  </script>
+</body>
+</html>

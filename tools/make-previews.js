@@ -141,6 +141,27 @@ function historySvg(theme) {
     + '</svg>';
 }
 
+/** The battery flow widget: bands into a battery from the left and out of it to the right. */
+function batteryFlowSvg(theme) {
+  const band = (x0, y0, x1, y1, h, color) => {
+    const m = (x0 + x1) / 2;
+    return `<path d="M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}V${y1 + h}C${m} ${y1 + h} ${m} ${y0 + h} ${x0} ${y0 + h}Z" fill="${color}" opacity="0.45"/>`;
+  };
+  const node = (x, y, h, color) => `<rect x="${x}" y="${y}" width="44" height="${h}" rx="14" fill="${color}"/>`;
+  const BLUE = '#3b82f6';
+  const PINK = '#d9467a';
+  const PURPLE = '#8b5cf6';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">`
+    + band(124, 190, 424, 252, 110, ORANGE) + band(124, 480, 424, 362, 410, BLUE)
+    + band(600, 252, 900, 150, 220, GREEN) + band(600, 472, 900, 458, 80, PURPLE) + band(600, 552, 900, 640, 220, PINK)
+    + node(80, 190, 110, ORANGE) + node(80, 480, 410, BLUE)
+    + node(900, 150, 220, GREEN) + node(900, 458, 80, PURPLE) + node(900, 640, 220, PINK)
+    + `<rect x="468" y="188" width="88" height="40" rx="12" fill="${theme.neutral}"/>`
+    + `<rect x="436" y="470" width="152" height="330" rx="22" fill="${GREEN}" opacity="0.35"/>`
+    + `<rect x="424" y="228" width="176" height="584" rx="34" fill="none" stroke="${theme.neutral}" stroke-width="20"/>`
+    + '</svg>';
+}
+
 function findBrowser() {
   const candidates = [
     process.env.CHROME_PATH,
@@ -174,7 +195,7 @@ function inspectPng(file) {
 
 const browser = findBrowser();
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'housepulse-preview-'));
-const DRAWINGS = { energy_flow_dash: svg, energy_history: historySvg };
+const DRAWINGS = { energy_flow_dash: svg, energy_history: historySvg, battery_flow: batteryFlowSvg };
 for (const [widget, draw] of Object.entries(DRAWINGS)) {
   for (const [name, theme] of Object.entries(THEMES)) {
     const page = path.join(work, `${widget}-${name}.svg`);

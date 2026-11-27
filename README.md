@@ -16,6 +16,7 @@ See how electricity flows through your home, live on your Homey dashboard: grid,
 - [The Energy Flow widget](#the-energy-flow-widget)
 - [Widget settings](#widget-settings)
 - [The Energy History widget](#the-energy-history-widget)
+- [The Battery Flows widget](#the-battery-flows-widget)
 - [Flow cards](#flow-cards)
 - [Power peaks](#power-peaks)
 - [Grid voltage](#grid-voltage)
@@ -162,6 +163,21 @@ Devices are chosen per widget, but flow cards, power peaks, voltage and history 
 - With several Energy Flow widgets that show different devices, the app stays with the first. Another widget takes over after 24 hours without the first being shown, or after 10 minutes if it has the same grid meter.
 - The devices are listened to without an open dashboard, until no widget has shown them for 90 days.
 - Changing the grid meter starts new power peaks and a new voltage maximum.
+
+## The Battery Flows widget
+
+A drawing of the home battery: on the left where its energy **came from** (solar and grid), on the right where it **went** (home, EV and sold to the grid). A wider band is more energy. In the middle: the charge level now, and how much of what the battery holds came from solar. Below: charged, discharged and the difference. Switch between **today**, **7 days** and **30 days**.
+
+| Setting | Notes |
+|---|---|
+| Period shown first | Today (default), 7 days or 30 days |
+
+- It follows the same devices as the [history](#which-devices-the-history-and-the-flow-cards-follow), and needs a home battery that reports power and a solar inverter among them.
+- The charge level and solar share in the middle are always those of **now**, also when you look at 7 or 30 days. The widget says when HousePulse didn't see an earlier counted day end.
+- The figures are the [battery trade and where the energy goes](#battery-trade): estimated moment by moment from power, so they can differ a little from the battery's own kWh meter. Energy has no label: the app divides it by the size of the flows.
+- The **difference** (charged − discharged) is what stayed in the battery or was lost on the way. A negative difference means the battery gave out energy it already held.
+- 7 and 30 days only count days that have both sides, including today, and say how many when that is fewer. Where the energy went is counted from the day you installed the version that counts it; on that first day the home and EV parts are only partly counted.
+- Without an EV charger the EV part is left out, as are parts under 0.05 kWh.
 
 ## Flow cards
 
@@ -375,6 +391,7 @@ The app uses Homey Compose: edit `.homeycompose/` and `widgets/<widget>/widget.c
 | Followed devices and their flow cards | `lib/app/home.js`, `lib/HomeSetup.js`, `lib/ThresholdWatch.js` |
 | Power peaks, grid voltage, daily history | `lib/app/insights.js`, `lib/PowerPeaks.js`, `lib/GridVoltage.js`, `lib/DayHistory.js` |
 | Energy History widget | `widgets/energy_history/` |
+| Battery Flows widget (sums and layout in `public/js/battery-flow.js`) | `widgets/battery_flow/` |
 | Daily summary and charging session flow cards | `lib/app/reports.js`, `lib/ChargeSession.js`, `lib/FlowTexts.js` |
 | Node details: 24 hours of power | `lib/app/details.js`, `lib/PowerHistory.js` |
 | Virtual home meter | `drivers/home_meter/`, `lib/app/homeMeter.js`, `lib/MeterCount.js`, images from `tools/make-driver-images.js` |
@@ -420,7 +437,7 @@ All texts exist in English, Swedish, Norwegian, Danish, German, Dutch, French, S
 |---|---|
 | Widget | `STRINGS` in `widgets/energy_flow_dash/public/index.html` |
 | Widget names, settings, hints and flow cards | `widgets/<widget>/widget.compose.json`, `.homeycompose/flow/` |
-| Energy History widget texts | `STRINGS` in `widgets/energy_history/public/index.html` |
+| Energy History and Battery Flows widget texts | `STRINGS` in `widgets/<widget>/public/index.html` |
 | Message of a flow condition without data | `NO_DATA` in `lib/app/constants.js` |
 | Device pickers (*— None —*, *State of charge only*) | `LABELS` in `lib/app/constants.js` |
 | Settings page | `locales/*.json` |

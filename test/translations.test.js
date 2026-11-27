@@ -57,6 +57,23 @@ test('compose files and the store changelog: every text in every language', () =
   report(found);
 });
 
+/** Paths of texts written as one plain string, which the check above can't see. */
+function plainTexts(value, at = []) {
+  if (!value || typeof value !== 'object') return [];
+  return Object.entries(value).flatMap(([key, child]) => {
+    // "name" is a text only at the top; further down it is an argument's or tag's id.
+    const isText = ['title', 'titleFormatted', 'hint', 'placeholder'].includes(key)
+      || (at.length === 0 && ['name', 'description'].includes(key));
+    if (isText && typeof child === 'string') return [[...at, key].join('.')];
+    return plainTexts(child, [...at, key]);
+  });
+}
+
+test('compose files: no text is written as one plain string', () => {
+  report(composeFiles().filter((file) => file !== '.homeychangelog.json')
+    .flatMap((file) => plainTexts(json(file)).map((at) => `${file} ${at}: plain text, not one per language`)));
+});
+
 test('locales: one file per language, all with the same keys', () => {
   assert.deepStrictEqual(sorted(fs.readdirSync(path.join(ROOT, 'locales'))), sorted(LANGUAGES.map((lang) => `${lang}.json`)));
   report(tableProblems('locales', Object.fromEntries(LANGUAGES.map((lang) => [lang, flatten(json(`locales/${lang}.json`))]))));

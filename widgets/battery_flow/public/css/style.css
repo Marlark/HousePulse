@@ -1,0 +1,154 @@
+/*
+ * HousePulse – Battery Flows widget
+ * Uses Homey's injected widget CSS variables where available, with fallbacks.
+ */
+
+:root {
+  --bf-text: var(--homey-text-color, #1c1c1e);
+  --bf-text-muted: var(--homey-text-color-light, #6e6e73);
+  --bf-line: color-mix(in srgb, var(--bf-text) 12%, transparent);
+  --bf-font: var(--homey-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+
+  /* The history widget's colours, checked for colour-blind separation on both surfaces */
+  --bf-solar: #d18700;
+  --bf-grid: #3b82f6;
+  --bf-home: #1e9e6a;
+  --bf-ev: #8b5cf6;
+  --bf-sold: #d9467a;
+}
+
+/* Fallback when Homey variables are absent (e.g. opening index.html directly in a browser) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bf-text: var(--homey-text-color, #f2f2f7);
+    --bf-text-muted: var(--homey-text-color-light, #a1a1aa);
+    --bf-solar: #c98200;
+  }
+}
+.homey-dark-mode { --bf-solar: #c98200; }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--bf-font);
+  color: var(--bf-text);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#root {
+  padding: 10px 12px 12px;
+}
+
+.message {
+  margin: 0;
+  padding: 16px 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--bf-text-muted);
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.tab {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 4px;
+  border: 1px solid var(--bf-line);
+  border-radius: 13px;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bf-text-muted);
+  cursor: pointer;
+}
+
+.tab[aria-pressed="true"] {
+  border-color: var(--bf-text);
+  color: var(--bf-text);
+}
+
+.heads {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--bf-text-muted);
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+}
+
+.series--solar { --series: var(--bf-solar); }
+.series--grid { --series: var(--bf-grid); }
+.series--home { --series: var(--bf-home); }
+.series--ev { --series: var(--bf-ev); }
+.series--sold { --series: var(--bf-sold); }
+
+.band { fill: var(--series); opacity: 0.4; }
+.node { fill: var(--series); }
+
+.label { fill: var(--bf-text); font-size: 11px; }
+.label--name { font-weight: 600; }
+.label--muted { fill: var(--bf-text-muted); font-size: 10px; }
+
+.battery { fill: none; stroke: var(--bf-text-muted); stroke-width: 2; }
+.battery-cap { fill: var(--bf-text-muted); }
+.battery-level { fill: var(--bf-home); opacity: 0.28; }
+.battery-text { fill: var(--bf-text); font-size: 15px; font-weight: 700; }
+
+.totals {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--homey-line-color, var(--bf-line));
+}
+
+.total {
+  min-width: 0;
+  font-size: 11px;
+  color: var(--bf-text-muted);
+}
+
+.total:nth-child(2) { text-align: center; }
+.total:nth-child(3) { text-align: right; }
+
+.total b {
+  display: block;
+  font-size: 14px;
+  color: var(--bf-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.note {
+  margin: 8px 0 0;
+  font-size: 10px;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--bf-text-muted);
+}

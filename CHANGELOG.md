@@ -11,6 +11,7 @@ The text shown in the Homey App Store is kept separately, per language, in `.hom
 - Export the daily history as a CSV file from the app's settings page.
 - French, Spanish, Italian and Polish.
 - A test that checks every text the user can see in all languages.
+- **Battery Flows** widget: where the home battery's energy came from and where it went, for today, 7 or 30 days.
 - Flow card **Solar production stopped in daylight**: each solar device is checked on its own.
 - Current per phase: shown in the Energy Flow widget with today's highest, a warning from 90 % of the main fuse set in the widget, and a flow card.
 - Battery health in the Energy History widget: round-trip efficiency over 7 and 30 days, and full cycles when the battery's capacity is set. The daily history now keeps all charged and discharged energy and the charge level.
