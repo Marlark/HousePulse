@@ -116,6 +116,21 @@
       color: var(--homey-color-highlight, #0082fa);
     }
 
+    .events {
+      margin: 0 0 8px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .event {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--homey-color-line, #dddee2);
+      font-size: 14px;
+      line-height: 1.35;
+      color: var(--homey-color-text, #181818);
+      overflow-wrap: anywhere;
+    }
+
     /* "Show more" toggles: look like links. */
     .more {
       all: unset;
@@ -176,6 +191,12 @@
     </div>
   </fieldset>
   <p class="status" id="wait-message"></p>
+
+  <h2 class="section-title" data-i18n="settings.eventsTitle"></h2>
+  <p class="hint" data-i18n="settings.eventsText"></p>
+  <p class="status" id="events-status"></p>
+  <ul class="events" id="events"></ul>
+  <button class="homey-button-secondary-small" id="events-refresh" data-i18n="settings.eventsRefresh"></button>
 
   <h2 class="section-title" data-i18n="settings.title"></h2>
   <p class="hint" data-i18n="settings.subtitle"></p>

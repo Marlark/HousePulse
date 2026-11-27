@@ -1,0 +1,24 @@
+{
+  "type": "number",
+  "title": {
+    "en": "EV solar share today",
+    "sv": "Solandel bil idag",
+    "no": "Solandel bil i dag",
+    "da": "Solandel bil i dag",
+    "de": "Solaranteil Auto heute",
+    "nl": "Zonaandeel auto vandaag"
+  },
+  "units": {
+    "en": "%",
+    "sv": "%",
+    "no": "%",
+    "da": "%",
+    "de": "%",
+    "nl": "%"
+  },
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor"
+}

@@ -197,6 +197,29 @@
       "value": false
     },
     {
+      "id": "battery_capacity",
+      "type": "number",
+      "title": {
+        "en": "Home battery capacity in kWh (optional)",
+        "sv": "Hembatteriets kapacitet i kWh (valfri)",
+        "no": "Hjemmebatteriets kapasitet i kWh (valgfri)",
+        "da": "Hjemmebatteriets kapacitet i kWh (valgfri)",
+        "de": "Kapazität des Heimspeichers in kWh (optional)",
+        "nl": "Capaciteit thuisbatterij in kWh (optioneel)"
+      },
+      "hint": {
+        "en": "Used by the Energy History widget for battery efficiency and cycles. 0 = unknown. With several batteries, enter their total.",
+        "sv": "Används av widgeten Energihistorik för batteriets verkningsgrad och cykler. 0 = okänt. Med flera batterier, ange deras sammanlagda kapacitet.",
+        "no": "Brukes av widgeten Energihistorikk til batteriets virkningsgrad og sykluser. 0 = ukjent. Med flere batterier, skriv inn den samlede kapasiteten.",
+        "da": "Bruges af widgetten Energihistorik til batteriets virkningsgrad og cyklusser. 0 = ukendt. Med flere batterier angives den samlede kapacitet.",
+        "de": "Wird vom Widget Energieverlauf für Wirkungsgrad und Zyklen des Speichers verwendet. 0 = unbekannt. Bei mehreren Speichern die Gesamtkapazität eintragen.",
+        "nl": "Wordt door de widget Energiegeschiedenis gebruikt voor het rendement en de cycli van de batterij. 0 = onbekend. Bij meerdere batterijen de totale capaciteit invullen."
+      },
+      "value": 0,
+      "min": 0,
+      "max": 500
+    },
+    {
       "id": "voltage_device",
       "type": "autocomplete",
       "title": {
@@ -215,6 +238,126 @@
         "de": "Ein Gerät, das die Netzspannung meldet, z. B. ein Dreiphasen-Zähler. Ohne es wird die Spannung des Netzzählers verwendet, sonst die des Solar-Wechselrichters. Zeigt die höchste Spannung des Tages und warnt nahe dem Wert, bei dem Solar-Wechselrichter abschalten.",
         "nl": "Een apparaat dat de netspanning meldt, bijv. een driefasenmeter. Zonder dit apparaat wordt de spanning van de netmeter gebruikt, anders die van de zonnestroomomvormer. Toont de hoogste spanning van vandaag en waarschuwt dicht bij het punt waarop zonne-omvormers uitschakelen."
       }
+    },
+    {
+      "id": "current_device",
+      "type": "autocomplete",
+      "title": {
+        "en": "Phase current meter (optional)",
+        "sv": "Fasströmmätare (valfri)",
+        "no": "Fasestrømmåler (valgfri)",
+        "da": "Fasestrømmåler (valgfri)",
+        "de": "Phasenstromzähler (optional)",
+        "nl": "Fasestroommeter (optioneel)"
+      },
+      "hint": {
+        "en": "A device that reports current per phase. Without it, the grid voltage meter chosen above is used if it reports current, otherwise the grid meter.",
+        "sv": "En enhet som rapporterar ström per fas. Utan den används spänningsmätaren som valts ovan om den rapporterar ström, annars elmätaren.",
+        "no": "En enhet som rapporterer strøm per fase. Uten den brukes spenningsmåleren valgt over hvis den rapporterer strøm, ellers nettmåleren.",
+        "da": "En enhed, der rapporterer strøm pr. fase. Uden den bruges den netspændingsmåler, der er valgt ovenfor, hvis den rapporterer strøm, ellers netmåleren.",
+        "de": "Ein Gerät, das den Strom pro Phase meldet. Ohne es wird der oben gewählte Netzspannungszähler genutzt, wenn er Strom meldet, sonst der Netzzähler.",
+        "nl": "Een apparaat dat stroom per fase meldt. Zonder dit apparaat wordt de hierboven gekozen netspanningsmeter gebruikt als die stroom meldt, anders de energiemeter."
+      }
+    },
+    {
+      "id": "main_fuse",
+      "type": "dropdown",
+      "title": {
+        "en": "Main fuse",
+        "sv": "Huvudsäkring",
+        "no": "Hovedsikring",
+        "da": "Hovedsikring",
+        "de": "Hauptsicherung",
+        "nl": "Hoofdzekering"
+      },
+      "hint": {
+        "en": "The widget warns when a phase reaches 90 % of this.",
+        "sv": "Widgeten varnar när en fas når 90 % av detta.",
+        "no": "Widgeten varsler når en fase når 90 % av dette.",
+        "da": "Widgetten advarer, når en fase når 90 % af dette.",
+        "de": "Das Widget warnt, wenn eine Phase 90 % davon erreicht.",
+        "nl": "De widget waarschuwt wanneer een fase 90 % hiervan bereikt."
+      },
+      "value": "0",
+      "values": [
+        {
+          "id": "0",
+          "title": {
+            "en": "Not set",
+            "sv": "Inte angiven",
+            "no": "Ikke satt",
+            "da": "Ikke angivet",
+            "de": "Nicht angegeben",
+            "nl": "Niet ingesteld"
+          }
+        },
+        {
+          "id": "16",
+          "title": {
+            "en": "16 A",
+            "sv": "16 A",
+            "no": "16 A",
+            "da": "16 A",
+            "de": "16 A",
+            "nl": "16 A"
+          }
+        },
+        {
+          "id": "20",
+          "title": {
+            "en": "20 A",
+            "sv": "20 A",
+            "no": "20 A",
+            "da": "20 A",
+            "de": "20 A",
+            "nl": "20 A"
+          }
+        },
+        {
+          "id": "25",
+          "title": {
+            "en": "25 A",
+            "sv": "25 A",
+            "no": "25 A",
+            "da": "25 A",
+            "de": "25 A",
+            "nl": "25 A"
+          }
+        },
+        {
+          "id": "35",
+          "title": {
+            "en": "35 A",
+            "sv": "35 A",
+            "no": "35 A",
+            "da": "35 A",
+            "de": "35 A",
+            "nl": "35 A"
+          }
+        },
+        {
+          "id": "50",
+          "title": {
+            "en": "50 A",
+            "sv": "50 A",
+            "no": "50 A",
+            "da": "50 A",
+            "de": "50 A",
+            "nl": "50 A"
+          }
+        },
+        {
+          "id": "63",
+          "title": {
+            "en": "63 A",
+            "sv": "63 A",
+            "no": "63 A",
+            "da": "63 A",
+            "de": "63 A",
+            "nl": "63 A"
+          }
+        }
+      ]
     },
     {
       "id": "home_device",

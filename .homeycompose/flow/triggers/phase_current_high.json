@@ -1,0 +1,102 @@
+{
+  "title": {
+    "en": "Current on a phase stays at a limit",
+    "sv": "Strömmen på en fas ligger kvar på en gräns",
+    "no": "Strømmen på en fase blir stående på en grense",
+    "da": "Strømmen på en fase bliver på en grænse",
+    "de": "Strom auf einer Phase bleibt an einem Grenzwert",
+    "nl": "Stroom op een fase blijft op een grens"
+  },
+  "titleFormatted": {
+    "en": "Current on a phase stays at [[amps]] A for [[minutes]] min",
+    "sv": "Strömmen på en fas ligger kvar på [[amps]] A i [[minutes]] min",
+    "no": "Strømmen på en fase blir på [[amps]] A i [[minutes]] min",
+    "da": "Strømmen på en fase bliver på [[amps]] A i [[minutes]] min",
+    "de": "Strom auf einer Phase bleibt bei [[amps]] A für [[minutes]] Min.",
+    "nl": "Stroom op een fase blijft op [[amps]] A gedurende [[minutes]] min"
+  },
+  "hint": {
+    "en": "Highest current on any phase. Uses the grid voltage meter or grid meter chosen in the HousePulse Energy Flow widget (or the phase current meter, if one is chosen). It must report current per phase. Runs once. It runs again only after the current has dropped 2 A below the limit. This is a notification help, not a fuse protection.",
+    "sv": "Högsta strömmen på någon fas. Använder spänningsmätaren eller elmätaren som valts i widgeten HousePulse Energiflöde (eller fasströmmätaren, om en sådan valts). Den måste rapportera ström per fas. Körs en gång. Den körs igen först när strömmen har sjunkit 2 A under gränsen. Det här är en hjälp för notiser, inte ett skydd för huvudsäkringen.",
+    "no": "Høyeste strøm på en hvilken som helst fase. Bruker spenningsmåleren eller nettmåleren som er valgt i widgeten HousePulse Energiflyt (eller fasestrømmåleren, hvis en er valgt). Den må rapportere strøm per fase. Kjøres én gang. Den kjøres igjen først når strømmen har falt 2 A under grensen. Dette er en hjelp til varsler, ikke en beskyttelse for sikringen.",
+    "da": "Højeste strøm på en hvilken som helst fase. Bruger netspændingsmåleren eller netmåleren, der er valgt i widgetten HousePulse Energiflow (eller fasestrømmåleren, hvis en er valgt). Den skal rapportere strøm pr. fase. Kører én gang. Den kører igen først, når strømmen er faldet 2 A under grænsen. Dette er en hjælp til notifikationer, ikke en beskyttelse af hovedsikringen.",
+    "de": "Höchster Strom auf einer beliebigen Phase. Nutzt den Netzspannungszähler oder den Netzzähler, die im HousePulse-Widget Energiefluss gewählt sind (oder den Phasenstromzähler, falls einer gewählt ist). Das Gerät muss den Strom pro Phase melden. Läuft einmal. Er läuft erst wieder, wenn der Strom 2 A unter den Grenzwert gefallen ist. Das ist eine Hilfe für Benachrichtigungen, kein Schutz für die Hauptsicherung.",
+    "nl": "Hoogste stroom op een willekeurige fase. Gebruikt de netspanningsmeter of de energiemeter die in de widget HousePulse Energiestroom is gekozen (of de fasestroommeter, als die is gekozen). Die moet stroom per fase melden. Wordt één keer uitgevoerd. Het wordt pas opnieuw uitgevoerd als de stroom 2 A onder de grens is gezakt. Dit is een hulp bij meldingen, geen beveiliging van de hoofdzekering."
+  },
+  "args": [
+    {
+      "name": "amps",
+      "type": "number",
+      "min": 6,
+      "max": 200,
+      "step": 1,
+      "title": {
+        "en": "Limit in A",
+        "sv": "Gräns i A",
+        "no": "Grense i A",
+        "da": "Grænse i A",
+        "de": "Grenzwert in A",
+        "nl": "Grens in A"
+      },
+      "placeholder": {
+        "en": "For example 18",
+        "sv": "Till exempel 18",
+        "no": "For eksempel 18",
+        "da": "F.eks. 18",
+        "de": "Zum Beispiel 18",
+        "nl": "Bijvoorbeeld 18"
+      }
+    },
+    {
+      "name": "minutes",
+      "type": "number",
+      "min": 0,
+      "max": 120,
+      "step": 1,
+      "title": {
+        "en": "Minutes",
+        "sv": "Minuter",
+        "no": "Minutter",
+        "da": "Minutter",
+        "de": "Minuten",
+        "nl": "Minuten"
+      },
+      "placeholder": {
+        "en": "For example 5",
+        "sv": "Till exempel 5",
+        "no": "For eksempel 5",
+        "da": "F.eks. 5",
+        "de": "Zum Beispiel 5",
+        "nl": "Bijvoorbeeld 5"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "current",
+      "type": "number",
+      "example": 19.4,
+      "title": {
+        "en": "Current in A",
+        "sv": "Ström i A",
+        "no": "Strøm i A",
+        "da": "Strøm i A",
+        "de": "Strom in A",
+        "nl": "Stroom in A"
+      }
+    },
+    {
+      "name": "phase",
+      "type": "string",
+      "example": "L1",
+      "title": {
+        "en": "Phase",
+        "sv": "Fas",
+        "no": "Fase",
+        "da": "Fase",
+        "de": "Phase",
+        "nl": "Fase"
+      }
+    }
+  ]
+}

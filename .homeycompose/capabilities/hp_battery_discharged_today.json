@@ -1,0 +1,24 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Battery discharged today",
+    "sv": "Batteri urladdat idag",
+    "no": "Batteri utladet i dag",
+    "da": "Batteri afladet i dag",
+    "de": "Speicher heute entladen",
+    "nl": "Batterij vandaag ontladen"
+  },
+  "units": {
+    "en": "kWh",
+    "sv": "kWh",
+    "no": "kWh",
+    "da": "kWh",
+    "de": "kWh",
+    "nl": "kWh"
+  },
+  "decimals": 1,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor"
+}

@@ -489,3 +489,63 @@ test('node details say so when they cannot be loaded', async () => {
   assert.strictEqual(w.text('#details-note'), 'Could not load the details.');
   assert.match(w.text('#details-reads'), /measure_power/);
 });
+
+test('phase current: shown per phase with today\'s highest, and a warning close to the main fuse', async () => {
+  const current = {
+    gridKey: '["grid"]', phases: [{ phase: 'L1', amps: 8 }, { phase: 'L2', amps: 12 }], max: 17, maxPhase: 'L2', maxAt: 1,
+  };
+  const w = loadWidget({ settings: { main_fuse: '20' }, api: followedApi({ ...FOLLOWED, current }) });
+  await wait(60);
+  assert.strictEqual(w.text('[data-today="current"] [data-value]'), 'L1 8 A · L2 12 A · max 17 A');
+  assert.strictEqual(w.isHidden('fuse-hint'), true);
+  w.emit('energy_current', { ...current, gridKey: '["other"]', phases: [{ phase: 'L1', amps: 20 }] });
+  w.emit('energy_current', { ...current, phases: [{ phase: 'L1', amps: 18.4 }] });
+  await wait(40);
+  assert.strictEqual(w.isHidden('fuse-hint'), false);
+  assert.match(w.text('#fuse-hint'), /L1 is at 18 A, close to the 20 A main fuse/);
+});
+
+test('phase current: no warning without a chosen main fuse, and the meter settings are sent', async () => {
+  const current = {
+    gridKey: '["grid"]', phases: [{ phase: 'L1', amps: 62 }], max: 62, maxPhase: 'L1', maxAt: 1,
+  };
+  const w = loadWidget({
+    settings: { current_device: { id: 'dtsu', name: 'DTSU' }, battery_capacity: 21 },
+    api: followedApi({ ...FOLLOWED, current }),
+  });
+  await wait(60);
+  assert.strictEqual(w.isHidden('fuse-hint'), true);
+  const { split } = w.subscribes().at(-1).body;
+  assert.deepStrictEqual([split.currentDevice, split.batteryCapacity], ['dtsu', 21]);
+});
+
+test('the battery details say where its output went today, with each part\'s share', async () => {
+  const devices = {
+    ...DEVICES,
+    bat: snap('bat', {
+      power: -900, soc: 62, today: { inKwh: 9, outKwh: 10.2, inSource: 'meter', outSource: 'meter' },
+    }),
+  };
+  const base = api({
+    subscribe: subscribeWith(devices, {
+      ...FOLLOWED,
+      split: {
+        ...FOLLOWED.split, batteryDischargedKwh: 10, batteryHomeKwh: 6, batteryEvKwh: 0.01, batterySoldKwh: 4,
+      },
+    }),
+  });
+  const w = loadWidget({
+    language: 'sv',
+    api: (apiPath, body) => (apiPath === '/details'
+      ? Promise.resolve({
+        bucketMs: 900000, end: now(), serverTime: now(), sources: [],
+      })
+      : base(apiPath, body)),
+  });
+  await wait(60);
+  w.dom.window.document.querySelector('[data-node="battery"]').dispatchEvent(new w.dom.window.MouseEvent('click', { bubbles: true }));
+  await wait(60);
+  const text = w.text('#details-today');
+  assert.match(text, /Batteri till huset ≈ 6,0 kWh \(60 %\) · Batteri sålt ≈ 4,0 kWh \(40 %\)/);
+  assert.ok(!text.includes('till bilen'), 'nothing to the EV: left out');
+});

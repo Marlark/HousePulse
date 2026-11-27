@@ -1,0 +1,24 @@
+{
+  "type": "number",
+  "title": {
+    "en": "EV charged today",
+    "sv": "Bil laddad idag",
+    "no": "Bil ladet i dag",
+    "da": "Bil opladet i dag",
+    "de": "Auto heute geladen",
+    "nl": "Auto vandaag geladen"
+  },
+  "units": {
+    "en": "kWh",
+    "sv": "kWh",
+    "no": "kWh",
+    "da": "kWh",
+    "de": "kWh",
+    "nl": "kWh"
+  },
+  "decimals": 1,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor"
+}

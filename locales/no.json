@@ -32,6 +32,25 @@
     "moreEnergy": "Vis flere apper med energienheter ({n})",
     "moreAll": "Vis alle andre apper ({n})",
     "searchApps": "Søk etter app",
-    "searchNoMatch": "Ingen apper passer."
+    "searchNoMatch": "Ingen apper passer.",
+    "eventsTitle": "Siste hendelser",
+    "eventsText": "De siste 10 tingene som har skjedd med enhetene HousePulse følger, nyeste først.",
+    "eventsNone": "Ingenting har skjedd ennå.",
+    "eventsError": "Kunne ikke laste hendelsene",
+    "eventsLoading": "Laster hendelser…",
+    "eventsRefresh": "Oppdater hendelser",
+    "event_device_missing": "{name} mangler",
+    "event_device_back": "{name} er tilbake",
+    "event_reconnected": "Koblet til {name} igjen",
+    "event_device_silent": "{name} sluttet å rapportere",
+    "event_device_reporting": "{name} rapporterer igjen",
+    "event_api_reset": "Fornyet forbindelsen til Homey",
+    "event_app_running": "Appen {name} kjører igjen",
+    "event_app_stopped": "Appen {name} stoppet",
+    "event_source_resolved": "Fant verdiene fra {name}",
+    "event_device_available": "{name} er tilgjengelig igjen",
+    "event_device_unavailable": "{name} er utilgjengelig",
+    "event_solar_stopped": "Solproduksjonen fra {name} stoppet i dagslys",
+    "event_unknownName": "en enhet"
   }
 }

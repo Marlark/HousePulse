@@ -87,3 +87,17 @@ test('without followed devices it says what to do', async () => {
   assert.strictEqual(w.$('#content').hidden, true);
   assert.match(w.$('#message').textContent, /Add the Energy Flow widget/);
 });
+
+test('battery health: efficiency and cycles, why one is missing, and it can be turned off', async () => {
+  const period = {
+    days: 7, charged: 70, discharged: 63, efficiency: 0.914, cycles: 3, missing: null,
+  };
+  const withBattery = (battery) => () => ({ ...response(), battery });
+  const shown = loadWidget({ result: withBattery({ week: period, month: { ...period, days: 30, efficiency: null, cycles: null, missing: 'capacity' } }) });
+  const waiting = loadWidget({ result: withBattery({ week: null, month: null }) });
+  const hidden = loadWidget({ result: withBattery({ week: period, month: null }), settings: { show_battery: false } });
+  await wait(60);
+  assert.match(shown.$('#battery').textContent, /Senaste 7 dagarna verkningsgrad 91\s?% · 3,0 hela cykler.*Senaste 30 dagarna verkningsgraden kräver batteriets kapacitet/s);
+  assert.match(waiting.$('#battery').textContent, /efter 7 hela dagar/);
+  assert.strictEqual(hidden.$('#battery').hidden, true);
+});

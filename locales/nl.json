@@ -32,6 +32,25 @@
     "moreEnergy": "Meer apps met energieapparaten tonen ({n})",
     "moreAll": "Alle andere apps tonen ({n})",
     "searchApps": "App zoeken",
-    "searchNoMatch": "Geen app gevonden."
+    "searchNoMatch": "Geen app gevonden.",
+    "eventsTitle": "Recente gebeurtenissen",
+    "eventsText": "De laatste 10 gebeurtenissen bij de apparaten die HousePulse volgt, nieuwste eerst.",
+    "eventsNone": "Er is nog niets gebeurd.",
+    "eventsError": "De gebeurtenissen konden niet worden geladen",
+    "eventsLoading": "Gebeurtenissen laden…",
+    "eventsRefresh": "Gebeurtenissen vernieuwen",
+    "event_device_missing": "{name} ontbreekt",
+    "event_device_back": "{name} is terug",
+    "event_reconnected": "Opnieuw verbonden met {name}",
+    "event_device_silent": "{name} meldt niets meer",
+    "event_device_reporting": "{name} meldt weer",
+    "event_api_reset": "Verbinding met Homey vernieuwd",
+    "event_app_running": "De app {name} draait weer",
+    "event_app_stopped": "De app {name} is gestopt",
+    "event_source_resolved": "Waarden van {name} gevonden",
+    "event_device_available": "{name} is weer beschikbaar",
+    "event_device_unavailable": "{name} is niet beschikbaar",
+    "event_solar_stopped": "Zonne-opbrengst van {name} stopte overdag",
+    "event_unknownName": "een apparaat"
   }
 }

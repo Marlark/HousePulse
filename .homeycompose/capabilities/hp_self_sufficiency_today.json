@@ -1,0 +1,24 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Self-sufficiency today",
+    "sv": "Självförsörjning idag",
+    "no": "Selvforsyning i dag",
+    "da": "Selvforsyning i dag",
+    "de": "Eigenversorgung heute",
+    "nl": "Zelfvoorziening vandaag"
+  },
+  "units": {
+    "en": "%",
+    "sv": "%",
+    "no": "%",
+    "da": "%",
+    "de": "%",
+    "nl": "%"
+  },
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor"
+}

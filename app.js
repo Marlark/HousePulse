@@ -7,6 +7,8 @@ const EventLog = require('./lib/EventLog');
 const HomeSetup = require('./lib/HomeSetup');
 const PowerPeaks = require('./lib/PowerPeaks');
 const GridVoltage = require('./lib/GridVoltage');
+const PhaseCurrent = require('./lib/PhaseCurrent');
+const SolarDropout = require('./lib/SolarDropout');
 const DayHistory = require('./lib/DayHistory');
 const ThresholdWatch = require('./lib/ThresholdWatch');
 const ChargeSession = require('./lib/ChargeSession');
@@ -15,7 +17,7 @@ const {
   MAX_SOURCES_PER_INSTANCE, MAX_SOURCE_ID_LENGTH, INSTANCE_TTL_MS, SOURCE_RETENTION_MS,
   TICK_INTERVAL_MS, SAVE_INTERVAL_MS, MAX_RECENT_ERRORS, HOUR_MS, EVENT_LOG_SETTING, DEBUG_ENABLED,
   DEBUG_STATUS_INTERVAL_MS, NONE_ID, HOME_SETUP_SETTING, PEAKS_SETTING, VOLTAGE_SETTING, HISTORY_SETTING,
-  CHARGE_SETTING, POWER_HISTORY_SETTING,
+  CHARGE_SETTING, POWER_HISTORY_SETTING, CURRENT_SETTING,
 } = require('./lib/app/constants');
 
 // The app's methods, one module per responsibility (see the header of each file).
@@ -34,7 +36,7 @@ const PARTS = [
 ];
 
 /**
- * HousePulse: the backend of the Energy Flow dashboard widget and the virtual home meter.
+ * HousePulse: the backend of the dashboard widgets and the virtual devices.
  *
  * This file holds the life cycle (start, tick, save, stop), logging and the widget's subscribe
  * call. Everything else lives in lib/app/:
@@ -43,10 +45,10 @@ const PARTS = [
  *   watchers.js    listening to devices, live values and availability
  *   totals.js      today's kWh and the energy mix pushed to the widgets
  *   home.js        the devices the app-wide features follow, and their flow cards
- *   insights.js    power peaks, grid voltage and the daily history
+ *   insights.js    power peaks, grid voltage, phase currents and the daily history
  *   reports.js     the daily summary and charging session flow cards
  *   details.js     the last 24 hours of power, for the widget's node details
- *   homeMeter.js   the virtual home meter device (drivers/home_meter)
+ *   homeMeter.js   the virtual devices: home meter and today's figures (drivers/)
  *   watchdog.js    self-repair, silent devices, event log
  *   diagnostics.js the diagnostics report and debug logging
  */
@@ -79,12 +81,17 @@ class HousePulseApp extends Homey.App {
     this.homeSetup = new HomeSetup({ data: this.homey.settings.get(HOME_SETUP_SETTING) });
     this.peaks = new PowerPeaks({ today, data: this.homey.settings.get(PEAKS_SETTING) });
     this.voltage = new GridVoltage({ today, data: this.homey.settings.get(VOLTAGE_SETTING) });
+    this.phases = new PhaseCurrent({ today, data: this.homey.settings.get(CURRENT_SETTING) });
+    this.solarDropout = new SolarDropout({ today });
     this.history = new DayHistory({ data: this.homey.settings.get(HISTORY_SETTING) });
     this.thresholds = new ThresholdWatch();
     this.charge = new ChargeSession({ data: this.homey.settings.get(CHARGE_SETTING) });
     this.powerHistory = new PowerHistory({ data: this.homey.settings.get(POWER_HISTORY_SETTING) });
     this.flowArgs = new Map(); // trigger card id -> the arguments the user's flows use
     this.voltageKeys = new Set(); // "<deviceId>|<capability>" currently read as grid voltage
+    this.currentKeys = new Set(); // the same for the phase currents
+    this.lastCurrentSentAt = 0;
+    this.meterDevices = new Map(); // chosen voltage/current meter -> when it was last looked for
     this.peakHours = new Map(); // peak flow limit -> start of the hour it last ran in
     // What happened to the devices (diagnostics), and the watchdog's state per device.
     this.eventLog = new EventLog({ data: this.homey.settings.get(EVENT_LOG_SETTING) });
@@ -132,7 +139,7 @@ class HousePulseApp extends Homey.App {
     };
     this.startupPromise = this.waitForDependencies()
       .then(() => this.restoreSources())
-      .then(() => this.ensureVoltageDevice())
+      .then(() => this.ensureMeterDevices())
       .then(() => this.refreshHome())
       .catch((err) => this.error('Could not restore listeners:', err.message));
 
@@ -199,9 +206,13 @@ class HousePulseApp extends Homey.App {
         own[role] = Array.isArray(split[role]) ? split[role].filter((id) => wanted.has(id)) : [];
       }
       splitKey = this.split.configure(own, now);
-      const voltageDevice = typeof split.voltageDevice === 'string' && split.voltageDevice !== NONE_ID
-        && split.voltageDevice.length <= MAX_SOURCE_ID_LENGTH ? split.voltageDevice : '';
-      this.offerHomeSetup({ ...own, voltageDevice }, instanceId, now);
+      const meter = (id) => (typeof id === 'string' && id !== NONE_ID && id.length <= MAX_SOURCE_ID_LENGTH ? id : '');
+      this.offerHomeSetup({
+        ...own,
+        voltageDevice: meter(split.voltageDevice),
+        currentDevice: meter(split.currentDevice),
+        batteryCapacity: split.batteryCapacity,
+      }, instanceId, now);
     }
     this.widgetInstances.set(instanceId, { sourceIds: wanted, lastSeen: now, splitKey });
     // Hour precision is plenty for the 7-day retention, and avoids a storage write every minute.
@@ -241,8 +252,9 @@ class HousePulseApp extends Homey.App {
     }
 
     await Promise.all([...wanted].map((sourceId) => this.ensureSource(sourceId)));
-    await this.ensureVoltageDevice(now);
+    await this.ensureMeterDevices(now);
     this.ensureVoltage(now);
+    this.ensureCurrent(now);
     const snapshot = [...wanted].map((sourceId) => this.getSourceSnapshot(sourceId));
 
     if (DEBUG_ENABLED) {
@@ -258,6 +270,7 @@ class HousePulseApp extends Homey.App {
       sources: snapshot,
       split: splitKey ? { key: splitKey, ...this.split.get(splitKey) } : null,
       voltage: this.voltageFor(split && split.grid, now),
+      current: this.currentFor(split && split.grid, now),
       debug: DEBUG_ENABLED,
       serverTime: Date.now(),
     };
@@ -292,7 +305,10 @@ class HousePulseApp extends Homey.App {
     this.emitSplits(now);
     this.checkHealth(now).catch((err) => this.error('Health check failed:', err.message));
     if (newDay) {
-      if (!this.isStarting) this.sendDaySummary(endedDate);
+      if (!this.isStarting) {
+        this.history.close(endedDate);
+        this.sendDaySummary(endedDate);
+      }
       this.saveState();
     }
     for (const watcher of this.watchers.values()) {

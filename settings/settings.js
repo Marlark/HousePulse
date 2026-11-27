@@ -184,6 +184,51 @@
       });
     }
 
+    /* ---------- Recent events ---------- */
+
+    function eventTime(at, timeZone) {
+      const options = {
+        day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
+      };
+      try {
+        return new Date(at).toLocaleString(undefined, { ...options, timeZone });
+      } catch (err) {
+        return new Date(at).toLocaleString(undefined, options);
+      }
+    }
+
+    function eventRow({
+      at, type, name, detail,
+    }, timeZone) {
+      const item = doc.createElement('li');
+      item.className = 'event';
+      const text = doc.createElement('span');
+      text.className = 'event__text';
+      const key = `settings.event_${type}`;
+      const sentence = tr(key);
+      text.textContent = sentence === key ? type : sentence.replace('{name}', name || tr('settings.event_unknownName'));
+      const meta = doc.createElement('span');
+      meta.className = 'app__meta';
+      meta.textContent = [eventTime(at, timeZone), detail].filter(Boolean).join(' · ');
+      item.append(text, meta);
+      return item;
+    }
+
+    function loadEvents() {
+      $('events-status').textContent = tr('settings.eventsLoading');
+      Homey.api('GET', '/events', null, (err, result) => {
+        if (err) {
+          $('events-status').textContent = `${tr('settings.eventsError')}: ${err.message || err}`;
+          return;
+        }
+        const events = (result && result.events) || [];
+        const list = $('events');
+        list.textContent = '';
+        for (const event of events) list.appendChild(eventRow(event, result.timeZone));
+        $('events-status').textContent = events.length ? '' : tr('settings.eventsNone');
+      });
+    }
+
     /* ---------- Diagnostics ---------- */
 
     function load() {
@@ -219,14 +264,18 @@
     $('refresh').addEventListener('click', load);
     $('anonymize').addEventListener('change', load);
     $('copy').addEventListener('click', copy);
+    $('events-refresh').addEventListener('click', loadEvents);
     $('pick-widget-apps').addEventListener('click', pickWidgetApps);
     $('app-search').addEventListener('input', filterAll);
     $('app-search').placeholder = tr('settings.searchApps');
 
     loadApps();
+    loadEvents();
     load();
     Homey.ready();
-    return { load, copy, loadApps };
+    return {
+      load, copy, loadApps, loadEvents,
+    };
   }
 
   return {

@@ -11,6 +11,11 @@ module.exports = {
     return homey.app.buildDiagnostics({ anonymize: query && query.anonymize === '1' });
   },
 
+  // GET /events: the latest things that happened to the devices
+  async getEvents({ homey }) {
+    return homey.app.getRecentEvents();
+  },
+
   // GET /apps: installed apps, which ones to wait for at startup, and how the last start went
   async getApps({ homey }) {
     return homey.app.getAppsOverview();

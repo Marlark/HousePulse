@@ -8,8 +8,14 @@ The text shown in the Homey App Store is kept separately, per language, in `.hom
 
 ### Added
 
+- Flow card **Solar production stopped in daylight**: each solar device is checked on its own.
+- Current per phase: shown in the Energy Flow widget with today's highest, a warning from 90 % of the main fuse set in the widget, and a flow card.
+- Battery health in the Energy History widget: round-trip efficiency over 7 and 30 days, and full cycles when the battery's capacity is set. The daily history now keeps all charged and discharged energy and the charge level.
+- Virtual device **HousePulse today**: today's figures, logged in Insights.
+- The settings page lists the ten latest events in plain words.
 - Flow cards: yesterday's energy summary just after midnight, and a finished EV charging session (energy, time and solar share), both with a ready-made text.
 - Battery trade per day: charged, charged from the grid and sold to the grid.
+- Where the battery's energy goes: to the home, to the EV and to the grid, in the battery's details and in the Energy History widget.
 - Energy Flow widget: tap a node for today's kWh, the last 24 hours of power and which devices and values it reads.
 - Virtual device **Home consumption (calculated)**: power and a kWh counter, excluded from Homey Energy by default.
 - Flow cards: triggers for solar surplus, this hour's power peak forecast and high grid voltage; conditions for exporting, home battery below a level and self-sufficiency above a level.

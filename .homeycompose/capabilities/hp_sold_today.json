@@ -1,0 +1,24 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Sold today",
+    "sv": "Såld idag",
+    "no": "Solgt i dag",
+    "da": "Solgt i dag",
+    "de": "Heute eingespeist",
+    "nl": "Vandaag teruggeleverd"
+  },
+  "units": {
+    "en": "kWh",
+    "sv": "kWh",
+    "no": "kWh",
+    "da": "kWh",
+    "de": "kWh",
+    "nl": "kWh"
+  },
+  "decimals": 1,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor"
+}

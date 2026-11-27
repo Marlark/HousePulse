@@ -32,6 +32,25 @@
     "moreEnergy": "Show more apps with energy devices ({n})",
     "moreAll": "Show all other apps ({n})",
     "searchApps": "Search apps",
-    "searchNoMatch": "No app matches."
+    "searchNoMatch": "No app matches.",
+    "eventsTitle": "Recent events",
+    "eventsText": "The last 10 things that happened to the devices HousePulse follows, newest first.",
+    "eventsNone": "Nothing has happened yet.",
+    "eventsError": "Could not load the events",
+    "eventsLoading": "Loading events…",
+    "eventsRefresh": "Refresh events",
+    "event_device_missing": "{name} is missing",
+    "event_device_back": "{name} is back",
+    "event_reconnected": "Reconnected to {name}",
+    "event_device_silent": "{name} stopped reporting",
+    "event_device_reporting": "{name} is reporting again",
+    "event_api_reset": "Renewed the connection to Homey",
+    "event_app_running": "The app {name} is running again",
+    "event_app_stopped": "The app {name} stopped",
+    "event_source_resolved": "Found the values of {name}",
+    "event_device_available": "{name} is available again",
+    "event_device_unavailable": "{name} is unavailable",
+    "event_solar_stopped": "Solar production from {name} stopped in daylight",
+    "event_unknownName": "a device"
   }
 }

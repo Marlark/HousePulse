@@ -1,0 +1,59 @@
+{
+  "title": {
+    "en": "Solar production stopped in daylight",
+    "sv": "Solproduktionen stannade i dagsljus",
+    "no": "Solproduksjonen stoppet i dagslys",
+    "da": "Solproduktionen stoppede i dagslys",
+    "de": "Solarproduktion stoppte bei Tageslicht",
+    "nl": "Zonne-opbrengst stopte overdag"
+  },
+  "hint": {
+    "en": "Checks each solar device chosen in the HousePulse Energy Flow widget on its own. Runs when a device that produced at least 500 W suddenly produces almost nothing for 15 minutes while the sun is up. Runs at most once a day per device. Snow, heavy shade or deliberately limiting the inverter can also set it off. A device that is unavailable or stops reporting is covered by \"An energy device stopped reporting\".",
+    "sv": "Kontrollerar varje solcellsväxelriktare som valts i widgeten HousePulse Energiflöde, var för sig. Körs när en enhet som gav minst 500 W plötsligt ger nästan ingenting i 15 minuter medan solen är uppe. Körs högst en gång per dygn och enhet. Snö, kraftig skugga eller att växelriktaren medvetet begränsas kan också utlösa den. En enhet som är otillgänglig eller slutar rapportera täcks av \"En energienhet slutade rapportera\".",
+    "no": "Sjekker hver solcelleomformer som er valgt i widgeten HousePulse Energiflyt, hver for seg. Kjøres når en enhet som ga minst 500 W plutselig gir nesten ingenting i 15 minutter mens solen er oppe. Kjøres høyst én gang i døgnet per enhet. Snø, kraftig skygge eller at omformeren bevisst begrenses kan også utløse den. En enhet som er utilgjengelig eller slutter å rapportere, dekkes av \"En energienhet sluttet å rapportere\".",
+    "da": "Kontrollerer hver solcelleinverter, der er valgt i widgetten HousePulse Energiflow, hver for sig. Kører, når en enhed, der gav mindst 500 W, pludselig giver næsten ingenting i 15 minutter, mens solen er oppe. Kører højst én gang i døgnet pr. enhed. Sne, kraftig skygge eller at inverteren bevidst begrænses kan også udløse den. En enhed, der er utilgængelig eller holder op med at rapportere, dækkes af \"En energienhed holdt op med at rapportere\".",
+    "de": "Prüft jeden Solar-Wechselrichter, der im HousePulse-Widget Energiefluss gewählt ist, einzeln. Läuft, wenn ein Gerät, das mindestens 500 W geliefert hat, plötzlich 15 Minuten lang fast nichts mehr liefert, während die Sonne scheint. Läuft höchstens einmal am Tag pro Gerät. Schnee, starker Schatten oder eine bewusste Begrenzung des Wechselrichters können sie ebenfalls auslösen. Ein Gerät, das nicht verfügbar ist oder keine Werte mehr meldet, wird von \"Ein Energiegerät meldet keine Werte mehr\" abgedeckt.",
+    "nl": "Controleert elke omvormer van zonnepanelen die in de widget HousePulse Energiestroom is gekozen, apart. Wordt uitgevoerd als een apparaat dat minstens 500 W leverde ineens 15 minuten bijna niets meer levert, terwijl de zon schijnt. Wordt hoogstens één keer per dag per apparaat uitgevoerd. Sneeuw, zware schaduw of het bewust beperken van de omvormer kan hem ook activeren. Een apparaat dat niet beschikbaar is of niets meer meldt, valt onder \"Een energieapparaat meldt niets meer\"."
+  },
+  "tokens": [
+    {
+      "name": "device",
+      "type": "string",
+      "example": "SUN2000 Inverter",
+      "title": {
+        "en": "Device",
+        "sv": "Enhet",
+        "no": "Enhet",
+        "da": "Enhed",
+        "de": "Gerät",
+        "nl": "Apparaat"
+      }
+    },
+    {
+      "name": "power",
+      "type": "number",
+      "example": 2400,
+      "title": {
+        "en": "Power before in W",
+        "sv": "Effekt före i W",
+        "no": "Effekt før i W",
+        "da": "Effekt før i W",
+        "de": "Leistung vorher in W",
+        "nl": "Vermogen ervoor in W"
+      }
+    },
+    {
+      "name": "minutes",
+      "type": "number",
+      "example": 15,
+      "title": {
+        "en": "Minutes without production",
+        "sv": "Minuter utan produktion",
+        "no": "Minutter uten produksjon",
+        "da": "Minutter uden produktion",
+        "de": "Minuten ohne Ertrag",
+        "nl": "Minuten zonder opbrengst"
+      }
+    }
+  ]
+}

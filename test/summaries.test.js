@@ -45,6 +45,40 @@ test('a battery trading with the grid: charged from the grid and sold are counte
   near(totals.batteryKwh, 5, 0.1);
   near(totals.batteryKwh - totals.batterySolarKwh, 5, 0.1, 'all from the grid');
   near(totals.batterySoldKwh, 4, 0.1);
+  near(totals.batteryDischargedKwh, 5, 0.1);
+  near(totals.batteryHomeKwh, 1, 0.1);
+  assert.strictEqual(totals.batteryEvKwh, 0);
+});
+
+/** One hour with the same powers (W), counted minute by minute. */
+function anHour(powers) {
+  const split = new SolarSplit({ today: () => '2026-06-15' });
+  const key = split.configure({
+    grid: ['g'], solar: ['s'], battery: ['b'], ev: ['e'],
+  }, 0);
+  for (let m = 0; m <= 60; m++) split.update((id) => ({ value: powers[id], ts: m * MIN }), m * MIN);
+  return split.get(key, 60 * MIN);
+}
+
+test('where the battery\'s output went: home, EV and grid, each its part of the mix', () => {
+  // 6 kW from the battery and 2 kW solar: 4 kW to the EV, 2 kW sold, 2 kW used at home.
+  const totals = anHour({
+    g: -2000, s: 2000, b: -6000, e: 4000,
+  });
+  near(totals.batteryEvKwh, 3, 0.01);
+  near(totals.batterySoldKwh, 1.5, 0.01);
+  near(totals.batteryHomeKwh, 1.5, 0.01);
+});
+
+test('where the battery\'s output went: still adds up when the meters don\'t', () => {
+  // More goes to the EV and the grid than comes in: nothing is left for the home.
+  const totals = anHour({
+    g: -3000, s: 0, b: -5000, e: 4000,
+  });
+  near(totals.batteryDischargedKwh, 5, 0.01);
+  near(totals.batteryHomeKwh + totals.batteryEvKwh + totals.batterySoldKwh, 5, 0.01);
+  assert.ok(totals.batteryHomeKwh >= 0 && totals.batteryEvKwh >= 0);
+  near(totals.batterySoldKwh, 3, 0.01);
 });
 
 test('solar sold while the battery charges is not the battery\'s', () => {
@@ -213,6 +247,17 @@ test('the daily summary runs once after midnight, with the day\'s figures and no
     else assert.ok(Number.isFinite(value), `${name} = ${value}`);
   }
   assert.strictEqual(app.getHistory().days.at(-2).batteryFromGrid > 3.5, true);
+});
+
+test('history keeps where the battery\'s output went, per day', async () => {
+  const { app, pass } = await setUp();
+  await pass(30, {
+    grid: 0, sun: 0, bat: -3000, car: 2000,
+  });
+  const today = app.getHistory().days.at(-1);
+  near(today.batteryToEv, 1, 0.1);
+  near(today.batteryToHome, 0.5, 0.1);
+  assert.strictEqual(today.batterySold, 0);
 });
 
 test('every tag in the flow card definitions is sent', async () => {

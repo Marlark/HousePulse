@@ -58,6 +58,10 @@
     "setWaitForApps": {
       "method": "PUT",
       "path": "/wait-for-apps"
+    },
+    "getEvents": {
+      "method": "GET",
+      "path": "/events"
     }
   }
 }

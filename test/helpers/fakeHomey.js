@@ -109,6 +109,7 @@ async function createApp({
   devices = [], zones = { z1: { name: 'Garage' } }, liveReport = null, store = {}, language = 'en',
   apps = {}, // id -> { id, name, state, enabled }; tests may change states later
   homeMeters = [], // the paired home meter devices (objects with report())
+  dayDevices = [], // the paired "today's figures" devices (objects with report())
 } = {}) {
   const byId = Object.fromEntries(devices.map((d) => [d.id, d]));
   const apiCalls = { getDevices: 0 };
@@ -178,7 +179,7 @@ async function createApp({
     i18n: { getLanguage: () => language },
     api: { realtime: (event, data) => realtime.push({ event, data }) },
     flow: { getTriggerCard: flowCard, getConditionCard: flowCard },
-    drivers: { getDriver: () => ({ getDevices: () => homeMeters }) },
+    drivers: { getDriver: (id) => ({ getDevices: () => (id === 'day_figures' ? dayDevices : homeMeters) }) },
     dashboards: {
       getWidget: () => ({ registerSettingAutocompleteListener: (id, fn) => { autocomplete[id] = fn; } }),
     },

@@ -1,0 +1,24 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Solar today",
+    "sv": "Sol idag",
+    "no": "Sol i dag",
+    "da": "Sol i dag",
+    "de": "Solar heute",
+    "nl": "Zon vandaag"
+  },
+  "units": {
+    "en": "kWh",
+    "sv": "kWh",
+    "no": "kWh",
+    "da": "kWh",
+    "de": "kWh",
+    "nl": "kWh"
+  },
+  "decimals": 1,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "uiComponent": "sensor"
+}

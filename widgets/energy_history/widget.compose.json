@@ -67,6 +67,27 @@
         "de": "Der Stundendurchschnitt und die Prognose, die drei höchsten Spitzen des Monats an verschiedenen Tagen und die höchste Netzspannung des Tages.",
         "nl": "Het uurgemiddelde en de prognose, de drie hoogste pieken van de maand op verschillende dagen en de hoogste netspanning van vandaag."
       }
+    },
+    {
+      "id": "show_battery",
+      "type": "checkbox",
+      "title": {
+        "en": "Show battery health",
+        "sv": "Visa batterihälsa",
+        "no": "Vis batterihelse",
+        "da": "Vis batterisundhed",
+        "de": "Speicherzustand anzeigen",
+        "nl": "Batterijgezondheid tonen"
+      },
+      "value": true,
+      "hint": {
+        "en": "Efficiency (out ÷ in) over the last week and 30 days, from finished days. Set the battery's capacity in the Energy Flow widget to also see full cycles.",
+        "sv": "Verkningsgrad (ut ÷ in) för senaste veckan och 30 dagarna, från avslutade dagar. Ange batteriets kapacitet i widgeten Energiflöde för att även se hela cykler.",
+        "no": "Virkningsgrad (ut ÷ inn) for siste uke og 30 dager, fra avsluttede dager. Angi batteriets kapasitet i widgeten Energiflyt for også å se hele sykluser.",
+        "da": "Virkningsgrad (ud ÷ ind) for den seneste uge og 30 dage, fra afsluttede dage. Angiv batteriets kapacitet i widgetten Energiflow for også at se hele cyklusser.",
+        "de": "Wirkungsgrad (raus ÷ rein) der letzten Woche und 30 Tage, aus abgeschlossenen Tagen. Trage die Speicherkapazität im Widget Energiefluss ein, um auch Vollzyklen zu sehen.",
+        "nl": "Rendement (uit ÷ in) over de laatste week en 30 dagen, uit afgeronde dagen. Vul de batterijcapaciteit in de widget Energiestroom in om ook volledige cycli te zien."
+      }
     }
   ],
   "api": {

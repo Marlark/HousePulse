@@ -194,6 +194,9 @@
     <span class="today__item today__item--voltage" data-today="voltage" hidden>
       <span class="today__dot"></span><span data-label></span> <b data-value></b>
     </span>
+    <span class="today__item today__item--current" data-today="current" hidden>
+      <span class="today__dot"></span><span data-label></span> <b data-value></b>
+    </span>
   </div>
 
   <!-- Shown when the calculated home consumption stays negative (likely a sign setting) -->
@@ -204,6 +207,9 @@
 
   <!-- Shown while the grid voltage is close to where solar inverters switch off -->
   <p id="voltage-hint" class="sign-hint" hidden></p>
+
+  <!-- Shown while a phase is close to the main fuse set in the widget settings -->
+  <p id="fuse-hint" class="sign-hint" hidden></p>
 
   <!-- Shown while the widget uses automatically suggested devices (nothing configured yet) -->
   <p id="auto-note" class="auto-note" hidden></p>
@@ -224,6 +230,8 @@
     const LOW_SOC_PERCENT = 20;
     // Solar inverters switch off around 253 V: warn a little before.
     const HIGH_VOLTAGE_V = 250;
+    // A phase at this share of the main fuse is close to it.
+    const FUSE_WARNING_SHARE = 0.9;
     const SIGN_HINT_AFTER_MS = 3 * 60 * 1000;
     const RESUBSCRIBE_INTERVAL_MS = 60 * 1000;
     const STALE_CHECK_INTERVAL_MS = 30 * 1000;
@@ -255,7 +263,7 @@
         discharging: 'Discharging', idle: 'Idle', consumption: 'Consumption', estimated: 'Estimated',
         consuming: 'Consuming', extra_heatpump: 'Heat pump', extra_sauna: 'Sauna', extra_pool: 'Pool', extra_other: 'Consumer',
         notSet: 'Not set', offline: 'Offline', missing: 'Device not found', lastSeen: 'Last {time}',
-        today: 'Today', todaySolar: 'Solar', todayImport: 'Bought', todayExport: 'Sold', todayEv: 'EV', todayBattery: 'Battery charged', todayBatterySold: 'Battery sold', fromSolar: 'solar',
+        today: 'Today', todaySolar: 'Solar', todayImport: 'Bought', todayExport: 'Sold', todayEv: 'EV', todayBattery: 'Battery charged', todayBatterySold: 'Battery sold', todayBatteryHome: 'Battery to home', todayBatteryEv: 'Battery to EV', fromSolar: 'solar',
         selfSufficiency: 'Self-sufficient', selfConsumption: 'Solar self-use', now: 'now', todayShort: 'today',
         configureTitle: 'No devices selected',
         configureText: 'Please configure in settings: edit the widget and pick your Grid, Solar, EV charger, Car and Home battery devices.',
@@ -267,6 +275,7 @@
         signHintBattery: 'Consumption comes out negative. Try "Invert battery sign" in the widget settings.',
         solarNightHint: 'The solar device reports production when the sun is down, so its value probably includes the battery. Choose the inverter’s PV input (for example "Solar Input Power") as the solar device.',
         todayDischarged: 'Discharged', detailsClose: 'Close details', last24h: 'Last 24 hours', loadingDetails: 'Loading…', detailsError: 'Could not load the details.', noCurve: 'No curve yet. It fills up over 24 hours.', noDevice: 'No device chosen.', reads: 'Values read', chargeLevel: 'Charge level', kwhMeters: 'kWh from {caps}', kwhCalculated: 'kWh calculated from power', calculatedHome: 'Calculated: grid + solar − battery charging − EV charger.', belowGrid: 'Below the line: sold.', belowBattery: 'Below the line: discharging.',
+        todayCurrent: 'Phase current', currentMax: 'max {amps} A', fuseHint: '{phase} is at {amps} A, close to the {fuse} A main fuse.',
         todayVoltage: 'Max voltage', voltageHint: 'Grid voltage is {volts} V. Solar inverters can switch off around 253 V.',
       },
       sv: {
@@ -279,7 +288,7 @@
         discharging: 'Urladdning', idle: 'Vila', consumption: 'Förbrukning', estimated: 'Beräknad',
         consuming: 'Förbrukar', extra_heatpump: 'Värmepump', extra_sauna: 'Bastu', extra_pool: 'Pool', extra_other: 'Förbrukare',
         notSet: 'Ej vald', offline: 'Offline', missing: 'Enheten saknas', lastSeen: 'Senast {time}',
-        today: 'Idag', todaySolar: 'Sol', todayImport: 'Köpt', todayExport: 'Sålt', todayEv: 'Bil', todayBattery: 'Batteri laddat', todayBatterySold: 'Batteri sålt', fromSolar: 'sol',
+        today: 'Idag', todaySolar: 'Sol', todayImport: 'Köpt', todayExport: 'Sålt', todayEv: 'Bil', todayBattery: 'Batteri laddat', todayBatterySold: 'Batteri sålt', todayBatteryHome: 'Batteri till huset', todayBatteryEv: 'Batteri till bilen', fromSolar: 'sol',
         selfSufficiency: 'Självförsörjning', selfConsumption: 'Egenanvändning sol', now: 'nu', todayShort: 'idag',
         configureTitle: 'Inga enheter valda',
         configureText: 'Konfigurera i inställningarna: redigera widgeten och välj enheter för Nät, Solceller, Laddbox, Bil och Hembatteri.',
@@ -291,6 +300,7 @@
         signHintBattery: 'Förbrukningen blir negativ. Prova "Invertera tecken för batteri" i widgetens inställningar.',
         solarNightHint: 'Solenheten rapporterar produktion när solen är nere, så värdet räknar troligen med batteriet. Välj växelriktarens solcellsingång (till exempel "Solar Input Power") som solenhet.',
         todayDischarged: 'Urladdat', detailsClose: 'Stäng detaljer', last24h: 'Senaste 24 timmarna', loadingDetails: 'Hämtar…', detailsError: 'Kunde inte hämta detaljerna.', noCurve: 'Ingen kurva ännu. Den fylls på under 24 timmar.', noDevice: 'Ingen enhet vald.', reads: 'Värden som läses', chargeLevel: 'Laddnivå', kwhMeters: 'kWh från {caps}', kwhCalculated: 'kWh beräknas från effekten', calculatedHome: 'Beräknat: nät + sol − batteriladdning − laddbox.', belowGrid: 'Under linjen: sålt.', belowBattery: 'Under linjen: urladdning.',
+        todayCurrent: 'Fasström', currentMax: 'högst {amps} A', fuseHint: '{phase} drar {amps} A, nära huvudsäkringen på {fuse} A.',
         todayVoltage: 'Högsta spänning', voltageHint: 'Nätspänningen är {volts} V. Solcellsväxelriktare kan slå ifrån vid ungefär 253 V.',
       },
       no: {
@@ -303,7 +313,7 @@
         discharging: 'Utlading', idle: 'Hviler', consumption: 'Forbruk', estimated: 'Beregnet',
         consuming: 'Bruker', extra_heatpump: 'Varmepumpe', extra_sauna: 'Badstue', extra_pool: 'Basseng', extra_other: 'Forbruker',
         notSet: 'Ikke valgt', offline: 'Frakoblet', missing: 'Enheten finnes ikke', lastSeen: 'Sist {time}',
-        today: 'I dag', todaySolar: 'Sol', todayImport: 'Kjøpt', todayExport: 'Solgt', todayEv: 'Bil', todayBattery: 'Batteri ladet', todayBatterySold: 'Batteri solgt', fromSolar: 'sol',
+        today: 'I dag', todaySolar: 'Sol', todayImport: 'Kjøpt', todayExport: 'Solgt', todayEv: 'Bil', todayBattery: 'Batteri ladet', todayBatterySold: 'Batteri solgt', todayBatteryHome: 'Batteri til huset', todayBatteryEv: 'Batteri til bilen', fromSolar: 'sol',
         selfSufficiency: 'Selvforsyning', selfConsumption: 'Egenforbruk sol', now: 'nå', todayShort: 'i dag',
         configureTitle: 'Ingen enheter valgt',
         configureText: 'Konfigurer i innstillingene: rediger widgeten og velg enheter for Nett, Solceller, Elbillader, Bil og Hjemmebatteri.',
@@ -315,6 +325,7 @@
         signHintBattery: 'Forbruket blir negativt. Prøv "Inverter fortegn for batteri" i widgetens innstillinger.',
         solarNightHint: 'Solenheten rapporterer produksjon når solen er nede, så verdien inkluderer trolig batteriet. Velg vekselretterens solcelleinngang (for eksempel "Solar Input Power") som solenhet.',
         todayDischarged: 'Utladet', detailsClose: 'Lukk detaljer', last24h: 'Siste 24 timer', loadingDetails: 'Henter…', detailsError: 'Kunne ikke hente detaljene.', noCurve: 'Ingen kurve ennå. Den fylles opp i løpet av 24 timer.', noDevice: 'Ingen enhet valgt.', reads: 'Verdier som leses', chargeLevel: 'Ladenivå', kwhMeters: 'kWh fra {caps}', kwhCalculated: 'kWh beregnes fra effekten', calculatedHome: 'Beregnet: nett + sol − batterilading − elbillader.', belowGrid: 'Under linjen: solgt.', belowBattery: 'Under linjen: utlading.',
+        todayCurrent: 'Fasestrøm', currentMax: 'høyest {amps} A', fuseHint: '{phase} trekker {amps} A, nær hovedsikringen på {fuse} A.',
         todayVoltage: 'Høyeste spenning', voltageHint: 'Nettspenningen er {volts} V. Solcelleomformere kan koble ut ved omtrent 253 V.',
       },
       da: {
@@ -327,7 +338,7 @@
         discharging: 'Afladning', idle: 'Hviler', consumption: 'Forbrug', estimated: 'Beregnet',
         consuming: 'Bruger', extra_heatpump: 'Varmepumpe', extra_sauna: 'Sauna', extra_pool: 'Pool', extra_other: 'Forbruger',
         notSet: 'Ikke valgt', offline: 'Offline', missing: 'Enheden findes ikke', lastSeen: 'Senest {time}',
-        today: 'I dag', todaySolar: 'Sol', todayImport: 'Købt', todayExport: 'Solgt', todayEv: 'Bil', todayBattery: 'Batteri opladet', todayBatterySold: 'Batteri solgt', fromSolar: 'sol',
+        today: 'I dag', todaySolar: 'Sol', todayImport: 'Købt', todayExport: 'Solgt', todayEv: 'Bil', todayBattery: 'Batteri opladet', todayBatterySold: 'Batteri solgt', todayBatteryHome: 'Batteri til huset', todayBatteryEv: 'Batteri til bilen', fromSolar: 'sol',
         selfSufficiency: 'Selvforsyning', selfConsumption: 'Egetforbrug sol', now: 'nu', todayShort: 'i dag',
         configureTitle: 'Ingen enheder valgt',
         configureText: 'Konfigurer i indstillingerne: rediger widgetten og vælg enheder for Net, Solceller, Elbillader, Bil og Hjemmebatteri.',
@@ -339,6 +350,7 @@
         signHintBattery: 'Forbruget bliver negativt. Prøv "Vend fortegn for batteri" i widgettens indstillinger.',
         solarNightHint: 'Solenheden rapporterer produktion, når solen er nede, så værdien medregner sandsynligvis batteriet. Vælg inverterens solcelleindgang (for eksempel "Solar Input Power") som solenhed.',
         todayDischarged: 'Afladet', detailsClose: 'Luk detaljer', last24h: 'Seneste 24 timer', loadingDetails: 'Henter…', detailsError: 'Kunne ikke hente detaljerne.', noCurve: 'Ingen kurve endnu. Den fyldes op i løbet af 24 timer.', noDevice: 'Ingen enhed valgt.', reads: 'Værdier, der læses', chargeLevel: 'Ladeniveau', kwhMeters: 'kWh fra {caps}', kwhCalculated: 'kWh beregnes ud fra effekten', calculatedHome: 'Beregnet: net + sol − batteriopladning − elbillader.', belowGrid: 'Under linjen: solgt.', belowBattery: 'Under linjen: afladning.',
+        todayCurrent: 'Fasestrøm', currentMax: 'højest {amps} A', fuseHint: '{phase} trækker {amps} A, tæt på hovedsikringen på {fuse} A.',
         todayVoltage: 'Højeste spænding', voltageHint: 'Netspændingen er {volts} V. Solcelleinvertere kan koble fra ved cirka 253 V.',
       },
       de: {
@@ -351,7 +363,7 @@
         discharging: 'Entlädt', idle: 'Ruhe', consumption: 'Verbrauch', estimated: 'Berechnet',
         consuming: 'Verbraucht', extra_heatpump: 'Wärmepumpe', extra_sauna: 'Sauna', extra_pool: 'Pool', extra_other: 'Verbraucher',
         notSet: 'Nicht gewählt', offline: 'Offline', missing: 'Gerät nicht gefunden', lastSeen: 'Zuletzt {time}',
-        today: 'Heute', todaySolar: 'Solar', todayImport: 'Bezogen', todayExport: 'Eingespeist', todayEv: 'Auto', todayBattery: 'Batterie geladen', todayBatterySold: 'Aus Batterie eingespeist', fromSolar: 'Solar',
+        today: 'Heute', todaySolar: 'Solar', todayImport: 'Bezogen', todayExport: 'Eingespeist', todayEv: 'Auto', todayBattery: 'Batterie geladen', todayBatterySold: 'Aus Batterie eingespeist', todayBatteryHome: 'Batterie ans Haus', todayBatteryEv: 'Batterie ans Auto', fromSolar: 'Solar',
         selfSufficiency: 'Autarkie', selfConsumption: 'Solar-Eigenverbrauch', now: 'jetzt', todayShort: 'heute',
         configureTitle: 'Keine Geräte ausgewählt',
         configureText: 'Bitte in den Einstellungen konfigurieren: Widget bearbeiten und Geräte für Netz, Solar, Wallbox, Auto und Heimspeicher wählen.',
@@ -363,6 +375,7 @@
         signHintBattery: 'Der Verbrauch wird negativ. Probiere "Vorzeichen Speicher umkehren" in den Widget-Einstellungen.',
         solarNightHint: 'Das Solargerät meldet Erzeugung, obwohl die Sonne untergegangen ist – der Wert enthält wahrscheinlich den Speicher. Wähle den PV-Eingang des Wechselrichters (zum Beispiel "Solar Input Power") als Solargerät.',
         todayDischarged: 'Entladen', detailsClose: 'Details schließen', last24h: 'Letzte 24 Stunden', loadingDetails: 'Wird geladen…', detailsError: 'Details konnten nicht geladen werden.', noCurve: 'Noch keine Kurve. Sie füllt sich über 24 Stunden.', noDevice: 'Kein Gerät gewählt.', reads: 'Gelesene Werte', chargeLevel: 'Ladestand', kwhMeters: 'kWh aus {caps}', kwhCalculated: 'kWh aus der Leistung berechnet', calculatedHome: 'Berechnet: Netz + Solar − Speicherladung − Wallbox.', belowGrid: 'Unter der Linie: eingespeist.', belowBattery: 'Unter der Linie: Entladung.',
+        todayCurrent: 'Phasenstrom', currentMax: 'max. {amps} A', fuseHint: '{phase} liegt bei {amps} A, nahe an der {fuse}-A-Hauptsicherung.',
         todayVoltage: 'Max. Spannung', voltageHint: 'Die Netzspannung beträgt {volts} V. Solar-Wechselrichter können sich bei etwa 253 V abschalten.',
       },
       nl: {
@@ -375,7 +388,7 @@
         discharging: 'Ontlaadt', idle: 'Rust', consumption: 'Verbruik', estimated: 'Berekend',
         consuming: 'Verbruikt', extra_heatpump: 'Warmtepomp', extra_sauna: 'Sauna', extra_pool: 'Zwembad', extra_other: 'Verbruiker',
         notSet: 'Niet gekozen', offline: 'Offline', missing: 'Apparaat niet gevonden', lastSeen: 'Laatst {time}',
-        today: 'Vandaag', todaySolar: 'Zon', todayImport: 'Afgenomen', todayExport: 'Teruggeleverd', todayEv: 'Auto', todayBattery: 'Batterij geladen', todayBatterySold: 'Uit batterij teruggeleverd', fromSolar: 'zon',
+        today: 'Vandaag', todaySolar: 'Zon', todayImport: 'Afgenomen', todayExport: 'Teruggeleverd', todayEv: 'Auto', todayBattery: 'Batterij geladen', todayBatterySold: 'Uit batterij teruggeleverd', todayBatteryHome: 'Batterij naar huis', todayBatteryEv: 'Batterij naar auto', fromSolar: 'zon',
         selfSufficiency: 'Zelfvoorziening', selfConsumption: 'Eigen verbruik zon', now: 'nu', todayShort: 'vandaag',
         configureTitle: 'Geen apparaten gekozen',
         configureText: 'Configureer in de instellingen: bewerk de widget en kies apparaten voor Net, Zonnepanelen, Laadpaal, Auto en Thuisbatterij.',
@@ -387,6 +400,7 @@
         signHintBattery: 'Het verbruik wordt negatief. Probeer "Teken batterij omkeren" in de widget-instellingen.',
         solarNightHint: 'Het zonne-apparaat meldt opwek terwijl de zon onder is, dus de waarde bevat waarschijnlijk de batterij. Kies de PV-ingang van de omvormer (bijvoorbeeld "Solar Input Power") als zonne-apparaat.',
         todayDischarged: 'Ontladen', detailsClose: 'Details sluiten', last24h: 'Laatste 24 uur', loadingDetails: 'Laden…', detailsError: 'Kon de details niet laden.', noCurve: 'Nog geen grafiek. Die vult zich in 24 uur.', noDevice: 'Geen apparaat gekozen.', reads: 'Gelezen waarden', chargeLevel: 'Laadniveau', kwhMeters: 'kWh uit {caps}', kwhCalculated: 'kWh berekend uit het vermogen', calculatedHome: 'Berekend: net + zon − batterij laden − laadpaal.', belowGrid: 'Onder de lijn: teruggeleverd.', belowBattery: 'Onder de lijn: ontladen.',
+        todayCurrent: 'Fasestroom', currentMax: 'max. {amps} A', fuseHint: '{phase} staat op {amps} A, dicht bij de hoofdzekering van {fuse} A.',
         todayVoltage: 'Hoogste spanning', voltageHint: 'De netspanning is {volts} V. Omvormers kunnen rond 253 V uitschakelen.',
       },
     };
@@ -441,6 +455,7 @@
       };
       const staleMs = (toNumber(settings.stale_minutes) ?? 10) * 60 * 1000;
       const showToday = settings.show_today !== false;
+      const mainFuse = toNumber(settings.main_fuse) || 0; // 0 = not set
 
       /* ---------------- State ---------------- */
 
@@ -514,6 +529,7 @@
         today: $('today'),
         autoNote: $('auto-note'),
         voltageHint: $('voltage-hint'),
+        fuseHint: $('fuse-hint'),
         signHint: $('sign-hint'),
         solarHint: $('solar-hint'),
         debug: $('debug'),
@@ -557,6 +573,7 @@
         self: t.selfSufficiency,
         selfUse: t.selfConsumption,
         voltage: t.todayVoltage,
+        current: t.todayCurrent,
       };
       for (const item of document.querySelectorAll('[data-today]')) {
         const key = item.dataset.today;
@@ -575,6 +592,7 @@
         setHidden(els.signHint, true);
         setHidden(els.solarHint, true);
         setHidden(els.voltageHint, true);
+        setHidden(els.fuseHint, true);
         setHidden($('details'), true);
       }
 
@@ -737,6 +755,27 @@
         setHidden(els.voltageHint, !high);
       }
 
+      // Current per phase from the app, for the same meter as the voltage, or null.
+      let current = null;
+
+      function renderFuseWarning() {
+        const highest = ((current && current.phases) || []).reduce((a, b) => (a && a.amps >= b.amps ? a : b), null);
+        const close = Boolean(mainFuse && highest && highest.amps >= mainFuse * FUSE_WARNING_SHARE);
+        if (close) {
+          setText(els.fuseHint, t.fuseHint.replace('{phase}', highest.phase || t.todayCurrent)
+            .replace('{amps}', fmt0.format(highest.amps)).replace('{fuse}', mainFuse));
+        }
+        setHidden(els.fuseHint, !close);
+      }
+
+      /** "L1 12 A · L2 8 A · L3 15 A · max 18 A", or null without any current. */
+      function currentText() {
+        if (!current) return null;
+        const parts = (current.phases || []).map((p) => `${p.phase ? `${p.phase} ` : ''}${fmt0.format(p.amps)} A`);
+        if (current.max !== null) parts.push(t.currentMax.replace('{amps}', fmt0.format(current.max)));
+        return parts.length ? parts.join(' · ') : null;
+      }
+
       /** "62 % sol" under the battery: how much of what it holds came from solar. */
       function renderBatteryShare(info) {
         const el = els.nodes.battery.share;
@@ -797,6 +836,7 @@
         setTodayItem('selfUse', useParts.length ? useParts.join(' · ') : null);
 
         setTodayItem('voltage', voltage && voltage.max !== null ? `${fmt0.format(voltage.max)} V` : null);
+        setTodayItem('current', currentText());
 
         setHidden(els.today, Object.values(els.todayItems).every((item) => item.root.hidden));
 
@@ -827,6 +867,7 @@
         renderHome(powers, now);
         renderToday(powers);
         renderVoltage();
+        renderFuseWarning();
         renderDetails(powers);
         positionExtraConnector();
         renderDebug();
@@ -986,6 +1027,13 @@
         scheduleRender();
       });
 
+      Homey.on('energy_current', (data) => {
+        if (!data || !current || data.gridKey !== current.gridKey) return;
+        current = data;
+        debugLog('current', data);
+        scheduleRender();
+      });
+
       Homey.on('energy_today', (data) => {
         const d = data && sources.get(data.sourceId);
         if (!d) return;
@@ -1048,7 +1096,14 @@
           } else if (role === 'battery') {
             add(t.todayBattery, today.in, today.approximate);
             add(t.todayDischarged, today.out, today.approximate);
-            if (split && split.batterySoldKwh >= 0.05) add(t.todayBatterySold, split.batterySoldKwh, true);
+            // Where its output went, with each part's share (counted by the app).
+            for (const [label, key] of [[t.todayBatteryHome, 'batteryHomeKwh'], [t.todayBatteryEv, 'batteryEvKwh'],
+              [t.todayBatterySold, 'batterySoldKwh']]) {
+              if (!split || !(split[key] >= 0.05)) continue;
+              const share = split.batteryDischargedKwh > 0
+                ? ` (${Math.round(Math.min(1, split[key] / split.batteryDischargedKwh) * 100)} %)` : '';
+              parts.push(`${label} ${formatKwh(split[key], true)}${share}`);
+            }
           } else {
             add(role === 'extra' ? extraLabel : todayLabels[role], today.in + today.out, today.approximate);
           }
@@ -1300,6 +1355,8 @@
             split: {
               grid: roleIds.grid, solar: roleIds.solar, ev: roleIds.ev, battery: roleIds.battery, invert,
               voltageDevice: (settings.voltage_device && settings.voltage_device.id) || '',
+              currentDevice: (settings.current_device && settings.current_device.id) || '',
+              batteryCapacity: toNumber(settings.battery_capacity) || 0,
             },
           }), API_TIMEOUT_MS);
           const receivedAt = Date.now();
@@ -1323,6 +1380,7 @@
           applySnapshot(result && result.sources);
           split = (result && result.split) || null;
           voltage = (result && result.voltage) || null;
+          current = (result && result.current) || null;
           hasLoaded = true;
 
           debugInfo.enabled = Boolean(result && result.debug);

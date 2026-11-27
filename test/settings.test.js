@@ -76,7 +76,7 @@ test('init translates the page, loads an anonymized report and tells Homey it is
   Settings.init(homey, page.doc, fakeWindow());
 
   assert.strictEqual(page.doc.querySelector('[data-i18n="settings.title"]').textContent, 'Diagnostik');
-  assert.deepStrictEqual(homey.calls.map((c) => c.path), ['/apps', '/diagnostics?anonymize=1']);
+  assert.deepStrictEqual(homey.calls.map((c) => c.path), ['/apps', '/events', '/diagnostics?anonymize=1']);
   assert.deepStrictEqual(JSON.parse(page.els.report.value), { app: { id: 'x' }, anonymized: true });
   assert.strictEqual(page.els.status.textContent, locales.sv.settings.ready);
   assert.strictEqual(homey.readyCalled, true);
@@ -305,5 +305,32 @@ test('apps: every app state has a text in every language', () => {
     for (const state of ['running', 'starting', 'stopping', 'stopped', 'crashed', 'unknown']) {
       assert.ok(lookup(locales[lang], `settings.state_${state}`), `${lang}: state_${state}`);
     }
+  }
+});
+
+test('recent events: one sentence per event in the user\'s language, with time and detail', () => {
+  const page = fakePage();
+  const respond = (apiPath) => (apiPath === '/events' ? {
+    timeZone: 'Europe/Stockholm',
+    events: [
+      {
+        at: '2026-06-15T10:00:00Z', type: 'device_silent', name: 'SDongle A', detail: 'no update for 15 min',
+      },
+      { at: '2026-06-15T09:00:00Z', type: 'api_reset', name: null, detail: null },
+    ],
+  } : {});
+  Settings.init(fakeHomey({ lang: 'sv', respond }), page.doc, fakeWindow());
+  const rows = [...page.els.events.querySelectorAll('li')];
+  assert.strictEqual(rows[0].querySelector('.event__text').textContent, locales.sv.settings.event_device_silent.replace('{name}', 'SDongle A'));
+  assert.match(rows[0].querySelector('.app__meta').textContent, /12:00 · no update for 15 min$/);
+  assert.strictEqual(rows[1].querySelector('.event__text').textContent, locales.sv.settings.event_api_reset);
+  assert.strictEqual(page.els['events-status'].textContent, '');
+});
+
+test('recent events: says so when there are none or they cannot be loaded', () => {
+  for (const [result, text] of [[{ events: [] }, locales.en.settings.eventsNone], [new Error('boom'), `${locales.en.settings.eventsError}: boom`]]) {
+    const page = fakePage();
+    Settings.init(fakeHomey({ respond: (apiPath) => (apiPath === '/events' ? result : {}) }), page.doc, fakeWindow());
+    assert.strictEqual(page.els['events-status'].textContent, text);
   }
 });

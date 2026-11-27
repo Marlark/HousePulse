@@ -1,0 +1,45 @@
+{
+  "name": {
+    "en": "HousePulse today",
+    "sv": "HousePulse idag",
+    "no": "HousePulse i dag",
+    "da": "HousePulse i dag",
+    "de": "HousePulse heute",
+    "nl": "HousePulse vandaag"
+  },
+  "class": "sensor",
+  "capabilities": [
+    "hp_bought_today",
+    "hp_sold_today",
+    "hp_solar_today",
+    "hp_ev_today",
+    "hp_battery_charged_today",
+    "hp_battery_discharged_today",
+    "hp_self_sufficiency_today",
+    "hp_ev_solar_share_today"
+  ],
+  "platforms": [
+    "local"
+  ],
+  "images": {
+    "small": "/drivers/day_figures/assets/images/small.png",
+    "large": "/drivers/day_figures/assets/images/large.png",
+    "xlarge": "/drivers/day_figures/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      },
+      "options": {
+        "singular": true
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ]
+}

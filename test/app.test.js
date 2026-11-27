@@ -39,7 +39,7 @@ const events = (realtime, name) => realtime.filter((e) => e.event === name).map(
 test('registers a device picker for every widget setting', async () => {
   const { autocomplete } = await createApp();
   assert.deepStrictEqual(Object.keys(autocomplete).sort(), [
-    'battery_device', 'battery_device_2', 'car_device', 'ev_device', 'ev_device_2',
+    'battery_device', 'battery_device_2', 'car_device', 'current_device', 'ev_device', 'ev_device_2',
     'extra_device', 'grid_device', 'home_device', 'solar_device', 'solar_device_2', 'voltage_device',
   ]);
 });
