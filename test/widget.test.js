@@ -437,3 +437,55 @@ test('grid voltage: today\'s highest in the totals, a warning close to where inv
   assert.strictEqual(w.isHidden('voltage-hint'), false);
   assert.match(w.text('#voltage-hint'), /251 V/);
 });
+
+/* ---------------- Node details ---------------- */
+
+test('tapping a node shows today, the 24-hour curve and the values read; tapping again closes', async () => {
+  const curve = Array.from({ length: 96 }, (_, i) => (i < 90 ? null : i === 93 ? -500 : 800));
+  const base = api();
+  const w = loadWidget({
+    language: 'sv',
+    api: (apiPath, body) => (apiPath === '/details'
+      ? Promise.resolve({
+        bucketMs: 900000, end: now(), serverTime: now(),
+        sources: body.sourceIds.map((id) => ({ id, curve, meters: { in: id === 'grid' ? 'meter_power.imported' : null, out: null } })),
+      })
+      : base(apiPath, body)),
+  });
+  await wait(60);
+  const doc = w.dom.window.document;
+  const grid = doc.querySelector('[data-node="grid"]');
+  assert.strictEqual(w.isHidden('details'), true);
+
+  grid.dispatchEvent(new w.dom.window.MouseEvent('click', { bubbles: true }));
+  await wait(60);
+  assert.strictEqual(w.isHidden('details'), false);
+  assert.strictEqual(grid.getAttribute('aria-expanded'), 'true');
+  assert.strictEqual(w.text('#details-title'), 'Nät');
+  assert.match(w.text('#details-today'), /^Idag: Köpt 5,2 kWh · Sålt 3,1 kWh$/);
+  assert.strictEqual(doc.getElementById('details-chart').hasAttribute('hidden'), false, 'the curve is visible');
+  assert.ok(doc.querySelector('#details-chart .details__line').getAttribute('d').startsWith('M'));
+  assert.match(w.text('#details-reads'), /measure_power: 800 W/);
+  assert.match(w.text('#details-reads'), /kWh från meter_power\.imported/);
+  assert.strictEqual(w.text('#details-note'), 'Under linjen: sålt.');
+
+  const home = doc.querySelector('[data-node="home"]');
+  home.dispatchEvent(new w.dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  await wait(60);
+  assert.strictEqual(w.text('#details-title'), 'Hem');
+  assert.match(w.text('#details-note'), /Beräknat/);
+
+  doc.getElementById('details-close').dispatchEvent(new w.dom.window.MouseEvent('click', { bubbles: true }));
+  await wait(20);
+  assert.strictEqual(w.isHidden('details'), true);
+});
+
+test('node details say so when they cannot be loaded', async () => {
+  const base = api();
+  const w = loadWidget({ api: (apiPath, body) => (apiPath === '/details' ? Promise.reject(new Error('no')) : base(apiPath, body)) });
+  await wait(60);
+  w.dom.window.document.querySelector('[data-node="solar"]').dispatchEvent(new w.dom.window.MouseEvent('click', { bubbles: true }));
+  await wait(60);
+  assert.strictEqual(w.text('#details-note'), 'Could not load the details.');
+  assert.match(w.text('#details-reads'), /measure_power/);
+});

@@ -8,6 +8,10 @@ The text shown in the Homey App Store is kept separately, per language, in `.hom
 
 ### Added
 
+- Flow cards: yesterday's energy summary just after midnight, and a finished EV charging session (energy, time and solar share), both with a ready-made text.
+- Battery trade per day: charged, charged from the grid and sold to the grid.
+- Energy Flow widget: tap a node for today's kWh, the last 24 hours of power and which devices and values it reads.
+- Virtual device **Home consumption (calculated)**: power and a kWh counter, excluded from Homey Energy by default.
 - Flow cards: triggers for solar surplus, this hour's power peak forecast and high grid voltage; conditions for exporting, home battery below a level and self-sufficiency above a level.
 - Power peaks: the hour's average and forecast, and the month's three highest hours on different days.
 - Grid voltage: today's highest value in the Energy Flow widget, and a warning from 250 V.

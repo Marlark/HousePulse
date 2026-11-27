@@ -20,7 +20,10 @@ class FakeApp {
   }
 }
 
-const fakeHomeyModule = { App: FakeApp };
+class FakeDriver {}
+class FakeHomeyDevice {}
+
+const fakeHomeyModule = { App: FakeApp, Driver: FakeDriver, Device: FakeHomeyDevice };
 const fakeHomeyApiModule = { HomeyAPI: { createAppAPI: async () => currentApi } };
 
 const originalLoad = Module._load;
@@ -105,6 +108,7 @@ class FakeDevice extends EventEmitter {
 async function createApp({
   devices = [], zones = { z1: { name: 'Garage' } }, liveReport = null, store = {}, language = 'en',
   apps = {}, // id -> { id, name, state, enabled }; tests may change states later
+  homeMeters = [], // the paired home meter devices (objects with report())
 } = {}) {
   const byId = Object.fromEntries(devices.map((d) => [d.id, d]));
   const apiCalls = { getDevices: 0 };
@@ -174,6 +178,7 @@ async function createApp({
     i18n: { getLanguage: () => language },
     api: { realtime: (event, data) => realtime.push({ event, data }) },
     flow: { getTriggerCard: flowCard, getConditionCard: flowCard },
+    drivers: { getDriver: () => ({ getDevices: () => homeMeters }) },
     dashboards: {
       getWidget: () => ({ registerSettingAutocompleteListener: (id, fn) => { autocomplete[id] = fn; } }),
     },

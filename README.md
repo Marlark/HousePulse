@@ -19,6 +19,7 @@ See how electricity flows through your home, live on your Homey dashboard: grid,
 - [Flow cards](#flow-cards)
 - [Power peaks](#power-peaks)
 - [Grid voltage](#grid-voltage)
+- [Virtual home meter](#virtual-home-meter)
 - [Which devices work](#which-devices-work)
 - [Automatic device suggestions](#automatic-device-suggestions)
 - [Today's totals](#todays-totals)
@@ -64,12 +65,22 @@ The widget shows five nodes: **Solar** at the top, **Grid** on the left, **Home*
 - **Home consumption** in the centre: measured by a meter of your choice, or calculated from the other devices (marked *Estimated*). With an extra consumer, Home shows the rest of the house.
 - **Today:** solar production, energy bought and sold, EV charging and home battery charging with the share that came from solar, the extra consumer (kWh), self-sufficiency and solar self-consumption, right now and for today.
 - **Battery:** under the home battery, how much of what it holds came from solar (*62 % solar*), once at least 0.5 kWh has been counted into it.
+- **Details:** tap a node to see today's kWh, its power over the last 24 hours and which devices and values it reads (see [Node details](#node-details)).
+- **Battery trade:** how much the battery has sold to the grid today.
 - **Status per node:** *Import / Export*, *Producing*, *Charging / Discharging*, *Consuming*, *Idle*, *Offline*, *Device not found*, or *Last 14:02* when a value hasn't been updated for a while.
 - **Light and dark mode** follow the dashboard, and the widget adapts its height to its content.
 
 | Light | Dark |
 |---|---|
 | ![Widget, light](widgets/energy_flow_dash/preview-light.png) | ![Widget, dark](widgets/energy_flow_dash/preview-dark.png) |
+
+### Node details
+
+Tap a node (or focus it and press Enter) to open its details under the flow; tap it again or ✕ to close.
+
+- **Today:** the node's kWh. For the home without its own meter, it is the app's moment-by-moment figure without EV charging (needs solar).
+- **Last 24 hours:** the average power of each quarter hour. Tap or move over the curve for the time and value. For the grid, below the line is energy sold; for the battery, discharging. A calculated Home curve is left empty where one of its devices has no value. The curve starts when you install this version and fills up over 24 hours; time when the app wasn't running stays empty.
+- **Values read:** each device with the capability read, its latest value and time (as the device reports it, before any *Invert sign* setting), and whether today's kWh come from a kWh meter or are calculated from power. Useful when a figure looks wrong.
 
 ### Self-sufficiency and self-consumption
 
@@ -91,6 +102,10 @@ The "today" figures are counted moment by moment by the app, also while no dashb
 ### Charged from solar
 
 The EV and battery items show how much of today's charging came from your solar panels, for example *EV 12.4 kWh · 68 % solar*. It uses the same mix: an EV charged from a battery that was filled by the panels counts as solar.
+
+### Battery trade
+
+For a home battery the app also counts, with the same mix: how much it **charged**, how much of that came **from the grid** (everything that wasn't solar) and how much it **sold** (its part of what went to the grid). When the battery discharges while something goes to the grid, the export has the same mix as everything else, so the battery sold its share of the supply. The figures are in the widget's *Today* row (sold), in the Energy History widget (all three, per day) and in the daily summary. Like the other mix figures they need solar and are estimates from power.
 
 ### Solar production at night
 
@@ -119,7 +134,7 @@ Every device picker starts with **— None —**, to remove a device from the wi
 
 ## The Energy History widget
 
-The last 7 or 30 days as bars: energy **bought**, **solar** production and energy **sold** (kWh), and below them **self-sufficiency** and the EV's **solar share** (%). Tap a day for its figures, including its highest grid voltage, or open the table. Under the charts: this hour's power and forecast, the month's [power peaks](#power-peaks) and the [grid voltage](#grid-voltage) (can be turned off).
+The last 7 or 30 days as bars: energy **bought**, **solar** production and energy **sold** (kWh), and below them **self-sufficiency** and the EV's **solar share** (%). Tap a day for its figures, including its [battery trade](#battery-trade) and highest grid voltage, or open the table. Under the charts: this hour's power and forecast, the month's [power peaks](#power-peaks) and the [grid voltage](#grid-voltage) (can be turned off).
 
 | Setting | Notes |
 |---|---|
@@ -143,6 +158,8 @@ Devices are chosen per widget, but flow cards, power peaks, voltage and history 
 |---|---|---|
 | Solar surplus is above [W] for [min] | Trigger | To start an EV charger, water heater or pool pump. **Surplus** is power sent to the grid that doesn't come from the home battery, so a battery that sells to the grid doesn't count. Runs once; runs again after the surplus has been below 80 % of the limit. Checked at least every minute. Tag: surplus (W). |
 | This hour's average import is heading above [kW] | Trigger | The forecast for the clock hour, if the current power holds. Checked from 5 minutes into the hour, at most once per hour. Tags: forecast, used so far, the month's third highest peak (kW; 0 with fewer than three days). |
+| Yesterday's energy summary is ready | Trigger | Just after midnight, with the day that ended, as the history shows it. Tags: a ready-made `summary` text, date, bought, sold, solar, self-sufficiency (%), EV (kWh and % solar), battery charged, from the grid and sold. A figure that isn't known is 0 in its tag and left out of the text. Doesn't run if HousePulse wasn't running over midnight. |
+| The EV has finished charging | Trigger | For the followed EV chargers. A session starts at 300 W and ends after 15 minutes below it (or an hour without a value; a charger's value counts for 3 hours, because many only report changes); at least 0.5 kWh. A longer pause, such as charging on solar surplus, gives two sessions. Tags: a ready-made `summary` text (*The EV charged 18.2 kWh in 3 h, 74 % solar*), energy (kWh), duration (minutes), solar share (%; 0 without solar). Counted from power, so an estimate. |
 | Grid voltage reaches [V] | Trigger | Runs once; again after the voltage has dropped 2 V below the limit, at most every 15 minutes. Tag: voltage. |
 | The home is / is not exporting to the grid | Condition | More than 10 W goes to the grid, also when the battery sells |
 | Home battery is / is not below [%] | Condition | Average of the home batteries |
@@ -160,6 +177,15 @@ The figures come from the live power of the grid meter, so they are **estimates*
 ## Grid voltage
 
 Solar inverters switch off when the grid voltage gets too high, around 253 V. The app follows the highest phase (`measure_voltage`, also one value per phase) of the **Grid voltage meter** chosen in the widget settings. Without one it uses the grid meter, and otherwise the solar inverter. Choose a meter when neither reports voltage, for example when the grid value comes from a Tibber Pulse or a Huawei SDongle and a separate three-phase meter has the voltage. The Energy Flow widget shows today's highest value, and a warning from 250 V. Solar string and battery voltages are left out, as are values outside 180–280 V.
+
+## Virtual home meter
+
+Add the device **HousePulse → Home consumption (calculated)** to get the home's consumption as a device: power now (W) and a kWh counter that only goes up. It has Insights and works in flows.
+
+- **What it counts:** the same as the widget's calculated Home node, from the [followed devices](#which-devices-the-history-and-the-flow-cards-follow): grid + solar − battery charging − EV charging. The EV charger is left out because it is a device of its own. A home consumption meter chosen in the widget is not used.
+- **Only complete figures:** if any followed device is missing a value, the meter shows no power and counts nothing for that time, so the counter can be **lower** than the real consumption. (A value near 0 W stays valid, as does no solar from a sleeping inverter at night.) It also shows no value when the result is clearly negative, which means a sign setting is wrong. Time when the app wasn't running isn't counted.
+- **Homey Energy:** the device is **excluded from Energy by default**. The home's consumption is already made up of the other devices, so including it would count the same energy twice. Homey's own Energy figures are not changed by it. This default needs Homey 13.6.0 or later; on older firmware, turn on *Exclude from Energy* in the device's settings.
+- While the meter is added, the followed devices stay followed without a time limit.
 
 ## Which devices work
 
@@ -212,7 +238,7 @@ Today's kWh are counted by the app, per device and direction, and reset at midni
 | Widget refresh | Every minute the widget checks in with the app and gets a fresh snapshot. Paused while the dashboard is not visible (screen off, another app), together with the flow animation; caught up at once when shown again |
 | Old values | Re-evaluated every 30 seconds (while visible) |
 | Device list for pickers and suggestions | Cached for 30 seconds |
-| Saved state | Every 15 minutes, right after midnight and when the app stops, and only when something changed (fewer writes to Homey's flash storage) |
+| Saved state | Every 15 minutes, right after midnight and when the app stops, and only when something changed (fewer writes to Homey's flash storage). The 24-hour curves: at most once an hour and when the app stops |
 
 The app only listens to the capabilities it needs from the devices your widgets show. A device you remove from a widget is released right away (today's total is kept until the end of the day, in case you add it back); devices no widget has asked for in 7 days are released as well. The [followed devices](#which-devices-the-history-and-the-flow-cards-follow) are the exception: the flow cards and the history need them.
 
@@ -260,9 +286,9 @@ HousePulse needs the `homey:manager:api` permission, because the values it shows
 
 It also uses `homey:manager:geolocation` to know when the sun is down at your Homey's location, to spot a solar value that includes the battery. The location never leaves the Homey.
 
-- It never controls devices or changes anything in Homey.
+- It never controls other apps' devices or changes anything in Homey. The only device it writes to is its own [virtual home meter](#virtual-home-meter).
 - It makes no network requests: all data stays on your Homey.
-- It stores only which devices the widgets use, today's totals, one row of figures per day for 62 days, the power peaks of the last two months, today's highest grid voltage and the event log.
+- It stores only which devices the widgets use, today's totals, one row of figures per day for 62 days, the power peaks of the last two months, today's highest grid voltage, the last 24 hours of power in quarter hours, an ongoing charging session and the event log.
 
 The full justification for Athom's review is in [`docs/PERMISSIONS.md`](docs/PERMISSIONS.md).
 
@@ -277,6 +303,7 @@ The full justification for Athom's review is in [`docs/PERMISSIONS.md`](docs/PER
 - **The "today" figures need grid and solar.** Without a solar device only the figures for right now are shown. Self-consumption is hidden while the solar panels produce nothing.
 - **Self-sufficiency, self-consumption and charged from solar are calculated from power.** They use the live power of grid, solar, EV and battery, so they are estimates even when the kWh totals come from meters. Devices that haven't reported for 30 minutes are left out. After an update or a new setup they start counting from that moment.
 - **The battery's solar share is an estimate.** The app counts what goes in and out (at most 40 kWh), without knowing the battery's real contents or losses.
+- **HousePulse's own meter is never read.** The [virtual home meter](#virtual-home-meter) isn't offered as a source.
 - **Not a billing meter.** Figures come from your devices and may differ slightly from your electricity company's.
 
 ## Troubleshooting
@@ -304,6 +331,9 @@ The app uses Homey Compose: edit `.homeycompose/` and `widgets/<widget>/widget.c
 | Followed devices and their flow cards | `lib/app/home.js`, `lib/HomeSetup.js`, `lib/ThresholdWatch.js` |
 | Power peaks, grid voltage, daily history | `lib/app/insights.js`, `lib/PowerPeaks.js`, `lib/GridVoltage.js`, `lib/DayHistory.js` |
 | Energy History widget | `widgets/energy_history/` |
+| Daily summary and charging session flow cards | `lib/app/reports.js`, `lib/ChargeSession.js`, `lib/FlowTexts.js` |
+| Node details: 24 hours of power | `lib/app/details.js`, `lib/PowerHistory.js` |
+| Virtual home meter | `drivers/home_meter/`, `lib/app/homeMeter.js`, `lib/MeterCount.js`, images from `tools/make-driver-images.js` |
 | App life cycle (start, tick, save), logging, the widget's subscribe call | `app.js` |
 | Device listeners, sources, live values, availability | `lib/app/watchers.js` |
 | Today's totals and energy mix pushed to the widgets | `lib/app/totals.js` |
@@ -316,7 +346,7 @@ The app uses Homey Compose: edit `.homeycompose/` and `widgets/<widget>/widget.c
 | Today's kWh (meters, calculation, midnight) | `lib/EnergyLedger.js` |
 | Energy mix: self-sufficiency, self-consumption, charged from solar | `lib/SolarSplit.js`, `energyMix` in `flow-logic.js` |
 | Sun position (night check) | `lib/Sun.js` |
-| Widget API (`/subscribe`, `/suggest`) | `widgets/energy_flow_dash/api.js` |
+| Widget API (`/subscribe`, `/suggest`, `/details`) | `widgets/energy_flow_dash/api.js` |
 | Widget view and texts | `widgets/energy_flow_dash/public/index.html` |
 | Widget calculations (no DOM, shared with the tests) | `widgets/energy_flow_dash/public/js/flow-logic.js` |
 | Widget styling | `widgets/energy_flow_dash/public/css/style.css` |

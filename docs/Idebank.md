@@ -6,8 +6,8 @@ Idéer på nya funktioner. Ingen av dem bygger på elpris. ★ = rekommenderas f
 
 1. ✅ **Solöverskott-trigger** – "Överskott över X W i Y minuter", för att starta laddbox, varmvattenberedare eller pool på solel.
 2. ✅ **Villkor** – "Exporterar just nu", "Batteriet under X %", "Självförsörjning över X %".
-3. ★ **Dagssammanfattning vid midnatt** – dagens siffror (köpt, sålt, sol, självförsörjning, bilens solandel) som flödestaggar eller Homey-variabler.
-4. ★ **Laddsession klar** – "Bilen laddade 18,2 kWh på 3 h, 74 % sol" när bilen slutar ladda.
+3. ✅ **Dagssammanfattning vid midnatt** – dagens siffror (köpt, sålt, sol, självförsörjning, bilens solandel) som flödestaggar eller Homey-variabler.
+4. ✅ **Laddsession klar** – "Bilen laddade 18,2 kWh på 3 h, 74 % sol" när bilen slutar ladda.
 
 ## Effekt och elnät
 
@@ -19,7 +19,7 @@ Idéer på nya funktioner. Ingen av dem bygger på elpris. ★ = rekommenderas f
 ## Batteri (även för batterier som handlar med nätet)
 
 9. ✅ **Batteriets solandel på noden** – "81 % · 62 % sol". Appen räknar redan ut den.
-10. ★ **Batterihandel per dag** – laddat från nätet jämfört med från sol, och hur mycket som sålts tillbaka.
+10. ✅ **Batterihandel per dag** – laddat från nätet jämfört med från sol, och hur mycket som sålts tillbaka.
 11. **Batterihälsa** – verkningsgrad (ut ÷ in) per vecka och uppskattat antal cykler.
 12. **Tidsestimat** – "Fullt om 1 h 20 min" / "tomt kl. 03:40".
 
@@ -36,7 +36,7 @@ Idéer på nya funktioner. Ingen av dem bygger på elpris. ★ = rekommenderas f
 
 ## Widget och användbarhet
 
-21. ★ **Tryck på en nod för detaljer** – 24-timmarskurva, dagens kWh och vilken enhet och vilket värde som läses.
+21. ✅ **Tryck på en nod för detaljer** – 24-timmarskurva, dagens kWh och vilken enhet och vilket värde som läses.
 22. **Kompakt widget** – en rad med nät, sol och hem för små platser.
 23. **Minimal layout** – dölj noder som inte används.
 24. **Effekt på linjerna** – till exempel hur mycket av solen som går till bilen just nu.
@@ -47,7 +47,7 @@ Idéer på nya funktioner. Ingen av dem bygger på elpris. ★ = rekommenderas f
 
 ## Integrationer
 
-29. ★ **Virtuell hemmamätare** – den korrekt beräknade hemförbrukningen som en enhet med kWh-mätare, så att Homey Energy visar rätt med sol och batteri.
+29. ✅ **Virtuell hemmamätare** – den korrekt beräknade hemförbrukningen som en enhet med kWh-mätare. Undantagen från Homey Energy som standard (annars räknas samma el två gånger), så den ändrar inte Homey Energys egna siffror.
 30. **Virtuell "HousePulse"-enhet** – dagens siffror som capabilities, så att de loggas i Insights.
 31. **Solprognos** – avstängd som standard, eftersom det vore appens första nätverksanrop.
 32. **Värmepumpens COP** – om den extra förbrukaren är en värmepump som rapporterar värmeeffekt.
@@ -62,10 +62,4 @@ Idéer på nya funktioner. Ingen av dem bygger på elpris. ★ = rekommenderas f
 
 ## Topp 5
 
-Den första topp 5-listan (idé 1–2, 5, 13, 9 och 7) byggdes 2026-11-27. De är inte testade på en riktig Homey och inte släppta.
-
-1. **Dagssammanfattning vid midnatt (3)** – billigast: daghistoriken har redan siffrorna. Det som saknas är en flödestrigger med taggar.
-2. **Laddsession klar (4)** – en tydlig notis för alla med elbil. Appen räknar redan solandelen per dag, men inte per laddning.
-3. **Batterihandel per dag (10)** – viktig för batterier som handlar med nätet. Laddat från sol och totalt räknas redan. Såld el från batteriet måste räknas separat.
-4. **Virtuell hemmamätare (29)** – gör att Homey Energy visar rätt förbrukning med sol och batteri. Störst arbete: appens första drivrutin.
-5. **Tryck på en nod för detaljer (21)** – förklarar vad widgeten visar och underlättar felsökning. 24-timmarskurvan kräver att appen börjar spara effekt över tid.
+Två topp 5-listor är byggda 2026-11-27: först idé 1–2, 5, 13, 9 och 7, sedan idé 3, 4, 10, 29 och 21. De är inte testade på en riktig Homey och inte släppta. Nästa lista är inte vald.

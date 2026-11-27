@@ -1,0 +1,163 @@
+{
+  "title": {
+    "en": "Yesterday's energy summary is ready",
+    "sv": "Gårdagens energisammanfattning är klar",
+    "no": "Gårsdagens energioppsummering er klar",
+    "da": "Gårsdagens energioversigt er klar",
+    "de": "Die Energiezusammenfassung von gestern ist fertig",
+    "nl": "Energieoverzicht van gisteren is klaar"
+  },
+  "hint": {
+    "en": "Runs shortly after midnight with the numbers for the day that just ended. Uses the devices in the HousePulse Energy Flow widget. A missing number (for example no battery or no solar selected) is 0 in the tokens and is left out of the text in summary. Does not run if HousePulse was restarted just after midnight. Battery numbers and self-sufficiency need solar.",
+    "sv": "Körs strax efter midnatt med siffrorna för den avslutade dagen. Använder enheterna i widgeten HousePulse Energiflöde. En siffra som saknas (t.ex. inget batteri eller ingen sol vald) är 0 i taggarna och utelämnas i texten summary. Körs inte om HousePulse startades om strax efter midnatt. Batterisiffrorna och självförsörjningen kräver sol.",
+    "no": "Kjøres kort tid etter midnatt med tallene for dagen som nettopp er over. Bruker enhetene i widgeten HousePulse Energiflyt. Et manglende tall (for eksempel ingen batteri eller ingen sol valgt) er 0 i taggene og utelates fra teksten summary. Kjøres ikke hvis HousePulse ble startet på nytt like etter midnatt. Batteritallene og selvforsyningen krever sol.",
+    "da": "Kører kort efter midnat med tallene for den dag, der lige er gået. Bruger enhederne i widgetten HousePulse Energiflow. Et manglende tal (f.eks. intet batteri eller ingen sol valgt) er 0 i tokens og udelades fra teksten summary. Kører ikke, hvis HousePulse blev genstartet lige efter midnat. Batteritallene og selvforsyningen kræver sol.",
+    "de": "Läuft kurz nach Mitternacht mit den Zahlen des gerade beendeten Tages. Nutzt die Geräte im HousePulse-Widget Energiefluss. Eine fehlende Zahl (z. B. kein Speicher oder keine Solaranlage gewählt) ist 0 in den Tokens und wird im Text summary weggelassen. Läuft nicht, wenn HousePulse kurz nach Mitternacht neu gestartet wurde. Speicherzahlen und Eigenversorgung brauchen Solar.",
+    "nl": "Wordt kort na middernacht uitgevoerd met de cijfers van de afgelopen dag. Gebruikt de apparaten in de widget HousePulse Energiestroom. Een ontbrekend getal (bijv. geen batterij of geen zon gekozen) is 0 in de tokens en wordt weggelaten uit de tekst summary. Wordt niet uitgevoerd als HousePulse net na middernacht is herstart. Batterijcijfers en zelfvoorziening vereisen zon."
+  },
+  "tokens": [
+    {
+      "name": "summary",
+      "type": "string",
+      "example": "Yesterday: bought 4.2 kWh, sold 6.1 kWh, solar 18.3 kWh, self-sufficiency 82 %, EV 18.2 kWh (74 % solar)",
+      "title": {
+        "en": "Summary text",
+        "sv": "Sammanfattning",
+        "no": "Oppsummering",
+        "da": "Opsummering",
+        "de": "Zusammenfassung",
+        "nl": "Samenvatting"
+      }
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "example": "2026-11-26",
+      "title": {
+        "en": "Date",
+        "sv": "Datum",
+        "no": "Dato",
+        "da": "Dato",
+        "de": "Datum",
+        "nl": "Datum"
+      }
+    },
+    {
+      "name": "bought",
+      "type": "number",
+      "example": 4.2,
+      "title": {
+        "en": "Bought from grid (kWh)",
+        "sv": "Köpt från nätet (kWh)",
+        "no": "Kjøpt fra nettet (kWh)",
+        "da": "Købt fra nettet (kWh)",
+        "de": "Aus dem Netz bezogen (kWh)",
+        "nl": "Van net afgenomen (kWh)"
+      }
+    },
+    {
+      "name": "sold",
+      "type": "number",
+      "example": 6.1,
+      "title": {
+        "en": "Sold to grid (kWh)",
+        "sv": "Såld till nätet (kWh)",
+        "no": "Solgt til nettet (kWh)",
+        "da": "Solgt til nettet (kWh)",
+        "de": "Ins Netz eingespeist (kWh)",
+        "nl": "Aan net teruggeleverd (kWh)"
+      }
+    },
+    {
+      "name": "solar",
+      "type": "number",
+      "example": 18.3,
+      "title": {
+        "en": "Solar production (kWh)",
+        "sv": "Solproduktion (kWh)",
+        "no": "Solproduksjon (kWh)",
+        "da": "Solproduktion (kWh)",
+        "de": "Solarertrag (kWh)",
+        "nl": "Zonne-opbrengst (kWh)"
+      }
+    },
+    {
+      "name": "self_sufficiency",
+      "type": "number",
+      "example": 82,
+      "title": {
+        "en": "Self-sufficiency (%)",
+        "sv": "Självförsörjning (%)",
+        "no": "Selvforsyning (%)",
+        "da": "Selvforsyning (%)",
+        "de": "Eigenversorgung (%)",
+        "nl": "Zelfvoorziening (%)"
+      }
+    },
+    {
+      "name": "ev",
+      "type": "number",
+      "example": 18.2,
+      "title": {
+        "en": "EV charging (kWh)",
+        "sv": "Billaddning (kWh)",
+        "no": "Billading (kWh)",
+        "da": "Bilopladning (kWh)",
+        "de": "Autoladung (kWh)",
+        "nl": "Autoladen (kWh)"
+      }
+    },
+    {
+      "name": "ev_solar_share",
+      "type": "number",
+      "example": 74,
+      "title": {
+        "en": "Solar share of EV charging (%)",
+        "sv": "Solandel av billaddningen (%)",
+        "no": "Solandel av billading (%)",
+        "da": "Solandel af bilopladning (%)",
+        "de": "Solaranteil am Laden (%)",
+        "nl": "Zonaandeel van het laden (%)"
+      }
+    },
+    {
+      "name": "battery_charged",
+      "type": "number",
+      "example": 5,
+      "title": {
+        "en": "Battery charged (kWh)",
+        "sv": "Batteriet laddat (kWh)",
+        "no": "Batteri ladet (kWh)",
+        "da": "Batteri opladet (kWh)",
+        "de": "Speicher geladen (kWh)",
+        "nl": "Batterij geladen (kWh)"
+      }
+    },
+    {
+      "name": "battery_from_grid",
+      "type": "number",
+      "example": 0.4,
+      "title": {
+        "en": "Battery charged from grid (kWh)",
+        "sv": "Batteriet laddat från nätet (kWh)",
+        "no": "Batteri ladet fra nettet (kWh)",
+        "da": "Batteri opladet fra nettet (kWh)",
+        "de": "Speicher aus dem Netz geladen (kWh)",
+        "nl": "Batterij geladen van net (kWh)"
+      }
+    },
+    {
+      "name": "battery_sold",
+      "type": "number",
+      "example": 1.2,
+      "title": {
+        "en": "Battery sold to grid (kWh)",
+        "sv": "Batteri sålt till nätet (kWh)",
+        "no": "Batteri solgt til nettet (kWh)",
+        "da": "Batteri solgt til nettet (kWh)",
+        "de": "Speicher ins Netz verkauft (kWh)",
+        "nl": "Batterij aan net verkocht (kWh)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "name": {
+    "en": "Home consumption (calculated)",
+    "sv": "Hemförbrukning (beräknad)",
+    "no": "Husforbruk (beregnet)",
+    "da": "Husforbrug (beregnet)",
+    "de": "Hausverbrauch (berechnet)",
+    "nl": "Huisverbruik (berekend)"
+  },
+  "class": "sensor",
+  "capabilities": [
+    "measure_power",
+    "meter_power"
+  ],
+  "platforms": [
+    "local"
+  ],
+  "energy": {
+    "excludedByDefault": true
+  },
+  "images": {
+    "small": "/drivers/home_meter/assets/images/small.png",
+    "large": "/drivers/home_meter/assets/images/large.png",
+    "xlarge": "/drivers/home_meter/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      },
+      "options": {
+        "singular": true
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ]
+}

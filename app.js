@@ -9,10 +9,13 @@ const PowerPeaks = require('./lib/PowerPeaks');
 const GridVoltage = require('./lib/GridVoltage');
 const DayHistory = require('./lib/DayHistory');
 const ThresholdWatch = require('./lib/ThresholdWatch');
+const ChargeSession = require('./lib/ChargeSession');
+const PowerHistory = require('./lib/PowerHistory');
 const {
   MAX_SOURCES_PER_INSTANCE, MAX_SOURCE_ID_LENGTH, INSTANCE_TTL_MS, SOURCE_RETENTION_MS,
   TICK_INTERVAL_MS, SAVE_INTERVAL_MS, MAX_RECENT_ERRORS, HOUR_MS, EVENT_LOG_SETTING, DEBUG_ENABLED,
   DEBUG_STATUS_INTERVAL_MS, NONE_ID, HOME_SETUP_SETTING, PEAKS_SETTING, VOLTAGE_SETTING, HISTORY_SETTING,
+  CHARGE_SETTING, POWER_HISTORY_SETTING,
 } = require('./lib/app/constants');
 
 // The app's methods, one module per responsibility (see the header of each file).
@@ -23,12 +26,15 @@ const PARTS = [
   require('./lib/app/totals'),
   require('./lib/app/home'),
   require('./lib/app/insights'),
+  require('./lib/app/reports'),
+  require('./lib/app/details'),
+  require('./lib/app/homeMeter'),
   require('./lib/app/watchdog'),
   require('./lib/app/diagnostics'),
 ];
 
 /**
- * HousePulse: the backend of the Energy Flow dashboard widget.
+ * HousePulse: the backend of the Energy Flow dashboard widget and the virtual home meter.
  *
  * This file holds the life cycle (start, tick, save, stop), logging and the widget's subscribe
  * call. Everything else lives in lib/app/:
@@ -38,6 +44,9 @@ const PARTS = [
  *   totals.js      today's kWh and the energy mix pushed to the widgets
  *   home.js        the devices the app-wide features follow, and their flow cards
  *   insights.js    power peaks, grid voltage and the daily history
+ *   reports.js     the daily summary and charging session flow cards
+ *   details.js     the last 24 hours of power, for the widget's node details
+ *   homeMeter.js   the virtual home meter device (drivers/home_meter)
  *   watchdog.js    self-repair, silent devices, event log
  *   diagnostics.js the diagnostics report and debug logging
  */
@@ -72,6 +81,8 @@ class HousePulseApp extends Homey.App {
     this.voltage = new GridVoltage({ today, data: this.homey.settings.get(VOLTAGE_SETTING) });
     this.history = new DayHistory({ data: this.homey.settings.get(HISTORY_SETTING) });
     this.thresholds = new ThresholdWatch();
+    this.charge = new ChargeSession({ data: this.homey.settings.get(CHARGE_SETTING) });
+    this.powerHistory = new PowerHistory({ data: this.homey.settings.get(POWER_HISTORY_SETTING) });
     this.flowArgs = new Map(); // trigger card id -> the arguments the user's flows use
     this.voltageKeys = new Set(); // "<deviceId>|<capability>" currently read as grid voltage
     this.peakHours = new Map(); // peak flow limit -> start of the hour it last ran in
@@ -136,7 +147,7 @@ class HousePulseApp extends Homey.App {
     this.ledger.tick();
     this.updateSplit();
     this.updatePeaks();
-    this.saveState();
+    this.saveState({ stopping: true });
     for (const deviceId of [...this.watchers.keys()]) {
       await this.destroyWatcher(deviceId);
     }
@@ -268,7 +279,8 @@ class HousePulseApp extends Homey.App {
 
     // A new day: save yesterday's end and today's fresh start right away.
     const date = this.ledger.today(now);
-    const newDay = this.lastTickDate !== undefined && this.lastTickDate !== date;
+    const endedDate = this.lastTickDate;
+    const newDay = endedDate !== undefined && endedDate !== date;
     this.lastTickDate = date;
 
     this.pinHomeSetup(now);
@@ -276,9 +288,13 @@ class HousePulseApp extends Homey.App {
     this.ledger.tick(now);
     this.updateSplit(now);
     this.tickHome(now);
+    this.recordPowers(now);
     this.emitSplits(now);
     this.checkHealth(now).catch((err) => this.error('Health check failed:', err.message));
-    if (newDay) this.saveState();
+    if (newDay) {
+      if (!this.isStarting) this.sendDaySummary(endedDate);
+      this.saveState();
+    }
     for (const watcher of this.watchers.values()) {
       for (const [sourceId, source] of watcher.sources) {
         if (source.power) this.emitToday(watcher, sourceId);
@@ -304,7 +320,7 @@ class HousePulseApp extends Homey.App {
    * Persist today's totals and the tracked sources, but only what actually changed since the
    * last save: every write ends up in Homey's flash storage.
    */
-  saveState() {
+  saveState({ stopping = false } = {}) {
     try {
       // Drop ledger entries of released sources once their day is over.
       const today = this.ledger.today();
@@ -327,6 +343,10 @@ class HousePulseApp extends Homey.App {
       for (const [key, value] of Object.entries(state)) {
         const json = JSON.stringify(value);
         if (json === this.savedJson[key]) continue;
+        if (key === POWER_HISTORY_SETTING && !stopping) {
+          if (Date.now() - (this.powerHistorySavedAt || 0) < HOUR_MS) continue;
+          this.powerHistorySavedAt = Date.now();
+        }
         this.homey.settings.set(key, value);
         this.savedJson[key] = json;
       }

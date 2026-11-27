@@ -146,6 +146,21 @@
 
   </div>
 
+  <!-- Details of the tapped node -->
+  <section id="details" class="details" hidden>
+    <header class="details__head">
+      <b id="details-title"></b>
+      <button id="details-close" class="details__close" type="button">✕</button>
+    </header>
+    <p id="details-today" class="details__today" hidden></p>
+    <p class="details__heading" id="details-chart-title"></p>
+    <svg id="details-chart" class="details__chart" role="img" hidden></svg>
+    <p id="details-readout" class="details__note" aria-live="polite" hidden></p>
+    <p id="details-note" class="details__note" hidden></p>
+    <p class="details__heading" id="details-reads-title"></p>
+    <div id="details-reads" class="details__reads"></div>
+  </section>
+
   <!-- Today's totals (kWh), self-sufficiency and solar self-consumption -->
   <div id="today" class="today" hidden>
     <span class="today__title" data-today-title></span>
@@ -162,6 +177,9 @@
       <span class="today__dot"></span><span data-label></span> <b data-value></b>
     </span>
     <span class="today__item today__item--battery" data-today="battery" hidden>
+      <span class="today__dot"></span><span data-label></span> <b data-value></b>
+    </span>
+    <span class="today__item today__item--export" data-today="batterySold" hidden>
       <span class="today__dot"></span><span data-label></span> <b data-value></b>
     </span>
     <span class="today__item today__item--extra" data-today="extra" hidden>
@@ -237,7 +255,7 @@
         discharging: 'Discharging', idle: 'Idle', consumption: 'Consumption', estimated: 'Estimated',
         consuming: 'Consuming', extra_heatpump: 'Heat pump', extra_sauna: 'Sauna', extra_pool: 'Pool', extra_other: 'Consumer',
         notSet: 'Not set', offline: 'Offline', missing: 'Device not found', lastSeen: 'Last {time}',
-        today: 'Today', todaySolar: 'Solar', todayImport: 'Bought', todayExport: 'Sold', todayEv: 'EV', todayBattery: 'Battery charged', fromSolar: 'solar',
+        today: 'Today', todaySolar: 'Solar', todayImport: 'Bought', todayExport: 'Sold', todayEv: 'EV', todayBattery: 'Battery charged', todayBatterySold: 'Battery sold', fromSolar: 'solar',
         selfSufficiency: 'Self-sufficient', selfConsumption: 'Solar self-use', now: 'now', todayShort: 'today',
         configureTitle: 'No devices selected',
         configureText: 'Please configure in settings: edit the widget and pick your Grid, Solar, EV charger, Car and Home battery devices.',
@@ -248,6 +266,7 @@
         signHintGrid: 'Consumption comes out negative. Try "Invert grid sign" in the widget settings.',
         signHintBattery: 'Consumption comes out negative. Try "Invert battery sign" in the widget settings.',
         solarNightHint: 'The solar device reports production when the sun is down, so its value probably includes the battery. Choose the inverter’s PV input (for example "Solar Input Power") as the solar device.',
+        todayDischarged: 'Discharged', detailsClose: 'Close details', last24h: 'Last 24 hours', loadingDetails: 'Loading…', detailsError: 'Could not load the details.', noCurve: 'No curve yet. It fills up over 24 hours.', noDevice: 'No device chosen.', reads: 'Values read', chargeLevel: 'Charge level', kwhMeters: 'kWh from {caps}', kwhCalculated: 'kWh calculated from power', calculatedHome: 'Calculated: grid + solar − battery charging − EV charger.', belowGrid: 'Below the line: sold.', belowBattery: 'Below the line: discharging.',
         todayVoltage: 'Max voltage', voltageHint: 'Grid voltage is {volts} V. Solar inverters can switch off around 253 V.',
       },
       sv: {
@@ -260,7 +279,7 @@
         discharging: 'Urladdning', idle: 'Vila', consumption: 'Förbrukning', estimated: 'Beräknad',
         consuming: 'Förbrukar', extra_heatpump: 'Värmepump', extra_sauna: 'Bastu', extra_pool: 'Pool', extra_other: 'Förbrukare',
         notSet: 'Ej vald', offline: 'Offline', missing: 'Enheten saknas', lastSeen: 'Senast {time}',
-        today: 'Idag', todaySolar: 'Sol', todayImport: 'Köpt', todayExport: 'Sålt', todayEv: 'Bil', todayBattery: 'Batteri laddat', fromSolar: 'sol',
+        today: 'Idag', todaySolar: 'Sol', todayImport: 'Köpt', todayExport: 'Sålt', todayEv: 'Bil', todayBattery: 'Batteri laddat', todayBatterySold: 'Batteri sålt', fromSolar: 'sol',
         selfSufficiency: 'Självförsörjning', selfConsumption: 'Egenanvändning sol', now: 'nu', todayShort: 'idag',
         configureTitle: 'Inga enheter valda',
         configureText: 'Konfigurera i inställningarna: redigera widgeten och välj enheter för Nät, Solceller, Laddbox, Bil och Hembatteri.',
@@ -271,6 +290,7 @@
         signHintGrid: 'Förbrukningen blir negativ. Prova "Invertera tecken för nät" i widgetens inställningar.',
         signHintBattery: 'Förbrukningen blir negativ. Prova "Invertera tecken för batteri" i widgetens inställningar.',
         solarNightHint: 'Solenheten rapporterar produktion när solen är nere, så värdet räknar troligen med batteriet. Välj växelriktarens solcellsingång (till exempel "Solar Input Power") som solenhet.',
+        todayDischarged: 'Urladdat', detailsClose: 'Stäng detaljer', last24h: 'Senaste 24 timmarna', loadingDetails: 'Hämtar…', detailsError: 'Kunde inte hämta detaljerna.', noCurve: 'Ingen kurva ännu. Den fylls på under 24 timmar.', noDevice: 'Ingen enhet vald.', reads: 'Värden som läses', chargeLevel: 'Laddnivå', kwhMeters: 'kWh från {caps}', kwhCalculated: 'kWh beräknas från effekten', calculatedHome: 'Beräknat: nät + sol − batteriladdning − laddbox.', belowGrid: 'Under linjen: sålt.', belowBattery: 'Under linjen: urladdning.',
         todayVoltage: 'Högsta spänning', voltageHint: 'Nätspänningen är {volts} V. Solcellsväxelriktare kan slå ifrån vid ungefär 253 V.',
       },
       no: {
@@ -283,7 +303,7 @@
         discharging: 'Utlading', idle: 'Hviler', consumption: 'Forbruk', estimated: 'Beregnet',
         consuming: 'Bruker', extra_heatpump: 'Varmepumpe', extra_sauna: 'Badstue', extra_pool: 'Basseng', extra_other: 'Forbruker',
         notSet: 'Ikke valgt', offline: 'Frakoblet', missing: 'Enheten finnes ikke', lastSeen: 'Sist {time}',
-        today: 'I dag', todaySolar: 'Sol', todayImport: 'Kjøpt', todayExport: 'Solgt', todayEv: 'Bil', todayBattery: 'Batteri ladet', fromSolar: 'sol',
+        today: 'I dag', todaySolar: 'Sol', todayImport: 'Kjøpt', todayExport: 'Solgt', todayEv: 'Bil', todayBattery: 'Batteri ladet', todayBatterySold: 'Batteri solgt', fromSolar: 'sol',
         selfSufficiency: 'Selvforsyning', selfConsumption: 'Egenforbruk sol', now: 'nå', todayShort: 'i dag',
         configureTitle: 'Ingen enheter valgt',
         configureText: 'Konfigurer i innstillingene: rediger widgeten og velg enheter for Nett, Solceller, Elbillader, Bil og Hjemmebatteri.',
@@ -294,6 +314,7 @@
         signHintGrid: 'Forbruket blir negativt. Prøv "Inverter fortegn for nett" i widgetens innstillinger.',
         signHintBattery: 'Forbruket blir negativt. Prøv "Inverter fortegn for batteri" i widgetens innstillinger.',
         solarNightHint: 'Solenheten rapporterer produksjon når solen er nede, så verdien inkluderer trolig batteriet. Velg vekselretterens solcelleinngang (for eksempel "Solar Input Power") som solenhet.',
+        todayDischarged: 'Utladet', detailsClose: 'Lukk detaljer', last24h: 'Siste 24 timer', loadingDetails: 'Henter…', detailsError: 'Kunne ikke hente detaljene.', noCurve: 'Ingen kurve ennå. Den fylles opp i løpet av 24 timer.', noDevice: 'Ingen enhet valgt.', reads: 'Verdier som leses', chargeLevel: 'Ladenivå', kwhMeters: 'kWh fra {caps}', kwhCalculated: 'kWh beregnes fra effekten', calculatedHome: 'Beregnet: nett + sol − batterilading − elbillader.', belowGrid: 'Under linjen: solgt.', belowBattery: 'Under linjen: utlading.',
         todayVoltage: 'Høyeste spenning', voltageHint: 'Nettspenningen er {volts} V. Solcelleomformere kan koble ut ved omtrent 253 V.',
       },
       da: {
@@ -306,7 +327,7 @@
         discharging: 'Afladning', idle: 'Hviler', consumption: 'Forbrug', estimated: 'Beregnet',
         consuming: 'Bruger', extra_heatpump: 'Varmepumpe', extra_sauna: 'Sauna', extra_pool: 'Pool', extra_other: 'Forbruger',
         notSet: 'Ikke valgt', offline: 'Offline', missing: 'Enheden findes ikke', lastSeen: 'Senest {time}',
-        today: 'I dag', todaySolar: 'Sol', todayImport: 'Købt', todayExport: 'Solgt', todayEv: 'Bil', todayBattery: 'Batteri opladet', fromSolar: 'sol',
+        today: 'I dag', todaySolar: 'Sol', todayImport: 'Købt', todayExport: 'Solgt', todayEv: 'Bil', todayBattery: 'Batteri opladet', todayBatterySold: 'Batteri solgt', fromSolar: 'sol',
         selfSufficiency: 'Selvforsyning', selfConsumption: 'Egetforbrug sol', now: 'nu', todayShort: 'i dag',
         configureTitle: 'Ingen enheder valgt',
         configureText: 'Konfigurer i indstillingerne: rediger widgetten og vælg enheder for Net, Solceller, Elbillader, Bil og Hjemmebatteri.',
@@ -317,6 +338,7 @@
         signHintGrid: 'Forbruget bliver negativt. Prøv "Vend fortegn for net" i widgettens indstillinger.',
         signHintBattery: 'Forbruget bliver negativt. Prøv "Vend fortegn for batteri" i widgettens indstillinger.',
         solarNightHint: 'Solenheden rapporterer produktion, når solen er nede, så værdien medregner sandsynligvis batteriet. Vælg inverterens solcelleindgang (for eksempel "Solar Input Power") som solenhed.',
+        todayDischarged: 'Afladet', detailsClose: 'Luk detaljer', last24h: 'Seneste 24 timer', loadingDetails: 'Henter…', detailsError: 'Kunne ikke hente detaljerne.', noCurve: 'Ingen kurve endnu. Den fyldes op i løbet af 24 timer.', noDevice: 'Ingen enhed valgt.', reads: 'Værdier, der læses', chargeLevel: 'Ladeniveau', kwhMeters: 'kWh fra {caps}', kwhCalculated: 'kWh beregnes ud fra effekten', calculatedHome: 'Beregnet: net + sol − batteriopladning − elbillader.', belowGrid: 'Under linjen: solgt.', belowBattery: 'Under linjen: afladning.',
         todayVoltage: 'Højeste spænding', voltageHint: 'Netspændingen er {volts} V. Solcelleinvertere kan koble fra ved cirka 253 V.',
       },
       de: {
@@ -329,7 +351,7 @@
         discharging: 'Entlädt', idle: 'Ruhe', consumption: 'Verbrauch', estimated: 'Berechnet',
         consuming: 'Verbraucht', extra_heatpump: 'Wärmepumpe', extra_sauna: 'Sauna', extra_pool: 'Pool', extra_other: 'Verbraucher',
         notSet: 'Nicht gewählt', offline: 'Offline', missing: 'Gerät nicht gefunden', lastSeen: 'Zuletzt {time}',
-        today: 'Heute', todaySolar: 'Solar', todayImport: 'Bezogen', todayExport: 'Eingespeist', todayEv: 'Auto', todayBattery: 'Batterie geladen', fromSolar: 'Solar',
+        today: 'Heute', todaySolar: 'Solar', todayImport: 'Bezogen', todayExport: 'Eingespeist', todayEv: 'Auto', todayBattery: 'Batterie geladen', todayBatterySold: 'Aus Batterie eingespeist', fromSolar: 'Solar',
         selfSufficiency: 'Autarkie', selfConsumption: 'Solar-Eigenverbrauch', now: 'jetzt', todayShort: 'heute',
         configureTitle: 'Keine Geräte ausgewählt',
         configureText: 'Bitte in den Einstellungen konfigurieren: Widget bearbeiten und Geräte für Netz, Solar, Wallbox, Auto und Heimspeicher wählen.',
@@ -340,6 +362,7 @@
         signHintGrid: 'Der Verbrauch wird negativ. Probiere "Vorzeichen Netz umkehren" in den Widget-Einstellungen.',
         signHintBattery: 'Der Verbrauch wird negativ. Probiere "Vorzeichen Speicher umkehren" in den Widget-Einstellungen.',
         solarNightHint: 'Das Solargerät meldet Erzeugung, obwohl die Sonne untergegangen ist – der Wert enthält wahrscheinlich den Speicher. Wähle den PV-Eingang des Wechselrichters (zum Beispiel "Solar Input Power") als Solargerät.',
+        todayDischarged: 'Entladen', detailsClose: 'Details schließen', last24h: 'Letzte 24 Stunden', loadingDetails: 'Wird geladen…', detailsError: 'Details konnten nicht geladen werden.', noCurve: 'Noch keine Kurve. Sie füllt sich über 24 Stunden.', noDevice: 'Kein Gerät gewählt.', reads: 'Gelesene Werte', chargeLevel: 'Ladestand', kwhMeters: 'kWh aus {caps}', kwhCalculated: 'kWh aus der Leistung berechnet', calculatedHome: 'Berechnet: Netz + Solar − Speicherladung − Wallbox.', belowGrid: 'Unter der Linie: eingespeist.', belowBattery: 'Unter der Linie: Entladung.',
         todayVoltage: 'Max. Spannung', voltageHint: 'Die Netzspannung beträgt {volts} V. Solar-Wechselrichter können sich bei etwa 253 V abschalten.',
       },
       nl: {
@@ -352,7 +375,7 @@
         discharging: 'Ontlaadt', idle: 'Rust', consumption: 'Verbruik', estimated: 'Berekend',
         consuming: 'Verbruikt', extra_heatpump: 'Warmtepomp', extra_sauna: 'Sauna', extra_pool: 'Zwembad', extra_other: 'Verbruiker',
         notSet: 'Niet gekozen', offline: 'Offline', missing: 'Apparaat niet gevonden', lastSeen: 'Laatst {time}',
-        today: 'Vandaag', todaySolar: 'Zon', todayImport: 'Afgenomen', todayExport: 'Teruggeleverd', todayEv: 'Auto', todayBattery: 'Batterij geladen', fromSolar: 'zon',
+        today: 'Vandaag', todaySolar: 'Zon', todayImport: 'Afgenomen', todayExport: 'Teruggeleverd', todayEv: 'Auto', todayBattery: 'Batterij geladen', todayBatterySold: 'Uit batterij teruggeleverd', fromSolar: 'zon',
         selfSufficiency: 'Zelfvoorziening', selfConsumption: 'Eigen verbruik zon', now: 'nu', todayShort: 'vandaag',
         configureTitle: 'Geen apparaten gekozen',
         configureText: 'Configureer in de instellingen: bewerk de widget en kies apparaten voor Net, Zonnepanelen, Laadpaal, Auto en Thuisbatterij.',
@@ -363,6 +386,7 @@
         signHintGrid: 'Het verbruik wordt negatief. Probeer "Teken net omkeren" in de widget-instellingen.',
         signHintBattery: 'Het verbruik wordt negatief. Probeer "Teken batterij omkeren" in de widget-instellingen.',
         solarNightHint: 'Het zonne-apparaat meldt opwek terwijl de zon onder is, dus de waarde bevat waarschijnlijk de batterij. Kies de PV-ingang van de omvormer (bijvoorbeeld "Solar Input Power") als zonne-apparaat.',
+        todayDischarged: 'Ontladen', detailsClose: 'Details sluiten', last24h: 'Laatste 24 uur', loadingDetails: 'Laden…', detailsError: 'Kon de details niet laden.', noCurve: 'Nog geen grafiek. Die vult zich in 24 uur.', noDevice: 'Geen apparaat gekozen.', reads: 'Gelezen waarden', chargeLevel: 'Laadniveau', kwhMeters: 'kWh uit {caps}', kwhCalculated: 'kWh berekend uit het vermogen', calculatedHome: 'Berekend: net + zon − batterij laden − laadpaal.', belowGrid: 'Onder de lijn: teruggeleverd.', belowBattery: 'Onder de lijn: ontladen.',
         todayVoltage: 'Hoogste spanning', voltageHint: 'De netspanning is {volts} V. Omvormers kunnen rond 253 V uitschakelen.',
       },
     };
@@ -528,6 +552,7 @@
         export: t.todayExport,
         ev: t.todayEv,
         battery: t.todayBattery,
+        batterySold: t.todayBatterySold,
         extra: extraLabel,
         self: t.selfSufficiency,
         selfUse: t.selfConsumption,
@@ -550,6 +575,7 @@
         setHidden(els.signHint, true);
         setHidden(els.solarHint, true);
         setHidden(els.voltageHint, true);
+        setHidden($('details'), true);
       }
 
       function showFlow() {
@@ -747,6 +773,8 @@
         setTodayItem('ev', ev ? formatKwh(ev.in + ev.out, ev.approximate) + solarShare('evKwh', 'evSolarKwh') : null);
         setTodayItem('battery', battery && battery.in >= 0.05
           ? formatKwh(battery.in, battery.approximate) + solarShare('batteryKwh', 'batterySolarKwh') : null);
+        // What the battery sold to the grid (counted by the app with the energy mix).
+        setTodayItem('batterySold', battery && split && split.batterySoldKwh >= 0.05 ? formatKwh(split.batterySoldKwh, true) : null);
         const extra = roleToday('extra');
         setTodayItem('extra', extra ? formatKwh(extra.in + extra.out, extra.approximate) : null);
 
@@ -799,6 +827,7 @@
         renderHome(powers, now);
         renderToday(powers);
         renderVoltage();
+        renderDetails(powers);
         positionExtraConnector();
         renderDebug();
       }
@@ -965,6 +994,266 @@
         scheduleRender();
       });
 
+      /* ---------------- Node details ---------------- */
+
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const CHART_HEIGHT = 72;
+      let detailRole = null; // the node whose details are open
+      let details = null; // the app's answer to POST /details
+      let detailsFailed = false;
+      let drawnChart = ''; // what the chart shows, so live updates don't redraw it
+      let drawnReads = '';
+
+      const detailOf = (id) => (details ? details.sources.find((s) => s.id === id) : null);
+
+      /** The summed curve of a role's sources with a power value, or null when it has none. */
+      function curveOf(role) {
+        const curves = (roleIds[role] || [])
+          .filter((id) => sources.get(id).hasPower)
+          .map(detailOf)
+          .filter(Boolean)
+          .map((s) => s.curve);
+        return FlowLogic.roleCurve(role, curves, invert);
+      }
+
+      // Home without its own meter is calculated from these.
+      const HOME_INPUTS = ['grid', 'solar', 'battery', 'ev', 'extra'];
+      const homeIsCalculated = () => !roleIds.home.length;
+
+      function detailCurve(role) {
+        if (role !== 'home') return curveOf(role);
+        if (homeIsCalculated()) {
+          return FlowLogic.homeCurve(Object.fromEntries(HOME_INPUTS.map((r) => [r, curveOf(r)])));
+        }
+        const meter = curveOf('home');
+        const extra = curveOf('extra');
+        return meter && extra
+          ? meter.map((v, i) => (v === null || extra[i] === null ? null : FlowLogic.homeRest(v, extra[i])))
+          : meter;
+      }
+
+      function detailTodayText(role) {
+        const parts = [];
+        const add = (label, kwh, approximate) => parts.push(`${label} ${formatKwh(kwh, approximate)}`);
+        if (role === 'home') {
+          const meter = roleToday('home');
+          if (meter) add(t.consumption, meter.in + meter.out, meter.approximate);
+          else if (split && split.useKwh >= 0.05) add(t.consumption, Math.max(0, split.useKwh - split.evKwh), true);
+        } else {
+          const today = roleToday(role);
+          if (!today) return '';
+          if (role === 'grid') {
+            add(t.todayImport, today.in, today.approximate);
+            add(t.todayExport, today.out, today.approximate);
+          } else if (role === 'battery') {
+            add(t.todayBattery, today.in, today.approximate);
+            add(t.todayDischarged, today.out, today.approximate);
+            if (split && split.batterySoldKwh >= 0.05) add(t.todayBatterySold, split.batterySoldKwh, true);
+          } else {
+            add(role === 'extra' ? extraLabel : todayLabels[role], today.in + today.out, today.approximate);
+          }
+        }
+        return parts.length ? `${t.today}: ${parts.join(' · ')}` : '';
+      }
+
+      /** Which devices and which of their values the node reads, with the values as reported. */
+      function detailReads(role) {
+        let roles = [role];
+        if (role === 'ev') roles = ['ev', 'car'];
+        if (role === 'home' && homeIsCalculated()) roles = HOME_INPUTS;
+        return roles.flatMap((r) => (roleIds[r] || []).map((id) => {
+          const source = sources.get(id);
+          const lines = [];
+          if (source.missing) lines.push(t.missing);
+          else if (!source.available) lines.push(t.offline);
+          if (source.powerCap) {
+            const sign = source.power < 0 ? '−' : '';
+            const value = source.power === null ? '—' : sign + formatPower(source.power);
+            lines.push(`${source.powerCap}: ${value}${source.powerTs ? ` (${formatTime(source.powerTs)})` : ''}`);
+          }
+          if (source.socCap) {
+            lines.push(`${t.chargeLevel} (${source.socCap}): ${source.soc === null ? '—' : `${Math.round(source.soc)} %`}`);
+          }
+          const detail = detailOf(id);
+          if (detail && source.powerCap && r !== 'car') {
+            const meters = [detail.meters.in, detail.meters.out].filter(Boolean);
+            lines.push(meters.length ? t.kwhMeters.replace('{caps}', meters.join(', ')) : t.kwhCalculated);
+          }
+          return { name: source.name || id, lines };
+        }));
+      }
+
+      function svgEl(tag, attributes, text) {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      const signedPower = (watts) => (watts < 0 ? '−' : '') + formatPower(watts);
+
+      /** One line over 24 hours with a zero line; tapping it shows the value of a quarter hour. */
+      function drawChart(role, curve) {
+        const svg = $('details-chart');
+        const width = Math.max(200, svg.parentNode.clientWidth - 16 || 280);
+        const key = JSON.stringify([role, width, details.end, curve]);
+        if (key === drawnChart) return;
+        drawnChart = key;
+
+        const known = curve.filter((v) => v !== null);
+        const max = Math.max(0, ...known);
+        const min = Math.min(0, ...known);
+        const span = max - min || 1;
+        const top = 12;
+        const bottom = 14;
+        const height = CHART_HEIGHT + top + bottom;
+        const x = (i) => (i / (curve.length - 1)) * width;
+        const y = (v) => top + ((max - v) / span) * CHART_HEIGHT;
+
+        let line = '';
+        let area = '';
+        let run = [];
+        const closeRun = () => {
+          if (!run.length) return;
+          // A single point still needs some width to be seen.
+          const points = run.length === 1 ? [run[0], [run[0][0] + 2, run[0][1]]] : run;
+          const path = points.map(([px, py], i) => `${i ? 'L' : 'M'}${px.toFixed(1)} ${py.toFixed(1)}`).join('');
+          line += path;
+          area += `${path}L${points[points.length - 1][0].toFixed(1)} ${y(0).toFixed(1)}L${points[0][0].toFixed(1)} ${y(0).toFixed(1)}Z`;
+          run = [];
+        };
+        curve.forEach((v, i) => {
+          if (v === null) closeRun();
+          else run.push([x(i), y(v)]);
+        });
+        closeRun();
+
+        const cursor = svgEl('line', { class: 'details__cursor', x1: 0, x2: 0, y1: top, y2: top + CHART_HEIGHT, visibility: 'hidden' });
+        const parts = [
+          svgEl('path', { class: 'details__area', d: area }),
+          svgEl('line', { class: 'details__zero', x1: 0, x2: width, y1: y(0), y2: y(0) }),
+          svgEl('path', { class: 'details__line', d: line }),
+          svgEl('text', { class: 'details__axis', x: 0, y: 9 }, signedPower(max)),
+          svgEl('text', { class: 'details__axis', x: 0, y: height - 3 }, '−24 h'),
+          svgEl('text', { class: 'details__axis', x: width / 2, y: height - 3, 'text-anchor': 'middle' }, '−12 h'),
+          svgEl('text', { class: 'details__axis', x: width, y: height - 3, 'text-anchor': 'end' }, t.now),
+          cursor,
+        ];
+        if (min < 0) parts.push(svgEl('text', { class: 'details__axis', x: 0, y: top + CHART_HEIGHT - 2 }, signedPower(min)));
+        svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        svg.setAttribute('height', height);
+        svg.setAttribute('aria-label', `${t.last24h}: ${signedPower(min)} – ${signedPower(max)}`);
+        svg.replaceChildren(...parts);
+        setHidden($('details-readout'), true);
+
+        const start = details.end - curve.length * details.bucketMs;
+        const show = (event) => {
+          const box = svg.getBoundingClientRect();
+          const fraction = box.width ? (event.clientX - box.left) / box.width : 0;
+          const i = Math.max(0, Math.min(curve.length - 1, Math.round(fraction * (curve.length - 1))));
+          cursor.setAttribute('x1', x(i));
+          cursor.setAttribute('x2', x(i));
+          cursor.setAttribute('visibility', 'visible');
+          const value = curve[i] === null ? '—' : signedPower(curve[i]);
+          setText($('details-readout'), `${formatTime(start + i * details.bucketMs)} · ${value}`);
+          setHidden($('details-readout'), false);
+          updateHeight();
+        };
+        svg.onpointerdown = show;
+        svg.onpointermove = show;
+      }
+
+      function renderDetails(powers) {
+        const panel = $('details');
+        setHidden(panel, !detailRole);
+        for (const [role, node] of Object.entries(els.nodes)) {
+          const open = String(role === detailRole);
+          if (node.root.getAttribute('aria-expanded') !== open) node.root.setAttribute('aria-expanded', open);
+        }
+        if (!detailRole) return;
+
+        const role = detailRole;
+        panel.style.setProperty('--accent', `var(--ef-${role})`);
+        setText($('details-title'), role === 'extra' ? extraLabel : t[role]);
+        const today = detailTodayText(role);
+        setText($('details-today'), today);
+        setHidden($('details-today'), !today);
+
+        const curve = details ? detailCurve(role) : null;
+        const hasCurve = Boolean(curve && curve.some((v) => v !== null));
+        setText($('details-chart-title'), t.last24h);
+        // An attribute, not setHidden: <svg> elements don't have the .hidden property.
+        $('details-chart').toggleAttribute('hidden', !hasCurve);
+        if (hasCurve) drawChart(role, curve);
+        else setHidden($('details-readout'), true);
+
+        const notes = [];
+        if (!hasCurve) notes.push(details ? t.noCurve : detailsFailed ? t.detailsError : t.loadingDetails);
+        else if (role === 'grid') notes.push(t.belowGrid);
+        else if (role === 'battery') notes.push(t.belowBattery);
+        if (role === 'home' && homeIsCalculated() && powers.grid !== null) notes.push(t.calculatedHome);
+        setText($('details-note'), notes.join(' '));
+        setHidden($('details-note'), !notes.length);
+
+        const reads = detailReads(role);
+        setText($('details-reads-title'), t.reads);
+        const key = JSON.stringify(reads);
+        if (key === drawnReads) return;
+        drawnReads = key;
+        const text = (tag, value) => {
+          const el = document.createElement(tag);
+          el.textContent = value;
+          return el;
+        };
+        $('details-reads').replaceChildren(...(reads.length ? reads.map((read) => {
+          const block = document.createElement('div');
+          block.className = 'details__source';
+          block.append(text('b', read.name), ...read.lines.map((l) => text('span', l)));
+          return block;
+        }) : [text('span', t.noDevice)]));
+      }
+
+      let detailRequest = 0;
+      async function loadDetails() {
+        const request = ++detailRequest;
+        try {
+          const result = await withTimeout(Homey.api('POST', '/details', { sourceIds: [...sources.keys()] }), API_TIMEOUT_MS);
+          if (request !== detailRequest) return;
+          details = result && Array.isArray(result.sources) ? result : null;
+          detailsFailed = !details;
+        } catch (err) {
+          if (request !== detailRequest) return;
+          detailsFailed = true;
+          console.error('HousePulse: could not load the details', err);
+        }
+        if (!detailRole) return;
+        render();
+        updateHeight();
+      }
+
+      function toggleDetails(role) {
+        detailRole = detailRole === role ? null : role;
+        drawnChart = '';
+        drawnReads = '';
+        render();
+        updateHeight();
+        if (detailRole) loadDetails();
+      }
+
+      for (const [role, node] of Object.entries(els.nodes)) {
+        node.root.setAttribute('role', 'button');
+        node.root.setAttribute('tabindex', '0');
+        node.root.setAttribute('aria-expanded', 'false');
+        node.root.addEventListener('click', () => toggleDetails(role));
+        node.root.addEventListener('keydown', (event) => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.preventDefault();
+          toggleDetails(role);
+        });
+      }
+      $('details-close').setAttribute('aria-label', t.detailsClose);
+      $('details-close').addEventListener('click', () => toggleDetails(detailRole));
+
       /* ---------------- Auto height ---------------- */
 
       let reportedHeight = 0;
@@ -1045,6 +1334,7 @@
 
           render();
           updateHeight();
+          if (detailRole) loadDetails();
         } catch (err) {
           debugInfo.errors++;
           renderDebug();

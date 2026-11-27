@@ -16,6 +16,11 @@ module.exports = {
     return homey.app.subscribeWidget({ instanceId, sourceIds, split });
   },
 
+  // POST /details  { sourceIds } → { bucketMs, end, sources: [{ id, curve, meters }], serverTime }
+  async details({ homey, body }) {
+    return homey.app.getDetails({ sourceIds: (body || {}).sourceIds });
+  },
+
   // GET /suggest → { roles: { grid: [{ id, name }], solar: [...], ... } }
   async suggest({ homey }) {
     return homey.app.suggestSources();

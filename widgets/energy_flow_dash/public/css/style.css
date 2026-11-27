@@ -519,6 +519,110 @@ body {
   word-break: break-all;
 }
 
+/* ------------------------------------------------------------------ */
+/* Node details                                                        */
+/* ------------------------------------------------------------------ */
+
+.node[role="button"] {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.node[role="button"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.node[aria-expanded="true"] .node__label {
+  color: var(--accent);
+}
+
+.details {
+  --accent: var(--ef-home);
+  margin: 0 8px 10px;
+  padding: 8px;
+  border: 1px solid var(--homey-line-color, var(--ef-track));
+  border-radius: 10px;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.details p {
+  margin: 0 0 4px;
+}
+
+.details__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.details__close {
+  padding: 2px 8px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--ef-text-muted);
+  cursor: pointer;
+}
+
+.details__heading {
+  margin-top: 6px !important;
+  font-weight: 600;
+}
+
+.details__chart {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+}
+
+.details__line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.details__area {
+  fill: color-mix(in srgb, var(--accent) 14%, transparent);
+  stroke: none;
+}
+
+.details__zero {
+  stroke: var(--homey-line-color, var(--ef-track));
+  stroke-width: 1;
+}
+
+.details__cursor {
+  stroke: var(--ef-text-muted);
+  stroke-width: 1;
+}
+
+.details__axis {
+  font-size: 9px;
+  fill: var(--ef-text-muted);
+}
+
+.details__note {
+  color: var(--ef-text-muted);
+}
+
+.details__source {
+  display: flex;
+  flex-direction: column;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.details__source span {
+  color: var(--ef-text-muted);
+}
+
 /* Narrow dashboard columns */
 @media (max-width: 300px) {
   :root {

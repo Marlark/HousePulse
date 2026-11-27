@@ -295,6 +295,39 @@
     return Boolean(totals && totals.nightSolarKwh >= SOLAR_AT_NIGHT_KWH);
   }
 
+  /* ---------------- Node details: the last 24 hours ---------------- */
+
+  /**
+   * A role's power curve from its sources' curves (same length, W or null): summed and
+   * sign-normalised like the live value. A point without any value is null.
+   */
+  function roleCurve(role, curves, invert = {}) {
+    if (!curves.length) return null;
+    return curves[0].map((_, i) => {
+      const values = curves.map((curve) => curve[i]).filter((v) => v !== null && v !== undefined);
+      return values.length ? sum(values.map((v) => normalise(role, v, invert))) : null;
+    });
+  }
+
+  /**
+   * The Home node's calculated curve from the role curves. A role that is null is not set up; a
+   * point where a set-up role has no value is unknown rather than counted as 0. With an extra
+   * consumer, the curve is the rest of the house, like the Home node.
+   */
+  function homeCurve({
+    grid, solar = null, ev = null, battery = null, extra = null,
+  }) {
+    if (!grid) return null;
+    return grid.map((_, i) => {
+      const at = (curve) => (curve ? curve[i] : 0);
+      if ([grid, solar, ev, battery, extra].some((curve) => at(curve) === null)) return null;
+      const total = Math.max(0, calcHome({
+        grid: at(grid), solar: at(solar), ev: at(ev), battery: at(battery),
+      }));
+      return extra ? homeRest(total, at(extra)) : total;
+    });
+  }
+
   /* ---------------- Animation ---------------- */
 
   /** Seconds for one dot to cross a connector: faster for higher power. */
@@ -328,6 +361,8 @@
     aggregateToday,
     calcHome,
     homeRest,
+    roleCurve,
+    homeCurve,
     signHintKind,
     energyMix,
     selfSufficiencyNow,

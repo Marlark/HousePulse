@@ -15,13 +15,13 @@ HousePulse is a set of dashboard widgets and flow cards that visualise the energ
 
 **What the app does not do**
 
-- It never controls devices or changes any capability, setting, flow, zone or other data in Homey. Its flow cards only start the user's own flows or answer a condition.
+- It never controls other apps' devices or changes any capability, setting, flow, zone or other data in Homey. The only capabilities it sets are those of its own virtual device (the calculated home consumption). Its flow cards only start the user's own flows or answer a condition.
 - It makes no network requests. All data stays on the Homey.
-- It stores only its own state in app settings: which devices the widgets use, today's kWh totals per device, 62 days of daily totals, the power peaks of two months, today's highest grid voltage and an event log.
+- It stores only its own state in app settings: which devices the widgets use, today's kWh totals per device, 62 days of daily totals, the power peaks of two months, today's highest grid voltage, the last 24 hours of power in quarter hours, an ongoing charging session and an event log.
 
 **Scope and resource use**
 
-- Listeners are only created for devices the user selected (or that the widget suggested), and released when the user removes them from the widget, or after 7 days without any widget showing them. The grid, solar, EV and battery devices of one widget are the exception: the flow cards and the history need them, so they are listened to until no widget has shown them for 90 days.
+- Listeners are only created for devices the user selected (or that the widget suggested), and released when the user removes them from the widget, or after 7 days without any widget showing them. The grid, solar, EV and battery devices of one widget are the exception: the flow cards and the history need them, so they are listened to until no widget has shown them for 90 days, or as long as the virtual home meter is added.
 - Capability updates are pushed to the widget in real time; there is no polling of devices.
 
 **Diagnostics**

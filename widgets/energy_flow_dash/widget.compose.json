@@ -417,6 +417,10 @@
     "suggest": {
       "method": "GET",
       "path": "/suggest"
+    },
+    "details": {
+      "method": "POST",
+      "path": "/details"
     }
   }
 }
