@@ -1,0 +1,3 @@
+Skąd teraz pochodzi twój prąd i dokąd płynie? HousePulse dodaje do pulpitu animowany widżet Przepływ energii, który łączy licznik sieci, panele słoneczne, ładowarkę EV i baterię domową z twoim domem. Pokazuje też dzisiejsze sumy energii, to, jak bardzo jesteś samowystarczalny, i jaka część ładowania pochodziła ze słońca.
+
+Dodaj widżet do pulpitu, a sam zaproponuje twoje urządzenia energii. Możesz je w każdej chwili zmienić w ustawieniach widżetu. Działa z urządzeniami wielu marek, które zgłaszają moc do Homey. HousePulse tylko odczytuje ich wartości: nigdy nie steruje twoimi urządzeniami i żadne dane nie opuszczają twojego Homey. Jeśli coś wygląda źle, w ustawieniach aplikacji jest raport diagnostyczny, który możesz skopiować.

@@ -21,7 +21,7 @@ const JUNE_NOON = Date.parse('2026-06-15T11:00:00Z');
 // The winter sun at 55° north is only about 13° up at noon.
 const NOVEMBER_NOON = Date.parse('2026-11-27T11:00:00Z');
 const NOVEMBER_DUSK = Date.parse('2026-11-27T14:20:00Z'); // the sun just below 3°
-const LANGUAGES = ['en', 'sv', 'no', 'da', 'de', 'nl'];
+const LANGUAGES = require('./helpers/languages');
 
 afterEach(() => mock.timers.reset());
 
@@ -316,4 +316,35 @@ test('flow cards: every tag in the new definitions is sent', async () => {
     const card = require(`../.homeycompose/flow/triggers/${id}.json`);
     assert.deepStrictEqual(Object.keys(fired(id)[0].tokens).sort(), card.tokens.map((t) => t.name).sort(), id);
   }
+});
+
+/* ---------------- CSV export ---------------- */
+
+test('history CSV: fixed format, empty cells when unknown, days without data left out', () => {
+  const { historyCsv, HEADER } = require('../lib/HistoryCsv');
+  const rows = [
+    { date: '2026-06-13', bought: null, batterySoc: 50 },
+    {
+      date: '2026-06-14', bought: 1.23456, selfSufficiency: 0.4567, sold: 0, solar: null, complete: 1,
+    },
+    { date: '2026-06-15', bought: 2, complete: 1 },
+  ];
+  const result = historyCsv(rows, '2026-06-15');
+  const lines = result.csv.split('\r\n');
+  assert.strictEqual(lines[0], HEADER.join(','));
+  const cells = Object.fromEntries(HEADER.map((name, i) => [name, lines[1].split(',')[i]]));
+  assert.deepStrictEqual([cells.date, cells.complete, cells.bought_kwh, cells.sold_kwh, cells.solar_kwh, cells.self_sufficiency_pct],
+    ['2026-06-14', 'yes', '1.235', '0', '', '45.7']);
+  assert.match(lines[2], /^2026-06-15,no,2,/, 'today is not complete');
+  assert.deepStrictEqual([result.days, result.from, result.to, lines.length], [2, '2026-06-14', '2026-06-15', 4]);
+});
+
+test('history CSV API: all stored days, not only the widget\'s 30', async () => {
+  const { app, homey } = await setUp();
+  for (let i = 1; i <= 40; i++) {
+    app.history.record(new Date(JUNE_NOON - i * 24 * 60 * MIN).toISOString().slice(0, 10), { bought: i });
+  }
+  const result = await require('../api').getHistoryCsv({ homey });
+  assert.ok(result.days >= 40);
+  assert.match(result.filename, /^housepulse-history-2026-06-15\.csv$/);
 });

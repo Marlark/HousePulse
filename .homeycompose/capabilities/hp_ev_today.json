@@ -6,7 +6,11 @@
     "no": "Bil ladet i dag",
     "da": "Bil opladet i dag",
     "de": "Auto heute geladen",
-    "nl": "Auto vandaag geladen"
+    "nl": "Auto vandaag geladen",
+    "fr": "Voiture rechargée aujourd'hui",
+    "es": "Coche eléctrico cargado hoy",
+    "it": "Auto caricata oggi",
+    "pl": "Ładowanie EV dziś"
   },
   "units": {
     "en": "kWh",
@@ -14,7 +18,11 @@
     "no": "kWh",
     "da": "kWh",
     "de": "kWh",
-    "nl": "kWh"
+    "nl": "kWh",
+    "fr": "kWh",
+    "es": "kWh",
+    "it": "kWh",
+    "pl": "kWh"
   },
   "decimals": 1,
   "getable": true,

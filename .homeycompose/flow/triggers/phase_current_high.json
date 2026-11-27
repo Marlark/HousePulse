@@ -5,7 +5,11 @@
     "no": "Strømmen på en fase blir stående på en grense",
     "da": "Strømmen på en fase bliver på en grænse",
     "de": "Strom auf einer Phase bleibt an einem Grenzwert",
-    "nl": "Stroom op een fase blijft op een grens"
+    "nl": "Stroom op een fase blijft op een grens",
+    "fr": "Le courant sur une phase reste à une limite",
+    "es": "La corriente en una fase se mantiene en un límite",
+    "it": "La corrente su una fase resta a un limite",
+    "pl": "Prąd w jednej fazie utrzymuje się na limicie"
   },
   "titleFormatted": {
     "en": "Current on a phase stays at [[amps]] A for [[minutes]] min",
@@ -13,7 +17,11 @@
     "no": "Strømmen på en fase blir på [[amps]] A i [[minutes]] min",
     "da": "Strømmen på en fase bliver på [[amps]] A i [[minutes]] min",
     "de": "Strom auf einer Phase bleibt bei [[amps]] A für [[minutes]] Min.",
-    "nl": "Stroom op een fase blijft op [[amps]] A gedurende [[minutes]] min"
+    "nl": "Stroom op een fase blijft op [[amps]] A gedurende [[minutes]] min",
+    "fr": "Le courant sur une phase reste à [[amps]] A pendant [[minutes]] min",
+    "es": "La corriente en una fase se mantiene en [[amps]] A durante [[minutes]] min",
+    "it": "La corrente su una fase resta a [[amps]] A per [[minutes]] min",
+    "pl": "Prąd w fazie utrzymuje się na [[amps]] A przez [[minutes]] min"
   },
   "hint": {
     "en": "Highest current on any phase. Uses the grid voltage meter or grid meter chosen in the HousePulse Energy Flow widget (or the phase current meter, if one is chosen). It must report current per phase. Runs once. It runs again only after the current has dropped 2 A below the limit. This is a notification help, not a fuse protection.",
@@ -21,7 +29,11 @@
     "no": "Høyeste strøm på en hvilken som helst fase. Bruker spenningsmåleren eller nettmåleren som er valgt i widgeten HousePulse Energiflyt (eller fasestrømmåleren, hvis en er valgt). Den må rapportere strøm per fase. Kjøres én gang. Den kjøres igjen først når strømmen har falt 2 A under grensen. Dette er en hjelp til varsler, ikke en beskyttelse for sikringen.",
     "da": "Højeste strøm på en hvilken som helst fase. Bruger netspændingsmåleren eller netmåleren, der er valgt i widgetten HousePulse Energiflow (eller fasestrømmåleren, hvis en er valgt). Den skal rapportere strøm pr. fase. Kører én gang. Den kører igen først, når strømmen er faldet 2 A under grænsen. Dette er en hjælp til notifikationer, ikke en beskyttelse af hovedsikringen.",
     "de": "Höchster Strom auf einer beliebigen Phase. Nutzt den Netzspannungszähler oder den Netzzähler, die im HousePulse-Widget Energiefluss gewählt sind (oder den Phasenstromzähler, falls einer gewählt ist). Das Gerät muss den Strom pro Phase melden. Läuft einmal. Er läuft erst wieder, wenn der Strom 2 A unter den Grenzwert gefallen ist. Das ist eine Hilfe für Benachrichtigungen, kein Schutz für die Hauptsicherung.",
-    "nl": "Hoogste stroom op een willekeurige fase. Gebruikt de netspanningsmeter of de energiemeter die in de widget HousePulse Energiestroom is gekozen (of de fasestroommeter, als die is gekozen). Die moet stroom per fase melden. Wordt één keer uitgevoerd. Het wordt pas opnieuw uitgevoerd als de stroom 2 A onder de grens is gezakt. Dit is een hulp bij meldingen, geen beveiliging van de hoofdzekering."
+    "nl": "Hoogste stroom op een willekeurige fase. Gebruikt de netspanningsmeter of de energiemeter die in de widget HousePulse Energiestroom is gekozen (of de fasestroommeter, als die is gekozen). Die moet stroom per fase melden. Wordt één keer uitgevoerd. Het wordt pas opnieuw uitgevoerd als de stroom 2 A onder de grens is gezakt. Dit is een hulp bij meldingen, geen beveiliging van de hoofdzekering.",
+    "fr": "Courant le plus élevé sur une phase. Utilise le compteur de tension du réseau ou le compteur de réseau choisi dans le widget HousePulse Flux énergétique (ou le compteur de courant par phase, s'il est choisi). Il doit fournir le courant par phase. Se déclenche une fois. Il se déclenche à nouveau seulement après que le courant est repassé 2 A sous la limite. C'est une aide pour les notifications, pas une protection du disjoncteur principal.",
+    "es": "La corriente más alta en cualquier fase. Usa el contador de tensión o el contador de red elegido en el widget Flujo de energía de HousePulse (o el contador de corriente por fase, si se ha elegido uno). Tiene que informar la corriente por fase. Se activa una vez. Vuelve a activarse solo después de que la corriente haya bajado 2 A por debajo del límite. Es una ayuda para avisos, no una protección del fusible principal.",
+    "it": "La corrente più alta su una qualsiasi fase. Usa il contatore della tensione di rete o il contatore di rete scelto nel widget Flusso energetico di HousePulse (oppure il contatore della corrente di fase, se ne è stato scelto uno). Deve inviare la corrente per fase. Si attiva una volta. Si attiva di nuovo solo dopo che la corrente è scesa 2 A sotto il limite. È un aiuto per le notifiche, non una protezione del fusibile principale.",
+    "pl": "Najwyższy prąd w dowolnej fazie. Używa licznika napięcia sieci lub licznika sieci wybranego w widżecie Przepływ energii HousePulse (albo licznika prądu fazowego, jeśli wybrano). Musi zgłaszać prąd w każdej fazie. Uruchamia się raz. Uruchomi się ponownie dopiero, gdy prąd spadnie o 2 A poniżej limitu. To pomoc w powiadomieniach, nie zabezpieczenie głównego bezpiecznika."
   },
   "args": [
     {
@@ -36,7 +48,11 @@
         "no": "Grense i A",
         "da": "Grænse i A",
         "de": "Grenzwert in A",
-        "nl": "Grens in A"
+        "nl": "Grens in A",
+        "fr": "Limite en A",
+        "es": "Límite en A",
+        "it": "Limite in A",
+        "pl": "Limit w A"
       },
       "placeholder": {
         "en": "For example 18",
@@ -44,7 +60,11 @@
         "no": "For eksempel 18",
         "da": "F.eks. 18",
         "de": "Zum Beispiel 18",
-        "nl": "Bijvoorbeeld 18"
+        "nl": "Bijvoorbeeld 18",
+        "fr": "Par exemple 18",
+        "es": "Por ejemplo 18",
+        "it": "Per esempio 18",
+        "pl": "Na przykład 18"
       }
     },
     {
@@ -59,7 +79,11 @@
         "no": "Minutter",
         "da": "Minutter",
         "de": "Minuten",
-        "nl": "Minuten"
+        "nl": "Minuten",
+        "fr": "Minutes",
+        "es": "Minutos",
+        "it": "Minuti",
+        "pl": "Minuty"
       },
       "placeholder": {
         "en": "For example 5",
@@ -67,7 +91,11 @@
         "no": "For eksempel 5",
         "da": "F.eks. 5",
         "de": "Zum Beispiel 5",
-        "nl": "Bijvoorbeeld 5"
+        "nl": "Bijvoorbeeld 5",
+        "fr": "Par exemple 5",
+        "es": "Por ejemplo 5",
+        "it": "Per esempio 5",
+        "pl": "Na przykład 5"
       }
     }
   ],
@@ -82,7 +110,11 @@
         "no": "Strøm i A",
         "da": "Strøm i A",
         "de": "Strom in A",
-        "nl": "Stroom in A"
+        "nl": "Stroom in A",
+        "fr": "Courant en A",
+        "es": "Corriente en A",
+        "it": "Corrente in A",
+        "pl": "Prąd w A"
       }
     },
     {
@@ -95,7 +127,11 @@
         "no": "Fase",
         "da": "Fase",
         "de": "Phase",
-        "nl": "Fase"
+        "nl": "Fase",
+        "fr": "Phase",
+        "es": "Fase",
+        "it": "Fase",
+        "pl": "Faza"
       }
     }
   ]

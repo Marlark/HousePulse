@@ -6,7 +6,11 @@
     "no": "Solandel bil i dag",
     "da": "Solandel bil i dag",
     "de": "Solaranteil Auto heute",
-    "nl": "Zonaandeel auto vandaag"
+    "nl": "Zonaandeel auto vandaag",
+    "fr": "Part solaire de la voiture aujourd'hui",
+    "es": "Parte solar del coche hoy",
+    "it": "Quota solare auto oggi",
+    "pl": "Udział fotowoltaiki w ładowaniu EV dziś"
   },
   "units": {
     "en": "%",
@@ -14,7 +18,11 @@
     "no": "%",
     "da": "%",
     "de": "%",
-    "nl": "%"
+    "nl": "%",
+    "fr": "%",
+    "es": "%",
+    "it": "%",
+    "pl": "%"
   },
   "decimals": 0,
   "getable": true,

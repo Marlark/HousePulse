@@ -8,7 +8,7 @@ const { JSDOM } = require('jsdom');
 const Settings = require('../settings/settings');
 
 const ROOT = path.join(__dirname, '..');
-const LANGUAGES = ['en', 'sv', 'no', 'da', 'de', 'nl'];
+const LANGUAGES = require('./helpers/languages');
 const locales = Object.fromEntries(LANGUAGES.map((lang) => [lang,
   JSON.parse(fs.readFileSync(path.join(ROOT, 'locales', `${lang}.json`), 'utf8'))]));
 const pageHtml = fs.readFileSync(path.join(ROOT, 'settings', 'index.html'), 'utf8');
@@ -332,5 +332,28 @@ test('recent events: says so when there are none or they cannot be loaded', () =
     const page = fakePage();
     Settings.init(fakeHomey({ respond: (apiPath) => (apiPath === '/events' ? result : {}) }), page.doc, fakeWindow());
     assert.strictEqual(page.els['events-status'].textContent, text);
+  }
+});
+
+test('history export: shows the CSV with a download link; says when there is nothing', () => {
+  for (const [result, check] of [
+    [{
+      filename: 'h.csv', csv: 'date,x\r\n', days: 2, from: '2026-06-14', to: '2026-06-15',
+    }, (page) => {
+      assert.strictEqual(page.els['export-result'].hidden, false);
+      assert.strictEqual(page.els['export-csv'].value.replace(/\r/g, ''), 'date,x\n');
+      assert.strictEqual(page.els['export-download'].getAttribute('download'), 'h.csv');
+      assert.ok(page.els['export-download'].href.startsWith('data:text/csv'));
+      assert.ok(page.els['export-status'].textContent.includes('2026-06-14'));
+    }],
+    [{ days: 0 }, (page) => {
+      assert.strictEqual(page.els['export-result'].hidden, true);
+      assert.strictEqual(page.els['export-status'].textContent, locales.en.settings.exportEmpty);
+    }],
+  ]) {
+    const page = fakePage();
+    Settings.init(fakeHomey({ respond: (apiPath) => (apiPath === '/history-csv' ? result : {}) }), page.doc, fakeWindow());
+    page.fire(page.els['export-create'], 'click');
+    check(page);
   }
 });

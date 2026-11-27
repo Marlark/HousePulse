@@ -6,7 +6,11 @@
     "no": "Batteri ladet i dag",
     "da": "Batteri opladet i dag",
     "de": "Speicher heute geladen",
-    "nl": "Batterij vandaag geladen"
+    "nl": "Batterij vandaag geladen",
+    "fr": "Batterie chargée aujourd'hui",
+    "es": "Batería cargada hoy",
+    "it": "Batteria caricata oggi",
+    "pl": "Bateria naładowana dziś"
   },
   "units": {
     "en": "kWh",
@@ -14,7 +18,11 @@
     "no": "kWh",
     "da": "kWh",
     "de": "kWh",
-    "nl": "kWh"
+    "nl": "kWh",
+    "fr": "kWh",
+    "es": "kWh",
+    "it": "kWh",
+    "pl": "kWh"
   },
   "decimals": 1,
   "getable": true,

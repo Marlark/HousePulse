@@ -12,7 +12,11 @@
     "no": "HousePulse",
     "da": "HousePulse",
     "de": "HousePulse",
-    "nl": "HousePulse"
+    "nl": "HousePulse",
+    "fr": "HousePulse",
+    "es": "HousePulse",
+    "it": "HousePulse",
+    "pl": "HousePulse"
   },
   "description": {
     "en": "Watch your home's energy come alive",
@@ -20,7 +24,11 @@
     "no": "Se energien i hjemmet få liv",
     "da": "Se energien i hjemmet få liv",
     "de": "Erlebe die Energie deines Zuhauses in Bewegung",
-    "nl": "Zie de energie in je huis tot leven komen"
+    "nl": "Zie de energie in je huis tot leven komen",
+    "fr": "Voyez l'énergie de votre maison prendre vie",
+    "es": "Mira cómo cobra vida la energía de tu casa",
+    "it": "Guarda l'energia della tua casa prendere vita",
+    "pl": "Zobacz, jak energia w domu ożywa"
   },
   "category": [
     "energy"
@@ -62,6 +70,10 @@
     "getEvents": {
       "method": "GET",
       "path": "/events"
+    },
+    "getHistoryCsv": {
+      "method": "GET",
+      "path": "/history-csv"
     }
   }
 }

@@ -5,7 +5,11 @@
     "no": "En energienhet sluttet å rapportere",
     "da": "En energienhed holdt op med at rapportere",
     "de": "Ein Energiegerät meldet keine Werte mehr",
-    "nl": "Een energieapparaat meldt niets meer"
+    "nl": "Een energieapparaat meldt niets meer",
+    "fr": "Un appareil d'énergie a cessé d'envoyer des données",
+    "es": "Un dispositivo de energía dejó de informar",
+    "it": "Un dispositivo energetico ha smesso di inviare dati",
+    "pl": "Urządzenie energii przestało zgłaszać dane"
   },
   "hint": {
     "en": "A device shown in the HousePulse widget has not updated any value for 15 minutes, although its app is running. HousePulse already tried to reconnect. Use it to get a notification or restart the device's app.",
@@ -13,7 +17,11 @@
     "no": "En enhet i HousePulse-widgeten har ikke oppdatert noen verdi på 15 minutter, selv om appen kjører. HousePulse har allerede prøvd å koble til på nytt. Bruk den til et varsel eller til å starte enhetens app på nytt.",
     "da": "En enhed i HousePulse-widgetten har ikke opdateret nogen værdi i 15 minutter, selvom dens app kører. HousePulse har allerede prøvet at forbinde igen. Brug den til en notifikation eller til at genstarte enhedens app.",
     "de": "Ein Gerät im HousePulse-Widget hat seit 15 Minuten keinen Wert aktualisiert, obwohl seine App läuft. HousePulse hat bereits versucht, sich neu zu verbinden. Nutze es für eine Benachrichtigung oder um die App des Geräts neu zu starten.",
-    "nl": "Een apparaat in de HousePulse-widget heeft 15 minuten geen waarde bijgewerkt, hoewel de app draait. HousePulse heeft al opnieuw proberen te verbinden. Gebruik dit voor een melding of om de app van het apparaat te herstarten."
+    "nl": "Een apparaat in de HousePulse-widget heeft 15 minuten geen waarde bijgewerkt, hoewel de app draait. HousePulse heeft al opnieuw proberen te verbinden. Gebruik dit voor een melding of om de app van het apparaat te herstarten.",
+    "fr": "Un appareil affiché dans le widget HousePulse n'a mis à jour aucune valeur pendant 15 minutes, alors que son application fonctionne. HousePulse a déjà essayé de se reconnecter. Utilisez-le pour recevoir une notification ou pour redémarrer l'application de l'appareil.",
+    "es": "Un dispositivo del widget HousePulse no ha actualizado ningún valor durante 15 minutos, aunque su app está en marcha. HousePulse ya ha intentado volver a conectarse. Úsalo para recibir un aviso o para reiniciar la app del dispositivo.",
+    "it": "Un dispositivo mostrato nel widget HousePulse non ha aggiornato nessun valore per 15 minuti, anche se la sua app è in esecuzione. HousePulse ha già provato a riconnettersi. Usalo per ricevere una notifica o per riavviare l'app del dispositivo.",
+    "pl": "Urządzenie widoczne w widżecie HousePulse nie zaktualizowało żadnej wartości przez 15 minut, mimo że jego aplikacja działa. HousePulse już próbował połączyć się ponownie. Użyj tego do powiadomienia albo do ponownego uruchomienia aplikacji urządzenia."
   },
   "tokens": [
     {
@@ -26,7 +34,11 @@
         "no": "Enhet",
         "da": "Enhed",
         "de": "Gerät",
-        "nl": "Apparaat"
+        "nl": "Apparaat",
+        "fr": "Appareil",
+        "es": "Dispositivo",
+        "it": "Dispositivo",
+        "pl": "Urządzenie"
       }
     },
     {
@@ -39,7 +51,11 @@
         "no": "App",
         "da": "App",
         "de": "App",
-        "nl": "App"
+        "nl": "App",
+        "fr": "Application",
+        "es": "App",
+        "it": "App",
+        "pl": "Aplikacja"
       }
     },
     {
@@ -52,7 +68,11 @@
         "no": "Minutter uten oppdatering",
         "da": "Minutter uden opdatering",
         "de": "Minuten ohne Aktualisierung",
-        "nl": "Minuten zonder update"
+        "nl": "Minuten zonder update",
+        "fr": "Minutes sans mise à jour",
+        "es": "Minutos sin actualizaciones",
+        "it": "Minuti senza aggiornamenti",
+        "pl": "Minuty bez aktualizacji"
       }
     }
   ]

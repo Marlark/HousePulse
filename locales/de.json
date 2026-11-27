@@ -51,6 +51,15 @@
     "event_device_available": "{name} ist wieder verfügbar",
     "event_device_unavailable": "{name} ist nicht verfügbar",
     "event_solar_stopped": "Solarproduktion von {name} stoppte bei Tageslicht",
-    "event_unknownName": "ein Gerät"
+    "event_unknownName": "ein Gerät",
+    "exportTitle": "Verlauf exportieren",
+    "exportText": "Alle gespeicherten Tage (bis zu 62) als CSV-Datei, für eine Tabellenkalkulation. Die Spalten sind in allen Sprachen auf Englisch.",
+    "exportCreate": "CSV erstellen",
+    "exportCopy": "CSV kopieren",
+    "exportDownload": "Herunterladen",
+    "exportLoading": "Datei wird erstellt…",
+    "exportEmpty": "Es gibt noch keinen Verlauf.",
+    "exportReady": "Tage von {from} bis {to}.",
+    "exportError": "Datei konnte nicht erstellt werden"
   }
 }

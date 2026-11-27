@@ -5,7 +5,11 @@
     "no": "Bilen er ferdig med lading",
     "da": "Bilen er færdig med at lade",
     "de": "Das Auto ist fertig geladen",
-    "nl": "De auto is klaar met laden"
+    "nl": "De auto is klaar met laden",
+    "fr": "La voiture a fini de charger",
+    "es": "El coche eléctrico ha terminado de cargarse",
+    "it": "L'auto ha finito di caricarsi",
+    "pl": "Ładowanie EV zostało zakończone"
   },
   "hint": {
     "en": "Runs when the EV charger in the HousePulse Energy Flow widget has stayed under 300 W for 15 minutes, after a charge of at least 0.5 kWh. Also runs if the charger stops reporting for one hour. A charge that pauses for more than 15 minutes counts as two charges. Needs a grid meter and an EV charger selected in the widget. The solar share is 0 without solar panels.",
@@ -13,7 +17,11 @@
     "no": "Kjøres når laderen i widgeten HousePulse Energiflyt har holdt seg under 300 W i 15 minutter etter en lading på minst 0,5 kWh. Kjøres også hvis laderen slutter å rapportere i én time. En lading som pauser lengre enn 15 minutter telles som to. Krever at strømmåler og lader er valgt i widgeten. Solandelen er 0 uten solceller.",
     "da": "Kører, når laderen i widgetten HousePulse Energiflow har ligget under 300 W i 15 minutter efter en opladning på mindst 0,5 kWh. Kører også, hvis laderen holder op med at rapportere i en time. En opladning, der holder pause i mere end 15 minutter, tæller som to. Kræver, at elmåler og lader er valgt i widgetten. Solandelen er 0 uden solceller.",
     "de": "Läuft, wenn die Wallbox im Widget HousePulse Energiefluss 15 Minuten lang unter 300 W lag, nach einem Laden von mindestens 0,5 kWh. Läuft auch, wenn die Wallbox eine Stunde lang nichts mehr meldet. Ein Ladevorgang mit einer Pause von mehr als 15 Minuten zählt als zwei. Benötigt einen Stromzähler und eine Wallbox im Widget. Der Solaranteil ist 0 ohne Solarmodule.",
-    "nl": "Wordt uitgevoerd wanneer de laadpaal in de widget HousePulse Energiestroom 15 minuten lang onder 300 W is gebleven, na een lading van minstens 0,5 kWh. Wordt ook uitgevoerd als de laadpaal een uur lang niets meer meldt. Een lading die meer dan 15 minuten pauzeert, telt als twee. Vereist een energiemeter en een laadpaal in de widget. Het zonaandeel is 0 zonder zonnepanelen."
+    "nl": "Wordt uitgevoerd wanneer de laadpaal in de widget HousePulse Energiestroom 15 minuten lang onder 300 W is gebleven, na een lading van minstens 0,5 kWh. Wordt ook uitgevoerd als de laadpaal een uur lang niets meer meldt. Een lading die meer dan 15 minuten pauzeert, telt als twee. Vereist een energiemeter en een laadpaal in de widget. Het zonaandeel is 0 zonder zonnepanelen.",
+    "fr": "Se déclenche lorsque la borne de recharge du widget HousePulse Flux énergétique est restée sous 300 W pendant 15 minutes, après une charge d'au moins 0,5 kWh. Se déclenche aussi si la borne cesse d'envoyer des données pendant une heure. Une charge qui fait une pause de plus de 15 minutes compte pour deux charges. Nécessite un compteur de réseau et une borne de recharge sélectionnés dans le widget. La part solaire est de 0 sans panneaux solaires.",
+    "es": "Se activa cuando el cargador del coche del widget Flujo de energía de HousePulse ha estado por debajo de 300 W durante 15 minutos, después de una carga de al menos 0,5 kWh. También se activa si el cargador deja de informar durante una hora. Una carga que se pausa más de 15 minutos cuenta como dos cargas. Necesita un contador de red y un cargador del coche elegidos en el widget. La parte solar es 0 sin paneles solares.",
+    "it": "Si attiva quando la wallbox nel widget Flusso energetico di HousePulse resta sotto 300 W per 15 minuti, dopo una ricarica di almeno 0,5 kWh. Si attiva anche se la wallbox smette di inviare dati per un'ora. Una ricarica che si ferma per più di 15 minuti conta come due ricariche. Servono un contatore di rete e una wallbox selezionati nel widget. La quota solare è 0 senza pannelli solari.",
+    "pl": "Uruchamia się, gdy ładowarka EV w widżecie Przepływ energii HousePulse pobiera poniżej 300 W przez 15 minut, po ładowaniu co najmniej 0,5 kWh. Uruchamia się też, gdy ładowarka przestanie zgłaszać dane na godzinę. Ładowanie, które wstrzymuje się na dłużej niż 15 minut, liczy się jako dwa ładowania. Wymaga licznika sieci i ładowarki EV wybranych w widżecie. Udział fotowoltaiki wynosi 0 bez paneli słonecznych."
   },
   "tokens": [
     {
@@ -26,7 +34,11 @@
         "no": "Oppsummering",
         "da": "Opsummering",
         "de": "Zusammenfassung",
-        "nl": "Samenvatting"
+        "nl": "Samenvatting",
+        "fr": "Résumé",
+        "es": "Resumen",
+        "it": "Testo di riepilogo",
+        "pl": "Podsumowanie"
       }
     },
     {
@@ -39,7 +51,11 @@
         "no": "Energi (kWh)",
         "da": "Energi (kWh)",
         "de": "Energie (kWh)",
-        "nl": "Energie (kWh)"
+        "nl": "Energie (kWh)",
+        "fr": "Énergie (kWh)",
+        "es": "Energía (kWh)",
+        "it": "Energia (kWh)",
+        "pl": "Energia (kWh)"
       }
     },
     {
@@ -52,7 +68,11 @@
         "no": "Varighet (min)",
         "da": "Varighed (min)",
         "de": "Dauer (Min.)",
-        "nl": "Duur (min)"
+        "nl": "Duur (min)",
+        "fr": "Durée (min)",
+        "es": "Duración (min)",
+        "it": "Durata (min)",
+        "pl": "Czas (min)"
       }
     },
     {
@@ -65,7 +85,11 @@
         "no": "Solandel (%)",
         "da": "Solandel (%)",
         "de": "Solaranteil (%)",
-        "nl": "Zonaandeel (%)"
+        "nl": "Zonaandeel (%)",
+        "fr": "Part solaire (%)",
+        "es": "Parte solar (%)",
+        "it": "Quota solare (%)",
+        "pl": "Udział fotowoltaiki (%)"
       }
     }
   ]

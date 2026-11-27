@@ -51,6 +51,15 @@
     "event_device_available": "{name} is weer beschikbaar",
     "event_device_unavailable": "{name} is niet beschikbaar",
     "event_solar_stopped": "Zonne-opbrengst van {name} stopte overdag",
-    "event_unknownName": "een apparaat"
+    "event_unknownName": "een apparaat",
+    "exportTitle": "Geschiedenis exporteren",
+    "exportText": "Alle opgeslagen dagen (tot 62) als CSV-bestand, voor een spreadsheet. De kolommen staan in elke taal in het Engels.",
+    "exportCreate": "CSV maken",
+    "exportCopy": "CSV kopiëren",
+    "exportDownload": "Downloaden",
+    "exportLoading": "Bestand wordt gemaakt…",
+    "exportEmpty": "Er is nog geen geschiedenis.",
+    "exportReady": "Dagen van {from} tot {to}.",
+    "exportError": "Kon het bestand niet maken"
   }
 }

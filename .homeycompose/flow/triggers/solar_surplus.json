@@ -5,7 +5,11 @@
     "no": "Soloverskuddet er over en grense en stund",
     "da": "SolOverskuddet er over en grænse et stykke tid",
     "de": "Solarüberschuss liegt eine Zeit lang über einem Grenzwert",
-    "nl": "Zonne-overschot is een tijdje boven een grens"
+    "nl": "Zonne-overschot is een tijdje boven een grens",
+    "fr": "Le surplus solaire dépasse une limite pendant un moment",
+    "es": "El excedente solar supera un límite durante un rato",
+    "it": "Il surplus solare resta sopra un limite per un po'",
+    "pl": "Nadwyżka z fotowoltaiki przez chwilę jest powyżej limitu"
   },
   "titleFormatted": {
     "en": "Solar surplus is above [[watts]] W for [[minutes]] min",
@@ -13,7 +17,11 @@
     "no": "Soloverskuddet er over [[watts]] W i [[minutes]] min",
     "da": "Solar overskuddet er over [[watts]] W i [[minutes]] min",
     "de": "Solarüberschuss ist über [[watts]] W für [[minutes]] Min.",
-    "nl": "Zonne-overschot is boven [[watts]] W gedurende [[minutes]] min"
+    "nl": "Zonne-overschot is boven [[watts]] W gedurende [[minutes]] min",
+    "fr": "Le surplus solaire dépasse [[watts]] W pendant [[minutes]] min",
+    "es": "El excedente solar supera [[watts]] W durante [[minutes]] min",
+    "it": "Il surplus solare è sopra [[watts]] W per [[minutes]] min",
+    "pl": "Nadwyżka z fotowoltaiki jest powyżej [[watts]] W przez [[minutes]] min"
   },
   "hint": {
     "en": "Surplus is power sent to the grid that does not come from the home battery. Use it to start an EV charger, water heater or pool pump on solar. Uses the grid meter and solar inverter chosen in the HousePulse Energy Flow widget. Runs once. It runs again only after the surplus has dropped clearly below the limit, to under 80 % of it, and then risen above the limit again.",
@@ -21,7 +29,11 @@
     "no": "Overskudd er strøm som sendes ut til nettet og ikke kommer fra hjemmebatteriet. Bruk den til å starte en elbillader, vannbereder eller bassengpumpe på solstrøm. Bruker nettmåleren og solcelleomformeren som er valgt i widgeten HousePulse Energiflyt. Kjøres én gang. Den kjøres igjen først når overskuddet har falt tydelig under grensen, til under 80 % av den, og deretter steget over grensen igjen.",
     "da": "Overskud er strøm, der sendes ud til nettet og ikke kommer fra hjemmebatteriet. Brug den til at starte en elbillader, vandvarmer eller poolpumpe på solstrøm. Bruger netmåleren og solcelleinverteren, der er valgt i widgetten HousePulse Energiflow. Kører én gang. Den kører igen først, når overskuddet er faldet tydeligt under grænsen, til under 80 % af den, og derefter er steget over grænsen igen.",
     "de": "Überschuss ist der Strom, der ins Netz eingespeist wird und nicht aus dem Heimspeicher kommt. Nutze ihn, um eine Wallbox, einen Warmwasserspeicher oder eine Poolpumpe mit Solarstrom zu starten. Verwendet den Netzzähler und den Solar-Wechselrichter, die im HousePulse-Widget Energiefluss gewählt sind. Läuft einmal. Er läuft erst wieder, wenn der Überschuss deutlich unter die Grenze, auf unter 80 % davon, gefallen und danach wieder über die Grenze gestiegen ist.",
-    "nl": "Overschot is stroom die naar het net gaat en niet uit de thuisbatterij komt. Gebruik het om een laadpaal, boiler of zwembadpomp op zonne-energie te starten. Gebruikt de energiemeter en de omvormer van zonnepanelen die in de widget HousePulse Energiestroom zijn gekozen. Wordt één keer uitgevoerd. Het wordt pas opnieuw uitgevoerd als het overschot duidelijk onder de grens is gezakt, tot onder 80 % ervan, en daarna weer boven de grens is gestegen."
+    "nl": "Overschot is stroom die naar het net gaat en niet uit de thuisbatterij komt. Gebruik het om een laadpaal, boiler of zwembadpomp op zonne-energie te starten. Gebruikt de energiemeter en de omvormer van zonnepanelen die in de widget HousePulse Energiestroom zijn gekozen. Wordt één keer uitgevoerd. Het wordt pas opnieuw uitgevoerd als het overschot duidelijk onder de grens is gezakt, tot onder 80 % ervan, en daarna weer boven de grens is gestegen.",
+    "fr": "Le surplus est l'électricité envoyée au réseau qui ne vient pas de la batterie domestique. Utilisez-le pour démarrer une borne de recharge, un chauffe-eau ou une pompe de piscine sur le solaire. Utilise le compteur de réseau et l'onduleur solaire choisis dans le widget HousePulse Flux énergétique. Se déclenche une fois. Il se déclenche à nouveau seulement après que le surplus est repassé nettement sous la limite, à moins de 80 % de celle-ci, puis a de nouveau dépassé la limite.",
+    "es": "El excedente es la electricidad que se envía a la red y que no viene de la batería de casa. Úsalo para encender un cargador del coche, un calentador de agua o una bomba de piscina con energía solar. Usa el contador de red y el inversor solar elegidos en el widget Flujo de energía de HousePulse. Se activa una vez. Vuelve a activarse solo cuando el excedente haya bajado claramente por debajo del límite, a menos del 80 % de él, y después haya subido otra vez por encima del límite.",
+    "it": "Il surplus è l'energia immessa in rete che non arriva dalla batteria di casa. Usalo per avviare una wallbox, uno scaldabagno o una pompa per la piscina con il solare. Usa il contatore di rete e l'inverter fotovoltaico scelti nel widget Flusso energetico di HousePulse. Si attiva una volta. Si attiva di nuovo solo dopo che il surplus è sceso chiaramente sotto il limite, sotto l'80 % di esso, e poi è risalito sopra il limite.",
+    "pl": "Nadwyżka to moc wysyłana do sieci, która nie pochodzi z baterii domowej. Użyj jej, aby uruchomić ładowarkę EV, podgrzewacz wody lub pompę basenową na energii słonecznej. Używa licznika sieci i falownika fotowoltaicznego wybranych w widżecie Przepływ energii HousePulse. Uruchamia się raz. Uruchomi się ponownie dopiero po tym, jak nadwyżka wyraźnie spadnie poniżej 80 % limitu, a potem znowu przekroczy limit."
   },
   "args": [
     {
@@ -36,7 +48,11 @@
         "no": "Grense i W",
         "da": "Grænse i W",
         "de": "Grenzwert in W",
-        "nl": "Grens in W"
+        "nl": "Grens in W",
+        "fr": "Limite en W",
+        "es": "Límite en W",
+        "it": "Limite in W",
+        "pl": "Limit w W"
       },
       "placeholder": {
         "en": "For example 2000",
@@ -44,7 +60,11 @@
         "no": "For eksempel 2000",
         "da": "F.eks. 2000",
         "de": "Zum Beispiel 2000",
-        "nl": "Bijvoorbeeld 2000"
+        "nl": "Bijvoorbeeld 2000",
+        "fr": "Par exemple 2000",
+        "es": "Por ejemplo 2000",
+        "it": "Per esempio 2000",
+        "pl": "Na przykład 2000"
       }
     },
     {
@@ -59,7 +79,11 @@
         "no": "Minutter",
         "da": "Minutter",
         "de": "Minuten",
-        "nl": "Minuten"
+        "nl": "Minuten",
+        "fr": "Minutes",
+        "es": "Minutos",
+        "it": "Minuti",
+        "pl": "Minuty"
       },
       "placeholder": {
         "en": "For example 5",
@@ -67,7 +91,11 @@
         "no": "For eksempel 5",
         "da": "F.eks. 5",
         "de": "Zum Beispiel 5",
-        "nl": "Bijvoorbeeld 5"
+        "nl": "Bijvoorbeeld 5",
+        "fr": "Par exemple 5",
+        "es": "Por ejemplo 5",
+        "it": "Per esempio 5",
+        "pl": "Na przykład 5"
       }
     }
   ],
@@ -82,7 +110,11 @@
         "no": "Overskudd i W",
         "da": "Overskud i W",
         "de": "Überschuss in W",
-        "nl": "Overschot in W"
+        "nl": "Overschot in W",
+        "fr": "Surplus en W",
+        "es": "Excedente en W",
+        "it": "Surplus in W",
+        "pl": "Nadwyżka w W"
       }
     }
   ]

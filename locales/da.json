@@ -51,6 +51,15 @@
     "event_device_available": "{name} er tilgængelig igen",
     "event_device_unavailable": "{name} er utilgængelig",
     "event_solar_stopped": "Solproduktionen fra {name} stoppede i dagslys",
-    "event_unknownName": "en enhed"
+    "event_unknownName": "en enhed",
+    "exportTitle": "Eksporter historik",
+    "exportText": "Alle gemte dage (op til 62) som en CSV-fil, til et regneark. Kolonnerne er på engelsk i alle sprog.",
+    "exportCreate": "Opret CSV",
+    "exportCopy": "Kopiér CSV",
+    "exportDownload": "Download",
+    "exportLoading": "Opretter filen…",
+    "exportEmpty": "Der er endnu ingen historik.",
+    "exportReady": "Dage fra {from} til {to}.",
+    "exportError": "Kunne ikke oprette filen"
   }
 }

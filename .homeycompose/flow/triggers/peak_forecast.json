@@ -5,7 +5,11 @@
     "no": "Timens strømkjøp er på vei over en grense",
     "da": "Timens elindkøb er på vej over en grænse",
     "de": "Der Strombezug dieser Stunde steuert auf einen Grenzwert zu",
-    "nl": "Het stroomverbruik van dit uur gaat boven een grens uit"
+    "nl": "Het stroomverbruik van dit uur gaat boven een grens uit",
+    "fr": "L'achat au réseau de cette heure va dépasser une limite",
+    "es": "La compra de la red en esta hora va camino de superar un límite",
+    "it": "Il prelievo dalla rete di quest'ora sta salendo sopra un limite",
+    "pl": "Pobór z sieci w tej godzinie zmierza ponad limit"
   },
   "titleFormatted": {
     "en": "This hour's average import is heading above [[limit]] kW",
@@ -13,7 +17,11 @@
     "no": "Timens gjennomsnittlige kjøp er på vei over [[limit]] kW",
     "da": "Timens gennemsnitlige indkøb er på vej over [[limit]] kW",
     "de": "Der Durchschnittsbezug dieser Stunde steuert auf [[limit]] kW zu",
-    "nl": "Het gemiddelde verbruik van dit uur gaat boven [[limit]] kW"
+    "nl": "Het gemiddelde verbruik van dit uur gaat boven [[limit]] kW",
+    "fr": "La moyenne d'achat de cette heure va dépasser [[limit]] kW",
+    "es": "La compra media de esta hora va camino de superar [[limit]] kW",
+    "it": "Il prelievo medio di quest'ora sta salendo sopra [[limit]] kW",
+    "pl": "Średni pobór w tej godzinie zmierza ponad [[limit]] kW"
   },
   "hint": {
     "en": "Forecast of the average power bought from the grid during the clock hour, used for capacity tariffs. Uses the grid meter chosen in the HousePulse Energy Flow widget. Checked from 5 minutes into the hour and runs at most once per hour. It is an estimate from live power. The grid company's meter decides the final value.",
@@ -21,7 +29,11 @@
     "no": "Prognose for gjennomsnittseffekten som kjøpes fra nettet i klokketimen, brukes for kapasitetstariffer. Bruker strømmåleren som er valgt i widgeten HousePulse Energiflyt. Sjekkes fra 5 minutter ut i timen og kjøres høyst én gang per time. Det er et anslag fra direkte effekt. Nettselskapets måler avgjør den endelige verdien.",
     "da": "Prognose for den gennemsnitlige effekt, der købes fra nettet i klokkeslettets time, bruges til kapacitetstariffer. Bruger elmåleren, der er valgt i widgetten HousePulse Energiflow. Kontrolleres fra 5 minutter inde i timen og kører højst én gang per time. Det er et skøn ud fra den aktuelle effekt. Netselskabets måler afgør den endelige værdi.",
     "de": "Prognose der durchschnittlichen Leistung, die in der vollen Stunde aus dem Netz bezogen wird, für Leistungspreise. Nutzt den Stromzähler, der im HousePulse-Widget Energiefluss gewählt ist. Wird ab 5 Minuten nach Stundenbeginn geprüft und läuft höchstens einmal pro Stunde. Es ist eine Schätzung aus der aktuellen Leistung. Der Zähler des Netzbetreibers entscheidet über den endgültigen Wert.",
-    "nl": "Prognose van het gemiddelde vermogen dat in het huidige uur van het net wordt afgenomen, bedoeld voor capaciteitstarieven. Gebruikt de energiemeter die in de widget HousePulse Energiestroom is gekozen. Wordt gecontroleerd vanaf 5 minuten na het begin van het uur en wordt hoogstens één keer per uur uitgevoerd. Het is een schatting op basis van het actuele vermogen. De meter van de netbeheerder bepaalt de definitieve waarde."
+    "nl": "Prognose van het gemiddelde vermogen dat in het huidige uur van het net wordt afgenomen, bedoeld voor capaciteitstarieven. Gebruikt de energiemeter die in de widget HousePulse Energiestroom is gekozen. Wordt gecontroleerd vanaf 5 minuten na het begin van het uur en wordt hoogstens één keer per uur uitgevoerd. Het is een schatting op basis van het actuele vermogen. De meter van de netbeheerder bepaalt de definitieve waarde.",
+    "fr": "Prévision de la puissance moyenne achetée au réseau pendant l'heure de l'horloge, utilisée pour les tarifs de capacité. Utilise le compteur de réseau choisi dans le widget HousePulse Flux énergétique. Contrôlé à partir de 5 minutes après le début de l'heure, et se déclenche au plus une fois par heure. C'est une estimation à partir de la puissance en direct. Le compteur du gestionnaire du réseau détermine la valeur finale.",
+    "es": "Previsión de la potencia media comprada a la red durante la hora del reloj, que se usa en tarifas con potencia contratada. Usa el contador de red elegido en el widget Flujo de energía de HousePulse. Se comprueba a partir de 5 minutos dentro de la hora y se activa como mucho una vez por hora. Es una estimación a partir de la potencia en directo. El contador de la compañía de red decide el valor final.",
+    "it": "Previsione della potenza media prelevata dalla rete durante l'ora dell'orologio, usata per le tariffe a potenza impegnata. Usa il contatore di rete scelto nel widget Flusso energetico di HousePulse. Viene controllata dal 5° minuto dell'ora e si attiva al massimo una volta all'ora. È una stima dalla potenza in tempo reale. Il contatore del gestore di rete decide il valore finale.",
+    "pl": "Prognoza średniego poboru z sieci w danej godzinie zegarowej, używana w taryfach mocowych. Używa licznika sieci wybranego w widżecie Przepływ energii HousePulse. Sprawdzana od 5. minuty godziny i uruchamia się najwyżej raz na godzinę. To szacunek na podstawie bieżącej mocy. Ostateczną wartość określa licznik operatora sieci."
   },
   "args": [
     {
@@ -36,7 +48,11 @@
         "no": "Grense i kW",
         "da": "Grænse i kW",
         "de": "Grenzwert in kW",
-        "nl": "Grens in kW"
+        "nl": "Grens in kW",
+        "fr": "Limite en kW",
+        "es": "Límite en kW",
+        "it": "Limite in kW",
+        "pl": "Limit w kW"
       },
       "placeholder": {
         "en": "For example 4.5",
@@ -44,7 +60,11 @@
         "no": "For eksempel 4,5",
         "da": "F.eks. 4,5",
         "de": "Zum Beispiel 4,5",
-        "nl": "Bijvoorbeeld 4,5"
+        "nl": "Bijvoorbeeld 4,5",
+        "fr": "Par exemple 4,5",
+        "es": "Por ejemplo 4,5",
+        "it": "Per esempio 4,5",
+        "pl": "Na przykład 4,5"
       }
     }
   ],
@@ -59,7 +79,11 @@
         "no": "Prognose for timen i kW",
         "da": "Prognose for timen i kW",
         "de": "Prognose für die Stunde in kW",
-        "nl": "Prognose voor het uur in kW"
+        "nl": "Prognose voor het uur in kW",
+        "fr": "Prévision pour l'heure en kW",
+        "es": "Previsión para la hora en kW",
+        "it": "Previsione per l'ora in kW",
+        "pl": "Prognoza na godzinę w kW"
       }
     },
     {
@@ -72,7 +96,11 @@
         "no": "Brukt så langt, som timesgjennomsnitt i kW",
         "da": "Brugt indtil nu, som timegennemsnit i kW",
         "de": "Bisher verbraucht, als Stundendurchschnitt in kW",
-        "nl": "Tot nu toe, als uurgemiddelde in kW"
+        "nl": "Tot nu toe, als uurgemiddelde in kW",
+        "fr": "Déjà utilisé, en moyenne horaire en kW",
+        "es": "Usado hasta ahora, como media horaria en kW",
+        "it": "Usato finora, come media oraria in kW",
+        "pl": "Zużyte dotąd, średnia godzinowa w kW"
       }
     },
     {
@@ -85,7 +113,11 @@
         "no": "Tredje høyeste topp denne måneden i kW",
         "da": "Tredje højeste top denne måned i kW",
         "de": "Dritthöchste Spitze in diesem Monat in kW",
-        "nl": "Derde hoogste piek deze maand in kW"
+        "nl": "Derde hoogste piek deze maand in kW",
+        "fr": "Troisième plus haut pic de ce mois en kW",
+        "es": "Tercer pico más alto de este mes en kW",
+        "it": "Terzo picco più alto di questo mese in kW",
+        "pl": "Trzeci najwyższy szczyt w tym miesiącu w kW"
       }
     }
   ]

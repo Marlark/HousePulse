@@ -5,7 +5,11 @@
     "no": "Hjemmebatteriet !{{er|er ikke}} under et nivå",
     "da": "Hjemmebatteriet !{{er|er ikke}} under et niveau",
     "de": "Der Heimspeicher !{{ist|ist nicht}} unter einem Ladestand",
-    "nl": "De thuisbatterij !{{is|is niet}} onder een niveau"
+    "nl": "De thuisbatterij !{{is|is niet}} onder een niveau",
+    "fr": "La batterie domestique !{{est|n'est pas}} sous un niveau",
+    "es": "La batería de casa !{{está|no está}} por debajo de un nivel",
+    "it": "La batteria di casa !{{è|non è}} sotto un livello",
+    "pl": "Bateria domowa !{{jest|nie jest}} poniżej poziomu"
   },
   "titleFormatted": {
     "en": "Home battery !{{is|is not}} below [[percent]] %",
@@ -13,7 +17,11 @@
     "no": "Hjemmebatteriet !{{er|er ikke}} under [[percent]] %",
     "da": "Hjemmebatteriet !{{er|er ikke}} under [[percent]] %",
     "de": "Der Heimspeicher !{{ist|ist nicht}} unter [[percent]] %",
-    "nl": "De thuisbatterij !{{is|is niet}} onder [[percent]] %"
+    "nl": "De thuisbatterij !{{is|is niet}} onder [[percent]] %",
+    "fr": "La batterie domestique !{{est|n'est pas}} sous [[percent]] %",
+    "es": "La batería de casa !{{está|no está}} por debajo del [[percent]] %",
+    "it": "La batteria di casa !{{è|non è}} sotto il [[percent]] %",
+    "pl": "Bateria domowa !{{jest|nie jest}} poniżej [[percent]] %"
   },
   "hint": {
     "en": "Average charge level of the home batteries chosen in the HousePulse Energy Flow widget.",
@@ -21,7 +29,11 @@
     "no": "Gjennomsnittlig ladenivå for hjemmebatteriene som er valgt i widgeten HousePulse Energiflyt.",
     "da": "Gennemsnitligt ladeniveau for de hjemmebatterier, der er valgt i widgetten HousePulse Energiflow.",
     "de": "Durchschnittlicher Ladestand der Heimspeicher, die im HousePulse-Widget Energiefluss gewählt sind.",
-    "nl": "Gemiddeld laadniveau van de thuisbatterijen die in de widget HousePulse Energiestroom zijn gekozen."
+    "nl": "Gemiddeld laadniveau van de thuisbatterijen die in de widget HousePulse Energiestroom zijn gekozen.",
+    "fr": "Niveau de charge moyen des batteries domestiques choisies dans le widget HousePulse Flux énergétique.",
+    "es": "Nivel medio de carga de las baterías de casa elegidas en el widget Flujo de energía de HousePulse.",
+    "it": "Livello medio di carica delle batterie di casa scelte nel widget Flusso energetico di HousePulse.",
+    "pl": "Średni poziom naładowania domowych baterii wybranych w widżecie Przepływ energii HousePulse."
   },
   "args": [
     {
@@ -36,7 +48,11 @@
         "no": "Nivå i %",
         "da": "Niveau i %",
         "de": "Ladestand in %",
-        "nl": "Niveau in %"
+        "nl": "Niveau in %",
+        "fr": "Niveau en %",
+        "es": "Nivel en %",
+        "it": "Livello in %",
+        "pl": "Poziom w %"
       },
       "placeholder": {
         "en": "For example 20",
@@ -44,7 +60,11 @@
         "no": "For eksempel 20",
         "da": "F.eks. 20",
         "de": "Zum Beispiel 20",
-        "nl": "Bijvoorbeeld 20"
+        "nl": "Bijvoorbeeld 20",
+        "fr": "Par exemple 20",
+        "es": "Por ejemplo 20",
+        "it": "Per esempio 20",
+        "pl": "Na przykład 20"
       }
     }
   ]

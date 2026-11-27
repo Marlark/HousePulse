@@ -131,6 +131,11 @@
       overflow-wrap: anywhere;
     }
 
+    .export-download {
+      text-align: center;
+      text-decoration: none;
+    }
+
     /* "Show more" toggles: look like links. */
     .more {
       all: unset;
@@ -197,6 +202,18 @@
   <p class="status" id="events-status"></p>
   <ul class="events" id="events"></ul>
   <button class="homey-button-secondary-small" id="events-refresh" data-i18n="settings.eventsRefresh"></button>
+
+  <h2 class="section-title" data-i18n="settings.exportTitle"></h2>
+  <p class="hint" data-i18n="settings.exportText"></p>
+  <button class="homey-button-secondary-small" id="export-create" data-i18n="settings.exportCreate"></button>
+  <p class="status" id="export-status"></p>
+  <div id="export-result" hidden>
+    <div class="buttons">
+      <button class="homey-button-primary-small" id="export-copy" data-i18n="settings.exportCopy"></button>
+      <a class="homey-button-secondary-small export-download" id="export-download" data-i18n="settings.exportDownload"></a>
+    </div>
+    <textarea class="report" id="export-csv" readonly spellcheck="false"></textarea>
+  </div>
 
   <h2 class="section-title" data-i18n="settings.title"></h2>
   <p class="hint" data-i18n="settings.subtitle"></p>

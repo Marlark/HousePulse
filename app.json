@@ -13,7 +13,11 @@
     "no": "HousePulse",
     "da": "HousePulse",
     "de": "HousePulse",
-    "nl": "HousePulse"
+    "nl": "HousePulse",
+    "fr": "HousePulse",
+    "es": "HousePulse",
+    "it": "HousePulse",
+    "pl": "HousePulse"
   },
   "description": {
     "en": "Watch your home's energy come alive",
@@ -21,7 +25,11 @@
     "no": "Se energien i hjemmet få liv",
     "da": "Se energien i hjemmet få liv",
     "de": "Erlebe die Energie deines Zuhauses in Bewegung",
-    "nl": "Zie de energie in je huis tot leven komen"
+    "nl": "Zie de energie in je huis tot leven komen",
+    "fr": "Voyez l'énergie de votre maison prendre vie",
+    "es": "Mira cómo cobra vida la energía de tu casa",
+    "it": "Guarda l'energia della tua casa prendere vita",
+    "pl": "Zobacz, jak energia w domu ożywa"
   },
   "category": [
     "energy"
@@ -63,6 +71,10 @@
     "getEvents": {
       "method": "GET",
       "path": "/events"
+    },
+    "getHistoryCsv": {
+      "method": "GET",
+      "path": "/history-csv"
     }
   },
   "flow": {
@@ -74,7 +86,11 @@
           "no": "Bilen er ferdig med lading",
           "da": "Bilen er færdig med at lade",
           "de": "Das Auto ist fertig geladen",
-          "nl": "De auto is klaar met laden"
+          "nl": "De auto is klaar met laden",
+          "fr": "La voiture a fini de charger",
+          "es": "El coche eléctrico ha terminado de cargarse",
+          "it": "L'auto ha finito di caricarsi",
+          "pl": "Ładowanie EV zostało zakończone"
         },
         "hint": {
           "en": "Runs when the EV charger in the HousePulse Energy Flow widget has stayed under 300 W for 15 minutes, after a charge of at least 0.5 kWh. Also runs if the charger stops reporting for one hour. A charge that pauses for more than 15 minutes counts as two charges. Needs a grid meter and an EV charger selected in the widget. The solar share is 0 without solar panels.",
@@ -82,7 +98,11 @@
           "no": "Kjøres når laderen i widgeten HousePulse Energiflyt har holdt seg under 300 W i 15 minutter etter en lading på minst 0,5 kWh. Kjøres også hvis laderen slutter å rapportere i én time. En lading som pauser lengre enn 15 minutter telles som to. Krever at strømmåler og lader er valgt i widgeten. Solandelen er 0 uten solceller.",
           "da": "Kører, når laderen i widgetten HousePulse Energiflow har ligget under 300 W i 15 minutter efter en opladning på mindst 0,5 kWh. Kører også, hvis laderen holder op med at rapportere i en time. En opladning, der holder pause i mere end 15 minutter, tæller som to. Kræver, at elmåler og lader er valgt i widgetten. Solandelen er 0 uden solceller.",
           "de": "Läuft, wenn die Wallbox im Widget HousePulse Energiefluss 15 Minuten lang unter 300 W lag, nach einem Laden von mindestens 0,5 kWh. Läuft auch, wenn die Wallbox eine Stunde lang nichts mehr meldet. Ein Ladevorgang mit einer Pause von mehr als 15 Minuten zählt als zwei. Benötigt einen Stromzähler und eine Wallbox im Widget. Der Solaranteil ist 0 ohne Solarmodule.",
-          "nl": "Wordt uitgevoerd wanneer de laadpaal in de widget HousePulse Energiestroom 15 minuten lang onder 300 W is gebleven, na een lading van minstens 0,5 kWh. Wordt ook uitgevoerd als de laadpaal een uur lang niets meer meldt. Een lading die meer dan 15 minuten pauzeert, telt als twee. Vereist een energiemeter en een laadpaal in de widget. Het zonaandeel is 0 zonder zonnepanelen."
+          "nl": "Wordt uitgevoerd wanneer de laadpaal in de widget HousePulse Energiestroom 15 minuten lang onder 300 W is gebleven, na een lading van minstens 0,5 kWh. Wordt ook uitgevoerd als de laadpaal een uur lang niets meer meldt. Een lading die meer dan 15 minuten pauzeert, telt als twee. Vereist een energiemeter en een laadpaal in de widget. Het zonaandeel is 0 zonder zonnepanelen.",
+          "fr": "Se déclenche lorsque la borne de recharge du widget HousePulse Flux énergétique est restée sous 300 W pendant 15 minutes, après une charge d'au moins 0,5 kWh. Se déclenche aussi si la borne cesse d'envoyer des données pendant une heure. Une charge qui fait une pause de plus de 15 minutes compte pour deux charges. Nécessite un compteur de réseau et une borne de recharge sélectionnés dans le widget. La part solaire est de 0 sans panneaux solaires.",
+          "es": "Se activa cuando el cargador del coche del widget Flujo de energía de HousePulse ha estado por debajo de 300 W durante 15 minutos, después de una carga de al menos 0,5 kWh. También se activa si el cargador deja de informar durante una hora. Una carga que se pausa más de 15 minutos cuenta como dos cargas. Necesita un contador de red y un cargador del coche elegidos en el widget. La parte solar es 0 sin paneles solares.",
+          "it": "Si attiva quando la wallbox nel widget Flusso energetico di HousePulse resta sotto 300 W per 15 minuti, dopo una ricarica di almeno 0,5 kWh. Si attiva anche se la wallbox smette di inviare dati per un'ora. Una ricarica che si ferma per più di 15 minuti conta come due ricariche. Servono un contatore di rete e una wallbox selezionati nel widget. La quota solare è 0 senza pannelli solari.",
+          "pl": "Uruchamia się, gdy ładowarka EV w widżecie Przepływ energii HousePulse pobiera poniżej 300 W przez 15 minut, po ładowaniu co najmniej 0,5 kWh. Uruchamia się też, gdy ładowarka przestanie zgłaszać dane na godzinę. Ładowanie, które wstrzymuje się na dłużej niż 15 minut, liczy się jako dwa ładowania. Wymaga licznika sieci i ładowarki EV wybranych w widżecie. Udział fotowoltaiki wynosi 0 bez paneli słonecznych."
         },
         "tokens": [
           {
@@ -95,7 +115,11 @@
               "no": "Oppsummering",
               "da": "Opsummering",
               "de": "Zusammenfassung",
-              "nl": "Samenvatting"
+              "nl": "Samenvatting",
+              "fr": "Résumé",
+              "es": "Resumen",
+              "it": "Testo di riepilogo",
+              "pl": "Podsumowanie"
             }
           },
           {
@@ -108,7 +132,11 @@
               "no": "Energi (kWh)",
               "da": "Energi (kWh)",
               "de": "Energie (kWh)",
-              "nl": "Energie (kWh)"
+              "nl": "Energie (kWh)",
+              "fr": "Énergie (kWh)",
+              "es": "Energía (kWh)",
+              "it": "Energia (kWh)",
+              "pl": "Energia (kWh)"
             }
           },
           {
@@ -121,7 +149,11 @@
               "no": "Varighet (min)",
               "da": "Varighed (min)",
               "de": "Dauer (Min.)",
-              "nl": "Duur (min)"
+              "nl": "Duur (min)",
+              "fr": "Durée (min)",
+              "es": "Duración (min)",
+              "it": "Durata (min)",
+              "pl": "Czas (min)"
             }
           },
           {
@@ -134,7 +166,11 @@
               "no": "Solandel (%)",
               "da": "Solandel (%)",
               "de": "Solaranteil (%)",
-              "nl": "Zonaandeel (%)"
+              "nl": "Zonaandeel (%)",
+              "fr": "Part solaire (%)",
+              "es": "Parte solar (%)",
+              "it": "Quota solare (%)",
+              "pl": "Udział fotowoltaiki (%)"
             }
           }
         ],
@@ -147,7 +183,11 @@
           "no": "Gårsdagens energioppsummering er klar",
           "da": "Gårsdagens energioversigt er klar",
           "de": "Die Energiezusammenfassung von gestern ist fertig",
-          "nl": "Energieoverzicht van gisteren is klaar"
+          "nl": "Energieoverzicht van gisteren is klaar",
+          "fr": "Le résumé d'énergie d'hier est prêt",
+          "es": "El resumen de energía de ayer está listo",
+          "it": "Il riepilogo energetico di ieri è pronto",
+          "pl": "Podsumowanie energii za wczoraj jest gotowe"
         },
         "hint": {
           "en": "Runs shortly after midnight with the numbers for the day that just ended. Uses the devices in the HousePulse Energy Flow widget. A missing number (for example no battery or no solar selected) is 0 in the tokens and is left out of the text in summary. Does not run if HousePulse was restarted just after midnight. Battery numbers and self-sufficiency need solar.",
@@ -155,7 +195,11 @@
           "no": "Kjøres kort tid etter midnatt med tallene for dagen som nettopp er over. Bruker enhetene i widgeten HousePulse Energiflyt. Et manglende tall (for eksempel ingen batteri eller ingen sol valgt) er 0 i taggene og utelates fra teksten summary. Kjøres ikke hvis HousePulse ble startet på nytt like etter midnatt. Batteritallene og selvforsyningen krever sol.",
           "da": "Kører kort efter midnat med tallene for den dag, der lige er gået. Bruger enhederne i widgetten HousePulse Energiflow. Et manglende tal (f.eks. intet batteri eller ingen sol valgt) er 0 i tokens og udelades fra teksten summary. Kører ikke, hvis HousePulse blev genstartet lige efter midnat. Batteritallene og selvforsyningen kræver sol.",
           "de": "Läuft kurz nach Mitternacht mit den Zahlen des gerade beendeten Tages. Nutzt die Geräte im HousePulse-Widget Energiefluss. Eine fehlende Zahl (z. B. kein Speicher oder keine Solaranlage gewählt) ist 0 in den Tokens und wird im Text summary weggelassen. Läuft nicht, wenn HousePulse kurz nach Mitternacht neu gestartet wurde. Speicherzahlen und Eigenversorgung brauchen Solar.",
-          "nl": "Wordt kort na middernacht uitgevoerd met de cijfers van de afgelopen dag. Gebruikt de apparaten in de widget HousePulse Energiestroom. Een ontbrekend getal (bijv. geen batterij of geen zon gekozen) is 0 in de tokens en wordt weggelaten uit de tekst summary. Wordt niet uitgevoerd als HousePulse net na middernacht is herstart. Batterijcijfers en zelfvoorziening vereisen zon."
+          "nl": "Wordt kort na middernacht uitgevoerd met de cijfers van de afgelopen dag. Gebruikt de apparaten in de widget HousePulse Energiestroom. Een ontbrekend getal (bijv. geen batterij of geen zon gekozen) is 0 in de tokens en wordt weggelaten uit de tekst summary. Wordt niet uitgevoerd als HousePulse net na middernacht is herstart. Batterijcijfers en zelfvoorziening vereisen zon.",
+          "fr": "Se déclenche peu après minuit avec les chiffres de la journée qui vient de se terminer. Utilise les appareils du widget HousePulse Flux énergétique. Une valeur manquante (par exemple pas de batterie ou pas de solaire choisi) vaut 0 dans les jetons et est omise dans le texte summary. Ne se déclenche pas si HousePulse a redémarré juste après minuit. Les chiffres de la batterie et l'autosuffisance nécessitent du solaire.",
+          "es": "Se activa poco después de medianoche con los datos del día que acaba de terminar. Usa los dispositivos del widget Flujo de energía de HousePulse. Un dato que falta (por ejemplo, sin batería o sin solar elegidos) es 0 en las etiquetas y se omite en el texto del resumen (summary). No se activa si HousePulse se reinició justo después de medianoche. Los datos de la batería y la autosuficiencia necesitan solar.",
+          "it": "Si attiva poco dopo mezzanotte con i numeri del giorno appena finito. Usa i dispositivi del widget Flusso energetico di HousePulse. Un numero mancante (per esempio nessuna batteria o nessun solare selezionato) è 0 nei token e viene omesso dal testo summary. Non si attiva se HousePulse è stato riavviato subito dopo mezzanotte. I numeri della batteria e l'autosufficienza richiedono il solare.",
+          "pl": "Uruchamia się krótko po północy z danymi za dzień, który właśnie się skończył. Używa urządzeń z widżetu Przepływ energii HousePulse. Brakująca liczba (na przykład brak baterii lub fotowoltaiki) wynosi 0 w znacznikach i nie pojawia się w tekście podsumowania. Nie uruchamia się, jeśli HousePulse został uruchomiony ponownie tuż po północy. Dane baterii i samowystarczalność wymagają fotowoltaiki."
         },
         "tokens": [
           {
@@ -168,7 +212,11 @@
               "no": "Oppsummering",
               "da": "Opsummering",
               "de": "Zusammenfassung",
-              "nl": "Samenvatting"
+              "nl": "Samenvatting",
+              "fr": "Résumé",
+              "es": "Resumen",
+              "it": "Testo di riepilogo",
+              "pl": "Podsumowanie"
             }
           },
           {
@@ -181,7 +229,11 @@
               "no": "Dato",
               "da": "Dato",
               "de": "Datum",
-              "nl": "Datum"
+              "nl": "Datum",
+              "fr": "Date",
+              "es": "Fecha",
+              "it": "Data",
+              "pl": "Data"
             }
           },
           {
@@ -194,7 +246,11 @@
               "no": "Kjøpt fra nettet (kWh)",
               "da": "Købt fra nettet (kWh)",
               "de": "Aus dem Netz bezogen (kWh)",
-              "nl": "Van net afgenomen (kWh)"
+              "nl": "Van net afgenomen (kWh)",
+              "fr": "Acheté au réseau (kWh)",
+              "es": "Comprado a la red (kWh)",
+              "it": "Acquistato dalla rete (kWh)",
+              "pl": "Kupione z sieci (kWh)"
             }
           },
           {
@@ -207,7 +263,11 @@
               "no": "Solgt til nettet (kWh)",
               "da": "Solgt til nettet (kWh)",
               "de": "Ins Netz eingespeist (kWh)",
-              "nl": "Aan net teruggeleverd (kWh)"
+              "nl": "Aan net teruggeleverd (kWh)",
+              "fr": "Vendu au réseau (kWh)",
+              "es": "Vendido a la red (kWh)",
+              "it": "Venduto alla rete (kWh)",
+              "pl": "Sprzedane do sieci (kWh)"
             }
           },
           {
@@ -220,7 +280,11 @@
               "no": "Solproduksjon (kWh)",
               "da": "Solproduktion (kWh)",
               "de": "Solarertrag (kWh)",
-              "nl": "Zonne-opbrengst (kWh)"
+              "nl": "Zonne-opbrengst (kWh)",
+              "fr": "Production solaire (kWh)",
+              "es": "Producción solar (kWh)",
+              "it": "Produzione solare (kWh)",
+              "pl": "Produkcja fotowoltaiki (kWh)"
             }
           },
           {
@@ -233,7 +297,11 @@
               "no": "Selvforsyning (%)",
               "da": "Selvforsyning (%)",
               "de": "Eigenversorgung (%)",
-              "nl": "Zelfvoorziening (%)"
+              "nl": "Zelfvoorziening (%)",
+              "fr": "Autosuffisance (%)",
+              "es": "Autosuficiencia (%)",
+              "it": "Autosufficienza (%)",
+              "pl": "Samowystarczalność (%)"
             }
           },
           {
@@ -246,7 +314,11 @@
               "no": "Billading (kWh)",
               "da": "Bilopladning (kWh)",
               "de": "Autoladung (kWh)",
-              "nl": "Autoladen (kWh)"
+              "nl": "Autoladen (kWh)",
+              "fr": "Recharge de la voiture (kWh)",
+              "es": "Carga del coche (kWh)",
+              "it": "Ricarica auto (kWh)",
+              "pl": "Ładowanie EV (kWh)"
             }
           },
           {
@@ -259,7 +331,11 @@
               "no": "Solandel av billading (%)",
               "da": "Solandel af bilopladning (%)",
               "de": "Solaranteil am Laden (%)",
-              "nl": "Zonaandeel van het laden (%)"
+              "nl": "Zonaandeel van het laden (%)",
+              "fr": "Part solaire de la recharge (%)",
+              "es": "Parte solar de la carga del coche (%)",
+              "it": "Quota solare della ricarica auto (%)",
+              "pl": "Udział fotowoltaiki w ładowaniu EV (%)"
             }
           },
           {
@@ -272,7 +348,11 @@
               "no": "Batteri ladet (kWh)",
               "da": "Batteri opladet (kWh)",
               "de": "Speicher geladen (kWh)",
-              "nl": "Batterij geladen (kWh)"
+              "nl": "Batterij geladen (kWh)",
+              "fr": "Batterie chargée (kWh)",
+              "es": "Batería cargada (kWh)",
+              "it": "Batteria caricata (kWh)",
+              "pl": "Bateria naładowana (kWh)"
             }
           },
           {
@@ -285,7 +365,11 @@
               "no": "Batteri ladet fra nettet (kWh)",
               "da": "Batteri opladet fra nettet (kWh)",
               "de": "Speicher aus dem Netz geladen (kWh)",
-              "nl": "Batterij geladen van net (kWh)"
+              "nl": "Batterij geladen van net (kWh)",
+              "fr": "Batterie chargée depuis le réseau (kWh)",
+              "es": "Batería cargada desde la red (kWh)",
+              "it": "Batteria caricata dalla rete (kWh)",
+              "pl": "Bateria naładowana z sieci (kWh)"
             }
           },
           {
@@ -298,7 +382,11 @@
               "no": "Batteri solgt til nettet (kWh)",
               "da": "Batteri solgt til nettet (kWh)",
               "de": "Speicher ins Netz verkauft (kWh)",
-              "nl": "Batterij aan net verkocht (kWh)"
+              "nl": "Batterij aan net verkocht (kWh)",
+              "fr": "Batterie vendue au réseau (kWh)",
+              "es": "Batería vendida a la red (kWh)",
+              "it": "Batteria venduta alla rete (kWh)",
+              "pl": "Bateria sprzedana do sieci (kWh)"
             }
           }
         ],
@@ -311,7 +399,11 @@
           "no": "Timens strømkjøp er på vei over en grense",
           "da": "Timens elindkøb er på vej over en grænse",
           "de": "Der Strombezug dieser Stunde steuert auf einen Grenzwert zu",
-          "nl": "Het stroomverbruik van dit uur gaat boven een grens uit"
+          "nl": "Het stroomverbruik van dit uur gaat boven een grens uit",
+          "fr": "L'achat au réseau de cette heure va dépasser une limite",
+          "es": "La compra de la red en esta hora va camino de superar un límite",
+          "it": "Il prelievo dalla rete di quest'ora sta salendo sopra un limite",
+          "pl": "Pobór z sieci w tej godzinie zmierza ponad limit"
         },
         "titleFormatted": {
           "en": "This hour's average import is heading above [[limit]] kW",
@@ -319,7 +411,11 @@
           "no": "Timens gjennomsnittlige kjøp er på vei over [[limit]] kW",
           "da": "Timens gennemsnitlige indkøb er på vej over [[limit]] kW",
           "de": "Der Durchschnittsbezug dieser Stunde steuert auf [[limit]] kW zu",
-          "nl": "Het gemiddelde verbruik van dit uur gaat boven [[limit]] kW"
+          "nl": "Het gemiddelde verbruik van dit uur gaat boven [[limit]] kW",
+          "fr": "La moyenne d'achat de cette heure va dépasser [[limit]] kW",
+          "es": "La compra media de esta hora va camino de superar [[limit]] kW",
+          "it": "Il prelievo medio di quest'ora sta salendo sopra [[limit]] kW",
+          "pl": "Średni pobór w tej godzinie zmierza ponad [[limit]] kW"
         },
         "hint": {
           "en": "Forecast of the average power bought from the grid during the clock hour, used for capacity tariffs. Uses the grid meter chosen in the HousePulse Energy Flow widget. Checked from 5 minutes into the hour and runs at most once per hour. It is an estimate from live power. The grid company's meter decides the final value.",
@@ -327,7 +423,11 @@
           "no": "Prognose for gjennomsnittseffekten som kjøpes fra nettet i klokketimen, brukes for kapasitetstariffer. Bruker strømmåleren som er valgt i widgeten HousePulse Energiflyt. Sjekkes fra 5 minutter ut i timen og kjøres høyst én gang per time. Det er et anslag fra direkte effekt. Nettselskapets måler avgjør den endelige verdien.",
           "da": "Prognose for den gennemsnitlige effekt, der købes fra nettet i klokkeslettets time, bruges til kapacitetstariffer. Bruger elmåleren, der er valgt i widgetten HousePulse Energiflow. Kontrolleres fra 5 minutter inde i timen og kører højst én gang per time. Det er et skøn ud fra den aktuelle effekt. Netselskabets måler afgør den endelige værdi.",
           "de": "Prognose der durchschnittlichen Leistung, die in der vollen Stunde aus dem Netz bezogen wird, für Leistungspreise. Nutzt den Stromzähler, der im HousePulse-Widget Energiefluss gewählt ist. Wird ab 5 Minuten nach Stundenbeginn geprüft und läuft höchstens einmal pro Stunde. Es ist eine Schätzung aus der aktuellen Leistung. Der Zähler des Netzbetreibers entscheidet über den endgültigen Wert.",
-          "nl": "Prognose van het gemiddelde vermogen dat in het huidige uur van het net wordt afgenomen, bedoeld voor capaciteitstarieven. Gebruikt de energiemeter die in de widget HousePulse Energiestroom is gekozen. Wordt gecontroleerd vanaf 5 minuten na het begin van het uur en wordt hoogstens één keer per uur uitgevoerd. Het is een schatting op basis van het actuele vermogen. De meter van de netbeheerder bepaalt de definitieve waarde."
+          "nl": "Prognose van het gemiddelde vermogen dat in het huidige uur van het net wordt afgenomen, bedoeld voor capaciteitstarieven. Gebruikt de energiemeter die in de widget HousePulse Energiestroom is gekozen. Wordt gecontroleerd vanaf 5 minuten na het begin van het uur en wordt hoogstens één keer per uur uitgevoerd. Het is een schatting op basis van het actuele vermogen. De meter van de netbeheerder bepaalt de definitieve waarde.",
+          "fr": "Prévision de la puissance moyenne achetée au réseau pendant l'heure de l'horloge, utilisée pour les tarifs de capacité. Utilise le compteur de réseau choisi dans le widget HousePulse Flux énergétique. Contrôlé à partir de 5 minutes après le début de l'heure, et se déclenche au plus une fois par heure. C'est une estimation à partir de la puissance en direct. Le compteur du gestionnaire du réseau détermine la valeur finale.",
+          "es": "Previsión de la potencia media comprada a la red durante la hora del reloj, que se usa en tarifas con potencia contratada. Usa el contador de red elegido en el widget Flujo de energía de HousePulse. Se comprueba a partir de 5 minutos dentro de la hora y se activa como mucho una vez por hora. Es una estimación a partir de la potencia en directo. El contador de la compañía de red decide el valor final.",
+          "it": "Previsione della potenza media prelevata dalla rete durante l'ora dell'orologio, usata per le tariffe a potenza impegnata. Usa il contatore di rete scelto nel widget Flusso energetico di HousePulse. Viene controllata dal 5° minuto dell'ora e si attiva al massimo una volta all'ora. È una stima dalla potenza in tempo reale. Il contatore del gestore di rete decide il valore finale.",
+          "pl": "Prognoza średniego poboru z sieci w danej godzinie zegarowej, używana w taryfach mocowych. Używa licznika sieci wybranego w widżecie Przepływ energii HousePulse. Sprawdzana od 5. minuty godziny i uruchamia się najwyżej raz na godzinę. To szacunek na podstawie bieżącej mocy. Ostateczną wartość określa licznik operatora sieci."
         },
         "args": [
           {
@@ -342,7 +442,11 @@
               "no": "Grense i kW",
               "da": "Grænse i kW",
               "de": "Grenzwert in kW",
-              "nl": "Grens in kW"
+              "nl": "Grens in kW",
+              "fr": "Limite en kW",
+              "es": "Límite en kW",
+              "it": "Limite in kW",
+              "pl": "Limit w kW"
             },
             "placeholder": {
               "en": "For example 4.5",
@@ -350,7 +454,11 @@
               "no": "For eksempel 4,5",
               "da": "F.eks. 4,5",
               "de": "Zum Beispiel 4,5",
-              "nl": "Bijvoorbeeld 4,5"
+              "nl": "Bijvoorbeeld 4,5",
+              "fr": "Par exemple 4,5",
+              "es": "Por ejemplo 4,5",
+              "it": "Per esempio 4,5",
+              "pl": "Na przykład 4,5"
             }
           }
         ],
@@ -365,7 +473,11 @@
               "no": "Prognose for timen i kW",
               "da": "Prognose for timen i kW",
               "de": "Prognose für die Stunde in kW",
-              "nl": "Prognose voor het uur in kW"
+              "nl": "Prognose voor het uur in kW",
+              "fr": "Prévision pour l'heure en kW",
+              "es": "Previsión para la hora en kW",
+              "it": "Previsione per l'ora in kW",
+              "pl": "Prognoza na godzinę w kW"
             }
           },
           {
@@ -378,7 +490,11 @@
               "no": "Brukt så langt, som timesgjennomsnitt i kW",
               "da": "Brugt indtil nu, som timegennemsnit i kW",
               "de": "Bisher verbraucht, als Stundendurchschnitt in kW",
-              "nl": "Tot nu toe, als uurgemiddelde in kW"
+              "nl": "Tot nu toe, als uurgemiddelde in kW",
+              "fr": "Déjà utilisé, en moyenne horaire en kW",
+              "es": "Usado hasta ahora, como media horaria en kW",
+              "it": "Usato finora, come media oraria in kW",
+              "pl": "Zużyte dotąd, średnia godzinowa w kW"
             }
           },
           {
@@ -391,7 +507,11 @@
               "no": "Tredje høyeste topp denne måneden i kW",
               "da": "Tredje højeste top denne måned i kW",
               "de": "Dritthöchste Spitze in diesem Monat in kW",
-              "nl": "Derde hoogste piek deze maand in kW"
+              "nl": "Derde hoogste piek deze maand in kW",
+              "fr": "Troisième plus haut pic de ce mois en kW",
+              "es": "Tercer pico más alto de este mes en kW",
+              "it": "Terzo picco più alto di questo mese in kW",
+              "pl": "Trzeci najwyższy szczyt w tym miesiącu w kW"
             }
           }
         ],
@@ -404,7 +524,11 @@
           "no": "Strømmen på en fase blir stående på en grense",
           "da": "Strømmen på en fase bliver på en grænse",
           "de": "Strom auf einer Phase bleibt an einem Grenzwert",
-          "nl": "Stroom op een fase blijft op een grens"
+          "nl": "Stroom op een fase blijft op een grens",
+          "fr": "Le courant sur une phase reste à une limite",
+          "es": "La corriente en una fase se mantiene en un límite",
+          "it": "La corrente su una fase resta a un limite",
+          "pl": "Prąd w jednej fazie utrzymuje się na limicie"
         },
         "titleFormatted": {
           "en": "Current on a phase stays at [[amps]] A for [[minutes]] min",
@@ -412,7 +536,11 @@
           "no": "Strømmen på en fase blir på [[amps]] A i [[minutes]] min",
           "da": "Strømmen på en fase bliver på [[amps]] A i [[minutes]] min",
           "de": "Strom auf einer Phase bleibt bei [[amps]] A für [[minutes]] Min.",
-          "nl": "Stroom op een fase blijft op [[amps]] A gedurende [[minutes]] min"
+          "nl": "Stroom op een fase blijft op [[amps]] A gedurende [[minutes]] min",
+          "fr": "Le courant sur une phase reste à [[amps]] A pendant [[minutes]] min",
+          "es": "La corriente en una fase se mantiene en [[amps]] A durante [[minutes]] min",
+          "it": "La corrente su una fase resta a [[amps]] A per [[minutes]] min",
+          "pl": "Prąd w fazie utrzymuje się na [[amps]] A przez [[minutes]] min"
         },
         "hint": {
           "en": "Highest current on any phase. Uses the grid voltage meter or grid meter chosen in the HousePulse Energy Flow widget (or the phase current meter, if one is chosen). It must report current per phase. Runs once. It runs again only after the current has dropped 2 A below the limit. This is a notification help, not a fuse protection.",
@@ -420,7 +548,11 @@
           "no": "Høyeste strøm på en hvilken som helst fase. Bruker spenningsmåleren eller nettmåleren som er valgt i widgeten HousePulse Energiflyt (eller fasestrømmåleren, hvis en er valgt). Den må rapportere strøm per fase. Kjøres én gang. Den kjøres igjen først når strømmen har falt 2 A under grensen. Dette er en hjelp til varsler, ikke en beskyttelse for sikringen.",
           "da": "Højeste strøm på en hvilken som helst fase. Bruger netspændingsmåleren eller netmåleren, der er valgt i widgetten HousePulse Energiflow (eller fasestrømmåleren, hvis en er valgt). Den skal rapportere strøm pr. fase. Kører én gang. Den kører igen først, når strømmen er faldet 2 A under grænsen. Dette er en hjælp til notifikationer, ikke en beskyttelse af hovedsikringen.",
           "de": "Höchster Strom auf einer beliebigen Phase. Nutzt den Netzspannungszähler oder den Netzzähler, die im HousePulse-Widget Energiefluss gewählt sind (oder den Phasenstromzähler, falls einer gewählt ist). Das Gerät muss den Strom pro Phase melden. Läuft einmal. Er läuft erst wieder, wenn der Strom 2 A unter den Grenzwert gefallen ist. Das ist eine Hilfe für Benachrichtigungen, kein Schutz für die Hauptsicherung.",
-          "nl": "Hoogste stroom op een willekeurige fase. Gebruikt de netspanningsmeter of de energiemeter die in de widget HousePulse Energiestroom is gekozen (of de fasestroommeter, als die is gekozen). Die moet stroom per fase melden. Wordt één keer uitgevoerd. Het wordt pas opnieuw uitgevoerd als de stroom 2 A onder de grens is gezakt. Dit is een hulp bij meldingen, geen beveiliging van de hoofdzekering."
+          "nl": "Hoogste stroom op een willekeurige fase. Gebruikt de netspanningsmeter of de energiemeter die in de widget HousePulse Energiestroom is gekozen (of de fasestroommeter, als die is gekozen). Die moet stroom per fase melden. Wordt één keer uitgevoerd. Het wordt pas opnieuw uitgevoerd als de stroom 2 A onder de grens is gezakt. Dit is een hulp bij meldingen, geen beveiliging van de hoofdzekering.",
+          "fr": "Courant le plus élevé sur une phase. Utilise le compteur de tension du réseau ou le compteur de réseau choisi dans le widget HousePulse Flux énergétique (ou le compteur de courant par phase, s'il est choisi). Il doit fournir le courant par phase. Se déclenche une fois. Il se déclenche à nouveau seulement après que le courant est repassé 2 A sous la limite. C'est une aide pour les notifications, pas une protection du disjoncteur principal.",
+          "es": "La corriente más alta en cualquier fase. Usa el contador de tensión o el contador de red elegido en el widget Flujo de energía de HousePulse (o el contador de corriente por fase, si se ha elegido uno). Tiene que informar la corriente por fase. Se activa una vez. Vuelve a activarse solo después de que la corriente haya bajado 2 A por debajo del límite. Es una ayuda para avisos, no una protección del fusible principal.",
+          "it": "La corrente più alta su una qualsiasi fase. Usa il contatore della tensione di rete o il contatore di rete scelto nel widget Flusso energetico di HousePulse (oppure il contatore della corrente di fase, se ne è stato scelto uno). Deve inviare la corrente per fase. Si attiva una volta. Si attiva di nuovo solo dopo che la corrente è scesa 2 A sotto il limite. È un aiuto per le notifiche, non una protezione del fusibile principale.",
+          "pl": "Najwyższy prąd w dowolnej fazie. Używa licznika napięcia sieci lub licznika sieci wybranego w widżecie Przepływ energii HousePulse (albo licznika prądu fazowego, jeśli wybrano). Musi zgłaszać prąd w każdej fazie. Uruchamia się raz. Uruchomi się ponownie dopiero, gdy prąd spadnie o 2 A poniżej limitu. To pomoc w powiadomieniach, nie zabezpieczenie głównego bezpiecznika."
         },
         "args": [
           {
@@ -435,7 +567,11 @@
               "no": "Grense i A",
               "da": "Grænse i A",
               "de": "Grenzwert in A",
-              "nl": "Grens in A"
+              "nl": "Grens in A",
+              "fr": "Limite en A",
+              "es": "Límite en A",
+              "it": "Limite in A",
+              "pl": "Limit w A"
             },
             "placeholder": {
               "en": "For example 18",
@@ -443,7 +579,11 @@
               "no": "For eksempel 18",
               "da": "F.eks. 18",
               "de": "Zum Beispiel 18",
-              "nl": "Bijvoorbeeld 18"
+              "nl": "Bijvoorbeeld 18",
+              "fr": "Par exemple 18",
+              "es": "Por ejemplo 18",
+              "it": "Per esempio 18",
+              "pl": "Na przykład 18"
             }
           },
           {
@@ -458,7 +598,11 @@
               "no": "Minutter",
               "da": "Minutter",
               "de": "Minuten",
-              "nl": "Minuten"
+              "nl": "Minuten",
+              "fr": "Minutes",
+              "es": "Minutos",
+              "it": "Minuti",
+              "pl": "Minuty"
             },
             "placeholder": {
               "en": "For example 5",
@@ -466,7 +610,11 @@
               "no": "For eksempel 5",
               "da": "F.eks. 5",
               "de": "Zum Beispiel 5",
-              "nl": "Bijvoorbeeld 5"
+              "nl": "Bijvoorbeeld 5",
+              "fr": "Par exemple 5",
+              "es": "Por ejemplo 5",
+              "it": "Per esempio 5",
+              "pl": "Na przykład 5"
             }
           }
         ],
@@ -481,7 +629,11 @@
               "no": "Strøm i A",
               "da": "Strøm i A",
               "de": "Strom in A",
-              "nl": "Stroom in A"
+              "nl": "Stroom in A",
+              "fr": "Courant en A",
+              "es": "Corriente en A",
+              "it": "Corrente in A",
+              "pl": "Prąd w A"
             }
           },
           {
@@ -494,7 +646,11 @@
               "no": "Fase",
               "da": "Fase",
               "de": "Phase",
-              "nl": "Fase"
+              "nl": "Fase",
+              "fr": "Phase",
+              "es": "Fase",
+              "it": "Fase",
+              "pl": "Faza"
             }
           }
         ],
@@ -507,7 +663,11 @@
           "no": "Solproduksjonen stoppet i dagslys",
           "da": "Solproduktionen stoppede i dagslys",
           "de": "Solarproduktion stoppte bei Tageslicht",
-          "nl": "Zonne-opbrengst stopte overdag"
+          "nl": "Zonne-opbrengst stopte overdag",
+          "fr": "La production solaire s'est arrêtée en plein jour",
+          "es": "La producción solar se paró con luz del día",
+          "it": "La produzione solare si è fermata in piena luce",
+          "pl": "Produkcja fotowoltaiki zatrzymała się w dzień"
         },
         "hint": {
           "en": "Checks each solar device chosen in the HousePulse Energy Flow widget on its own. Runs when a device that produced at least 500 W suddenly produces almost nothing for 15 minutes while the sun is up. Runs at most once a day per device. Snow, heavy shade or deliberately limiting the inverter can also set it off. A device that is unavailable or stops reporting is covered by \"An energy device stopped reporting\".",
@@ -515,7 +675,11 @@
           "no": "Sjekker hver solcelleomformer som er valgt i widgeten HousePulse Energiflyt, hver for seg. Kjøres når en enhet som ga minst 500 W plutselig gir nesten ingenting i 15 minutter mens solen er oppe. Kjøres høyst én gang i døgnet per enhet. Snø, kraftig skygge eller at omformeren bevisst begrenses kan også utløse den. En enhet som er utilgjengelig eller slutter å rapportere, dekkes av \"En energienhet sluttet å rapportere\".",
           "da": "Kontrollerer hver solcelleinverter, der er valgt i widgetten HousePulse Energiflow, hver for sig. Kører, når en enhed, der gav mindst 500 W, pludselig giver næsten ingenting i 15 minutter, mens solen er oppe. Kører højst én gang i døgnet pr. enhed. Sne, kraftig skygge eller at inverteren bevidst begrænses kan også udløse den. En enhed, der er utilgængelig eller holder op med at rapportere, dækkes af \"En energienhed holdt op med at rapportere\".",
           "de": "Prüft jeden Solar-Wechselrichter, der im HousePulse-Widget Energiefluss gewählt ist, einzeln. Läuft, wenn ein Gerät, das mindestens 500 W geliefert hat, plötzlich 15 Minuten lang fast nichts mehr liefert, während die Sonne scheint. Läuft höchstens einmal am Tag pro Gerät. Schnee, starker Schatten oder eine bewusste Begrenzung des Wechselrichters können sie ebenfalls auslösen. Ein Gerät, das nicht verfügbar ist oder keine Werte mehr meldet, wird von \"Ein Energiegerät meldet keine Werte mehr\" abgedeckt.",
-          "nl": "Controleert elke omvormer van zonnepanelen die in de widget HousePulse Energiestroom is gekozen, apart. Wordt uitgevoerd als een apparaat dat minstens 500 W leverde ineens 15 minuten bijna niets meer levert, terwijl de zon schijnt. Wordt hoogstens één keer per dag per apparaat uitgevoerd. Sneeuw, zware schaduw of het bewust beperken van de omvormer kan hem ook activeren. Een apparaat dat niet beschikbaar is of niets meer meldt, valt onder \"Een energieapparaat meldt niets meer\"."
+          "nl": "Controleert elke omvormer van zonnepanelen die in de widget HousePulse Energiestroom is gekozen, apart. Wordt uitgevoerd als een apparaat dat minstens 500 W leverde ineens 15 minuten bijna niets meer levert, terwijl de zon schijnt. Wordt hoogstens één keer per dag per apparaat uitgevoerd. Sneeuw, zware schaduw of het bewust beperken van de omvormer kan hem ook activeren. Een apparaat dat niet beschikbaar is of niets meer meldt, valt onder \"Een energieapparaat meldt niets meer\".",
+          "fr": "Contrôle chaque onduleur solaire choisi dans le widget HousePulse Flux énergétique, un par un. Se déclenche lorsqu'un appareil qui produisait au moins 500 W ne produit presque plus rien pendant 15 minutes, alors que le soleil est levé. Se déclenche au plus une fois par jour et par appareil. La neige, une ombre forte ou un onduleur volontairement bridé peuvent aussi le déclencher. Un appareil indisponible ou qui cesse d'envoyer des données est couvert par « Un appareil d'énergie a cessé d'envoyer des données ».",
+          "es": "Comprueba cada inversor solar elegido en el widget Flujo de energía de HousePulse, por separado. Se activa cuando un dispositivo que producía al menos 500 W de repente produce casi nada durante 15 minutos mientras hay sol. Se activa como mucho una vez al día por dispositivo. La nieve, la sombra fuerte o que el inversor se limite a propósito también pueden activarlo. Un dispositivo que no está disponible o deja de informar lo cubre «Un dispositivo de energía dejó de informar».",
+          "it": "Controlla ogni inverter fotovoltaico scelto nel widget Flusso energetico di HousePulse, uno alla volta. Si attiva quando un dispositivo che produceva almeno 500 W improvvisamente produce quasi nulla per 15 minuti mentre c'è il sole. Si attiva al massimo una volta al giorno per dispositivo. Neve, ombra forte o un inverter limitato di proposito possono anche farlo scattare. Un dispositivo non disponibile o che smette di inviare dati è coperto da \"Un dispositivo energetico ha smesso di inviare dati\".",
+          "pl": "Sprawdza każdy falownik fotowoltaiczny wybrany w widżecie Przepływ energii HousePulse osobno. Uruchamia się, gdy urządzenie, które dawało co najmniej 500 W, nagle daje prawie nic przez 15 minut, a słońce świeci. Uruchamia się najwyżej raz na dobę na urządzenie. Śnieg, silne zacienienie lub celowe ograniczenie falownika też może to wywołać. Urządzenie niedostępne lub takie, które przestaje zgłaszać dane, obsługuje zdarzenie „Urządzenie energii przestało zgłaszać dane”."
         },
         "tokens": [
           {
@@ -528,7 +692,11 @@
               "no": "Enhet",
               "da": "Enhed",
               "de": "Gerät",
-              "nl": "Apparaat"
+              "nl": "Apparaat",
+              "fr": "Appareil",
+              "es": "Dispositivo",
+              "it": "Dispositivo",
+              "pl": "Urządzenie"
             }
           },
           {
@@ -541,7 +709,11 @@
               "no": "Effekt før i W",
               "da": "Effekt før i W",
               "de": "Leistung vorher in W",
-              "nl": "Vermogen ervoor in W"
+              "nl": "Vermogen ervoor in W",
+              "fr": "Puissance avant en W",
+              "es": "Potencia antes en W",
+              "it": "Potenza prima in W",
+              "pl": "Moc wcześniej, w W"
             }
           },
           {
@@ -554,7 +726,11 @@
               "no": "Minutter uten produksjon",
               "da": "Minutter uden produktion",
               "de": "Minuten ohne Ertrag",
-              "nl": "Minuten zonder opbrengst"
+              "nl": "Minuten zonder opbrengst",
+              "fr": "Minutes sans production",
+              "es": "Minutos sin producción",
+              "it": "Minuti senza produzione",
+              "pl": "Minuty bez produkcji"
             }
           }
         ],
@@ -567,7 +743,11 @@
           "no": "Soloverskuddet er over en grense en stund",
           "da": "SolOverskuddet er over en grænse et stykke tid",
           "de": "Solarüberschuss liegt eine Zeit lang über einem Grenzwert",
-          "nl": "Zonne-overschot is een tijdje boven een grens"
+          "nl": "Zonne-overschot is een tijdje boven een grens",
+          "fr": "Le surplus solaire dépasse une limite pendant un moment",
+          "es": "El excedente solar supera un límite durante un rato",
+          "it": "Il surplus solare resta sopra un limite per un po'",
+          "pl": "Nadwyżka z fotowoltaiki przez chwilę jest powyżej limitu"
         },
         "titleFormatted": {
           "en": "Solar surplus is above [[watts]] W for [[minutes]] min",
@@ -575,7 +755,11 @@
           "no": "Soloverskuddet er over [[watts]] W i [[minutes]] min",
           "da": "Solar overskuddet er over [[watts]] W i [[minutes]] min",
           "de": "Solarüberschuss ist über [[watts]] W für [[minutes]] Min.",
-          "nl": "Zonne-overschot is boven [[watts]] W gedurende [[minutes]] min"
+          "nl": "Zonne-overschot is boven [[watts]] W gedurende [[minutes]] min",
+          "fr": "Le surplus solaire dépasse [[watts]] W pendant [[minutes]] min",
+          "es": "El excedente solar supera [[watts]] W durante [[minutes]] min",
+          "it": "Il surplus solare è sopra [[watts]] W per [[minutes]] min",
+          "pl": "Nadwyżka z fotowoltaiki jest powyżej [[watts]] W przez [[minutes]] min"
         },
         "hint": {
           "en": "Surplus is power sent to the grid that does not come from the home battery. Use it to start an EV charger, water heater or pool pump on solar. Uses the grid meter and solar inverter chosen in the HousePulse Energy Flow widget. Runs once. It runs again only after the surplus has dropped clearly below the limit, to under 80 % of it, and then risen above the limit again.",
@@ -583,7 +767,11 @@
           "no": "Overskudd er strøm som sendes ut til nettet og ikke kommer fra hjemmebatteriet. Bruk den til å starte en elbillader, vannbereder eller bassengpumpe på solstrøm. Bruker nettmåleren og solcelleomformeren som er valgt i widgeten HousePulse Energiflyt. Kjøres én gang. Den kjøres igjen først når overskuddet har falt tydelig under grensen, til under 80 % av den, og deretter steget over grensen igjen.",
           "da": "Overskud er strøm, der sendes ud til nettet og ikke kommer fra hjemmebatteriet. Brug den til at starte en elbillader, vandvarmer eller poolpumpe på solstrøm. Bruger netmåleren og solcelleinverteren, der er valgt i widgetten HousePulse Energiflow. Kører én gang. Den kører igen først, når overskuddet er faldet tydeligt under grænsen, til under 80 % af den, og derefter er steget over grænsen igen.",
           "de": "Überschuss ist der Strom, der ins Netz eingespeist wird und nicht aus dem Heimspeicher kommt. Nutze ihn, um eine Wallbox, einen Warmwasserspeicher oder eine Poolpumpe mit Solarstrom zu starten. Verwendet den Netzzähler und den Solar-Wechselrichter, die im HousePulse-Widget Energiefluss gewählt sind. Läuft einmal. Er läuft erst wieder, wenn der Überschuss deutlich unter die Grenze, auf unter 80 % davon, gefallen und danach wieder über die Grenze gestiegen ist.",
-          "nl": "Overschot is stroom die naar het net gaat en niet uit de thuisbatterij komt. Gebruik het om een laadpaal, boiler of zwembadpomp op zonne-energie te starten. Gebruikt de energiemeter en de omvormer van zonnepanelen die in de widget HousePulse Energiestroom zijn gekozen. Wordt één keer uitgevoerd. Het wordt pas opnieuw uitgevoerd als het overschot duidelijk onder de grens is gezakt, tot onder 80 % ervan, en daarna weer boven de grens is gestegen."
+          "nl": "Overschot is stroom die naar het net gaat en niet uit de thuisbatterij komt. Gebruik het om een laadpaal, boiler of zwembadpomp op zonne-energie te starten. Gebruikt de energiemeter en de omvormer van zonnepanelen die in de widget HousePulse Energiestroom zijn gekozen. Wordt één keer uitgevoerd. Het wordt pas opnieuw uitgevoerd als het overschot duidelijk onder de grens is gezakt, tot onder 80 % ervan, en daarna weer boven de grens is gestegen.",
+          "fr": "Le surplus est l'électricité envoyée au réseau qui ne vient pas de la batterie domestique. Utilisez-le pour démarrer une borne de recharge, un chauffe-eau ou une pompe de piscine sur le solaire. Utilise le compteur de réseau et l'onduleur solaire choisis dans le widget HousePulse Flux énergétique. Se déclenche une fois. Il se déclenche à nouveau seulement après que le surplus est repassé nettement sous la limite, à moins de 80 % de celle-ci, puis a de nouveau dépassé la limite.",
+          "es": "El excedente es la electricidad que se envía a la red y que no viene de la batería de casa. Úsalo para encender un cargador del coche, un calentador de agua o una bomba de piscina con energía solar. Usa el contador de red y el inversor solar elegidos en el widget Flujo de energía de HousePulse. Se activa una vez. Vuelve a activarse solo cuando el excedente haya bajado claramente por debajo del límite, a menos del 80 % de él, y después haya subido otra vez por encima del límite.",
+          "it": "Il surplus è l'energia immessa in rete che non arriva dalla batteria di casa. Usalo per avviare una wallbox, uno scaldabagno o una pompa per la piscina con il solare. Usa il contatore di rete e l'inverter fotovoltaico scelti nel widget Flusso energetico di HousePulse. Si attiva una volta. Si attiva di nuovo solo dopo che il surplus è sceso chiaramente sotto il limite, sotto l'80 % di esso, e poi è risalito sopra il limite.",
+          "pl": "Nadwyżka to moc wysyłana do sieci, która nie pochodzi z baterii domowej. Użyj jej, aby uruchomić ładowarkę EV, podgrzewacz wody lub pompę basenową na energii słonecznej. Używa licznika sieci i falownika fotowoltaicznego wybranych w widżecie Przepływ energii HousePulse. Uruchamia się raz. Uruchomi się ponownie dopiero po tym, jak nadwyżka wyraźnie spadnie poniżej 80 % limitu, a potem znowu przekroczy limit."
         },
         "args": [
           {
@@ -598,7 +786,11 @@
               "no": "Grense i W",
               "da": "Grænse i W",
               "de": "Grenzwert in W",
-              "nl": "Grens in W"
+              "nl": "Grens in W",
+              "fr": "Limite en W",
+              "es": "Límite en W",
+              "it": "Limite in W",
+              "pl": "Limit w W"
             },
             "placeholder": {
               "en": "For example 2000",
@@ -606,7 +798,11 @@
               "no": "For eksempel 2000",
               "da": "F.eks. 2000",
               "de": "Zum Beispiel 2000",
-              "nl": "Bijvoorbeeld 2000"
+              "nl": "Bijvoorbeeld 2000",
+              "fr": "Par exemple 2000",
+              "es": "Por ejemplo 2000",
+              "it": "Per esempio 2000",
+              "pl": "Na przykład 2000"
             }
           },
           {
@@ -621,7 +817,11 @@
               "no": "Minutter",
               "da": "Minutter",
               "de": "Minuten",
-              "nl": "Minuten"
+              "nl": "Minuten",
+              "fr": "Minutes",
+              "es": "Minutos",
+              "it": "Minuti",
+              "pl": "Minuty"
             },
             "placeholder": {
               "en": "For example 5",
@@ -629,7 +829,11 @@
               "no": "For eksempel 5",
               "da": "F.eks. 5",
               "de": "Zum Beispiel 5",
-              "nl": "Bijvoorbeeld 5"
+              "nl": "Bijvoorbeeld 5",
+              "fr": "Par exemple 5",
+              "es": "Por ejemplo 5",
+              "it": "Per esempio 5",
+              "pl": "Na przykład 5"
             }
           }
         ],
@@ -644,7 +848,11 @@
               "no": "Overskudd i W",
               "da": "Overskud i W",
               "de": "Überschuss in W",
-              "nl": "Overschot in W"
+              "nl": "Overschot in W",
+              "fr": "Surplus en W",
+              "es": "Excedente en W",
+              "it": "Surplus in W",
+              "pl": "Nadwyżka w W"
             }
           }
         ],
@@ -657,7 +865,11 @@
           "no": "En energienhet rapporterer igjen",
           "da": "En energienhed rapporterer igen",
           "de": "Ein Energiegerät meldet wieder Werte",
-          "nl": "Een energieapparaat meldt weer"
+          "nl": "Een energieapparaat meldt weer",
+          "fr": "Un appareil d'énergie envoie de nouveau des données",
+          "es": "Un dispositivo de energía vuelve a informar",
+          "it": "Un dispositivo energetico torna a inviare dati",
+          "pl": "Urządzenie energii znowu zgłasza dane"
         },
         "hint": {
           "en": "A device that had stopped reporting updates its values again.",
@@ -665,7 +877,11 @@
           "no": "En enhet som hadde sluttet å rapportere, oppdaterer verdiene sine igjen.",
           "da": "En enhed, der var holdt op med at rapportere, opdaterer sine værdier igen.",
           "de": "Ein Gerät, das keine Werte mehr gemeldet hat, aktualisiert sie wieder.",
-          "nl": "Een apparaat dat niets meer meldde, werkt zijn waarden weer bij."
+          "nl": "Een apparaat dat niets meer meldde, werkt zijn waarden weer bij.",
+          "fr": "Un appareil qui avait cessé d'envoyer des mises à jour actualise de nouveau ses valeurs.",
+          "es": "Un dispositivo que había dejado de informar vuelve a actualizar sus valores.",
+          "it": "Un dispositivo che aveva smesso di inviare dati ha di nuovo aggiornato i suoi valori.",
+          "pl": "Urządzenie, które przestało zgłaszać dane, znowu aktualizuje swoje wartości."
         },
         "tokens": [
           {
@@ -678,7 +894,11 @@
               "no": "Enhet",
               "da": "Enhed",
               "de": "Gerät",
-              "nl": "Apparaat"
+              "nl": "Apparaat",
+              "fr": "Appareil",
+              "es": "Dispositivo",
+              "it": "Dispositivo",
+              "pl": "Urządzenie"
             }
           },
           {
@@ -691,7 +911,11 @@
               "no": "App",
               "da": "App",
               "de": "App",
-              "nl": "App"
+              "nl": "App",
+              "fr": "Application",
+              "es": "App",
+              "it": "App",
+              "pl": "Aplikacja"
             }
           },
           {
@@ -704,7 +928,11 @@
               "no": "Minutter den var stille",
               "da": "Minutter den var stille",
               "de": "Minuten ohne Meldung",
-              "nl": "Minuten stil"
+              "nl": "Minuten stil",
+              "fr": "Minutes de silence",
+              "es": "Minutos en silencio",
+              "it": "Minuti di silenzio",
+              "pl": "Minuty bez sygnału"
             }
           }
         ],
@@ -717,7 +945,11 @@
           "no": "En energienhet sluttet å rapportere",
           "da": "En energienhed holdt op med at rapportere",
           "de": "Ein Energiegerät meldet keine Werte mehr",
-          "nl": "Een energieapparaat meldt niets meer"
+          "nl": "Een energieapparaat meldt niets meer",
+          "fr": "Un appareil d'énergie a cessé d'envoyer des données",
+          "es": "Un dispositivo de energía dejó de informar",
+          "it": "Un dispositivo energetico ha smesso di inviare dati",
+          "pl": "Urządzenie energii przestało zgłaszać dane"
         },
         "hint": {
           "en": "A device shown in the HousePulse widget has not updated any value for 15 minutes, although its app is running. HousePulse already tried to reconnect. Use it to get a notification or restart the device's app.",
@@ -725,7 +957,11 @@
           "no": "En enhet i HousePulse-widgeten har ikke oppdatert noen verdi på 15 minutter, selv om appen kjører. HousePulse har allerede prøvd å koble til på nytt. Bruk den til et varsel eller til å starte enhetens app på nytt.",
           "da": "En enhed i HousePulse-widgetten har ikke opdateret nogen værdi i 15 minutter, selvom dens app kører. HousePulse har allerede prøvet at forbinde igen. Brug den til en notifikation eller til at genstarte enhedens app.",
           "de": "Ein Gerät im HousePulse-Widget hat seit 15 Minuten keinen Wert aktualisiert, obwohl seine App läuft. HousePulse hat bereits versucht, sich neu zu verbinden. Nutze es für eine Benachrichtigung oder um die App des Geräts neu zu starten.",
-          "nl": "Een apparaat in de HousePulse-widget heeft 15 minuten geen waarde bijgewerkt, hoewel de app draait. HousePulse heeft al opnieuw proberen te verbinden. Gebruik dit voor een melding of om de app van het apparaat te herstarten."
+          "nl": "Een apparaat in de HousePulse-widget heeft 15 minuten geen waarde bijgewerkt, hoewel de app draait. HousePulse heeft al opnieuw proberen te verbinden. Gebruik dit voor een melding of om de app van het apparaat te herstarten.",
+          "fr": "Un appareil affiché dans le widget HousePulse n'a mis à jour aucune valeur pendant 15 minutes, alors que son application fonctionne. HousePulse a déjà essayé de se reconnecter. Utilisez-le pour recevoir une notification ou pour redémarrer l'application de l'appareil.",
+          "es": "Un dispositivo del widget HousePulse no ha actualizado ningún valor durante 15 minutos, aunque su app está en marcha. HousePulse ya ha intentado volver a conectarse. Úsalo para recibir un aviso o para reiniciar la app del dispositivo.",
+          "it": "Un dispositivo mostrato nel widget HousePulse non ha aggiornato nessun valore per 15 minuti, anche se la sua app è in esecuzione. HousePulse ha già provato a riconnettersi. Usalo per ricevere una notifica o per riavviare l'app del dispositivo.",
+          "pl": "Urządzenie widoczne w widżecie HousePulse nie zaktualizowało żadnej wartości przez 15 minut, mimo że jego aplikacja działa. HousePulse już próbował połączyć się ponownie. Użyj tego do powiadomienia albo do ponownego uruchomienia aplikacji urządzenia."
         },
         "tokens": [
           {
@@ -738,7 +974,11 @@
               "no": "Enhet",
               "da": "Enhed",
               "de": "Gerät",
-              "nl": "Apparaat"
+              "nl": "Apparaat",
+              "fr": "Appareil",
+              "es": "Dispositivo",
+              "it": "Dispositivo",
+              "pl": "Urządzenie"
             }
           },
           {
@@ -751,7 +991,11 @@
               "no": "App",
               "da": "App",
               "de": "App",
-              "nl": "App"
+              "nl": "App",
+              "fr": "Application",
+              "es": "App",
+              "it": "App",
+              "pl": "Aplikacja"
             }
           },
           {
@@ -764,7 +1008,11 @@
               "no": "Minutter uten oppdatering",
               "da": "Minutter uden opdatering",
               "de": "Minuten ohne Aktualisierung",
-              "nl": "Minuten zonder update"
+              "nl": "Minuten zonder update",
+              "fr": "Minutes sans mise à jour",
+              "es": "Minutos sin actualizaciones",
+              "it": "Minuti senza aggiornamenti",
+              "pl": "Minuty bez aktualizacji"
             }
           }
         ],
@@ -777,7 +1025,11 @@
           "no": "Nettspenningen når en grense",
           "da": "Netspændingen når en grænse",
           "de": "Netzspannung erreicht einen Grenzwert",
-          "nl": "Netspanning bereikt een grens"
+          "nl": "Netspanning bereikt een grens",
+          "fr": "La tension du réseau atteint une limite",
+          "es": "La tensión de red alcanza un límite",
+          "it": "La tensione di rete raggiunge un limite",
+          "pl": "Napięcie sieci osiąga limit"
         },
         "titleFormatted": {
           "en": "Grid voltage reaches [[volts]] V",
@@ -785,7 +1037,11 @@
           "no": "Nettspenningen når [[volts]] V",
           "da": "Netspændingen når [[volts]] V",
           "de": "Netzspannung erreicht [[volts]] V",
-          "nl": "Netspanning bereikt [[volts]] V"
+          "nl": "Netspanning bereikt [[volts]] V",
+          "fr": "La tension du réseau atteint [[volts]] V",
+          "es": "La tensión de red alcanza [[volts]] V",
+          "it": "La tensione di rete raggiunge [[volts]] V",
+          "pl": "Napięcie sieci osiąga [[volts]] V"
         },
         "hint": {
           "en": "Many solar inverters switch off around 253 V. Uses the grid meter or solar inverter chosen in the HousePulse Energy Flow widget, so it needs one that reports voltage. Runs once. It runs again only after the voltage has dropped 2 V below the limit, and at most every 15 minutes.",
@@ -793,7 +1049,11 @@
           "no": "Mange solcelleomformere slår seg av rundt 253 V. Bruker nettmåleren eller solcelleomformeren som er valgt i widgeten HousePulse Energiflyt, så den må rapportere spenning. Kjøres én gang. Den kjøres igjen først når spenningen har falt 2 V under grensen, og høyst hvert 15. minutt.",
           "da": "Mange solcelleinvertere slukker omkring 253 V. Bruger netmåleren eller solcelleinverteren, der er valgt i widgetten HousePulse Energiflow, så den skal rapportere spænding. Kører én gang. Den kører igen først, når spændingen er faldet 2 V under grænsen, og højst hvert 15. minut.",
           "de": "Viele Solar-Wechselrichter schalten bei etwa 253 V ab. Nutzt den Netzzähler oder den Solar-Wechselrichter, die im HousePulse-Widget Energiefluss gewählt sind, daher muss das Gerät die Spannung melden. Läuft einmal. Er läuft erst wieder, wenn die Spannung 2 V unter den Grenzwert gefallen ist, und höchstens alle 15 Minuten.",
-          "nl": "Veel omvormers van zonnepanelen schakelen rond 253 V uit. Gebruikt de energiemeter of de omvormer die in de widget HousePulse Energiestroom is gekozen, dus die moet de spanning melden. Wordt één keer uitgevoerd. Het wordt pas opnieuw uitgevoerd als de spanning 2 V onder de grens is gezakt, en hoogstens elke 15 minuten."
+          "nl": "Veel omvormers van zonnepanelen schakelen rond 253 V uit. Gebruikt de energiemeter of de omvormer die in de widget HousePulse Energiestroom is gekozen, dus die moet de spanning melden. Wordt één keer uitgevoerd. Het wordt pas opnieuw uitgevoerd als de spanning 2 V onder de grens is gezakt, en hoogstens elke 15 minuten.",
+          "fr": "De nombreux onduleurs solaires se coupent vers 253 V. Utilise le compteur de réseau ou l'onduleur solaire choisi dans le widget HousePulse Flux énergétique, il doit donc fournir la tension. Se déclenche une fois. Il se déclenche à nouveau seulement après que la tension est repassée 2 V sous la limite, et au plus toutes les 15 minutes.",
+          "es": "Muchos inversores solares se desconectan alrededor de 253 V. Usa el contador de red o el inversor solar elegido en el widget Flujo de energía de HousePulse, así que necesita uno que informe la tensión. Se activa una vez. Vuelve a activarse solo después de que la tensión haya bajado 2 V por debajo del límite, y como mucho cada 15 minutos.",
+          "it": "Molti inverter fotovoltaici si spengono intorno a 253 V. Usa il contatore di rete o l'inverter fotovoltaico scelto nel widget Flusso energetico di HousePulse, quindi serve un dispositivo che invii la tensione. Si attiva una volta. Si attiva di nuovo solo dopo che la tensione è scesa 2 V sotto il limite, e al massimo ogni 15 minuti.",
+          "pl": "Wiele falowników fotowoltaicznych wyłącza się przy około 253 V. Używa licznika sieci lub falownika fotowoltaicznego wybranego w widżecie Przepływ energii HousePulse, więc musi zgłaszać napięcie. Uruchamia się raz. Uruchomi się ponownie dopiero, gdy napięcie spadnie o 2 V poniżej limitu, i najwyżej co 15 minut."
         },
         "args": [
           {
@@ -808,7 +1068,11 @@
               "no": "Spenning i V",
               "da": "Spænding i V",
               "de": "Spannung in V",
-              "nl": "Spanning in V"
+              "nl": "Spanning in V",
+              "fr": "Tension en V",
+              "es": "Tensión en V",
+              "it": "Tensione in V",
+              "pl": "Napięcie w V"
             },
             "placeholder": {
               "en": "For example 253",
@@ -816,7 +1080,11 @@
               "no": "For eksempel 253",
               "da": "F.eks. 253",
               "de": "Zum Beispiel 253",
-              "nl": "Bijvoorbeeld 253"
+              "nl": "Bijvoorbeeld 253",
+              "fr": "Par exemple 253",
+              "es": "Por ejemplo 253",
+              "it": "Per esempio 253",
+              "pl": "Na przykład 253"
             }
           }
         ],
@@ -831,7 +1099,11 @@
               "no": "Spenning i V",
               "da": "Spænding i V",
               "de": "Spannung in V",
-              "nl": "Spanning in V"
+              "nl": "Spanning in V",
+              "fr": "Tension en V",
+              "es": "Tensión en V",
+              "it": "Tensione in V",
+              "pl": "Napięcie w V"
             }
           }
         ],
@@ -846,7 +1118,11 @@
           "no": "Hjemmebatteriet !{{er|er ikke}} under et nivå",
           "da": "Hjemmebatteriet !{{er|er ikke}} under et niveau",
           "de": "Der Heimspeicher !{{ist|ist nicht}} unter einem Ladestand",
-          "nl": "De thuisbatterij !{{is|is niet}} onder een niveau"
+          "nl": "De thuisbatterij !{{is|is niet}} onder een niveau",
+          "fr": "La batterie domestique !{{est|n'est pas}} sous un niveau",
+          "es": "La batería de casa !{{está|no está}} por debajo de un nivel",
+          "it": "La batteria di casa !{{è|non è}} sotto un livello",
+          "pl": "Bateria domowa !{{jest|nie jest}} poniżej poziomu"
         },
         "titleFormatted": {
           "en": "Home battery !{{is|is not}} below [[percent]] %",
@@ -854,7 +1130,11 @@
           "no": "Hjemmebatteriet !{{er|er ikke}} under [[percent]] %",
           "da": "Hjemmebatteriet !{{er|er ikke}} under [[percent]] %",
           "de": "Der Heimspeicher !{{ist|ist nicht}} unter [[percent]] %",
-          "nl": "De thuisbatterij !{{is|is niet}} onder [[percent]] %"
+          "nl": "De thuisbatterij !{{is|is niet}} onder [[percent]] %",
+          "fr": "La batterie domestique !{{est|n'est pas}} sous [[percent]] %",
+          "es": "La batería de casa !{{está|no está}} por debajo del [[percent]] %",
+          "it": "La batteria di casa !{{è|non è}} sotto il [[percent]] %",
+          "pl": "Bateria domowa !{{jest|nie jest}} poniżej [[percent]] %"
         },
         "hint": {
           "en": "Average charge level of the home batteries chosen in the HousePulse Energy Flow widget.",
@@ -862,7 +1142,11 @@
           "no": "Gjennomsnittlig ladenivå for hjemmebatteriene som er valgt i widgeten HousePulse Energiflyt.",
           "da": "Gennemsnitligt ladeniveau for de hjemmebatterier, der er valgt i widgetten HousePulse Energiflow.",
           "de": "Durchschnittlicher Ladestand der Heimspeicher, die im HousePulse-Widget Energiefluss gewählt sind.",
-          "nl": "Gemiddeld laadniveau van de thuisbatterijen die in de widget HousePulse Energiestroom zijn gekozen."
+          "nl": "Gemiddeld laadniveau van de thuisbatterijen die in de widget HousePulse Energiestroom zijn gekozen.",
+          "fr": "Niveau de charge moyen des batteries domestiques choisies dans le widget HousePulse Flux énergétique.",
+          "es": "Nivel medio de carga de las baterías de casa elegidas en el widget Flujo de energía de HousePulse.",
+          "it": "Livello medio di carica delle batterie di casa scelte nel widget Flusso energetico di HousePulse.",
+          "pl": "Średni poziom naładowania domowych baterii wybranych w widżecie Przepływ energii HousePulse."
         },
         "args": [
           {
@@ -877,7 +1161,11 @@
               "no": "Nivå i %",
               "da": "Niveau i %",
               "de": "Ladestand in %",
-              "nl": "Niveau in %"
+              "nl": "Niveau in %",
+              "fr": "Niveau en %",
+              "es": "Nivel en %",
+              "it": "Livello in %",
+              "pl": "Poziom w %"
             },
             "placeholder": {
               "en": "For example 20",
@@ -885,7 +1173,11 @@
               "no": "For eksempel 20",
               "da": "F.eks. 20",
               "de": "Zum Beispiel 20",
-              "nl": "Bijvoorbeeld 20"
+              "nl": "Bijvoorbeeld 20",
+              "fr": "Par exemple 20",
+              "es": "Por ejemplo 20",
+              "it": "Per esempio 20",
+              "pl": "Na przykład 20"
             }
           }
         ],
@@ -898,7 +1190,11 @@
           "no": "Hjemmet !{{selger|selger ikke}} strøm til nettet",
           "da": "Hjemmet !{{sælger|sælger ikke}} strøm til nettet",
           "de": "Das Haus !{{speist|speist nicht}} ins Netz ein",
-          "nl": "Het huis !{{levert|levert niet}} aan het net"
+          "nl": "Het huis !{{levert|levert niet}} aan het net",
+          "fr": "Le domicile !{{vend|ne vend pas}} de l'électricité au réseau",
+          "es": "La casa !{{vende|no vende}} electricidad a la red",
+          "it": "La casa !{{immette|non immette}} energia in rete",
+          "pl": "Dom !{{sprzedaje prąd|nie sprzedaje prądu}} do sieci"
         },
         "hint": {
           "en": "True while more than 10 W goes out to the grid, also when the battery sells. Uses the grid meter chosen in the HousePulse Energy Flow widget.",
@@ -906,7 +1202,11 @@
           "no": "Sann mens mer enn 10 W går ut på nettet, også når batteriet selger. Bruker nettmåleren som er valgt i widgeten HousePulse Energiflyt.",
           "da": "Sand mens mere end 10 W går ud på nettet, også når batteriet sælger. Bruger netmåleren, der er valgt i widgetten HousePulse Energiflow.",
           "de": "Wahr, solange mehr als 10 W ins Netz fließen, auch wenn der Speicher einspeist. Nutzt den Netzzähler, der im HousePulse-Widget Energiefluss gewählt ist.",
-          "nl": "Waar zolang meer dan 10 W naar het net gaat, ook wanneer de batterij levert. Gebruikt de energiemeter die in de widget HousePulse Energiestroom is gekozen."
+          "nl": "Waar zolang meer dan 10 W naar het net gaat, ook wanneer de batterij levert. Gebruikt de energiemeter die in de widget HousePulse Energiestroom is gekozen.",
+          "fr": "Vrai tant que plus de 10 W sortent vers le réseau, y compris quand la batterie vend. Utilise le compteur de réseau choisi dans le widget HousePulse Flux énergétique.",
+          "es": "Se cumple mientras salgan más de 10 W a la red, también cuando la batería vende. Usa el contador de red elegido en el widget Flujo de energía de HousePulse.",
+          "it": "Vero mentre più di 10 W escono verso la rete, anche quando la batteria vende. Usa il contatore di rete scelto nel widget Flusso energetico di HousePulse.",
+          "pl": "Prawda, gdy na sieć wychodzi więcej niż 10 W, także gdy bateria sprzedaje. Używa licznika sieci wybranego w widżecie Przepływ energii HousePulse."
         },
         "id": "is_exporting"
       },
@@ -917,7 +1217,11 @@
           "no": "Egen forsyning !{{er|er ikke}} over et nivå",
           "da": "Egen forsyning !{{er|er ikke}} over et niveau",
           "de": "Die Autarkie !{{ist|ist nicht}} über einem Niveau",
-          "nl": "De zelfvoorziening !{{is|is niet}} boven een niveau"
+          "nl": "De zelfvoorziening !{{is|is niet}} boven een niveau",
+          "fr": "L'autosuffisance !{{est|n'est pas}} au-dessus d'un niveau",
+          "es": "La autosuficiencia !{{es|no es}} superior a un nivel",
+          "it": "L'autosufficienza !{{è|non è}} sopra un livello",
+          "pl": "Samowystarczalność !{{jest|nie jest}} powyżej poziomu"
         },
         "titleFormatted": {
           "en": "Self-sufficiency [[period]] !{{is|is not}} above [[percent]] %",
@@ -925,7 +1229,11 @@
           "no": "Egen forsyning [[period]] !{{er|er ikke}} over [[percent]] %",
           "da": "Egen forsyning [[period]] !{{er|er ikke}} over [[percent]] %",
           "de": "Die Autarkie [[period]] !{{ist|ist nicht}} über [[percent]] %",
-          "nl": "De zelfvoorziening [[period]] !{{is|is niet}} boven [[percent]] %"
+          "nl": "De zelfvoorziening [[period]] !{{is|is niet}} boven [[percent]] %",
+          "fr": "Autosuffisance [[period]] !{{est|n'est pas}} au-dessus de [[percent]] %",
+          "es": "Autosuficiencia [[period]] !{{es|no es}} superior a [[percent]] %",
+          "it": "L'autosufficienza [[period]] !{{è|non è}} sopra il [[percent]] %",
+          "pl": "Samowystarczalność [[period]] !{{jest|nie jest}} powyżej [[percent]] %"
         },
         "hint": {
           "en": "Share of the home's use, including EV charging, that your own solar covers, directly or via the home battery. Needs a grid meter and a solar inverter chosen in the HousePulse Energy Flow widget.",
@@ -933,7 +1241,11 @@
           "no": "Andelen av husets forbruk, inkludert lading av elbil, som egen solstrøm dekker, direkte eller via hjemmebatteriet. Krever en nettmåler og en solcelleomformer som er valgt i widgeten HousePulse Energiflyt.",
           "da": "Andelen af husets forbrug, inklusive opladning af elbil, som egen solstrøm dækker, direkte eller via hjemmebatteriet. Kræver en netmåler og en solcelleinverter, der er valgt i widgetten HousePulse Energiflow.",
           "de": "Anteil des Hausverbrauchs, einschließlich Wallbox, den der eigene Solarstrom direkt oder über den Heimspeicher deckt. Benötigt einen Netzzähler und einen Solar-Wechselrichter, die im HousePulse-Widget Energiefluss gewählt sind.",
-          "nl": "Het deel van het huisverbruik, inclusief laden van de elektrische auto, dat je eigen zonne-energie dekt, direct of via de thuisbatterij. Heeft een energiemeter en een omvormer van zonnepanelen nodig die in de widget HousePulse Energiestroom zijn gekozen."
+          "nl": "Het deel van het huisverbruik, inclusief laden van de elektrische auto, dat je eigen zonne-energie dekt, direct of via de thuisbatterij. Heeft een energiemeter en een omvormer van zonnepanelen nodig die in de widget HousePulse Energiestroom zijn gekozen.",
+          "fr": "Part de la consommation du domicile, y compris la recharge de la voiture électrique, couverte par votre propre solaire, directement ou via la batterie domestique. Nécessite un compteur de réseau et un onduleur solaire choisis dans le widget HousePulse Flux énergétique.",
+          "es": "Parte del consumo de la casa, incluida la carga del coche eléctrico, que cubre tu propia energía solar, directamente o a través de la batería de casa. Necesita un contador de red y un inversor solar elegidos en el widget Flujo de energía de HousePulse.",
+          "it": "Quota del consumo della casa, ricarica dell'auto inclusa, che coprono i tuoi pannelli solari, direttamente o tramite la batteria di casa. Servono un contatore di rete e un inverter fotovoltaico scelti nel widget Flusso energetico di HousePulse.",
+          "pl": "Udział zużycia domu, w tym ładowania EV, który pokrywa własna energia słoneczna, bezpośrednio lub przez baterię domową. Wymaga licznika sieci i falownika fotowoltaicznego wybranych w widżecie Przepływ energii HousePulse."
         },
         "args": [
           {
@@ -945,7 +1257,11 @@
               "no": "Periode",
               "da": "Periode",
               "de": "Zeitraum",
-              "nl": "Periode"
+              "nl": "Periode",
+              "fr": "Période",
+              "es": "Periodo",
+              "it": "Periodo",
+              "pl": "Okres"
             },
             "values": [
               {
@@ -956,7 +1272,11 @@
                   "no": "akkurat nå",
                   "da": "lige nu",
                   "de": "jetzt",
-                  "nl": "nu"
+                  "nl": "nu",
+                  "fr": "en ce moment",
+                  "es": "ahora mismo",
+                  "it": "in questo momento",
+                  "pl": "teraz"
                 }
               },
               {
@@ -967,7 +1287,11 @@
                   "no": "i dag",
                   "da": "i dag",
                   "de": "heute",
-                  "nl": "vandaag"
+                  "nl": "vandaag",
+                  "fr": "aujourd'hui",
+                  "es": "hoy",
+                  "it": "oggi",
+                  "pl": "dziś"
                 }
               }
             ]
@@ -984,7 +1308,11 @@
               "no": "Nivå i %",
               "da": "Niveau i %",
               "de": "Niveau in %",
-              "nl": "Niveau in %"
+              "nl": "Niveau in %",
+              "fr": "Niveau en %",
+              "es": "Nivel en %",
+              "it": "Livello in %",
+              "pl": "Poziom w %"
             },
             "placeholder": {
               "en": "For example 50",
@@ -992,7 +1320,11 @@
               "no": "For eksempel 50",
               "da": "F.eks. 50",
               "de": "Zum Beispiel 50",
-              "nl": "Bijvoorbeeld 50"
+              "nl": "Bijvoorbeeld 50",
+              "fr": "Par exemple 50",
+              "es": "Por ejemplo 50",
+              "it": "Per esempio 50",
+              "pl": "Na przykład 50"
             }
           }
         ],
@@ -1008,7 +1340,11 @@
         "no": "HousePulse i dag",
         "da": "HousePulse i dag",
         "de": "HousePulse heute",
-        "nl": "HousePulse vandaag"
+        "nl": "HousePulse vandaag",
+        "fr": "HousePulse aujourd'hui",
+        "es": "HousePulse hoy",
+        "it": "HousePulse oggi",
+        "pl": "HousePulse dziś"
       },
       "class": "sensor",
       "capabilities": [
@@ -1054,7 +1390,11 @@
         "no": "Husforbruk (beregnet)",
         "da": "Husforbrug (beregnet)",
         "de": "Hausverbrauch (berechnet)",
-        "nl": "Huisverbruik (berekend)"
+        "nl": "Huisverbruik (berekend)",
+        "fr": "Consommation domestique (calculée)",
+        "es": "Consumo de casa (calculado)",
+        "it": "Consumo casa (calcolato)",
+        "pl": "Zużycie domu (obliczone)"
       },
       "class": "sensor",
       "capabilities": [
@@ -1099,7 +1439,11 @@
         "no": "Energiflyt",
         "da": "Energiflow",
         "de": "Energiefluss",
-        "nl": "Energiestroom"
+        "nl": "Energiestroom",
+        "fr": "Flux énergétique",
+        "es": "Flujo de energía",
+        "it": "Flusso energetico",
+        "pl": "Przepływ energii"
       },
       "height": 400,
       "transparent": false,
@@ -1113,7 +1457,11 @@
             "no": "Nett (strømmåler)",
             "da": "Net (elmåler)",
             "de": "Netz (Stromzähler)",
-            "nl": "Net (energiemeter)"
+            "nl": "Net (energiemeter)",
+            "fr": "Réseau (compteur)",
+            "es": "Contador de red",
+            "it": "Rete (contatore)",
+            "pl": "Licznik sieci"
           },
           "hint": {
             "en": "Your electricity meter (e.g. a P1/HAN meter), or the grid value of a hybrid inverter. Positive = import, negative = export.",
@@ -1121,7 +1469,11 @@
             "no": "Strømmåleren din (f.eks. HAN/P1), eller nettverdien fra en hybridomformer. Positiv = kjøp, negativ = salg.",
             "da": "Din elmåler (f.eks. HAN/P1), eller netværdien fra en hybridinverter. Positiv = køb, negativ = salg.",
             "de": "Dein Stromzähler (z. B. P1/Smart Meter) oder der Netzwert eines Hybrid-Wechselrichters. Positiv = Bezug, negativ = Einspeisung.",
-            "nl": "Je energiemeter (bijv. P1), of de netwaarde van een hybride omvormer. Positief = afname, negatief = teruglevering."
+            "nl": "Je energiemeter (bijv. P1), of de netwaarde van een hybride omvormer. Positief = afname, negatief = teruglevering.",
+            "fr": "Votre compteur électrique (par exemple un compteur P1/HAN), ou la valeur du réseau d'un onduleur hybride. Positif = achat, négatif = vente.",
+            "es": "Tu contador de electricidad (por ejemplo, un contador P1/HAN), o el valor de red de un inversor híbrido. Positivo = compra, negativo = venta.",
+            "it": "Il tuo contatore elettrico (per esempio un contatore P1/HAN), oppure il valore di rete di un inverter ibrido. Positivo = prelievo, negativo = immissione.",
+            "pl": "Twój licznik energii elektrycznej (np. licznik P1/HAN) albo wartość sieci z falownika hybrydowego. Dodatnia = pobór, ujemna = oddawanie do sieci."
           }
         },
         {
@@ -1133,7 +1485,11 @@
             "no": "Inverter fortegn for nett",
             "da": "Vend fortegn for net",
             "de": "Vorzeichen Netz umkehren",
-            "nl": "Teken net omkeren"
+            "nl": "Teken net omkeren",
+            "fr": "Inverser le signe du réseau",
+            "es": "Invertir signo de la red",
+            "it": "Inverti segno per la rete",
+            "pl": "Odwróć znak dla sieci"
           },
           "value": false
         },
@@ -1146,7 +1502,11 @@
             "no": "Solceller (omformer)",
             "da": "Solceller (inverter)",
             "de": "Solar (Wechselrichter)",
-            "nl": "Zonnepanelen (omvormer)"
+            "nl": "Zonnepanelen (omvormer)",
+            "fr": "Onduleur solaire",
+            "es": "Inversor solar",
+            "it": "Inverter fotovoltaico",
+            "pl": "Falownik fotowoltaiczny"
           },
           "hint": {
             "en": "A solar inverter, or the solar value of a hybrid inverter/dongle.",
@@ -1154,7 +1514,11 @@
             "no": "En solcelleomformer, eller solverdien fra en hybridomformer/dongle.",
             "da": "En solcelleinverter, eller solværdien fra en hybridinverter/dongle.",
             "de": "Ein Solar-Wechselrichter oder der Solarwert eines Hybrid-Wechselrichters/Dongles.",
-            "nl": "Een omvormer, of de zonnewaarde van een hybride omvormer/dongle."
+            "nl": "Een omvormer, of de zonnewaarde van een hybride omvormer/dongle.",
+            "fr": "Un onduleur solaire, ou la valeur solaire d'un onduleur hybride ou d'une clé de communication.",
+            "es": "Un inversor solar, o el valor solar de un inversor híbrido o de un dongle.",
+            "it": "Un inverter fotovoltaico, oppure il valore solare di un inverter ibrido o di una chiavetta (dongle).",
+            "pl": "Falownik fotowoltaiczny albo wartość fotowoltaiki z falownika hybrydowego lub dongle."
           }
         },
         {
@@ -1166,7 +1530,11 @@
             "no": "Solceller 2 (valgfri)",
             "da": "Solceller 2 (valgfri)",
             "de": "Solar 2 (optional)",
-            "nl": "Zonnepanelen 2 (optioneel)"
+            "nl": "Zonnepanelen 2 (optioneel)",
+            "fr": "Deuxième onduleur solaire (facultatif)",
+            "es": "Inversor solar 2 (opcional)",
+            "it": "Inverter fotovoltaico 2 (facoltativo)",
+            "pl": "Falownik fotowoltaiczny 2 (opcjonalny)"
           },
           "hint": {
             "en": "A second inverter. Its power and today's production are added to the first.",
@@ -1174,7 +1542,11 @@
             "no": "En ekstra omformer. Effekt og dagens produksjon legges sammen med den første.",
             "da": "En ekstra inverter. Effekt og dagens produktion lægges sammen med den første.",
             "de": "Ein zweiter Wechselrichter. Leistung und heutige Erzeugung werden zum ersten addiert.",
-            "nl": "Een tweede omvormer. Vermogen en productie van vandaag worden bij de eerste opgeteld."
+            "nl": "Een tweede omvormer. Vermogen en productie van vandaag worden bij de eerste opgeteld.",
+            "fr": "Un second onduleur. Sa puissance et sa production du jour s'ajoutent à celles du premier.",
+            "es": "Un segundo inversor. Su potencia y su producción de hoy se suman a las del primero.",
+            "it": "Un secondo inverter. La sua potenza e la produzione di oggi si sommano a quelle del primo.",
+            "pl": "Drugi falownik. Jego moc i dzisiejsza produkcja są dodane do pierwszego."
           }
         },
         {
@@ -1186,7 +1558,11 @@
             "no": "Elbillader",
             "da": "Elbillader",
             "de": "Wallbox",
-            "nl": "Laadpaal"
+            "nl": "Laadpaal",
+            "fr": "Borne de recharge",
+            "es": "Cargador del coche",
+            "it": "Wallbox",
+            "pl": "Ładowarka EV"
           },
           "hint": {
             "en": "A device that reports charging power.",
@@ -1194,7 +1570,11 @@
             "no": "En enhet som rapporterer ladeeffekt.",
             "da": "En enhed, der rapporterer ladeeffekt.",
             "de": "Ein Gerät, das die Ladeleistung meldet.",
-            "nl": "Een apparaat dat het laadvermogen meldt."
+            "nl": "Een apparaat dat het laadvermogen meldt.",
+            "fr": "Un appareil qui fournit la puissance de recharge.",
+            "es": "Un dispositivo que informa de la potencia de carga.",
+            "it": "Un dispositivo che invia la potenza di ricarica.",
+            "pl": "Urządzenie, które zgłasza moc ładowania."
           }
         },
         {
@@ -1206,7 +1586,11 @@
             "no": "Elbillader 2 (valgfri)",
             "da": "Elbillader 2 (valgfri)",
             "de": "Wallbox 2 (optional)",
-            "nl": "Laadpaal 2 (optioneel)"
+            "nl": "Laadpaal 2 (optioneel)",
+            "fr": "Deuxième borne de recharge (facultatif)",
+            "es": "Cargador del coche 2 (opcional)",
+            "it": "Wallbox 2 (facoltativa)",
+            "pl": "Ładowarka EV 2 (opcjonalna)"
           },
           "hint": {
             "en": "A second charger. Its power is added to the first.",
@@ -1214,7 +1598,11 @@
             "no": "En ekstra lader. Effekten legges sammen med den første.",
             "da": "En ekstra lader. Effekten lægges sammen med den første.",
             "de": "Eine zweite Wallbox. Die Leistung wird zur ersten addiert.",
-            "nl": "Een tweede laadpaal. Het vermogen wordt bij de eerste opgeteld."
+            "nl": "Een tweede laadpaal. Het vermogen wordt bij de eerste opgeteld.",
+            "fr": "Une deuxième borne de recharge. Sa puissance s'ajoute à celle de la première.",
+            "es": "Un segundo cargador. Su potencia se suma a la del primero.",
+            "it": "Una seconda wallbox. La sua potenza si somma a quella della prima.",
+            "pl": "Druga ładowarka. Jej moc jest dodana do pierwszej."
           }
         },
         {
@@ -1226,7 +1614,11 @@
             "no": "Bil (batteri %)",
             "da": "Bil (batteri %)",
             "de": "Auto (Akku %)",
-            "nl": "Auto (accu %)"
+            "nl": "Auto (accu %)",
+            "fr": "Voiture (batterie %)",
+            "es": "Coche (batería %)",
+            "it": "Auto (batteria %)",
+            "pl": "Samochód (bateria %)"
           },
           "hint": {
             "en": "Optional. An electric car with battery level. Its state of charge is shown on the EV charger.",
@@ -1234,7 +1626,11 @@
             "no": "Valgfri. En elbil med batterinivå. Ladenivået vises på laderen.",
             "da": "Valgfri. En elbil med batteriniveau. Ladeniveauet vises på laderen.",
             "de": "Optional. Ein Elektroauto mit Akkustand. Der Ladestand wird an der Wallbox angezeigt.",
-            "nl": "Optioneel. Een elektrische auto met accuniveau. Het laadniveau wordt bij de laadpaal getoond."
+            "nl": "Optioneel. Een elektrische auto met accuniveau. Het laadniveau wordt bij de laadpaal getoond.",
+            "fr": "Facultatif. Une voiture électrique avec niveau de batterie. Son niveau de charge est affiché sur la borne de recharge.",
+            "es": "Opcional. Un coche eléctrico con nivel de batería. Su nivel de carga se muestra en el cargador del coche.",
+            "it": "Facoltativo. Un'auto elettrica con il livello della batteria. Il suo stato di carica viene mostrato sulla wallbox.",
+            "pl": "Opcjonalnie. Samochód elektryczny z poziomem baterii. Jego poziom naładowania pokazuje się na ładowarce EV."
           }
         },
         {
@@ -1246,7 +1642,11 @@
             "no": "Hjemmebatteri",
             "da": "Hjemmebatteri",
             "de": "Heimspeicher",
-            "nl": "Thuisbatterij"
+            "nl": "Thuisbatterij",
+            "fr": "Batterie domestique",
+            "es": "Batería de casa",
+            "it": "Batteria di casa",
+            "pl": "Bateria domowa"
           },
           "hint": {
             "en": "A home battery. Pick \"State of charge only\" if its power comes from another device. Positive power = charging.",
@@ -1254,7 +1654,11 @@
             "no": "Et hjemmebatteri. Velg \"Kun ladenivå\" hvis effekten kommer fra en annen enhet. Positiv effekt = lader.",
             "da": "Et hjemmebatteri. Vælg \"Kun ladeniveau\", hvis effekten kommer fra en anden enhed. Positiv effekt = lader.",
             "de": "Ein Heimspeicher. Wähle \"Nur Ladestand\", wenn die Leistung von einem anderen Gerät kommt. Positive Leistung = lädt.",
-            "nl": "Een thuisbatterij. Kies \"Alleen laadniveau\" als het vermogen van een ander apparaat komt. Positief vermogen = laden."
+            "nl": "Een thuisbatterij. Kies \"Alleen laadniveau\" als het vermogen van een ander apparaat komt. Positief vermogen = laden.",
+            "fr": "Une batterie domestique. Choisissez « Niveau de charge uniquement » si sa puissance vient d'un autre appareil. Puissance positive = charge.",
+            "es": "Una batería de casa. Elige «Solo nivel de carga» si su potencia viene de otro dispositivo. Potencia positiva = carga.",
+            "it": "Una batteria di casa. Scegli \"Solo livello di carica\" se la sua potenza arriva da un altro dispositivo. Potenza positiva = in carica.",
+            "pl": "Bateria domowa. Wybierz „Tylko poziom naładowania”, jeśli jej moc pochodzi z innego urządzenia. Dodatnia moc = ładowanie."
           }
         },
         {
@@ -1266,7 +1670,11 @@
             "no": "Hjemmebatteri 2 (valgfri)",
             "da": "Hjemmebatteri 2 (valgfri)",
             "de": "Heimspeicher 2 (optional)",
-            "nl": "Thuisbatterij 2 (optioneel)"
+            "nl": "Thuisbatterij 2 (optioneel)",
+            "fr": "Deuxième batterie domestique (facultatif)",
+            "es": "Batería de casa 2 (opcional)",
+            "it": "Batteria di casa 2 (facoltativa)",
+            "pl": "Bateria domowa 2 (opcjonalna)"
           },
           "hint": {
             "en": "A second battery. Power is added; state of charge is averaged.",
@@ -1274,7 +1682,11 @@
             "no": "Et ekstra batteri. Effekten legges sammen; ladenivået blir et gjennomsnitt.",
             "da": "Et ekstra batteri. Effekten lægges sammen; ladeniveauet bliver et gennemsnit.",
             "de": "Ein zweiter Speicher. Leistung wird addiert, der Ladestand gemittelt.",
-            "nl": "Een tweede batterij. Vermogen wordt opgeteld, het laadniveau gemiddeld."
+            "nl": "Een tweede batterij. Vermogen wordt opgeteld, het laadniveau gemiddeld.",
+            "fr": "Une deuxième batterie. La puissance s'ajoute ; le niveau de charge est une moyenne.",
+            "es": "Una segunda batería. La potencia se suma; el nivel de carga es una media.",
+            "it": "Una seconda batteria. La potenza si somma; il livello di carica viene calcolato come media.",
+            "pl": "Druga bateria. Moc jest dodawana; poziom naładowania jest uśredniany."
           }
         },
         {
@@ -1286,7 +1698,11 @@
             "no": "Inverter fortegn for batteri",
             "da": "Vend fortegn for batteri",
             "de": "Vorzeichen Speicher umkehren",
-            "nl": "Teken batterij omkeren"
+            "nl": "Teken batterij omkeren",
+            "fr": "Inverser le signe de la batterie",
+            "es": "Invertir signo de la batería",
+            "it": "Inverti segno per la batteria",
+            "pl": "Odwróć znak dla baterii"
           },
           "value": false
         },
@@ -1299,7 +1715,11 @@
             "no": "Hjemmebatteriets kapasitet i kWh (valgfri)",
             "da": "Hjemmebatteriets kapacitet i kWh (valgfri)",
             "de": "Kapazität des Heimspeichers in kWh (optional)",
-            "nl": "Capaciteit thuisbatterij in kWh (optioneel)"
+            "nl": "Capaciteit thuisbatterij in kWh (optioneel)",
+            "fr": "Capacité de la batterie domestique en kWh (facultatif)",
+            "es": "Capacidad de la batería de casa en kWh (opcional)",
+            "it": "Capacità della batteria di casa in kWh (facoltativa)",
+            "pl": "Pojemność baterii domowej w kWh (opcjonalna)"
           },
           "hint": {
             "en": "Used by the Energy History widget for battery efficiency and cycles. 0 = unknown. With several batteries, enter their total.",
@@ -1307,7 +1727,11 @@
             "no": "Brukes av widgeten Energihistorikk til batteriets virkningsgrad og sykluser. 0 = ukjent. Med flere batterier, skriv inn den samlede kapasiteten.",
             "da": "Bruges af widgetten Energihistorik til batteriets virkningsgrad og cyklusser. 0 = ukendt. Med flere batterier angives den samlede kapacitet.",
             "de": "Wird vom Widget Energieverlauf für Wirkungsgrad und Zyklen des Speichers verwendet. 0 = unbekannt. Bei mehreren Speichern die Gesamtkapazität eintragen.",
-            "nl": "Wordt door de widget Energiegeschiedenis gebruikt voor het rendement en de cycli van de batterij. 0 = onbekend. Bij meerdere batterijen de totale capaciteit invullen."
+            "nl": "Wordt door de widget Energiegeschiedenis gebruikt voor het rendement en de cycli van de batterij. 0 = onbekend. Bij meerdere batterijen de totale capaciteit invullen.",
+            "fr": "Utilisé par le widget Historique énergétique pour le rendement et les cycles de la batterie. 0 = inconnu. Avec plusieurs batteries, indiquez leur capacité totale.",
+            "es": "Lo usa el widget Historial de energía para la eficiencia de la batería y los ciclos. 0 = desconocido. Con varias baterías, indica su capacidad total.",
+            "it": "Usato dal widget Storico energia per il rendimento e i cicli della batteria. 0 = sconosciuto. Con più batterie, inserisci la loro capacità totale.",
+            "pl": "Widżet Historia energii używa tej wartości do obliczania sprawności baterii i cykli. 0 = nieznane. Przy kilku bateriach podaj ich łączną pojemność."
           },
           "value": 0,
           "min": 0,
@@ -1322,7 +1746,11 @@
             "no": "Nettspenningsmåler (valgfri)",
             "da": "Netspændingsmåler (valgfri)",
             "de": "Netzspannungszähler (optional)",
-            "nl": "Netspanningsmeter (optioneel)"
+            "nl": "Netspanningsmeter (optioneel)",
+            "fr": "Compteur de tension du réseau (facultatif)",
+            "es": "Contador de tensión de red (opcional)",
+            "it": "Contatore della tensione di rete (facoltativo)",
+            "pl": "Licznik napięcia sieci (opcjonalny)"
           },
           "hint": {
             "en": "A device that reports the grid voltage, e.g. a three-phase meter. Without it, the grid meter's voltage is used, otherwise the solar inverter's. Shows today's highest voltage and warns close to where solar inverters switch off.",
@@ -1330,7 +1758,11 @@
             "no": "En enhet som rapporterer nettspenningen, f.eks. en trefasmåler. Uten den brukes spenningen fra nettmåleren, ellers fra solcelleomformeren. Viser dagens høyeste spenning og varsler nær nivået der solcelleomformere kobler ut.",
             "da": "En enhed, der rapporterer netspændingen, f.eks. en trefaset måler. Uden den bruges spændingen fra netmåleren, ellers fra solcelleinverteren. Viser dagens højeste spænding og advarer tæt på det niveau, hvor solcelleinvertere slukker.",
             "de": "Ein Gerät, das die Netzspannung meldet, z. B. ein Dreiphasen-Zähler. Ohne es wird die Spannung des Netzzählers verwendet, sonst die des Solar-Wechselrichters. Zeigt die höchste Spannung des Tages und warnt nahe dem Wert, bei dem Solar-Wechselrichter abschalten.",
-            "nl": "Een apparaat dat de netspanning meldt, bijv. een driefasenmeter. Zonder dit apparaat wordt de spanning van de netmeter gebruikt, anders die van de zonnestroomomvormer. Toont de hoogste spanning van vandaag en waarschuwt dicht bij het punt waarop zonne-omvormers uitschakelen."
+            "nl": "Een apparaat dat de netspanning meldt, bijv. een driefasenmeter. Zonder dit apparaat wordt de spanning van de netmeter gebruikt, anders die van de zonnestroomomvormer. Toont de hoogste spanning van vandaag en waarschuwt dicht bij het punt waarop zonne-omvormers uitschakelen.",
+            "fr": "Un appareil qui fournit la tension du réseau, par exemple un compteur triphasé. Sans lui, la tension du compteur de réseau est utilisée, sinon celle de l'onduleur solaire. Affiche la tension la plus élevée du jour et prévient à proximité du niveau où les onduleurs solaires se coupent.",
+            "es": "Un dispositivo que informa de la tensión de red, por ejemplo un contador trifásico. Sin él, se usa la tensión del contador de red; si no, la del inversor solar. Muestra la tensión más alta del día y avisa cerca del nivel al que se desconectan los inversores solares.",
+            "it": "Un dispositivo che invia la tensione di rete, per esempio un contatore trifase. Senza di esso si usa la tensione del contatore di rete, altrimenti quella dell'inverter fotovoltaico. Mostra la tensione più alta di oggi e avvisa vicino al livello a cui gli inverter fotovoltaici si spengono.",
+            "pl": "Urządzenie, które zgłasza napięcie sieci, np. trzyfazowy licznik. Bez niego używane jest napięcie z licznika sieci, w przeciwnym razie z falownika fotowoltaicznego. Pokazuje dzisiejsze najwyższe napięcie i ostrzega blisko poziomu, przy którym falowniki się wyłączają."
           }
         },
         {
@@ -1342,7 +1774,11 @@
             "no": "Fasestrømmåler (valgfri)",
             "da": "Fasestrømmåler (valgfri)",
             "de": "Phasenstromzähler (optional)",
-            "nl": "Fasestroommeter (optioneel)"
+            "nl": "Fasestroommeter (optioneel)",
+            "fr": "Compteur de courant par phase (facultatif)",
+            "es": "Contador de corriente por fase (opcional)",
+            "it": "Contatore della corrente di fase (facoltativo)",
+            "pl": "Licznik prądu fazowego (opcjonalny)"
           },
           "hint": {
             "en": "A device that reports current per phase. Without it, the grid voltage meter chosen above is used if it reports current, otherwise the grid meter.",
@@ -1350,7 +1786,11 @@
             "no": "En enhet som rapporterer strøm per fase. Uten den brukes spenningsmåleren valgt over hvis den rapporterer strøm, ellers nettmåleren.",
             "da": "En enhed, der rapporterer strøm pr. fase. Uden den bruges den netspændingsmåler, der er valgt ovenfor, hvis den rapporterer strøm, ellers netmåleren.",
             "de": "Ein Gerät, das den Strom pro Phase meldet. Ohne es wird der oben gewählte Netzspannungszähler genutzt, wenn er Strom meldet, sonst der Netzzähler.",
-            "nl": "Een apparaat dat stroom per fase meldt. Zonder dit apparaat wordt de hierboven gekozen netspanningsmeter gebruikt als die stroom meldt, anders de energiemeter."
+            "nl": "Een apparaat dat stroom per fase meldt. Zonder dit apparaat wordt de hierboven gekozen netspanningsmeter gebruikt als die stroom meldt, anders de energiemeter.",
+            "fr": "Un appareil qui fournit le courant par phase. Sans lui, le compteur de tension choisi ci-dessus est utilisé s'il fournit le courant, sinon le compteur de réseau.",
+            "es": "Un dispositivo que informa de la corriente por fase. Sin él, se usa el contador de tensión de red elegido arriba si informa corriente; si no, el contador de red.",
+            "it": "Un dispositivo che invia la corrente per fase. Senza di esso si usa il contatore della tensione di rete scelto sopra, se invia la corrente, altrimenti il contatore di rete.",
+            "pl": "Urządzenie, które zgłasza prąd w każdej fazie. Bez niego używany jest licznik napięcia sieci wybrany powyżej, jeśli zgłasza prąd, w przeciwnym razie licznik sieci."
           }
         },
         {
@@ -1362,7 +1802,11 @@
             "no": "Hovedsikring",
             "da": "Hovedsikring",
             "de": "Hauptsicherung",
-            "nl": "Hoofdzekering"
+            "nl": "Hoofdzekering",
+            "fr": "Disjoncteur principal",
+            "es": "Fusible principal",
+            "it": "Fusibile principale",
+            "pl": "Główny bezpiecznik"
           },
           "hint": {
             "en": "The widget warns when a phase reaches 90 % of this.",
@@ -1370,7 +1814,11 @@
             "no": "Widgeten varsler når en fase når 90 % av dette.",
             "da": "Widgetten advarer, når en fase når 90 % af dette.",
             "de": "Das Widget warnt, wenn eine Phase 90 % davon erreicht.",
-            "nl": "De widget waarschuwt wanneer een fase 90 % hiervan bereikt."
+            "nl": "De widget waarschuwt wanneer een fase 90 % hiervan bereikt.",
+            "fr": "Le widget prévient lorsqu'une phase atteint 90 % de cette valeur.",
+            "es": "El widget avisa cuando una fase llega al 90 % de este valor.",
+            "it": "Il widget avvisa quando una fase raggiunge il 90 % di questo valore.",
+            "pl": "Widżet ostrzega, gdy faza osiągnie 90 % tej wartości."
           },
           "value": "0",
           "values": [
@@ -1382,7 +1830,11 @@
                 "no": "Ikke satt",
                 "da": "Ikke angivet",
                 "de": "Nicht angegeben",
-                "nl": "Niet ingesteld"
+                "nl": "Niet ingesteld",
+                "fr": "Non défini",
+                "es": "No indicado",
+                "it": "Non impostato",
+                "pl": "Nie ustawiono"
               }
             },
             {
@@ -1393,7 +1845,11 @@
                 "no": "16 A",
                 "da": "16 A",
                 "de": "16 A",
-                "nl": "16 A"
+                "nl": "16 A",
+                "fr": "16 A",
+                "es": "16 A",
+                "it": "16 A",
+                "pl": "16 A"
               }
             },
             {
@@ -1404,7 +1860,11 @@
                 "no": "20 A",
                 "da": "20 A",
                 "de": "20 A",
-                "nl": "20 A"
+                "nl": "20 A",
+                "fr": "20 A",
+                "es": "20 A",
+                "it": "20 A",
+                "pl": "20 A"
               }
             },
             {
@@ -1415,7 +1875,11 @@
                 "no": "25 A",
                 "da": "25 A",
                 "de": "25 A",
-                "nl": "25 A"
+                "nl": "25 A",
+                "fr": "25 A",
+                "es": "25 A",
+                "it": "25 A",
+                "pl": "25 A"
               }
             },
             {
@@ -1426,7 +1890,11 @@
                 "no": "35 A",
                 "da": "35 A",
                 "de": "35 A",
-                "nl": "35 A"
+                "nl": "35 A",
+                "fr": "35 A",
+                "es": "35 A",
+                "it": "35 A",
+                "pl": "35 A"
               }
             },
             {
@@ -1437,7 +1905,11 @@
                 "no": "50 A",
                 "da": "50 A",
                 "de": "50 A",
-                "nl": "50 A"
+                "nl": "50 A",
+                "fr": "50 A",
+                "es": "50 A",
+                "it": "50 A",
+                "pl": "50 A"
               }
             },
             {
@@ -1448,7 +1920,11 @@
                 "no": "63 A",
                 "da": "63 A",
                 "de": "63 A",
-                "nl": "63 A"
+                "nl": "63 A",
+                "fr": "63 A",
+                "es": "63 A",
+                "it": "63 A",
+                "pl": "63 A"
               }
             }
           ]
@@ -1462,7 +1938,11 @@
             "no": "Husets forbruk (valgfri)",
             "da": "Husets forbrug (valgfri)",
             "de": "Hausverbrauch (optional)",
-            "nl": "Huisverbruik (optioneel)"
+            "nl": "Huisverbruik (optioneel)",
+            "fr": "Compteur de consommation domestique (facultatif)",
+            "es": "Contador del consumo de casa (opcional)",
+            "it": "Contatore del consumo della casa (facoltativo)",
+            "pl": "Licznik zużycia domu (opcjonalny)"
           },
           "hint": {
             "en": "A device measuring the house's own consumption. Without it, consumption is calculated from the other devices.",
@@ -1470,7 +1950,11 @@
             "no": "En enhet som måler husets eget forbruk. Uten den beregnes forbruket fra de andre enhetene.",
             "da": "En enhed, der måler husets eget forbrug. Uden den beregnes forbruget ud fra de andre enheder.",
             "de": "Ein Gerät, das den Verbrauch des Hauses misst. Ohne es wird der Verbrauch aus den anderen Geräten berechnet.",
-            "nl": "Een apparaat dat het eigen verbruik van het huis meet. Zonder wordt het verbruik berekend uit de andere apparaten."
+            "nl": "Een apparaat dat het eigen verbruik van het huis meet. Zonder wordt het verbruik berekend uit de andere apparaten.",
+            "fr": "Un appareil qui mesure la consommation propre du domicile. Sans lui, la consommation est calculée à partir des autres appareils.",
+            "es": "Un dispositivo que mide el consumo propio de la casa. Sin él, el consumo se calcula a partir de los otros dispositivos.",
+            "it": "Un dispositivo che misura il consumo proprio della casa. Senza di esso il consumo viene calcolato dagli altri dispositivi.",
+            "pl": "Urządzenie mierzące własne zużycie domu. Bez niego zużycie jest obliczane z pozostałych urządzeń."
           }
         },
         {
@@ -1482,7 +1966,11 @@
             "no": "Ekstra forbruker (valgfri)",
             "da": "Ekstra forbruger (valgfri)",
             "de": "Zusätzlicher Verbraucher (optional)",
-            "nl": "Extra verbruiker (optioneel)"
+            "nl": "Extra verbruiker (optioneel)",
+            "fr": "Autre consommateur (facultatif)",
+            "es": "Consumidor adicional (opcional)",
+            "it": "Consumatore extra (facoltativo)",
+            "pl": "Dodatkowy odbiornik (opcjonalny)"
           },
           "hint": {
             "en": "A big consumer shown as its own node, e.g. a heat pump, sauna or pool. Its power is subtracted from Home, which then shows the rest of the house.",
@@ -1490,7 +1978,11 @@
             "no": "En stor forbruker som vises som egen node, f.eks. varmepumpe, badstue eller basseng. Effekten trekkes fra Hjem, som da viser resten av huset.",
             "da": "En stor forbruger, der vises som sin egen node, f.eks. varmepumpe, sauna eller pool. Effekten trækkes fra Hjem, som så viser resten af huset.",
             "de": "Ein großer Verbraucher als eigener Knoten, z. B. Wärmepumpe, Sauna oder Pool. Seine Leistung wird vom Haus abgezogen, das dann den Rest des Hauses zeigt.",
-            "nl": "Een grote verbruiker als eigen knooppunt, bijv. warmtepomp, sauna of zwembad. Het vermogen wordt van Huis afgetrokken, dat dan de rest van het huis toont."
+            "nl": "Een grote verbruiker als eigen knooppunt, bijv. warmtepomp, sauna of zwembad. Het vermogen wordt van Huis afgetrokken, dat dan de rest van het huis toont.",
+            "fr": "Un gros consommateur affiché comme son propre nœud, par exemple une pompe à chaleur, un sauna ou une piscine. Sa puissance est soustraite de Domicile, qui affiche alors le reste de la maison.",
+            "es": "Un gran consumidor que se muestra como nodo propio, por ejemplo una bomba de calor, una sauna o una piscina. Su potencia se resta de Casa, que entonces muestra el resto de la casa.",
+            "it": "Un grande consumatore mostrato come nodo proprio, per esempio una pompa di calore, una sauna o una piscina. La sua potenza viene sottratta da Casa, che poi mostra il resto della casa.",
+            "pl": "Duży odbiornik pokazany jako osobny węzeł, np. pompa ciepła, sauna lub basen. Jego moc jest odejmowana od Dom, który pokazuje wtedy resztę domu."
           }
         },
         {
@@ -1502,7 +1994,11 @@
             "no": "Type ekstra forbruker",
             "da": "Type ekstra forbruger",
             "de": "Art des zusätzlichen Verbrauchers",
-            "nl": "Soort extra verbruiker"
+            "nl": "Soort extra verbruiker",
+            "fr": "Type de consommateur",
+            "es": "Tipo de consumidor adicional",
+            "it": "Tipo di consumatore extra",
+            "pl": "Typ dodatkowego odbiornika"
           },
           "value": "heatpump",
           "values": [
@@ -1514,7 +2010,11 @@
                 "no": "Varmepumpe",
                 "da": "Varmepumpe",
                 "de": "Wärmepumpe",
-                "nl": "Warmtepomp"
+                "nl": "Warmtepomp",
+                "fr": "Pompe à chaleur",
+                "es": "Bomba de calor",
+                "it": "Pompa di calore",
+                "pl": "Pompa ciepła"
               }
             },
             {
@@ -1525,7 +2025,11 @@
                 "no": "Badstue",
                 "da": "Sauna",
                 "de": "Sauna",
-                "nl": "Sauna"
+                "nl": "Sauna",
+                "fr": "Sauna",
+                "es": "Sauna",
+                "it": "Sauna",
+                "pl": "Sauna"
               }
             },
             {
@@ -1536,7 +2040,11 @@
                 "no": "Basseng",
                 "da": "Pool",
                 "de": "Pool",
-                "nl": "Zwembad"
+                "nl": "Zwembad",
+                "fr": "Piscine",
+                "es": "Piscina",
+                "it": "Piscina",
+                "pl": "Basen"
               }
             },
             {
@@ -1547,7 +2055,11 @@
                 "no": "Annet",
                 "da": "Andet",
                 "de": "Sonstiges",
-                "nl": "Overig"
+                "nl": "Overig",
+                "fr": "Autre",
+                "es": "Otro",
+                "it": "Altro",
+                "pl": "Inne"
               }
             }
           ]
@@ -1561,7 +2073,11 @@
             "no": "Navn på ekstra forbruker (valgfri)",
             "da": "Navn på ekstra forbruger (valgfri)",
             "de": "Name des zusätzlichen Verbrauchers (optional)",
-            "nl": "Naam van de extra verbruiker (optioneel)"
+            "nl": "Naam van de extra verbruiker (optioneel)",
+            "fr": "Nom du consommateur (facultatif)",
+            "es": "Nombre del consumidor adicional (opcional)",
+            "it": "Nome del consumatore extra (facoltativo)",
+            "pl": "Nazwa dodatkowego odbiornika (opcjonalna)"
           },
           "hint": {
             "en": "Leave empty to use the type as the name.",
@@ -1569,7 +2085,11 @@
             "no": "La stå tomt for å bruke typen som navn.",
             "da": "Lad stå tomt for at bruge typen som navn.",
             "de": "Leer lassen, um die Art als Namen zu verwenden.",
-            "nl": "Laat leeg om de soort als naam te gebruiken."
+            "nl": "Laat leeg om de soort als naam te gebruiken.",
+            "fr": "Laissez vide pour utiliser le type comme nom.",
+            "es": "Déjalo vacío para usar el tipo como nombre.",
+            "it": "Lascia vuoto per usare il tipo come nome.",
+            "pl": "Zostaw puste, aby użyć typu jako nazwy."
           },
           "value": ""
         },
@@ -1582,7 +2102,11 @@
             "no": "Merk verdier som gamle etter",
             "da": "Marker værdier som gamle efter",
             "de": "Werte als veraltet markieren nach",
-            "nl": "Waarden als oud markeren na"
+            "nl": "Waarden als oud markeren na",
+            "fr": "Marquer les valeurs comme anciennes après",
+            "es": "Marcar valores como antiguos después de",
+            "it": "Considera i valori vecchi dopo",
+            "pl": "Oznacz wartości jako stare po"
           },
           "value": "10",
           "values": [
@@ -1594,7 +2118,11 @@
                 "no": "5 minutter",
                 "da": "5 minutter",
                 "de": "5 Minuten",
-                "nl": "5 minuten"
+                "nl": "5 minuten",
+                "fr": "5 minutes",
+                "es": "5 minutos",
+                "it": "5 minuti",
+                "pl": "5 minut"
               }
             },
             {
@@ -1605,7 +2133,11 @@
                 "no": "10 minutter",
                 "da": "10 minutter",
                 "de": "10 Minuten",
-                "nl": "10 minuten"
+                "nl": "10 minuten",
+                "fr": "10 minutes",
+                "es": "10 minutos",
+                "it": "10 minuti",
+                "pl": "10 minut"
               }
             },
             {
@@ -1616,7 +2148,11 @@
                 "no": "30 minutter",
                 "da": "30 minutter",
                 "de": "30 Minuten",
-                "nl": "30 minuten"
+                "nl": "30 minuten",
+                "fr": "30 minutes",
+                "es": "30 minutos",
+                "it": "30 minuti",
+                "pl": "30 minut"
               }
             },
             {
@@ -1627,7 +2163,11 @@
                 "no": "Aldri",
                 "da": "Aldrig",
                 "de": "Nie",
-                "nl": "Nooit"
+                "nl": "Nooit",
+                "fr": "Jamais",
+                "es": "Nunca",
+                "it": "Mai",
+                "pl": "Nigdy"
               }
             }
           ]
@@ -1641,7 +2181,11 @@
             "no": "Vis dagens summer (kWh)",
             "da": "Vis dagens summer (kWh)",
             "de": "Heutige Summen anzeigen (kWh)",
-            "nl": "Totalen van vandaag tonen (kWh)"
+            "nl": "Totalen van vandaag tonen (kWh)",
+            "fr": "Afficher les totaux du jour (kWh)",
+            "es": "Mostrar los totales de hoy (kWh)",
+            "it": "Mostra i totali di oggi (kWh)",
+            "pl": "Pokaż dzisiejsze sumy (kWh)"
           },
           "value": true
         }
@@ -1669,7 +2213,11 @@
         "no": "Energihistorikk",
         "da": "Energihistorik",
         "de": "Energieverlauf",
-        "nl": "Energiegeschiedenis"
+        "nl": "Energiegeschiedenis",
+        "fr": "Historique énergétique",
+        "es": "Historial de energía",
+        "it": "Storico energia",
+        "pl": "Historia energii"
       },
       "height": 360,
       "transparent": false,
@@ -1683,7 +2231,11 @@
             "no": "Dager å vise",
             "da": "Dage at vise",
             "de": "Anzahl Tage anzeigen",
-            "nl": "Dagen tonen"
+            "nl": "Dagen tonen",
+            "fr": "Jours à afficher",
+            "es": "Días a mostrar",
+            "it": "Giorni da mostrare",
+            "pl": "Dni do pokazania"
           },
           "value": "7",
           "values": [
@@ -1695,7 +2247,11 @@
                 "no": "7 dager",
                 "da": "7 dage",
                 "de": "7 Tage",
-                "nl": "7 dagen"
+                "nl": "7 dagen",
+                "fr": "7 jours",
+                "es": "7 días",
+                "it": "7 giorni",
+                "pl": "7 dni"
               }
             },
             {
@@ -1706,7 +2262,11 @@
                 "no": "30 dager",
                 "da": "30 dage",
                 "de": "30 Tage",
-                "nl": "30 dagen"
+                "nl": "30 dagen",
+                "fr": "30 jours",
+                "es": "30 días",
+                "it": "30 giorni",
+                "pl": "30 dni"
               }
             }
           ]
@@ -1720,7 +2280,11 @@
             "no": "Vis effekttopper og spenning",
             "da": "Vis effekttoppe og spænding",
             "de": "Leistungsspitzen und Spannung anzeigen",
-            "nl": "Vermogenspieken en spanning tonen"
+            "nl": "Vermogenspieken en spanning tonen",
+            "fr": "Afficher les pics de puissance et la tension",
+            "es": "Mostrar picos de potencia y tensión",
+            "it": "Mostra picchi di potenza e tensione",
+            "pl": "Pokaż szczyty mocy i napięcie"
           },
           "value": true,
           "hint": {
@@ -1729,7 +2293,11 @@
             "no": "Timens gjennomsnitt og prognose, månedens tre høyeste topper på ulike dager og dagens høyeste nettspenning.",
             "da": "Timens gennemsnit og prognose, månedens tre højeste toppe på forskellige dage og dagens højeste netspænding.",
             "de": "Der Stundendurchschnitt und die Prognose, die drei höchsten Spitzen des Monats an verschiedenen Tagen und die höchste Netzspannung des Tages.",
-            "nl": "Het uurgemiddelde en de prognose, de drie hoogste pieken van de maand op verschillende dagen en de hoogste netspanning van vandaag."
+            "nl": "Het uurgemiddelde en de prognose, de drie hoogste pieken van de maand op verschillende dagen en de hoogste netspanning van vandaag.",
+            "fr": "La moyenne et la prévision de l'heure, les trois plus hauts pics du mois sur des jours différents, et la tension du réseau la plus haute du jour.",
+            "es": "El valor medio y la previsión de esta hora, los tres picos más altos del mes en días distintos y la tensión de red más alta de hoy.",
+            "it": "Media e previsione di quest'ora, i tre picchi più alti del mese in giorni diversi e la tensione di rete più alta di oggi.",
+            "pl": "Średnia i prognoza bieżącej godziny, trzy najwyższe szczyty w miesiącu z różnych dni oraz dzisiejsze najwyższe napięcie sieci."
           }
         },
         {
@@ -1741,7 +2309,11 @@
             "no": "Vis batterihelse",
             "da": "Vis batterisundhed",
             "de": "Speicherzustand anzeigen",
-            "nl": "Batterijgezondheid tonen"
+            "nl": "Batterijgezondheid tonen",
+            "fr": "Afficher la santé de la batterie",
+            "es": "Mostrar salud de la batería",
+            "it": "Mostra lo stato di salute della batteria",
+            "pl": "Pokaż kondycję baterii"
           },
           "value": true,
           "hint": {
@@ -1750,7 +2322,11 @@
             "no": "Virkningsgrad (ut ÷ inn) for siste uke og 30 dager, fra avsluttede dager. Angi batteriets kapasitet i widgeten Energiflyt for også å se hele sykluser.",
             "da": "Virkningsgrad (ud ÷ ind) for den seneste uge og 30 dage, fra afsluttede dage. Angiv batteriets kapacitet i widgetten Energiflow for også at se hele cyklusser.",
             "de": "Wirkungsgrad (raus ÷ rein) der letzten Woche und 30 Tage, aus abgeschlossenen Tagen. Trage die Speicherkapazität im Widget Energiefluss ein, um auch Vollzyklen zu sehen.",
-            "nl": "Rendement (uit ÷ in) over de laatste week en 30 dagen, uit afgeronde dagen. Vul de batterijcapaciteit in de widget Energiestroom in om ook volledige cycli te zien."
+            "nl": "Rendement (uit ÷ in) over de laatste week en 30 dagen, uit afgeronde dagen. Vul de batterijcapaciteit in de widget Energiestroom in om ook volledige cycli te zien.",
+            "fr": "Rendement (sortie ÷ entrée) sur la dernière semaine et les 30 derniers jours, à partir des jours terminés. Indiquez la capacité de la batterie dans le widget Flux énergétique pour voir aussi les cycles complets.",
+            "es": "Eficiencia (salida ÷ entrada) de la última semana y de los últimos 30 días, a partir de días terminados. Indica la capacidad de la batería en el widget Flujo de energía para ver también los ciclos completos.",
+            "it": "Rendimento (uscita ÷ entrata) dell'ultima settimana e degli ultimi 30 giorni, dai giorni conclusi. Imposta la capacità della batteria nel widget Flusso energetico per vedere anche i cicli completi.",
+            "pl": "Sprawność (wyjście ÷ wejście) za ostatni tydzień i 30 dni, z zakończonych dni. Ustaw pojemność baterii w widżecie Przepływ energii, aby widzieć też pełne cykle."
           }
         }
       ],
@@ -1772,7 +2348,11 @@
         "no": "Batteri ladet i dag",
         "da": "Batteri opladet i dag",
         "de": "Speicher heute geladen",
-        "nl": "Batterij vandaag geladen"
+        "nl": "Batterij vandaag geladen",
+        "fr": "Batterie chargée aujourd'hui",
+        "es": "Batería cargada hoy",
+        "it": "Batteria caricata oggi",
+        "pl": "Bateria naładowana dziś"
       },
       "units": {
         "en": "kWh",
@@ -1780,7 +2360,11 @@
         "no": "kWh",
         "da": "kWh",
         "de": "kWh",
-        "nl": "kWh"
+        "nl": "kWh",
+        "fr": "kWh",
+        "es": "kWh",
+        "it": "kWh",
+        "pl": "kWh"
       },
       "decimals": 1,
       "getable": true,
@@ -1796,7 +2380,11 @@
         "no": "Batteri utladet i dag",
         "da": "Batteri afladet i dag",
         "de": "Speicher heute entladen",
-        "nl": "Batterij vandaag ontladen"
+        "nl": "Batterij vandaag ontladen",
+        "fr": "Batterie déchargée aujourd'hui",
+        "es": "Batería descargada hoy",
+        "it": "Batteria scaricata oggi",
+        "pl": "Bateria rozładowana dziś"
       },
       "units": {
         "en": "kWh",
@@ -1804,7 +2392,11 @@
         "no": "kWh",
         "da": "kWh",
         "de": "kWh",
-        "nl": "kWh"
+        "nl": "kWh",
+        "fr": "kWh",
+        "es": "kWh",
+        "it": "kWh",
+        "pl": "kWh"
       },
       "decimals": 1,
       "getable": true,
@@ -1820,7 +2412,11 @@
         "no": "Kjøpt i dag",
         "da": "Købt i dag",
         "de": "Heute bezogen",
-        "nl": "Vandaag afgenomen"
+        "nl": "Vandaag afgenomen",
+        "fr": "Acheté aujourd'hui",
+        "es": "Comprado hoy",
+        "it": "Acquistato oggi",
+        "pl": "Kupione dziś"
       },
       "units": {
         "en": "kWh",
@@ -1828,7 +2424,11 @@
         "no": "kWh",
         "da": "kWh",
         "de": "kWh",
-        "nl": "kWh"
+        "nl": "kWh",
+        "fr": "kWh",
+        "es": "kWh",
+        "it": "kWh",
+        "pl": "kWh"
       },
       "decimals": 1,
       "getable": true,
@@ -1844,7 +2444,11 @@
         "no": "Solandel bil i dag",
         "da": "Solandel bil i dag",
         "de": "Solaranteil Auto heute",
-        "nl": "Zonaandeel auto vandaag"
+        "nl": "Zonaandeel auto vandaag",
+        "fr": "Part solaire de la voiture aujourd'hui",
+        "es": "Parte solar del coche hoy",
+        "it": "Quota solare auto oggi",
+        "pl": "Udział fotowoltaiki w ładowaniu EV dziś"
       },
       "units": {
         "en": "%",
@@ -1852,7 +2456,11 @@
         "no": "%",
         "da": "%",
         "de": "%",
-        "nl": "%"
+        "nl": "%",
+        "fr": "%",
+        "es": "%",
+        "it": "%",
+        "pl": "%"
       },
       "decimals": 0,
       "getable": true,
@@ -1868,7 +2476,11 @@
         "no": "Bil ladet i dag",
         "da": "Bil opladet i dag",
         "de": "Auto heute geladen",
-        "nl": "Auto vandaag geladen"
+        "nl": "Auto vandaag geladen",
+        "fr": "Voiture rechargée aujourd'hui",
+        "es": "Coche eléctrico cargado hoy",
+        "it": "Auto caricata oggi",
+        "pl": "Ładowanie EV dziś"
       },
       "units": {
         "en": "kWh",
@@ -1876,7 +2488,11 @@
         "no": "kWh",
         "da": "kWh",
         "de": "kWh",
-        "nl": "kWh"
+        "nl": "kWh",
+        "fr": "kWh",
+        "es": "kWh",
+        "it": "kWh",
+        "pl": "kWh"
       },
       "decimals": 1,
       "getable": true,
@@ -1892,7 +2508,11 @@
         "no": "Selvforsyning i dag",
         "da": "Selvforsyning i dag",
         "de": "Eigenversorgung heute",
-        "nl": "Zelfvoorziening vandaag"
+        "nl": "Zelfvoorziening vandaag",
+        "fr": "Autosuffisance aujourd'hui",
+        "es": "Autosuficiencia hoy",
+        "it": "Autosufficienza oggi",
+        "pl": "Samowystarczalność dziś"
       },
       "units": {
         "en": "%",
@@ -1900,7 +2520,11 @@
         "no": "%",
         "da": "%",
         "de": "%",
-        "nl": "%"
+        "nl": "%",
+        "fr": "%",
+        "es": "%",
+        "it": "%",
+        "pl": "%"
       },
       "decimals": 0,
       "getable": true,
@@ -1916,7 +2540,11 @@
         "no": "Sol i dag",
         "da": "Sol i dag",
         "de": "Solar heute",
-        "nl": "Zon vandaag"
+        "nl": "Zon vandaag",
+        "fr": "Solaire aujourd'hui",
+        "es": "Solar hoy",
+        "it": "Solare oggi",
+        "pl": "Fotowoltaika dziś"
       },
       "units": {
         "en": "kWh",
@@ -1924,7 +2552,11 @@
         "no": "kWh",
         "da": "kWh",
         "de": "kWh",
-        "nl": "kWh"
+        "nl": "kWh",
+        "fr": "kWh",
+        "es": "kWh",
+        "it": "kWh",
+        "pl": "kWh"
       },
       "decimals": 1,
       "getable": true,
@@ -1940,7 +2572,11 @@
         "no": "Solgt i dag",
         "da": "Solgt i dag",
         "de": "Heute eingespeist",
-        "nl": "Vandaag teruggeleverd"
+        "nl": "Vandaag teruggeleverd",
+        "fr": "Vendu aujourd'hui",
+        "es": "Vendido hoy",
+        "it": "Venduto oggi",
+        "pl": "Sprzedane dziś"
       },
       "units": {
         "en": "kWh",
@@ -1948,7 +2584,11 @@
         "no": "kWh",
         "da": "kWh",
         "de": "kWh",
-        "nl": "kWh"
+        "nl": "kWh",
+        "fr": "kWh",
+        "es": "kWh",
+        "it": "kWh",
+        "pl": "kWh"
       },
       "decimals": 1,
       "getable": true,

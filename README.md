@@ -4,7 +4,7 @@ See how electricity flows through your home, live on your Homey dashboard: grid,
 
 ![HousePulse for Homey](assets/images/xlarge.png)
 
-**App ID:** `io.github.marlark.housepulse` · **SDK:** Homey Apps SDK v3 · **Homey:** Homey Pro, firmware ≥ 12.3.0 · **License:** MIT · **Languages:** English, Svenska, Norsk, Dansk, Deutsch, Nederlands
+**App ID:** `io.github.marlark.housepulse` · **SDK:** Homey Apps SDK v3 · **Homey:** Homey Pro, firmware ≥ 12.3.0 · **License:** MIT · **Languages:** English, Svenska, Norsk, Dansk, Deutsch, Nederlands, Français, Español, Italiano, Polski
 
 ---
 
@@ -31,6 +31,7 @@ See how electricity flows through your home, live on your Homey dashboard: grid,
 - [Waiting for other apps at startup](#waiting-for-other-apps-at-startup)
 - [When devices disappear or go quiet](#when-devices-disappear-or-go-quiet)
 - [Diagnostics](#diagnostics)
+- [Export the history](#export-the-history)
 - [Privacy and permissions](#privacy-and-permissions)
 - [Good to know](#good-to-know)
 - [Troubleshooting](#troubleshooting)
@@ -317,6 +318,12 @@ Open **Apps → HousePulse → Settings** for the recent events and a diagnostic
 
 Include this report when you ask about a device that isn't recognised or shows wrong values.
 
+## Export the history
+
+**Apps → HousePulse → Settings → Export history** makes a CSV file of all days HousePulse has stored (up to 62, today included): bought, sold, solar, EV, self-sufficiency, the EV's solar share, the battery's figures, its charge level and the highest grid voltage. **Copy CSV** copies it; **Download** saves it where the Homey app or browser allows that.
+
+The format is the same in every language: commas between the columns, a dot as the decimal sign, dates as `YYYY-MM-DD` and English column names with units. An unknown figure is empty. `complete` is `no` for today and for a day HousePulse didn't see end. In an Excel set to a decimal comma (Swedish and many others), import the file with *Data → From Text/CSV* and choose the comma as delimiter and English (United States) as locale.
+
 ## Privacy and permissions
 
 HousePulse needs the `homey:manager:api` permission, because the values it shows belong to devices of other apps. It uses it to **read** devices, zones and Homey's live energy report.
@@ -380,7 +387,7 @@ The app uses Homey Compose: edit `.homeycompose/` and `widgets/<widget>/widget.c
 | Waiting for apps at startup, app list for the settings page | `lib/app/startup.js`, `lib/AppDependencies.js` |
 | Diagnostics report, debug logging | `lib/app/diagnostics.js` |
 | Shared constants (timings, event names, picker labels) | `lib/app/constants.js` |
-| App API (events, diagnostics, apps to wait for) | `api.js` |
+| App API (events, history export, diagnostics, apps to wait for) | `api.js` |
 | Role recognition, kWh meter choice, picker entries, suggestions | `lib/EnergyRoles.js` |
 | Today's kWh (meters, calculation, midnight) | `lib/EnergyLedger.js` |
 | Energy mix: self-sufficiency, self-consumption, charged from solar | `lib/SolarSplit.js`, `energyMix` in `flow-logic.js` |
@@ -390,11 +397,12 @@ The app uses Homey Compose: edit `.homeycompose/` and `widgets/<widget>/widget.c
 | Widget calculations (no DOM, shared with the tests) | `widgets/energy_flow_dash/public/js/flow-logic.js` |
 | Widget styling | `widgets/energy_flow_dash/public/css/style.css` |
 | Self-repair, watchdog, event log | `lib/app/watchdog.js`, `lib/DeviceHealth.js`, `lib/EventLog.js` |
-| Settings page (apps to wait for, diagnostics) | `settings/index.html`, `settings/settings.js` |
+| Settings page (apps to wait for, events, history export, diagnostics) | `settings/index.html`, `settings/settings.js` |
+| History as CSV | `lib/HistoryCsv.js` |
 
 `homey app run --remote` runs the app on your Homey, `homey app install` installs it permanently and `homey app validate --level publish` checks it before publishing.
 
-**Tests:** `npm test` runs all tests in `test/` with Node's built-in test runner (Node 22 or later). They use a stand-in for the Homey runtime and devices (`test/helpers/fakeHomey.js`) and run the real widget in [jsdom](https://github.com/jsdom/jsdom), a development dependency that isn't packed into the app. They cover role recognition and suggestions, today's kWh including midnight and restarts, device listeners, releasing and live updates, saving, the widget's start-up, rendering and calculations, the diagnostics page, translations of the settings page and memory statistics in Homey's sandbox.
+**Tests:** `npm test` runs all tests in `test/` with Node's built-in test runner (Node 22 or later). They use a stand-in for the Homey runtime and devices (`test/helpers/fakeHomey.js`) and run the real widget in [jsdom](https://github.com/jsdom/jsdom), a development dependency that isn't packed into the app. They cover role recognition and suggestions, today's kWh including midnight and restarts, device listeners, releasing and live updates, saving, the widget's start-up, rendering and calculations, the diagnostics page, that every text exists in every language and memory statistics in Homey's sandbox.
 
 **Debug logging:** with `homey app run` (which sets `DEBUG=1`), the app logs, marked `[DEBUG]`:
 
@@ -406,7 +414,7 @@ The widget then also shows a debug footer with its sources, events and warnings.
 
 ## Translations
 
-All texts exist in English, Swedish, Norwegian, Danish, German and Dutch:
+All texts exist in English, Swedish, Norwegian, Danish, German, Dutch, French, Spanish, Italian and Polish:
 
 | Texts | Where |
 |---|---|
@@ -415,13 +423,17 @@ All texts exist in English, Swedish, Norwegian, Danish, German and Dutch:
 | Energy History widget texts | `STRINGS` in `widgets/energy_history/public/index.html` |
 | Message of a flow condition without data | `NO_DATA` in `lib/app/constants.js` |
 | Device pickers (*— None —*, *State of charge only*) | `LABELS` in `lib/app/constants.js` |
-| Diagnostics page | `locales/*.json` |
+| Settings page | `locales/*.json` |
+| Texts of the daily summary and charging flow cards | `TEXTS` in `lib/FlowTexts.js` |
+| Capability and virtual device names | `.homeycompose/capabilities/`, `drivers/<driver>/driver.compose.json` |
 | App Store description | `README.txt` / `README.<lang>.txt` |
 | Changelog | `.homeychangelog.json` |
 
-When adding a text, add all six languages. `npm test` checks that every text of the diagnostics page exists in all six.
+When adding a text, add it in every language of `test/helpers/languages.js`. `npm test` checks all the places above (`test/translations.test.js`): that every text exists in each language, that the locale files have the same keys, and that names the app fills in, such as `{name}` and `[[limit]]`, are kept. A new place for texts is added to `test/helpers/texts.js`. The test can't judge the wording.
 
-The Norwegian, Danish, German and Dutch translations are new; corrections from native speakers are very welcome.
+Finnish is not included: Homey itself has no Finnish texts, so it would most likely never be shown.
+
+The Norwegian, Danish, German and Dutch translations are new, and the French, Spanish, Italian and Polish ones are machine-made and have not been checked by native speakers. Corrections from native speakers are very welcome.
 
 ## Disclaimer
 

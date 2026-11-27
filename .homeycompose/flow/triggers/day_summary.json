@@ -5,7 +5,11 @@
     "no": "Gårsdagens energioppsummering er klar",
     "da": "Gårsdagens energioversigt er klar",
     "de": "Die Energiezusammenfassung von gestern ist fertig",
-    "nl": "Energieoverzicht van gisteren is klaar"
+    "nl": "Energieoverzicht van gisteren is klaar",
+    "fr": "Le résumé d'énergie d'hier est prêt",
+    "es": "El resumen de energía de ayer está listo",
+    "it": "Il riepilogo energetico di ieri è pronto",
+    "pl": "Podsumowanie energii za wczoraj jest gotowe"
   },
   "hint": {
     "en": "Runs shortly after midnight with the numbers for the day that just ended. Uses the devices in the HousePulse Energy Flow widget. A missing number (for example no battery or no solar selected) is 0 in the tokens and is left out of the text in summary. Does not run if HousePulse was restarted just after midnight. Battery numbers and self-sufficiency need solar.",
@@ -13,7 +17,11 @@
     "no": "Kjøres kort tid etter midnatt med tallene for dagen som nettopp er over. Bruker enhetene i widgeten HousePulse Energiflyt. Et manglende tall (for eksempel ingen batteri eller ingen sol valgt) er 0 i taggene og utelates fra teksten summary. Kjøres ikke hvis HousePulse ble startet på nytt like etter midnatt. Batteritallene og selvforsyningen krever sol.",
     "da": "Kører kort efter midnat med tallene for den dag, der lige er gået. Bruger enhederne i widgetten HousePulse Energiflow. Et manglende tal (f.eks. intet batteri eller ingen sol valgt) er 0 i tokens og udelades fra teksten summary. Kører ikke, hvis HousePulse blev genstartet lige efter midnat. Batteritallene og selvforsyningen kræver sol.",
     "de": "Läuft kurz nach Mitternacht mit den Zahlen des gerade beendeten Tages. Nutzt die Geräte im HousePulse-Widget Energiefluss. Eine fehlende Zahl (z. B. kein Speicher oder keine Solaranlage gewählt) ist 0 in den Tokens und wird im Text summary weggelassen. Läuft nicht, wenn HousePulse kurz nach Mitternacht neu gestartet wurde. Speicherzahlen und Eigenversorgung brauchen Solar.",
-    "nl": "Wordt kort na middernacht uitgevoerd met de cijfers van de afgelopen dag. Gebruikt de apparaten in de widget HousePulse Energiestroom. Een ontbrekend getal (bijv. geen batterij of geen zon gekozen) is 0 in de tokens en wordt weggelaten uit de tekst summary. Wordt niet uitgevoerd als HousePulse net na middernacht is herstart. Batterijcijfers en zelfvoorziening vereisen zon."
+    "nl": "Wordt kort na middernacht uitgevoerd met de cijfers van de afgelopen dag. Gebruikt de apparaten in de widget HousePulse Energiestroom. Een ontbrekend getal (bijv. geen batterij of geen zon gekozen) is 0 in de tokens en wordt weggelaten uit de tekst summary. Wordt niet uitgevoerd als HousePulse net na middernacht is herstart. Batterijcijfers en zelfvoorziening vereisen zon.",
+    "fr": "Se déclenche peu après minuit avec les chiffres de la journée qui vient de se terminer. Utilise les appareils du widget HousePulse Flux énergétique. Une valeur manquante (par exemple pas de batterie ou pas de solaire choisi) vaut 0 dans les jetons et est omise dans le texte summary. Ne se déclenche pas si HousePulse a redémarré juste après minuit. Les chiffres de la batterie et l'autosuffisance nécessitent du solaire.",
+    "es": "Se activa poco después de medianoche con los datos del día que acaba de terminar. Usa los dispositivos del widget Flujo de energía de HousePulse. Un dato que falta (por ejemplo, sin batería o sin solar elegidos) es 0 en las etiquetas y se omite en el texto del resumen (summary). No se activa si HousePulse se reinició justo después de medianoche. Los datos de la batería y la autosuficiencia necesitan solar.",
+    "it": "Si attiva poco dopo mezzanotte con i numeri del giorno appena finito. Usa i dispositivi del widget Flusso energetico di HousePulse. Un numero mancante (per esempio nessuna batteria o nessun solare selezionato) è 0 nei token e viene omesso dal testo summary. Non si attiva se HousePulse è stato riavviato subito dopo mezzanotte. I numeri della batteria e l'autosufficienza richiedono il solare.",
+    "pl": "Uruchamia się krótko po północy z danymi za dzień, który właśnie się skończył. Używa urządzeń z widżetu Przepływ energii HousePulse. Brakująca liczba (na przykład brak baterii lub fotowoltaiki) wynosi 0 w znacznikach i nie pojawia się w tekście podsumowania. Nie uruchamia się, jeśli HousePulse został uruchomiony ponownie tuż po północy. Dane baterii i samowystarczalność wymagają fotowoltaiki."
   },
   "tokens": [
     {
@@ -26,7 +34,11 @@
         "no": "Oppsummering",
         "da": "Opsummering",
         "de": "Zusammenfassung",
-        "nl": "Samenvatting"
+        "nl": "Samenvatting",
+        "fr": "Résumé",
+        "es": "Resumen",
+        "it": "Testo di riepilogo",
+        "pl": "Podsumowanie"
       }
     },
     {
@@ -39,7 +51,11 @@
         "no": "Dato",
         "da": "Dato",
         "de": "Datum",
-        "nl": "Datum"
+        "nl": "Datum",
+        "fr": "Date",
+        "es": "Fecha",
+        "it": "Data",
+        "pl": "Data"
       }
     },
     {
@@ -52,7 +68,11 @@
         "no": "Kjøpt fra nettet (kWh)",
         "da": "Købt fra nettet (kWh)",
         "de": "Aus dem Netz bezogen (kWh)",
-        "nl": "Van net afgenomen (kWh)"
+        "nl": "Van net afgenomen (kWh)",
+        "fr": "Acheté au réseau (kWh)",
+        "es": "Comprado a la red (kWh)",
+        "it": "Acquistato dalla rete (kWh)",
+        "pl": "Kupione z sieci (kWh)"
       }
     },
     {
@@ -65,7 +85,11 @@
         "no": "Solgt til nettet (kWh)",
         "da": "Solgt til nettet (kWh)",
         "de": "Ins Netz eingespeist (kWh)",
-        "nl": "Aan net teruggeleverd (kWh)"
+        "nl": "Aan net teruggeleverd (kWh)",
+        "fr": "Vendu au réseau (kWh)",
+        "es": "Vendido a la red (kWh)",
+        "it": "Venduto alla rete (kWh)",
+        "pl": "Sprzedane do sieci (kWh)"
       }
     },
     {
@@ -78,7 +102,11 @@
         "no": "Solproduksjon (kWh)",
         "da": "Solproduktion (kWh)",
         "de": "Solarertrag (kWh)",
-        "nl": "Zonne-opbrengst (kWh)"
+        "nl": "Zonne-opbrengst (kWh)",
+        "fr": "Production solaire (kWh)",
+        "es": "Producción solar (kWh)",
+        "it": "Produzione solare (kWh)",
+        "pl": "Produkcja fotowoltaiki (kWh)"
       }
     },
     {
@@ -91,7 +119,11 @@
         "no": "Selvforsyning (%)",
         "da": "Selvforsyning (%)",
         "de": "Eigenversorgung (%)",
-        "nl": "Zelfvoorziening (%)"
+        "nl": "Zelfvoorziening (%)",
+        "fr": "Autosuffisance (%)",
+        "es": "Autosuficiencia (%)",
+        "it": "Autosufficienza (%)",
+        "pl": "Samowystarczalność (%)"
       }
     },
     {
@@ -104,7 +136,11 @@
         "no": "Billading (kWh)",
         "da": "Bilopladning (kWh)",
         "de": "Autoladung (kWh)",
-        "nl": "Autoladen (kWh)"
+        "nl": "Autoladen (kWh)",
+        "fr": "Recharge de la voiture (kWh)",
+        "es": "Carga del coche (kWh)",
+        "it": "Ricarica auto (kWh)",
+        "pl": "Ładowanie EV (kWh)"
       }
     },
     {
@@ -117,7 +153,11 @@
         "no": "Solandel av billading (%)",
         "da": "Solandel af bilopladning (%)",
         "de": "Solaranteil am Laden (%)",
-        "nl": "Zonaandeel van het laden (%)"
+        "nl": "Zonaandeel van het laden (%)",
+        "fr": "Part solaire de la recharge (%)",
+        "es": "Parte solar de la carga del coche (%)",
+        "it": "Quota solare della ricarica auto (%)",
+        "pl": "Udział fotowoltaiki w ładowaniu EV (%)"
       }
     },
     {
@@ -130,7 +170,11 @@
         "no": "Batteri ladet (kWh)",
         "da": "Batteri opladet (kWh)",
         "de": "Speicher geladen (kWh)",
-        "nl": "Batterij geladen (kWh)"
+        "nl": "Batterij geladen (kWh)",
+        "fr": "Batterie chargée (kWh)",
+        "es": "Batería cargada (kWh)",
+        "it": "Batteria caricata (kWh)",
+        "pl": "Bateria naładowana (kWh)"
       }
     },
     {
@@ -143,7 +187,11 @@
         "no": "Batteri ladet fra nettet (kWh)",
         "da": "Batteri opladet fra nettet (kWh)",
         "de": "Speicher aus dem Netz geladen (kWh)",
-        "nl": "Batterij geladen van net (kWh)"
+        "nl": "Batterij geladen van net (kWh)",
+        "fr": "Batterie chargée depuis le réseau (kWh)",
+        "es": "Batería cargada desde la red (kWh)",
+        "it": "Batteria caricata dalla rete (kWh)",
+        "pl": "Bateria naładowana z sieci (kWh)"
       }
     },
     {
@@ -156,7 +204,11 @@
         "no": "Batteri solgt til nettet (kWh)",
         "da": "Batteri solgt til nettet (kWh)",
         "de": "Speicher ins Netz verkauft (kWh)",
-        "nl": "Batterij aan net verkocht (kWh)"
+        "nl": "Batterij aan net verkocht (kWh)",
+        "fr": "Batterie vendue au réseau (kWh)",
+        "es": "Batería vendida a la red (kWh)",
+        "it": "Batteria venduta alla rete (kWh)",
+        "pl": "Bateria sprzedana do sieci (kWh)"
       }
     }
   ]

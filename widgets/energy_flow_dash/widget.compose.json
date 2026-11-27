@@ -5,7 +5,11 @@
     "no": "Energiflyt",
     "da": "Energiflow",
     "de": "Energiefluss",
-    "nl": "Energiestroom"
+    "nl": "Energiestroom",
+    "fr": "Flux énergétique",
+    "es": "Flujo de energía",
+    "it": "Flusso energetico",
+    "pl": "Przepływ energii"
   },
   "height": 400,
   "transparent": false,
@@ -19,7 +23,11 @@
         "no": "Nett (strømmåler)",
         "da": "Net (elmåler)",
         "de": "Netz (Stromzähler)",
-        "nl": "Net (energiemeter)"
+        "nl": "Net (energiemeter)",
+        "fr": "Réseau (compteur)",
+        "es": "Contador de red",
+        "it": "Rete (contatore)",
+        "pl": "Licznik sieci"
       },
       "hint": {
         "en": "Your electricity meter (e.g. a P1/HAN meter), or the grid value of a hybrid inverter. Positive = import, negative = export.",
@@ -27,7 +35,11 @@
         "no": "Strømmåleren din (f.eks. HAN/P1), eller nettverdien fra en hybridomformer. Positiv = kjøp, negativ = salg.",
         "da": "Din elmåler (f.eks. HAN/P1), eller netværdien fra en hybridinverter. Positiv = køb, negativ = salg.",
         "de": "Dein Stromzähler (z. B. P1/Smart Meter) oder der Netzwert eines Hybrid-Wechselrichters. Positiv = Bezug, negativ = Einspeisung.",
-        "nl": "Je energiemeter (bijv. P1), of de netwaarde van een hybride omvormer. Positief = afname, negatief = teruglevering."
+        "nl": "Je energiemeter (bijv. P1), of de netwaarde van een hybride omvormer. Positief = afname, negatief = teruglevering.",
+        "fr": "Votre compteur électrique (par exemple un compteur P1/HAN), ou la valeur du réseau d'un onduleur hybride. Positif = achat, négatif = vente.",
+        "es": "Tu contador de electricidad (por ejemplo, un contador P1/HAN), o el valor de red de un inversor híbrido. Positivo = compra, negativo = venta.",
+        "it": "Il tuo contatore elettrico (per esempio un contatore P1/HAN), oppure il valore di rete di un inverter ibrido. Positivo = prelievo, negativo = immissione.",
+        "pl": "Twój licznik energii elektrycznej (np. licznik P1/HAN) albo wartość sieci z falownika hybrydowego. Dodatnia = pobór, ujemna = oddawanie do sieci."
       }
     },
     {
@@ -39,7 +51,11 @@
         "no": "Inverter fortegn for nett",
         "da": "Vend fortegn for net",
         "de": "Vorzeichen Netz umkehren",
-        "nl": "Teken net omkeren"
+        "nl": "Teken net omkeren",
+        "fr": "Inverser le signe du réseau",
+        "es": "Invertir signo de la red",
+        "it": "Inverti segno per la rete",
+        "pl": "Odwróć znak dla sieci"
       },
       "value": false
     },
@@ -52,7 +68,11 @@
         "no": "Solceller (omformer)",
         "da": "Solceller (inverter)",
         "de": "Solar (Wechselrichter)",
-        "nl": "Zonnepanelen (omvormer)"
+        "nl": "Zonnepanelen (omvormer)",
+        "fr": "Onduleur solaire",
+        "es": "Inversor solar",
+        "it": "Inverter fotovoltaico",
+        "pl": "Falownik fotowoltaiczny"
       },
       "hint": {
         "en": "A solar inverter, or the solar value of a hybrid inverter/dongle.",
@@ -60,7 +80,11 @@
         "no": "En solcelleomformer, eller solverdien fra en hybridomformer/dongle.",
         "da": "En solcelleinverter, eller solværdien fra en hybridinverter/dongle.",
         "de": "Ein Solar-Wechselrichter oder der Solarwert eines Hybrid-Wechselrichters/Dongles.",
-        "nl": "Een omvormer, of de zonnewaarde van een hybride omvormer/dongle."
+        "nl": "Een omvormer, of de zonnewaarde van een hybride omvormer/dongle.",
+        "fr": "Un onduleur solaire, ou la valeur solaire d'un onduleur hybride ou d'une clé de communication.",
+        "es": "Un inversor solar, o el valor solar de un inversor híbrido o de un dongle.",
+        "it": "Un inverter fotovoltaico, oppure il valore solare di un inverter ibrido o di una chiavetta (dongle).",
+        "pl": "Falownik fotowoltaiczny albo wartość fotowoltaiki z falownika hybrydowego lub dongle."
       }
     },
     {
@@ -72,7 +96,11 @@
         "no": "Solceller 2 (valgfri)",
         "da": "Solceller 2 (valgfri)",
         "de": "Solar 2 (optional)",
-        "nl": "Zonnepanelen 2 (optioneel)"
+        "nl": "Zonnepanelen 2 (optioneel)",
+        "fr": "Deuxième onduleur solaire (facultatif)",
+        "es": "Inversor solar 2 (opcional)",
+        "it": "Inverter fotovoltaico 2 (facoltativo)",
+        "pl": "Falownik fotowoltaiczny 2 (opcjonalny)"
       },
       "hint": {
         "en": "A second inverter. Its power and today's production are added to the first.",
@@ -80,7 +108,11 @@
         "no": "En ekstra omformer. Effekt og dagens produksjon legges sammen med den første.",
         "da": "En ekstra inverter. Effekt og dagens produktion lægges sammen med den første.",
         "de": "Ein zweiter Wechselrichter. Leistung und heutige Erzeugung werden zum ersten addiert.",
-        "nl": "Een tweede omvormer. Vermogen en productie van vandaag worden bij de eerste opgeteld."
+        "nl": "Een tweede omvormer. Vermogen en productie van vandaag worden bij de eerste opgeteld.",
+        "fr": "Un second onduleur. Sa puissance et sa production du jour s'ajoutent à celles du premier.",
+        "es": "Un segundo inversor. Su potencia y su producción de hoy se suman a las del primero.",
+        "it": "Un secondo inverter. La sua potenza e la produzione di oggi si sommano a quelle del primo.",
+        "pl": "Drugi falownik. Jego moc i dzisiejsza produkcja są dodane do pierwszego."
       }
     },
     {
@@ -92,7 +124,11 @@
         "no": "Elbillader",
         "da": "Elbillader",
         "de": "Wallbox",
-        "nl": "Laadpaal"
+        "nl": "Laadpaal",
+        "fr": "Borne de recharge",
+        "es": "Cargador del coche",
+        "it": "Wallbox",
+        "pl": "Ładowarka EV"
       },
       "hint": {
         "en": "A device that reports charging power.",
@@ -100,7 +136,11 @@
         "no": "En enhet som rapporterer ladeeffekt.",
         "da": "En enhed, der rapporterer ladeeffekt.",
         "de": "Ein Gerät, das die Ladeleistung meldet.",
-        "nl": "Een apparaat dat het laadvermogen meldt."
+        "nl": "Een apparaat dat het laadvermogen meldt.",
+        "fr": "Un appareil qui fournit la puissance de recharge.",
+        "es": "Un dispositivo que informa de la potencia de carga.",
+        "it": "Un dispositivo che invia la potenza di ricarica.",
+        "pl": "Urządzenie, które zgłasza moc ładowania."
       }
     },
     {
@@ -112,7 +152,11 @@
         "no": "Elbillader 2 (valgfri)",
         "da": "Elbillader 2 (valgfri)",
         "de": "Wallbox 2 (optional)",
-        "nl": "Laadpaal 2 (optioneel)"
+        "nl": "Laadpaal 2 (optioneel)",
+        "fr": "Deuxième borne de recharge (facultatif)",
+        "es": "Cargador del coche 2 (opcional)",
+        "it": "Wallbox 2 (facoltativa)",
+        "pl": "Ładowarka EV 2 (opcjonalna)"
       },
       "hint": {
         "en": "A second charger. Its power is added to the first.",
@@ -120,7 +164,11 @@
         "no": "En ekstra lader. Effekten legges sammen med den første.",
         "da": "En ekstra lader. Effekten lægges sammen med den første.",
         "de": "Eine zweite Wallbox. Die Leistung wird zur ersten addiert.",
-        "nl": "Een tweede laadpaal. Het vermogen wordt bij de eerste opgeteld."
+        "nl": "Een tweede laadpaal. Het vermogen wordt bij de eerste opgeteld.",
+        "fr": "Une deuxième borne de recharge. Sa puissance s'ajoute à celle de la première.",
+        "es": "Un segundo cargador. Su potencia se suma a la del primero.",
+        "it": "Una seconda wallbox. La sua potenza si somma a quella della prima.",
+        "pl": "Druga ładowarka. Jej moc jest dodana do pierwszej."
       }
     },
     {
@@ -132,7 +180,11 @@
         "no": "Bil (batteri %)",
         "da": "Bil (batteri %)",
         "de": "Auto (Akku %)",
-        "nl": "Auto (accu %)"
+        "nl": "Auto (accu %)",
+        "fr": "Voiture (batterie %)",
+        "es": "Coche (batería %)",
+        "it": "Auto (batteria %)",
+        "pl": "Samochód (bateria %)"
       },
       "hint": {
         "en": "Optional. An electric car with battery level. Its state of charge is shown on the EV charger.",
@@ -140,7 +192,11 @@
         "no": "Valgfri. En elbil med batterinivå. Ladenivået vises på laderen.",
         "da": "Valgfri. En elbil med batteriniveau. Ladeniveauet vises på laderen.",
         "de": "Optional. Ein Elektroauto mit Akkustand. Der Ladestand wird an der Wallbox angezeigt.",
-        "nl": "Optioneel. Een elektrische auto met accuniveau. Het laadniveau wordt bij de laadpaal getoond."
+        "nl": "Optioneel. Een elektrische auto met accuniveau. Het laadniveau wordt bij de laadpaal getoond.",
+        "fr": "Facultatif. Une voiture électrique avec niveau de batterie. Son niveau de charge est affiché sur la borne de recharge.",
+        "es": "Opcional. Un coche eléctrico con nivel de batería. Su nivel de carga se muestra en el cargador del coche.",
+        "it": "Facoltativo. Un'auto elettrica con il livello della batteria. Il suo stato di carica viene mostrato sulla wallbox.",
+        "pl": "Opcjonalnie. Samochód elektryczny z poziomem baterii. Jego poziom naładowania pokazuje się na ładowarce EV."
       }
     },
     {
@@ -152,7 +208,11 @@
         "no": "Hjemmebatteri",
         "da": "Hjemmebatteri",
         "de": "Heimspeicher",
-        "nl": "Thuisbatterij"
+        "nl": "Thuisbatterij",
+        "fr": "Batterie domestique",
+        "es": "Batería de casa",
+        "it": "Batteria di casa",
+        "pl": "Bateria domowa"
       },
       "hint": {
         "en": "A home battery. Pick \"State of charge only\" if its power comes from another device. Positive power = charging.",
@@ -160,7 +220,11 @@
         "no": "Et hjemmebatteri. Velg \"Kun ladenivå\" hvis effekten kommer fra en annen enhet. Positiv effekt = lader.",
         "da": "Et hjemmebatteri. Vælg \"Kun ladeniveau\", hvis effekten kommer fra en anden enhed. Positiv effekt = lader.",
         "de": "Ein Heimspeicher. Wähle \"Nur Ladestand\", wenn die Leistung von einem anderen Gerät kommt. Positive Leistung = lädt.",
-        "nl": "Een thuisbatterij. Kies \"Alleen laadniveau\" als het vermogen van een ander apparaat komt. Positief vermogen = laden."
+        "nl": "Een thuisbatterij. Kies \"Alleen laadniveau\" als het vermogen van een ander apparaat komt. Positief vermogen = laden.",
+        "fr": "Une batterie domestique. Choisissez « Niveau de charge uniquement » si sa puissance vient d'un autre appareil. Puissance positive = charge.",
+        "es": "Una batería de casa. Elige «Solo nivel de carga» si su potencia viene de otro dispositivo. Potencia positiva = carga.",
+        "it": "Una batteria di casa. Scegli \"Solo livello di carica\" se la sua potenza arriva da un altro dispositivo. Potenza positiva = in carica.",
+        "pl": "Bateria domowa. Wybierz „Tylko poziom naładowania”, jeśli jej moc pochodzi z innego urządzenia. Dodatnia moc = ładowanie."
       }
     },
     {
@@ -172,7 +236,11 @@
         "no": "Hjemmebatteri 2 (valgfri)",
         "da": "Hjemmebatteri 2 (valgfri)",
         "de": "Heimspeicher 2 (optional)",
-        "nl": "Thuisbatterij 2 (optioneel)"
+        "nl": "Thuisbatterij 2 (optioneel)",
+        "fr": "Deuxième batterie domestique (facultatif)",
+        "es": "Batería de casa 2 (opcional)",
+        "it": "Batteria di casa 2 (facoltativa)",
+        "pl": "Bateria domowa 2 (opcjonalna)"
       },
       "hint": {
         "en": "A second battery. Power is added; state of charge is averaged.",
@@ -180,7 +248,11 @@
         "no": "Et ekstra batteri. Effekten legges sammen; ladenivået blir et gjennomsnitt.",
         "da": "Et ekstra batteri. Effekten lægges sammen; ladeniveauet bliver et gennemsnit.",
         "de": "Ein zweiter Speicher. Leistung wird addiert, der Ladestand gemittelt.",
-        "nl": "Een tweede batterij. Vermogen wordt opgeteld, het laadniveau gemiddeld."
+        "nl": "Een tweede batterij. Vermogen wordt opgeteld, het laadniveau gemiddeld.",
+        "fr": "Une deuxième batterie. La puissance s'ajoute ; le niveau de charge est une moyenne.",
+        "es": "Una segunda batería. La potencia se suma; el nivel de carga es una media.",
+        "it": "Una seconda batteria. La potenza si somma; il livello di carica viene calcolato come media.",
+        "pl": "Druga bateria. Moc jest dodawana; poziom naładowania jest uśredniany."
       }
     },
     {
@@ -192,7 +264,11 @@
         "no": "Inverter fortegn for batteri",
         "da": "Vend fortegn for batteri",
         "de": "Vorzeichen Speicher umkehren",
-        "nl": "Teken batterij omkeren"
+        "nl": "Teken batterij omkeren",
+        "fr": "Inverser le signe de la batterie",
+        "es": "Invertir signo de la batería",
+        "it": "Inverti segno per la batteria",
+        "pl": "Odwróć znak dla baterii"
       },
       "value": false
     },
@@ -205,7 +281,11 @@
         "no": "Hjemmebatteriets kapasitet i kWh (valgfri)",
         "da": "Hjemmebatteriets kapacitet i kWh (valgfri)",
         "de": "Kapazität des Heimspeichers in kWh (optional)",
-        "nl": "Capaciteit thuisbatterij in kWh (optioneel)"
+        "nl": "Capaciteit thuisbatterij in kWh (optioneel)",
+        "fr": "Capacité de la batterie domestique en kWh (facultatif)",
+        "es": "Capacidad de la batería de casa en kWh (opcional)",
+        "it": "Capacità della batteria di casa in kWh (facoltativa)",
+        "pl": "Pojemność baterii domowej w kWh (opcjonalna)"
       },
       "hint": {
         "en": "Used by the Energy History widget for battery efficiency and cycles. 0 = unknown. With several batteries, enter their total.",
@@ -213,7 +293,11 @@
         "no": "Brukes av widgeten Energihistorikk til batteriets virkningsgrad og sykluser. 0 = ukjent. Med flere batterier, skriv inn den samlede kapasiteten.",
         "da": "Bruges af widgetten Energihistorik til batteriets virkningsgrad og cyklusser. 0 = ukendt. Med flere batterier angives den samlede kapacitet.",
         "de": "Wird vom Widget Energieverlauf für Wirkungsgrad und Zyklen des Speichers verwendet. 0 = unbekannt. Bei mehreren Speichern die Gesamtkapazität eintragen.",
-        "nl": "Wordt door de widget Energiegeschiedenis gebruikt voor het rendement en de cycli van de batterij. 0 = onbekend. Bij meerdere batterijen de totale capaciteit invullen."
+        "nl": "Wordt door de widget Energiegeschiedenis gebruikt voor het rendement en de cycli van de batterij. 0 = onbekend. Bij meerdere batterijen de totale capaciteit invullen.",
+        "fr": "Utilisé par le widget Historique énergétique pour le rendement et les cycles de la batterie. 0 = inconnu. Avec plusieurs batteries, indiquez leur capacité totale.",
+        "es": "Lo usa el widget Historial de energía para la eficiencia de la batería y los ciclos. 0 = desconocido. Con varias baterías, indica su capacidad total.",
+        "it": "Usato dal widget Storico energia per il rendimento e i cicli della batteria. 0 = sconosciuto. Con più batterie, inserisci la loro capacità totale.",
+        "pl": "Widżet Historia energii używa tej wartości do obliczania sprawności baterii i cykli. 0 = nieznane. Przy kilku bateriach podaj ich łączną pojemność."
       },
       "value": 0,
       "min": 0,
@@ -228,7 +312,11 @@
         "no": "Nettspenningsmåler (valgfri)",
         "da": "Netspændingsmåler (valgfri)",
         "de": "Netzspannungszähler (optional)",
-        "nl": "Netspanningsmeter (optioneel)"
+        "nl": "Netspanningsmeter (optioneel)",
+        "fr": "Compteur de tension du réseau (facultatif)",
+        "es": "Contador de tensión de red (opcional)",
+        "it": "Contatore della tensione di rete (facoltativo)",
+        "pl": "Licznik napięcia sieci (opcjonalny)"
       },
       "hint": {
         "en": "A device that reports the grid voltage, e.g. a three-phase meter. Without it, the grid meter's voltage is used, otherwise the solar inverter's. Shows today's highest voltage and warns close to where solar inverters switch off.",
@@ -236,7 +324,11 @@
         "no": "En enhet som rapporterer nettspenningen, f.eks. en trefasmåler. Uten den brukes spenningen fra nettmåleren, ellers fra solcelleomformeren. Viser dagens høyeste spenning og varsler nær nivået der solcelleomformere kobler ut.",
         "da": "En enhed, der rapporterer netspændingen, f.eks. en trefaset måler. Uden den bruges spændingen fra netmåleren, ellers fra solcelleinverteren. Viser dagens højeste spænding og advarer tæt på det niveau, hvor solcelleinvertere slukker.",
         "de": "Ein Gerät, das die Netzspannung meldet, z. B. ein Dreiphasen-Zähler. Ohne es wird die Spannung des Netzzählers verwendet, sonst die des Solar-Wechselrichters. Zeigt die höchste Spannung des Tages und warnt nahe dem Wert, bei dem Solar-Wechselrichter abschalten.",
-        "nl": "Een apparaat dat de netspanning meldt, bijv. een driefasenmeter. Zonder dit apparaat wordt de spanning van de netmeter gebruikt, anders die van de zonnestroomomvormer. Toont de hoogste spanning van vandaag en waarschuwt dicht bij het punt waarop zonne-omvormers uitschakelen."
+        "nl": "Een apparaat dat de netspanning meldt, bijv. een driefasenmeter. Zonder dit apparaat wordt de spanning van de netmeter gebruikt, anders die van de zonnestroomomvormer. Toont de hoogste spanning van vandaag en waarschuwt dicht bij het punt waarop zonne-omvormers uitschakelen.",
+        "fr": "Un appareil qui fournit la tension du réseau, par exemple un compteur triphasé. Sans lui, la tension du compteur de réseau est utilisée, sinon celle de l'onduleur solaire. Affiche la tension la plus élevée du jour et prévient à proximité du niveau où les onduleurs solaires se coupent.",
+        "es": "Un dispositivo que informa de la tensión de red, por ejemplo un contador trifásico. Sin él, se usa la tensión del contador de red; si no, la del inversor solar. Muestra la tensión más alta del día y avisa cerca del nivel al que se desconectan los inversores solares.",
+        "it": "Un dispositivo che invia la tensione di rete, per esempio un contatore trifase. Senza di esso si usa la tensione del contatore di rete, altrimenti quella dell'inverter fotovoltaico. Mostra la tensione più alta di oggi e avvisa vicino al livello a cui gli inverter fotovoltaici si spengono.",
+        "pl": "Urządzenie, które zgłasza napięcie sieci, np. trzyfazowy licznik. Bez niego używane jest napięcie z licznika sieci, w przeciwnym razie z falownika fotowoltaicznego. Pokazuje dzisiejsze najwyższe napięcie i ostrzega blisko poziomu, przy którym falowniki się wyłączają."
       }
     },
     {
@@ -248,7 +340,11 @@
         "no": "Fasestrømmåler (valgfri)",
         "da": "Fasestrømmåler (valgfri)",
         "de": "Phasenstromzähler (optional)",
-        "nl": "Fasestroommeter (optioneel)"
+        "nl": "Fasestroommeter (optioneel)",
+        "fr": "Compteur de courant par phase (facultatif)",
+        "es": "Contador de corriente por fase (opcional)",
+        "it": "Contatore della corrente di fase (facoltativo)",
+        "pl": "Licznik prądu fazowego (opcjonalny)"
       },
       "hint": {
         "en": "A device that reports current per phase. Without it, the grid voltage meter chosen above is used if it reports current, otherwise the grid meter.",
@@ -256,7 +352,11 @@
         "no": "En enhet som rapporterer strøm per fase. Uten den brukes spenningsmåleren valgt over hvis den rapporterer strøm, ellers nettmåleren.",
         "da": "En enhed, der rapporterer strøm pr. fase. Uden den bruges den netspændingsmåler, der er valgt ovenfor, hvis den rapporterer strøm, ellers netmåleren.",
         "de": "Ein Gerät, das den Strom pro Phase meldet. Ohne es wird der oben gewählte Netzspannungszähler genutzt, wenn er Strom meldet, sonst der Netzzähler.",
-        "nl": "Een apparaat dat stroom per fase meldt. Zonder dit apparaat wordt de hierboven gekozen netspanningsmeter gebruikt als die stroom meldt, anders de energiemeter."
+        "nl": "Een apparaat dat stroom per fase meldt. Zonder dit apparaat wordt de hierboven gekozen netspanningsmeter gebruikt als die stroom meldt, anders de energiemeter.",
+        "fr": "Un appareil qui fournit le courant par phase. Sans lui, le compteur de tension choisi ci-dessus est utilisé s'il fournit le courant, sinon le compteur de réseau.",
+        "es": "Un dispositivo que informa de la corriente por fase. Sin él, se usa el contador de tensión de red elegido arriba si informa corriente; si no, el contador de red.",
+        "it": "Un dispositivo che invia la corrente per fase. Senza di esso si usa il contatore della tensione di rete scelto sopra, se invia la corrente, altrimenti il contatore di rete.",
+        "pl": "Urządzenie, które zgłasza prąd w każdej fazie. Bez niego używany jest licznik napięcia sieci wybrany powyżej, jeśli zgłasza prąd, w przeciwnym razie licznik sieci."
       }
     },
     {
@@ -268,7 +368,11 @@
         "no": "Hovedsikring",
         "da": "Hovedsikring",
         "de": "Hauptsicherung",
-        "nl": "Hoofdzekering"
+        "nl": "Hoofdzekering",
+        "fr": "Disjoncteur principal",
+        "es": "Fusible principal",
+        "it": "Fusibile principale",
+        "pl": "Główny bezpiecznik"
       },
       "hint": {
         "en": "The widget warns when a phase reaches 90 % of this.",
@@ -276,7 +380,11 @@
         "no": "Widgeten varsler når en fase når 90 % av dette.",
         "da": "Widgetten advarer, når en fase når 90 % af dette.",
         "de": "Das Widget warnt, wenn eine Phase 90 % davon erreicht.",
-        "nl": "De widget waarschuwt wanneer een fase 90 % hiervan bereikt."
+        "nl": "De widget waarschuwt wanneer een fase 90 % hiervan bereikt.",
+        "fr": "Le widget prévient lorsqu'une phase atteint 90 % de cette valeur.",
+        "es": "El widget avisa cuando una fase llega al 90 % de este valor.",
+        "it": "Il widget avvisa quando una fase raggiunge il 90 % di questo valore.",
+        "pl": "Widżet ostrzega, gdy faza osiągnie 90 % tej wartości."
       },
       "value": "0",
       "values": [
@@ -288,7 +396,11 @@
             "no": "Ikke satt",
             "da": "Ikke angivet",
             "de": "Nicht angegeben",
-            "nl": "Niet ingesteld"
+            "nl": "Niet ingesteld",
+            "fr": "Non défini",
+            "es": "No indicado",
+            "it": "Non impostato",
+            "pl": "Nie ustawiono"
           }
         },
         {
@@ -299,7 +411,11 @@
             "no": "16 A",
             "da": "16 A",
             "de": "16 A",
-            "nl": "16 A"
+            "nl": "16 A",
+            "fr": "16 A",
+            "es": "16 A",
+            "it": "16 A",
+            "pl": "16 A"
           }
         },
         {
@@ -310,7 +426,11 @@
             "no": "20 A",
             "da": "20 A",
             "de": "20 A",
-            "nl": "20 A"
+            "nl": "20 A",
+            "fr": "20 A",
+            "es": "20 A",
+            "it": "20 A",
+            "pl": "20 A"
           }
         },
         {
@@ -321,7 +441,11 @@
             "no": "25 A",
             "da": "25 A",
             "de": "25 A",
-            "nl": "25 A"
+            "nl": "25 A",
+            "fr": "25 A",
+            "es": "25 A",
+            "it": "25 A",
+            "pl": "25 A"
           }
         },
         {
@@ -332,7 +456,11 @@
             "no": "35 A",
             "da": "35 A",
             "de": "35 A",
-            "nl": "35 A"
+            "nl": "35 A",
+            "fr": "35 A",
+            "es": "35 A",
+            "it": "35 A",
+            "pl": "35 A"
           }
         },
         {
@@ -343,7 +471,11 @@
             "no": "50 A",
             "da": "50 A",
             "de": "50 A",
-            "nl": "50 A"
+            "nl": "50 A",
+            "fr": "50 A",
+            "es": "50 A",
+            "it": "50 A",
+            "pl": "50 A"
           }
         },
         {
@@ -354,7 +486,11 @@
             "no": "63 A",
             "da": "63 A",
             "de": "63 A",
-            "nl": "63 A"
+            "nl": "63 A",
+            "fr": "63 A",
+            "es": "63 A",
+            "it": "63 A",
+            "pl": "63 A"
           }
         }
       ]
@@ -368,7 +504,11 @@
         "no": "Husets forbruk (valgfri)",
         "da": "Husets forbrug (valgfri)",
         "de": "Hausverbrauch (optional)",
-        "nl": "Huisverbruik (optioneel)"
+        "nl": "Huisverbruik (optioneel)",
+        "fr": "Compteur de consommation domestique (facultatif)",
+        "es": "Contador del consumo de casa (opcional)",
+        "it": "Contatore del consumo della casa (facoltativo)",
+        "pl": "Licznik zużycia domu (opcjonalny)"
       },
       "hint": {
         "en": "A device measuring the house's own consumption. Without it, consumption is calculated from the other devices.",
@@ -376,7 +516,11 @@
         "no": "En enhet som måler husets eget forbruk. Uten den beregnes forbruket fra de andre enhetene.",
         "da": "En enhed, der måler husets eget forbrug. Uden den beregnes forbruget ud fra de andre enheder.",
         "de": "Ein Gerät, das den Verbrauch des Hauses misst. Ohne es wird der Verbrauch aus den anderen Geräten berechnet.",
-        "nl": "Een apparaat dat het eigen verbruik van het huis meet. Zonder wordt het verbruik berekend uit de andere apparaten."
+        "nl": "Een apparaat dat het eigen verbruik van het huis meet. Zonder wordt het verbruik berekend uit de andere apparaten.",
+        "fr": "Un appareil qui mesure la consommation propre du domicile. Sans lui, la consommation est calculée à partir des autres appareils.",
+        "es": "Un dispositivo que mide el consumo propio de la casa. Sin él, el consumo se calcula a partir de los otros dispositivos.",
+        "it": "Un dispositivo che misura il consumo proprio della casa. Senza di esso il consumo viene calcolato dagli altri dispositivi.",
+        "pl": "Urządzenie mierzące własne zużycie domu. Bez niego zużycie jest obliczane z pozostałych urządzeń."
       }
     },
     {
@@ -388,7 +532,11 @@
         "no": "Ekstra forbruker (valgfri)",
         "da": "Ekstra forbruger (valgfri)",
         "de": "Zusätzlicher Verbraucher (optional)",
-        "nl": "Extra verbruiker (optioneel)"
+        "nl": "Extra verbruiker (optioneel)",
+        "fr": "Autre consommateur (facultatif)",
+        "es": "Consumidor adicional (opcional)",
+        "it": "Consumatore extra (facoltativo)",
+        "pl": "Dodatkowy odbiornik (opcjonalny)"
       },
       "hint": {
         "en": "A big consumer shown as its own node, e.g. a heat pump, sauna or pool. Its power is subtracted from Home, which then shows the rest of the house.",
@@ -396,7 +544,11 @@
         "no": "En stor forbruker som vises som egen node, f.eks. varmepumpe, badstue eller basseng. Effekten trekkes fra Hjem, som da viser resten av huset.",
         "da": "En stor forbruger, der vises som sin egen node, f.eks. varmepumpe, sauna eller pool. Effekten trækkes fra Hjem, som så viser resten af huset.",
         "de": "Ein großer Verbraucher als eigener Knoten, z. B. Wärmepumpe, Sauna oder Pool. Seine Leistung wird vom Haus abgezogen, das dann den Rest des Hauses zeigt.",
-        "nl": "Een grote verbruiker als eigen knooppunt, bijv. warmtepomp, sauna of zwembad. Het vermogen wordt van Huis afgetrokken, dat dan de rest van het huis toont."
+        "nl": "Een grote verbruiker als eigen knooppunt, bijv. warmtepomp, sauna of zwembad. Het vermogen wordt van Huis afgetrokken, dat dan de rest van het huis toont.",
+        "fr": "Un gros consommateur affiché comme son propre nœud, par exemple une pompe à chaleur, un sauna ou une piscine. Sa puissance est soustraite de Domicile, qui affiche alors le reste de la maison.",
+        "es": "Un gran consumidor que se muestra como nodo propio, por ejemplo una bomba de calor, una sauna o una piscina. Su potencia se resta de Casa, que entonces muestra el resto de la casa.",
+        "it": "Un grande consumatore mostrato come nodo proprio, per esempio una pompa di calore, una sauna o una piscina. La sua potenza viene sottratta da Casa, che poi mostra il resto della casa.",
+        "pl": "Duży odbiornik pokazany jako osobny węzeł, np. pompa ciepła, sauna lub basen. Jego moc jest odejmowana od Dom, który pokazuje wtedy resztę domu."
       }
     },
     {
@@ -408,7 +560,11 @@
         "no": "Type ekstra forbruker",
         "da": "Type ekstra forbruger",
         "de": "Art des zusätzlichen Verbrauchers",
-        "nl": "Soort extra verbruiker"
+        "nl": "Soort extra verbruiker",
+        "fr": "Type de consommateur",
+        "es": "Tipo de consumidor adicional",
+        "it": "Tipo di consumatore extra",
+        "pl": "Typ dodatkowego odbiornika"
       },
       "value": "heatpump",
       "values": [
@@ -420,7 +576,11 @@
             "no": "Varmepumpe",
             "da": "Varmepumpe",
             "de": "Wärmepumpe",
-            "nl": "Warmtepomp"
+            "nl": "Warmtepomp",
+            "fr": "Pompe à chaleur",
+            "es": "Bomba de calor",
+            "it": "Pompa di calore",
+            "pl": "Pompa ciepła"
           }
         },
         {
@@ -431,7 +591,11 @@
             "no": "Badstue",
             "da": "Sauna",
             "de": "Sauna",
-            "nl": "Sauna"
+            "nl": "Sauna",
+            "fr": "Sauna",
+            "es": "Sauna",
+            "it": "Sauna",
+            "pl": "Sauna"
           }
         },
         {
@@ -442,7 +606,11 @@
             "no": "Basseng",
             "da": "Pool",
             "de": "Pool",
-            "nl": "Zwembad"
+            "nl": "Zwembad",
+            "fr": "Piscine",
+            "es": "Piscina",
+            "it": "Piscina",
+            "pl": "Basen"
           }
         },
         {
@@ -453,7 +621,11 @@
             "no": "Annet",
             "da": "Andet",
             "de": "Sonstiges",
-            "nl": "Overig"
+            "nl": "Overig",
+            "fr": "Autre",
+            "es": "Otro",
+            "it": "Altro",
+            "pl": "Inne"
           }
         }
       ]
@@ -467,7 +639,11 @@
         "no": "Navn på ekstra forbruker (valgfri)",
         "da": "Navn på ekstra forbruger (valgfri)",
         "de": "Name des zusätzlichen Verbrauchers (optional)",
-        "nl": "Naam van de extra verbruiker (optioneel)"
+        "nl": "Naam van de extra verbruiker (optioneel)",
+        "fr": "Nom du consommateur (facultatif)",
+        "es": "Nombre del consumidor adicional (opcional)",
+        "it": "Nome del consumatore extra (facoltativo)",
+        "pl": "Nazwa dodatkowego odbiornika (opcjonalna)"
       },
       "hint": {
         "en": "Leave empty to use the type as the name.",
@@ -475,7 +651,11 @@
         "no": "La stå tomt for å bruke typen som navn.",
         "da": "Lad stå tomt for at bruge typen som navn.",
         "de": "Leer lassen, um die Art als Namen zu verwenden.",
-        "nl": "Laat leeg om de soort als naam te gebruiken."
+        "nl": "Laat leeg om de soort als naam te gebruiken.",
+        "fr": "Laissez vide pour utiliser le type comme nom.",
+        "es": "Déjalo vacío para usar el tipo como nombre.",
+        "it": "Lascia vuoto per usare il tipo come nome.",
+        "pl": "Zostaw puste, aby użyć typu jako nazwy."
       },
       "value": ""
     },
@@ -488,7 +668,11 @@
         "no": "Merk verdier som gamle etter",
         "da": "Marker værdier som gamle efter",
         "de": "Werte als veraltet markieren nach",
-        "nl": "Waarden als oud markeren na"
+        "nl": "Waarden als oud markeren na",
+        "fr": "Marquer les valeurs comme anciennes après",
+        "es": "Marcar valores como antiguos después de",
+        "it": "Considera i valori vecchi dopo",
+        "pl": "Oznacz wartości jako stare po"
       },
       "value": "10",
       "values": [
@@ -500,7 +684,11 @@
             "no": "5 minutter",
             "da": "5 minutter",
             "de": "5 Minuten",
-            "nl": "5 minuten"
+            "nl": "5 minuten",
+            "fr": "5 minutes",
+            "es": "5 minutos",
+            "it": "5 minuti",
+            "pl": "5 minut"
           }
         },
         {
@@ -511,7 +699,11 @@
             "no": "10 minutter",
             "da": "10 minutter",
             "de": "10 Minuten",
-            "nl": "10 minuten"
+            "nl": "10 minuten",
+            "fr": "10 minutes",
+            "es": "10 minutos",
+            "it": "10 minuti",
+            "pl": "10 minut"
           }
         },
         {
@@ -522,7 +714,11 @@
             "no": "30 minutter",
             "da": "30 minutter",
             "de": "30 Minuten",
-            "nl": "30 minuten"
+            "nl": "30 minuten",
+            "fr": "30 minutes",
+            "es": "30 minutos",
+            "it": "30 minuti",
+            "pl": "30 minut"
           }
         },
         {
@@ -533,7 +729,11 @@
             "no": "Aldri",
             "da": "Aldrig",
             "de": "Nie",
-            "nl": "Nooit"
+            "nl": "Nooit",
+            "fr": "Jamais",
+            "es": "Nunca",
+            "it": "Mai",
+            "pl": "Nigdy"
           }
         }
       ]
@@ -547,7 +747,11 @@
         "no": "Vis dagens summer (kWh)",
         "da": "Vis dagens summer (kWh)",
         "de": "Heutige Summen anzeigen (kWh)",
-        "nl": "Totalen van vandaag tonen (kWh)"
+        "nl": "Totalen van vandaag tonen (kWh)",
+        "fr": "Afficher les totaux du jour (kWh)",
+        "es": "Mostrar los totales de hoy (kWh)",
+        "it": "Mostra i totali di oggi (kWh)",
+        "pl": "Pokaż dzisiejsze sumy (kWh)"
       },
       "value": true
     }

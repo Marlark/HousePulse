@@ -5,7 +5,11 @@
     "no": "Egen forsyning !{{er|er ikke}} over et nivå",
     "da": "Egen forsyning !{{er|er ikke}} over et niveau",
     "de": "Die Autarkie !{{ist|ist nicht}} über einem Niveau",
-    "nl": "De zelfvoorziening !{{is|is niet}} boven een niveau"
+    "nl": "De zelfvoorziening !{{is|is niet}} boven een niveau",
+    "fr": "L'autosuffisance !{{est|n'est pas}} au-dessus d'un niveau",
+    "es": "La autosuficiencia !{{es|no es}} superior a un nivel",
+    "it": "L'autosufficienza !{{è|non è}} sopra un livello",
+    "pl": "Samowystarczalność !{{jest|nie jest}} powyżej poziomu"
   },
   "titleFormatted": {
     "en": "Self-sufficiency [[period]] !{{is|is not}} above [[percent]] %",
@@ -13,7 +17,11 @@
     "no": "Egen forsyning [[period]] !{{er|er ikke}} over [[percent]] %",
     "da": "Egen forsyning [[period]] !{{er|er ikke}} over [[percent]] %",
     "de": "Die Autarkie [[period]] !{{ist|ist nicht}} über [[percent]] %",
-    "nl": "De zelfvoorziening [[period]] !{{is|is niet}} boven [[percent]] %"
+    "nl": "De zelfvoorziening [[period]] !{{is|is niet}} boven [[percent]] %",
+    "fr": "Autosuffisance [[period]] !{{est|n'est pas}} au-dessus de [[percent]] %",
+    "es": "Autosuficiencia [[period]] !{{es|no es}} superior a [[percent]] %",
+    "it": "L'autosufficienza [[period]] !{{è|non è}} sopra il [[percent]] %",
+    "pl": "Samowystarczalność [[period]] !{{jest|nie jest}} powyżej [[percent]] %"
   },
   "hint": {
     "en": "Share of the home's use, including EV charging, that your own solar covers, directly or via the home battery. Needs a grid meter and a solar inverter chosen in the HousePulse Energy Flow widget.",
@@ -21,7 +29,11 @@
     "no": "Andelen av husets forbruk, inkludert lading av elbil, som egen solstrøm dekker, direkte eller via hjemmebatteriet. Krever en nettmåler og en solcelleomformer som er valgt i widgeten HousePulse Energiflyt.",
     "da": "Andelen af husets forbrug, inklusive opladning af elbil, som egen solstrøm dækker, direkte eller via hjemmebatteriet. Kræver en netmåler og en solcelleinverter, der er valgt i widgetten HousePulse Energiflow.",
     "de": "Anteil des Hausverbrauchs, einschließlich Wallbox, den der eigene Solarstrom direkt oder über den Heimspeicher deckt. Benötigt einen Netzzähler und einen Solar-Wechselrichter, die im HousePulse-Widget Energiefluss gewählt sind.",
-    "nl": "Het deel van het huisverbruik, inclusief laden van de elektrische auto, dat je eigen zonne-energie dekt, direct of via de thuisbatterij. Heeft een energiemeter en een omvormer van zonnepanelen nodig die in de widget HousePulse Energiestroom zijn gekozen."
+    "nl": "Het deel van het huisverbruik, inclusief laden van de elektrische auto, dat je eigen zonne-energie dekt, direct of via de thuisbatterij. Heeft een energiemeter en een omvormer van zonnepanelen nodig die in de widget HousePulse Energiestroom zijn gekozen.",
+    "fr": "Part de la consommation du domicile, y compris la recharge de la voiture électrique, couverte par votre propre solaire, directement ou via la batterie domestique. Nécessite un compteur de réseau et un onduleur solaire choisis dans le widget HousePulse Flux énergétique.",
+    "es": "Parte del consumo de la casa, incluida la carga del coche eléctrico, que cubre tu propia energía solar, directamente o a través de la batería de casa. Necesita un contador de red y un inversor solar elegidos en el widget Flujo de energía de HousePulse.",
+    "it": "Quota del consumo della casa, ricarica dell'auto inclusa, che coprono i tuoi pannelli solari, direttamente o tramite la batteria di casa. Servono un contatore di rete e un inverter fotovoltaico scelti nel widget Flusso energetico di HousePulse.",
+    "pl": "Udział zużycia domu, w tym ładowania EV, który pokrywa własna energia słoneczna, bezpośrednio lub przez baterię domową. Wymaga licznika sieci i falownika fotowoltaicznego wybranych w widżecie Przepływ energii HousePulse."
   },
   "args": [
     {
@@ -33,7 +45,11 @@
         "no": "Periode",
         "da": "Periode",
         "de": "Zeitraum",
-        "nl": "Periode"
+        "nl": "Periode",
+        "fr": "Période",
+        "es": "Periodo",
+        "it": "Periodo",
+        "pl": "Okres"
       },
       "values": [
         {
@@ -44,7 +60,11 @@
             "no": "akkurat nå",
             "da": "lige nu",
             "de": "jetzt",
-            "nl": "nu"
+            "nl": "nu",
+            "fr": "en ce moment",
+            "es": "ahora mismo",
+            "it": "in questo momento",
+            "pl": "teraz"
           }
         },
         {
@@ -55,7 +75,11 @@
             "no": "i dag",
             "da": "i dag",
             "de": "heute",
-            "nl": "vandaag"
+            "nl": "vandaag",
+            "fr": "aujourd'hui",
+            "es": "hoy",
+            "it": "oggi",
+            "pl": "dziś"
           }
         }
       ]
@@ -72,7 +96,11 @@
         "no": "Nivå i %",
         "da": "Niveau i %",
         "de": "Niveau in %",
-        "nl": "Niveau in %"
+        "nl": "Niveau in %",
+        "fr": "Niveau en %",
+        "es": "Nivel en %",
+        "it": "Livello in %",
+        "pl": "Poziom w %"
       },
       "placeholder": {
         "en": "For example 50",
@@ -80,7 +108,11 @@
         "no": "For eksempel 50",
         "da": "F.eks. 50",
         "de": "Zum Beispiel 50",
-        "nl": "Bijvoorbeeld 50"
+        "nl": "Bijvoorbeeld 50",
+        "fr": "Par exemple 50",
+        "es": "Por ejemplo 50",
+        "it": "Per esempio 50",
+        "pl": "Na przykład 50"
       }
     }
   ]

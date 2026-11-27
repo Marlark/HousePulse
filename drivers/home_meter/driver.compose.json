@@ -5,7 +5,11 @@
     "no": "Husforbruk (beregnet)",
     "da": "Husforbrug (beregnet)",
     "de": "Hausverbrauch (berechnet)",
-    "nl": "Huisverbruik (berekend)"
+    "nl": "Huisverbruik (berekend)",
+    "fr": "Consommation domestique (calculée)",
+    "es": "Consumo de casa (calculado)",
+    "it": "Consumo casa (calcolato)",
+    "pl": "Zużycie domu (obliczone)"
   },
   "class": "sensor",
   "capabilities": [

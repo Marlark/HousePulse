@@ -51,6 +51,15 @@
     "event_device_available": "{name} is available again",
     "event_device_unavailable": "{name} is unavailable",
     "event_solar_stopped": "Solar production from {name} stopped in daylight",
-    "event_unknownName": "a device"
+    "event_unknownName": "a device",
+    "exportTitle": "Export history",
+    "exportText": "All stored days (up to 62) as a CSV file, for a spreadsheet. The columns are in English in every language.",
+    "exportCreate": "Create CSV",
+    "exportCopy": "Copy CSV",
+    "exportDownload": "Download",
+    "exportLoading": "Creating the file…",
+    "exportEmpty": "There is no history yet.",
+    "exportReady": "Days from {from} to {to}.",
+    "exportError": "Could not create the file"
   }
 }

@@ -51,6 +51,15 @@
     "event_device_available": "{name} är tillgänglig igen",
     "event_device_unavailable": "{name} är inte tillgänglig",
     "event_solar_stopped": "Solproduktionen från {name} stannade i dagsljus",
-    "event_unknownName": "en enhet"
+    "event_unknownName": "en enhet",
+    "exportTitle": "Exportera historik",
+    "exportText": "Alla sparade dagar (upp till 62) som en CSV-fil, för ett kalkylblad. Kolumnerna är på engelska i alla språk.",
+    "exportCreate": "Skapa CSV",
+    "exportCopy": "Kopiera CSV",
+    "exportDownload": "Ladda ner",
+    "exportLoading": "Skapar filen…",
+    "exportEmpty": "Det finns ingen historik än.",
+    "exportReady": "Dagar från {from} till {to}.",
+    "exportError": "Kunde inte skapa filen"
   }
 }

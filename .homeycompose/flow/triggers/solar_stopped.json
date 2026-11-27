@@ -5,7 +5,11 @@
     "no": "Solproduksjonen stoppet i dagslys",
     "da": "Solproduktionen stoppede i dagslys",
     "de": "Solarproduktion stoppte bei Tageslicht",
-    "nl": "Zonne-opbrengst stopte overdag"
+    "nl": "Zonne-opbrengst stopte overdag",
+    "fr": "La production solaire s'est arrêtée en plein jour",
+    "es": "La producción solar se paró con luz del día",
+    "it": "La produzione solare si è fermata in piena luce",
+    "pl": "Produkcja fotowoltaiki zatrzymała się w dzień"
   },
   "hint": {
     "en": "Checks each solar device chosen in the HousePulse Energy Flow widget on its own. Runs when a device that produced at least 500 W suddenly produces almost nothing for 15 minutes while the sun is up. Runs at most once a day per device. Snow, heavy shade or deliberately limiting the inverter can also set it off. A device that is unavailable or stops reporting is covered by \"An energy device stopped reporting\".",
@@ -13,7 +17,11 @@
     "no": "Sjekker hver solcelleomformer som er valgt i widgeten HousePulse Energiflyt, hver for seg. Kjøres når en enhet som ga minst 500 W plutselig gir nesten ingenting i 15 minutter mens solen er oppe. Kjøres høyst én gang i døgnet per enhet. Snø, kraftig skygge eller at omformeren bevisst begrenses kan også utløse den. En enhet som er utilgjengelig eller slutter å rapportere, dekkes av \"En energienhet sluttet å rapportere\".",
     "da": "Kontrollerer hver solcelleinverter, der er valgt i widgetten HousePulse Energiflow, hver for sig. Kører, når en enhed, der gav mindst 500 W, pludselig giver næsten ingenting i 15 minutter, mens solen er oppe. Kører højst én gang i døgnet pr. enhed. Sne, kraftig skygge eller at inverteren bevidst begrænses kan også udløse den. En enhed, der er utilgængelig eller holder op med at rapportere, dækkes af \"En energienhed holdt op med at rapportere\".",
     "de": "Prüft jeden Solar-Wechselrichter, der im HousePulse-Widget Energiefluss gewählt ist, einzeln. Läuft, wenn ein Gerät, das mindestens 500 W geliefert hat, plötzlich 15 Minuten lang fast nichts mehr liefert, während die Sonne scheint. Läuft höchstens einmal am Tag pro Gerät. Schnee, starker Schatten oder eine bewusste Begrenzung des Wechselrichters können sie ebenfalls auslösen. Ein Gerät, das nicht verfügbar ist oder keine Werte mehr meldet, wird von \"Ein Energiegerät meldet keine Werte mehr\" abgedeckt.",
-    "nl": "Controleert elke omvormer van zonnepanelen die in de widget HousePulse Energiestroom is gekozen, apart. Wordt uitgevoerd als een apparaat dat minstens 500 W leverde ineens 15 minuten bijna niets meer levert, terwijl de zon schijnt. Wordt hoogstens één keer per dag per apparaat uitgevoerd. Sneeuw, zware schaduw of het bewust beperken van de omvormer kan hem ook activeren. Een apparaat dat niet beschikbaar is of niets meer meldt, valt onder \"Een energieapparaat meldt niets meer\"."
+    "nl": "Controleert elke omvormer van zonnepanelen die in de widget HousePulse Energiestroom is gekozen, apart. Wordt uitgevoerd als een apparaat dat minstens 500 W leverde ineens 15 minuten bijna niets meer levert, terwijl de zon schijnt. Wordt hoogstens één keer per dag per apparaat uitgevoerd. Sneeuw, zware schaduw of het bewust beperken van de omvormer kan hem ook activeren. Een apparaat dat niet beschikbaar is of niets meer meldt, valt onder \"Een energieapparaat meldt niets meer\".",
+    "fr": "Contrôle chaque onduleur solaire choisi dans le widget HousePulse Flux énergétique, un par un. Se déclenche lorsqu'un appareil qui produisait au moins 500 W ne produit presque plus rien pendant 15 minutes, alors que le soleil est levé. Se déclenche au plus une fois par jour et par appareil. La neige, une ombre forte ou un onduleur volontairement bridé peuvent aussi le déclencher. Un appareil indisponible ou qui cesse d'envoyer des données est couvert par « Un appareil d'énergie a cessé d'envoyer des données ».",
+    "es": "Comprueba cada inversor solar elegido en el widget Flujo de energía de HousePulse, por separado. Se activa cuando un dispositivo que producía al menos 500 W de repente produce casi nada durante 15 minutos mientras hay sol. Se activa como mucho una vez al día por dispositivo. La nieve, la sombra fuerte o que el inversor se limite a propósito también pueden activarlo. Un dispositivo que no está disponible o deja de informar lo cubre «Un dispositivo de energía dejó de informar».",
+    "it": "Controlla ogni inverter fotovoltaico scelto nel widget Flusso energetico di HousePulse, uno alla volta. Si attiva quando un dispositivo che produceva almeno 500 W improvvisamente produce quasi nulla per 15 minuti mentre c'è il sole. Si attiva al massimo una volta al giorno per dispositivo. Neve, ombra forte o un inverter limitato di proposito possono anche farlo scattare. Un dispositivo non disponibile o che smette di inviare dati è coperto da \"Un dispositivo energetico ha smesso di inviare dati\".",
+    "pl": "Sprawdza każdy falownik fotowoltaiczny wybrany w widżecie Przepływ energii HousePulse osobno. Uruchamia się, gdy urządzenie, które dawało co najmniej 500 W, nagle daje prawie nic przez 15 minut, a słońce świeci. Uruchamia się najwyżej raz na dobę na urządzenie. Śnieg, silne zacienienie lub celowe ograniczenie falownika też może to wywołać. Urządzenie niedostępne lub takie, które przestaje zgłaszać dane, obsługuje zdarzenie „Urządzenie energii przestało zgłaszać dane”."
   },
   "tokens": [
     {
@@ -26,7 +34,11 @@
         "no": "Enhet",
         "da": "Enhed",
         "de": "Gerät",
-        "nl": "Apparaat"
+        "nl": "Apparaat",
+        "fr": "Appareil",
+        "es": "Dispositivo",
+        "it": "Dispositivo",
+        "pl": "Urządzenie"
       }
     },
     {
@@ -39,7 +51,11 @@
         "no": "Effekt før i W",
         "da": "Effekt før i W",
         "de": "Leistung vorher in W",
-        "nl": "Vermogen ervoor in W"
+        "nl": "Vermogen ervoor in W",
+        "fr": "Puissance avant en W",
+        "es": "Potencia antes en W",
+        "it": "Potenza prima in W",
+        "pl": "Moc wcześniej, w W"
       }
     },
     {
@@ -52,7 +68,11 @@
         "no": "Minutter uten produksjon",
         "da": "Minutter uden produktion",
         "de": "Minuten ohne Ertrag",
-        "nl": "Minuten zonder opbrengst"
+        "nl": "Minuten zonder opbrengst",
+        "fr": "Minutes sans production",
+        "es": "Minutos sin producción",
+        "it": "Minuti senza produzione",
+        "pl": "Minuty bez produkcji"
       }
     }
   ]

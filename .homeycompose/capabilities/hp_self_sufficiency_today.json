@@ -6,7 +6,11 @@
     "no": "Selvforsyning i dag",
     "da": "Selvforsyning i dag",
     "de": "Eigenversorgung heute",
-    "nl": "Zelfvoorziening vandaag"
+    "nl": "Zelfvoorziening vandaag",
+    "fr": "Autosuffisance aujourd'hui",
+    "es": "Autosuficiencia hoy",
+    "it": "Autosufficienza oggi",
+    "pl": "Samowystarczalność dziś"
   },
   "units": {
     "en": "%",
@@ -14,7 +18,11 @@
     "no": "%",
     "da": "%",
     "de": "%",
-    "nl": "%"
+    "nl": "%",
+    "fr": "%",
+    "es": "%",
+    "it": "%",
+    "pl": "%"
   },
   "decimals": 0,
   "getable": true,

@@ -5,7 +5,11 @@
     "no": "HousePulse i dag",
     "da": "HousePulse i dag",
     "de": "HousePulse heute",
-    "nl": "HousePulse vandaag"
+    "nl": "HousePulse vandaag",
+    "fr": "HousePulse aujourd'hui",
+    "es": "HousePulse hoy",
+    "it": "HousePulse oggi",
+    "pl": "HousePulse dziś"
   },
   "class": "sensor",
   "capabilities": [

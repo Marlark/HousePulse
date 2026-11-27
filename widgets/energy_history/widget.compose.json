@@ -5,7 +5,11 @@
     "no": "Energihistorikk",
     "da": "Energihistorik",
     "de": "Energieverlauf",
-    "nl": "Energiegeschiedenis"
+    "nl": "Energiegeschiedenis",
+    "fr": "Historique énergétique",
+    "es": "Historial de energía",
+    "it": "Storico energia",
+    "pl": "Historia energii"
   },
   "height": 360,
   "transparent": false,
@@ -19,7 +23,11 @@
         "no": "Dager å vise",
         "da": "Dage at vise",
         "de": "Anzahl Tage anzeigen",
-        "nl": "Dagen tonen"
+        "nl": "Dagen tonen",
+        "fr": "Jours à afficher",
+        "es": "Días a mostrar",
+        "it": "Giorni da mostrare",
+        "pl": "Dni do pokazania"
       },
       "value": "7",
       "values": [
@@ -31,7 +39,11 @@
             "no": "7 dager",
             "da": "7 dage",
             "de": "7 Tage",
-            "nl": "7 dagen"
+            "nl": "7 dagen",
+            "fr": "7 jours",
+            "es": "7 días",
+            "it": "7 giorni",
+            "pl": "7 dni"
           }
         },
         {
@@ -42,7 +54,11 @@
             "no": "30 dager",
             "da": "30 dage",
             "de": "30 Tage",
-            "nl": "30 dagen"
+            "nl": "30 dagen",
+            "fr": "30 jours",
+            "es": "30 días",
+            "it": "30 giorni",
+            "pl": "30 dni"
           }
         }
       ]
@@ -56,7 +72,11 @@
         "no": "Vis effekttopper og spenning",
         "da": "Vis effekttoppe og spænding",
         "de": "Leistungsspitzen und Spannung anzeigen",
-        "nl": "Vermogenspieken en spanning tonen"
+        "nl": "Vermogenspieken en spanning tonen",
+        "fr": "Afficher les pics de puissance et la tension",
+        "es": "Mostrar picos de potencia y tensión",
+        "it": "Mostra picchi di potenza e tensione",
+        "pl": "Pokaż szczyty mocy i napięcie"
       },
       "value": true,
       "hint": {
@@ -65,7 +85,11 @@
         "no": "Timens gjennomsnitt og prognose, månedens tre høyeste topper på ulike dager og dagens høyeste nettspenning.",
         "da": "Timens gennemsnit og prognose, månedens tre højeste toppe på forskellige dage og dagens højeste netspænding.",
         "de": "Der Stundendurchschnitt und die Prognose, die drei höchsten Spitzen des Monats an verschiedenen Tagen und die höchste Netzspannung des Tages.",
-        "nl": "Het uurgemiddelde en de prognose, de drie hoogste pieken van de maand op verschillende dagen en de hoogste netspanning van vandaag."
+        "nl": "Het uurgemiddelde en de prognose, de drie hoogste pieken van de maand op verschillende dagen en de hoogste netspanning van vandaag.",
+        "fr": "La moyenne et la prévision de l'heure, les trois plus hauts pics du mois sur des jours différents, et la tension du réseau la plus haute du jour.",
+        "es": "El valor medio y la previsión de esta hora, los tres picos más altos del mes en días distintos y la tensión de red más alta de hoy.",
+        "it": "Media e previsione di quest'ora, i tre picchi più alti del mese in giorni diversi e la tensione di rete più alta di oggi.",
+        "pl": "Średnia i prognoza bieżącej godziny, trzy najwyższe szczyty w miesiącu z różnych dni oraz dzisiejsze najwyższe napięcie sieci."
       }
     },
     {
@@ -77,7 +101,11 @@
         "no": "Vis batterihelse",
         "da": "Vis batterisundhed",
         "de": "Speicherzustand anzeigen",
-        "nl": "Batterijgezondheid tonen"
+        "nl": "Batterijgezondheid tonen",
+        "fr": "Afficher la santé de la batterie",
+        "es": "Mostrar salud de la batería",
+        "it": "Mostra lo stato di salute della batteria",
+        "pl": "Pokaż kondycję baterii"
       },
       "value": true,
       "hint": {
@@ -86,7 +114,11 @@
         "no": "Virkningsgrad (ut ÷ inn) for siste uke og 30 dager, fra avsluttede dager. Angi batteriets kapasitet i widgeten Energiflyt for også å se hele sykluser.",
         "da": "Virkningsgrad (ud ÷ ind) for den seneste uge og 30 dage, fra afsluttede dage. Angiv batteriets kapacitet i widgetten Energiflow for også at se hele cyklusser.",
         "de": "Wirkungsgrad (raus ÷ rein) der letzten Woche und 30 Tage, aus abgeschlossenen Tagen. Trage die Speicherkapazität im Widget Energiefluss ein, um auch Vollzyklen zu sehen.",
-        "nl": "Rendement (uit ÷ in) over de laatste week en 30 dagen, uit afgeronde dagen. Vul de batterijcapaciteit in de widget Energiestroom in om ook volledige cycli te zien."
+        "nl": "Rendement (uit ÷ in) over de laatste week en 30 dagen, uit afgeronde dagen. Vul de batterijcapaciteit in de widget Energiestroom in om ook volledige cycli te zien.",
+        "fr": "Rendement (sortie ÷ entrée) sur la dernière semaine et les 30 derniers jours, à partir des jours terminés. Indiquez la capacité de la batterie dans le widget Flux énergétique pour voir aussi les cycles complets.",
+        "es": "Eficiencia (salida ÷ entrada) de la última semana y de los últimos 30 días, a partir de días terminados. Indica la capacidad de la batería en el widget Flujo de energía para ver también los ciclos completos.",
+        "it": "Rendimento (uscita ÷ entrata) dell'ultima settimana e degli ultimi 30 giorni, dai giorni conclusi. Imposta la capacità della batteria nel widget Flusso energetico per vedere anche i cicli completi.",
+        "pl": "Sprawność (wyjście ÷ wejście) za ostatni tydzień i 30 dni, z zakończonych dni. Ustaw pojemność baterii w widżecie Przepływ energii, aby widzieć też pełne cykle."
       }
     }
   ],

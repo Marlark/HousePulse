@@ -244,27 +244,56 @@
       });
     }
 
-    async function copy() {
-      const text = $('report').value;
+    /** Copy a text area's text, and say how it went in `statusId`. */
+    async function copyText(areaId, statusId) {
       try {
-        await win.navigator.clipboard.writeText(text);
-        $('status').textContent = tr('settings.copied');
+        await win.navigator.clipboard.writeText($(areaId).value);
+        $(statusId).textContent = tr('settings.copied');
       } catch (err) {
         // The clipboard API may be unavailable in the Homey app: select the text instead.
-        $('report').focus();
-        $('report').select();
+        $(areaId).focus();
+        $(areaId).select();
         let ok = false;
         try {
           ok = doc.execCommand('copy');
         } catch (e) { /* ignore */ }
-        $('status').textContent = tr(ok ? 'settings.copied' : 'settings.copyManually');
+        $(statusId).textContent = tr(ok ? 'settings.copied' : 'settings.copyManually');
       }
+    }
+
+    const copy = () => copyText('report', 'status');
+
+    /* ---------- History export ---------- */
+
+    function createExport() {
+      $('export-status').textContent = tr('settings.exportLoading');
+      $('export-result').hidden = true;
+      Homey.api('GET', '/history-csv', null, (err, result) => {
+        if (err) {
+          $('export-status').textContent = `${tr('settings.exportError')}: ${err.message || err}`;
+          return;
+        }
+        if (!result || !result.days) {
+          $('export-status').textContent = tr('settings.exportEmpty');
+          return;
+        }
+        $('export-csv').value = result.csv;
+        // A link with the file in it. Not every web view can save it: copying always works.
+        const link = $('export-download');
+        link.href = `data:text/csv;charset=utf-8,${encodeURIComponent(result.csv)}`;
+        link.setAttribute('download', result.filename);
+        $('export-result').hidden = false;
+        $('export-status').textContent = tr('settings.exportReady')
+          .replace('{from}', result.from).replace('{to}', result.to);
+      });
     }
 
     $('refresh').addEventListener('click', load);
     $('anonymize').addEventListener('change', load);
     $('copy').addEventListener('click', copy);
     $('events-refresh').addEventListener('click', loadEvents);
+    $('export-create').addEventListener('click', createExport);
+    $('export-copy').addEventListener('click', () => copyText('export-csv', 'export-status'));
     $('pick-widget-apps').addEventListener('click', pickWidgetApps);
     $('app-search').addEventListener('input', filterAll);
     $('app-search').placeholder = tr('settings.searchApps');

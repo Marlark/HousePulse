@@ -5,7 +5,11 @@
     "no": "Hjemmet !{{selger|selger ikke}} strøm til nettet",
     "da": "Hjemmet !{{sælger|sælger ikke}} strøm til nettet",
     "de": "Das Haus !{{speist|speist nicht}} ins Netz ein",
-    "nl": "Het huis !{{levert|levert niet}} aan het net"
+    "nl": "Het huis !{{levert|levert niet}} aan het net",
+    "fr": "Le domicile !{{vend|ne vend pas}} de l'électricité au réseau",
+    "es": "La casa !{{vende|no vende}} electricidad a la red",
+    "it": "La casa !{{immette|non immette}} energia in rete",
+    "pl": "Dom !{{sprzedaje prąd|nie sprzedaje prądu}} do sieci"
   },
   "hint": {
     "en": "True while more than 10 W goes out to the grid, also when the battery sells. Uses the grid meter chosen in the HousePulse Energy Flow widget.",
@@ -13,6 +17,10 @@
     "no": "Sann mens mer enn 10 W går ut på nettet, også når batteriet selger. Bruker nettmåleren som er valgt i widgeten HousePulse Energiflyt.",
     "da": "Sand mens mere end 10 W går ud på nettet, også når batteriet sælger. Bruger netmåleren, der er valgt i widgetten HousePulse Energiflow.",
     "de": "Wahr, solange mehr als 10 W ins Netz fließen, auch wenn der Speicher einspeist. Nutzt den Netzzähler, der im HousePulse-Widget Energiefluss gewählt ist.",
-    "nl": "Waar zolang meer dan 10 W naar het net gaat, ook wanneer de batterij levert. Gebruikt de energiemeter die in de widget HousePulse Energiestroom is gekozen."
+    "nl": "Waar zolang meer dan 10 W naar het net gaat, ook wanneer de batterij levert. Gebruikt de energiemeter die in de widget HousePulse Energiestroom is gekozen.",
+    "fr": "Vrai tant que plus de 10 W sortent vers le réseau, y compris quand la batterie vend. Utilise le compteur de réseau choisi dans le widget HousePulse Flux énergétique.",
+    "es": "Se cumple mientras salgan más de 10 W a la red, también cuando la batería vende. Usa el contador de red elegido en el widget Flujo de energía de HousePulse.",
+    "it": "Vero mentre più di 10 W escono verso la rete, anche quando la batteria vende. Usa il contatore di rete scelto nel widget Flusso energetico di HousePulse.",
+    "pl": "Prawda, gdy na sieć wychodzi więcej niż 10 W, także gdy bateria sprzedaje. Używa licznika sieci wybranego w widżecie Przepływ energii HousePulse."
   }
 }

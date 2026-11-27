@@ -16,6 +16,11 @@ module.exports = {
     return homey.app.getRecentEvents();
   },
 
+  // GET /history-csv → { filename, csv, days, from, to }
+  async getHistoryCsv({ homey }) {
+    return homey.app.getHistoryCsv();
+  },
+
   // GET /apps: installed apps, which ones to wait for at startup, and how the last start went
   async getApps({ homey }) {
     return homey.app.getAppsOverview();
