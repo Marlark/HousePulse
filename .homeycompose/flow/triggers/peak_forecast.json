@@ -1,0 +1,92 @@
+{
+  "title": {
+    "en": "This hour's grid import is heading above a limit",
+    "sv": "Timmens elköp är på väg över en gräns",
+    "no": "Timens strømkjøp er på vei over en grense",
+    "da": "Timens elindkøb er på vej over en grænse",
+    "de": "Der Strombezug dieser Stunde steuert auf einen Grenzwert zu",
+    "nl": "Het stroomverbruik van dit uur gaat boven een grens uit"
+  },
+  "titleFormatted": {
+    "en": "This hour's average import is heading above [[limit]] kW",
+    "sv": "Timmens medelköp är på väg över [[limit]] kW",
+    "no": "Timens gjennomsnittlige kjøp er på vei over [[limit]] kW",
+    "da": "Timens gennemsnitlige indkøb er på vej over [[limit]] kW",
+    "de": "Der Durchschnittsbezug dieser Stunde steuert auf [[limit]] kW zu",
+    "nl": "Het gemiddelde verbruik van dit uur gaat boven [[limit]] kW"
+  },
+  "hint": {
+    "en": "Forecast of the average power bought from the grid during the clock hour, used for capacity tariffs. Uses the grid meter chosen in the HousePulse Energy Flow widget. Checked from 5 minutes into the hour and runs at most once per hour. It is an estimate from live power. The grid company's meter decides the final value.",
+    "sv": "Prognos för medeleffekten som köps från nätet under klockslagets timme, används för kapacitetsabonnemang. Använder elmätaren som valts i widgeten HousePulse Energiflöde. Kontrolleras från 5 minuter in i timmen och körs högst en gång per timme. Det är en uppskattning från direkt effekt. Nätbolagets mätare avgör det slutliga värdet.",
+    "no": "Prognose for gjennomsnittseffekten som kjøpes fra nettet i klokketimen, brukes for kapasitetstariffer. Bruker strømmåleren som er valgt i widgeten HousePulse Energiflyt. Sjekkes fra 5 minutter ut i timen og kjøres høyst én gang per time. Det er et anslag fra direkte effekt. Nettselskapets måler avgjør den endelige verdien.",
+    "da": "Prognose for den gennemsnitlige effekt, der købes fra nettet i klokkeslettets time, bruges til kapacitetstariffer. Bruger elmåleren, der er valgt i widgetten HousePulse Energiflow. Kontrolleres fra 5 minutter inde i timen og kører højst én gang per time. Det er et skøn ud fra den aktuelle effekt. Netselskabets måler afgør den endelige værdi.",
+    "de": "Prognose der durchschnittlichen Leistung, die in der vollen Stunde aus dem Netz bezogen wird, für Leistungspreise. Nutzt den Stromzähler, der im HousePulse-Widget Energiefluss gewählt ist. Wird ab 5 Minuten nach Stundenbeginn geprüft und läuft höchstens einmal pro Stunde. Es ist eine Schätzung aus der aktuellen Leistung. Der Zähler des Netzbetreibers entscheidet über den endgültigen Wert.",
+    "nl": "Prognose van het gemiddelde vermogen dat in het huidige uur van het net wordt afgenomen, bedoeld voor capaciteitstarieven. Gebruikt de energiemeter die in de widget HousePulse Energiestroom is gekozen. Wordt gecontroleerd vanaf 5 minuten na het begin van het uur en wordt hoogstens één keer per uur uitgevoerd. Het is een schatting op basis van het actuele vermogen. De meter van de netbeheerder bepaalt de definitieve waarde."
+  },
+  "args": [
+    {
+      "name": "limit",
+      "type": "number",
+      "min": 0.5,
+      "max": 200,
+      "step": 0.1,
+      "title": {
+        "en": "Limit in kW",
+        "sv": "Gräns i kW",
+        "no": "Grense i kW",
+        "da": "Grænse i kW",
+        "de": "Grenzwert in kW",
+        "nl": "Grens in kW"
+      },
+      "placeholder": {
+        "en": "For example 4.5",
+        "sv": "Till exempel 4,5",
+        "no": "For eksempel 4,5",
+        "da": "F.eks. 4,5",
+        "de": "Zum Beispiel 4,5",
+        "nl": "Bijvoorbeeld 4,5"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "forecast",
+      "type": "number",
+      "example": 5.4,
+      "title": {
+        "en": "Forecast for the hour in kW",
+        "sv": "Prognos för timmen i kW",
+        "no": "Prognose for timen i kW",
+        "da": "Prognose for timen i kW",
+        "de": "Prognose für die Stunde in kW",
+        "nl": "Prognose voor het uur in kW"
+      }
+    },
+    {
+      "name": "average",
+      "type": "number",
+      "example": 3.1,
+      "title": {
+        "en": "Used so far, as hourly average in kW",
+        "sv": "Använt hittills, som timmedelvärde i kW",
+        "no": "Brukt så langt, som timesgjennomsnitt i kW",
+        "da": "Brugt indtil nu, som timegennemsnit i kW",
+        "de": "Bisher verbraucht, als Stundendurchschnitt in kW",
+        "nl": "Tot nu toe, als uurgemiddelde in kW"
+      }
+    },
+    {
+      "name": "third_peak",
+      "type": "number",
+      "example": 4.8,
+      "title": {
+        "en": "Third highest peak this month in kW",
+        "sv": "Tredje högsta toppen denna månad i kW",
+        "no": "Tredje høyeste topp denne måneden i kW",
+        "da": "Tredje højeste top denne måned i kW",
+        "de": "Dritthöchste Spitze in diesem Monat in kW",
+        "nl": "Derde hoogste piek deze maand in kW"
+      }
+    }
+  ]
+}

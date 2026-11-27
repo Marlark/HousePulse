@@ -1,0 +1,78 @@
+{
+  "name": {
+    "en": "Energy History",
+    "sv": "Energihistorik",
+    "no": "Energihistorikk",
+    "da": "Energihistorik",
+    "de": "Energieverlauf",
+    "nl": "Energiegeschiedenis"
+  },
+  "height": 360,
+  "transparent": false,
+  "settings": [
+    {
+      "id": "days",
+      "type": "dropdown",
+      "title": {
+        "en": "Days to show",
+        "sv": "Dagar att visa",
+        "no": "Dager å vise",
+        "da": "Dage at vise",
+        "de": "Anzahl Tage anzeigen",
+        "nl": "Dagen tonen"
+      },
+      "value": "7",
+      "values": [
+        {
+          "id": "7",
+          "title": {
+            "en": "7 days",
+            "sv": "7 dagar",
+            "no": "7 dager",
+            "da": "7 dage",
+            "de": "7 Tage",
+            "nl": "7 dagen"
+          }
+        },
+        {
+          "id": "30",
+          "title": {
+            "en": "30 days",
+            "sv": "30 dagar",
+            "no": "30 dager",
+            "da": "30 dage",
+            "de": "30 Tage",
+            "nl": "30 dagen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "show_peaks",
+      "type": "checkbox",
+      "title": {
+        "en": "Show power peaks and voltage",
+        "sv": "Visa effekttoppar och spänning",
+        "no": "Vis effekttopper og spenning",
+        "da": "Vis effekttoppe og spænding",
+        "de": "Leistungsspitzen und Spannung anzeigen",
+        "nl": "Vermogenspieken en spanning tonen"
+      },
+      "value": true,
+      "hint": {
+        "en": "This hour's average and forecast, the month's three highest peaks on different days, and today's highest grid voltage.",
+        "sv": "Timmens medelvärde och prognos, månadens tre högsta toppar på olika dagar och dagens högsta nätspänning.",
+        "no": "Timens gjennomsnitt og prognose, månedens tre høyeste topper på ulike dager og dagens høyeste nettspenning.",
+        "da": "Timens gennemsnit og prognose, månedens tre højeste toppe på forskellige dage og dagens højeste netspænding.",
+        "de": "Der Stundendurchschnitt und die Prognose, die drei höchsten Spitzen des Monats an verschiedenen Tagen und die höchste Netzspannung des Tages.",
+        "nl": "Het uurgemiddelde en de prognose, de drie hoogste pieken van de maand op verschillende dagen en de hoogste netspanning van vandaag."
+      }
+    }
+  ],
+  "api": {
+    "getHistory": {
+      "method": "GET",
+      "path": "/history"
+    }
+  }
+}

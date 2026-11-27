@@ -1,0 +1,59 @@
+{
+  "title": {
+    "en": "An energy device stopped reporting",
+    "sv": "En energienhet slutade rapportera",
+    "no": "En energienhet sluttet å rapportere",
+    "da": "En energienhed holdt op med at rapportere",
+    "de": "Ein Energiegerät meldet keine Werte mehr",
+    "nl": "Een energieapparaat meldt niets meer"
+  },
+  "hint": {
+    "en": "A device shown in the HousePulse widget has not updated any value for 15 minutes, although its app is running. HousePulse already tried to reconnect. Use it to get a notification or restart the device's app.",
+    "sv": "En enhet i HousePulse-widgeten har inte uppdaterat något värde på 15 minuter, fast dess app körs. HousePulse har redan försökt ansluta igen. Använd den för en notis eller för att starta om enhetens app.",
+    "no": "En enhet i HousePulse-widgeten har ikke oppdatert noen verdi på 15 minutter, selv om appen kjører. HousePulse har allerede prøvd å koble til på nytt. Bruk den til et varsel eller til å starte enhetens app på nytt.",
+    "da": "En enhed i HousePulse-widgetten har ikke opdateret nogen værdi i 15 minutter, selvom dens app kører. HousePulse har allerede prøvet at forbinde igen. Brug den til en notifikation eller til at genstarte enhedens app.",
+    "de": "Ein Gerät im HousePulse-Widget hat seit 15 Minuten keinen Wert aktualisiert, obwohl seine App läuft. HousePulse hat bereits versucht, sich neu zu verbinden. Nutze es für eine Benachrichtigung oder um die App des Geräts neu zu starten.",
+    "nl": "Een apparaat in de HousePulse-widget heeft 15 minuten geen waarde bijgewerkt, hoewel de app draait. HousePulse heeft al opnieuw proberen te verbinden. Gebruik dit voor een melding of om de app van het apparaat te herstarten."
+  },
+  "tokens": [
+    {
+      "name": "device",
+      "type": "string",
+      "example": "SDongle A",
+      "title": {
+        "en": "Device",
+        "sv": "Enhet",
+        "no": "Enhet",
+        "da": "Enhed",
+        "de": "Gerät",
+        "nl": "Apparaat"
+      }
+    },
+    {
+      "name": "app",
+      "type": "string",
+      "example": "com.example.solar",
+      "title": {
+        "en": "App",
+        "sv": "App",
+        "no": "App",
+        "da": "App",
+        "de": "App",
+        "nl": "App"
+      }
+    },
+    {
+      "name": "minutes",
+      "type": "number",
+      "example": 15,
+      "title": {
+        "en": "Minutes without updates",
+        "sv": "Minuter utan uppdatering",
+        "no": "Minutter uten oppdatering",
+        "da": "Minutter uden opdatering",
+        "de": "Minuten ohne Aktualisierung",
+        "nl": "Minuten zonder update"
+      }
+    }
+  ]
+}

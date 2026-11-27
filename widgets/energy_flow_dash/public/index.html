@@ -100,6 +100,7 @@
       <span class="node__badge" data-badge hidden></span>
       <span class="node__label" data-label></span>
       <span class="node__status" data-status></span>
+      <span class="node__status node__share" data-share hidden></span>
     </div>
 
     <div class="node node--ev" data-node="ev" style="grid-area: ev">
@@ -172,6 +173,9 @@
     <span class="today__item today__item--selfuse" data-today="selfUse" hidden>
       <span class="today__dot"></span><span data-label></span> <b data-value></b>
     </span>
+    <span class="today__item today__item--voltage" data-today="voltage" hidden>
+      <span class="today__dot"></span><span data-label></span> <b data-value></b>
+    </span>
   </div>
 
   <!-- Shown when the calculated home consumption stays negative (likely a sign setting) -->
@@ -179,6 +183,9 @@
 
   <!-- Shown when the solar device produced while the sun was down (value includes the battery) -->
   <p id="solar-hint" class="sign-hint" hidden></p>
+
+  <!-- Shown while the grid voltage is close to where solar inverters switch off -->
+  <p id="voltage-hint" class="sign-hint" hidden></p>
 
   <!-- Shown while the widget uses automatically suggested devices (nothing configured yet) -->
   <p id="auto-note" class="auto-note" hidden></p>
@@ -197,6 +204,8 @@
     } = window.FlowLogic;
 
     const LOW_SOC_PERCENT = 20;
+    // Solar inverters switch off around 253 V: warn a little before.
+    const HIGH_VOLTAGE_V = 250;
     const SIGN_HINT_AFTER_MS = 3 * 60 * 1000;
     const RESUBSCRIBE_INTERVAL_MS = 60 * 1000;
     const STALE_CHECK_INTERVAL_MS = 30 * 1000;
@@ -239,6 +248,7 @@
         signHintGrid: 'Consumption comes out negative. Try "Invert grid sign" in the widget settings.',
         signHintBattery: 'Consumption comes out negative. Try "Invert battery sign" in the widget settings.',
         solarNightHint: 'The solar device reports production when the sun is down, so its value probably includes the battery. Choose the inverter’s PV input (for example "Solar Input Power") as the solar device.',
+        todayVoltage: 'Max voltage', voltageHint: 'Grid voltage is {volts} V. Solar inverters can switch off around 253 V.',
       },
       sv: {
         searchingTitle: 'Letar efter energienheter…',
@@ -261,6 +271,7 @@
         signHintGrid: 'Förbrukningen blir negativ. Prova "Invertera tecken för nät" i widgetens inställningar.',
         signHintBattery: 'Förbrukningen blir negativ. Prova "Invertera tecken för batteri" i widgetens inställningar.',
         solarNightHint: 'Solenheten rapporterar produktion när solen är nere, så värdet räknar troligen med batteriet. Välj växelriktarens solcellsingång (till exempel "Solar Input Power") som solenhet.',
+        todayVoltage: 'Högsta spänning', voltageHint: 'Nätspänningen är {volts} V. Solcellsväxelriktare kan slå ifrån vid ungefär 253 V.',
       },
       no: {
         searchingTitle: 'Leter etter energienheter…',
@@ -283,6 +294,7 @@
         signHintGrid: 'Forbruket blir negativt. Prøv "Inverter fortegn for nett" i widgetens innstillinger.',
         signHintBattery: 'Forbruket blir negativt. Prøv "Inverter fortegn for batteri" i widgetens innstillinger.',
         solarNightHint: 'Solenheten rapporterer produksjon når solen er nede, så verdien inkluderer trolig batteriet. Velg vekselretterens solcelleinngang (for eksempel "Solar Input Power") som solenhet.',
+        todayVoltage: 'Høyeste spenning', voltageHint: 'Nettspenningen er {volts} V. Solcelleomformere kan koble ut ved omtrent 253 V.',
       },
       da: {
         searchingTitle: 'Leder efter energienheder…',
@@ -305,6 +317,7 @@
         signHintGrid: 'Forbruget bliver negativt. Prøv "Vend fortegn for net" i widgettens indstillinger.',
         signHintBattery: 'Forbruget bliver negativt. Prøv "Vend fortegn for batteri" i widgettens indstillinger.',
         solarNightHint: 'Solenheden rapporterer produktion, når solen er nede, så værdien medregner sandsynligvis batteriet. Vælg inverterens solcelleindgang (for eksempel "Solar Input Power") som solenhed.',
+        todayVoltage: 'Højeste spænding', voltageHint: 'Netspændingen er {volts} V. Solcelleinvertere kan koble fra ved cirka 253 V.',
       },
       de: {
         searchingTitle: 'Suche nach Energiegeräten…',
@@ -327,6 +340,7 @@
         signHintGrid: 'Der Verbrauch wird negativ. Probiere "Vorzeichen Netz umkehren" in den Widget-Einstellungen.',
         signHintBattery: 'Der Verbrauch wird negativ. Probiere "Vorzeichen Speicher umkehren" in den Widget-Einstellungen.',
         solarNightHint: 'Das Solargerät meldet Erzeugung, obwohl die Sonne untergegangen ist – der Wert enthält wahrscheinlich den Speicher. Wähle den PV-Eingang des Wechselrichters (zum Beispiel "Solar Input Power") als Solargerät.',
+        todayVoltage: 'Max. Spannung', voltageHint: 'Die Netzspannung beträgt {volts} V. Solar-Wechselrichter können sich bei etwa 253 V abschalten.',
       },
       nl: {
         searchingTitle: 'Zoeken naar energieapparaten…',
@@ -349,6 +363,7 @@
         signHintGrid: 'Het verbruik wordt negatief. Probeer "Teken net omkeren" in de widget-instellingen.',
         signHintBattery: 'Het verbruik wordt negatief. Probeer "Teken batterij omkeren" in de widget-instellingen.',
         solarNightHint: 'Het zonne-apparaat meldt opwek terwijl de zon onder is, dus de waarde bevat waarschijnlijk de batterij. Kies de PV-ingang van de omvormer (bijvoorbeeld "Solar Input Power") als zonne-apparaat.',
+        todayVoltage: 'Hoogste spanning', voltageHint: 'De netspanning is {volts} V. Omvormers kunnen rond 253 V uitschakelen.',
       },
     };
 
@@ -474,6 +489,7 @@
         messageText: $('message-text'),
         today: $('today'),
         autoNote: $('auto-note'),
+        voltageHint: $('voltage-hint'),
         signHint: $('sign-hint'),
         solarHint: $('solar-hint'),
         debug: $('debug'),
@@ -492,6 +508,7 @@
         };
         els.nodes[role].label.textContent = t[role];
       }
+      els.nodes.battery.share = els.nodes.battery.root.querySelector('[data-share]');
       for (const conn of document.querySelectorAll('[data-conn]')) {
         els.conns[conn.dataset.conn] = conn;
       }
@@ -514,6 +531,7 @@
         extra: extraLabel,
         self: t.selfSufficiency,
         selfUse: t.selfConsumption,
+        voltage: t.todayVoltage,
       };
       for (const item of document.querySelectorAll('[data-today]')) {
         const key = item.dataset.today;
@@ -531,6 +549,7 @@
         setHidden(els.autoNote, true);
         setHidden(els.signHint, true);
         setHidden(els.solarHint, true);
+        setHidden(els.voltageHint, true);
       }
 
       function showFlow() {
@@ -683,6 +702,23 @@
       // "Charged from solar" totals from the app for this widget's roles, or null.
       let split = null;
 
+      // Grid voltage from the app, when this widget shows the meter the app follows, or null.
+      let voltage = null;
+
+      function renderVoltage() {
+        const high = voltage && voltage.current !== null && voltage.current >= HIGH_VOLTAGE_V;
+        if (high) setText(els.voltageHint, t.voltageHint.replace('{volts}', fmt0.format(voltage.current)));
+        setHidden(els.voltageHint, !high);
+      }
+
+      /** "62 % sol" under the battery: how much of what it holds came from solar. */
+      function renderBatteryShare(info) {
+        const el = els.nodes.battery.share;
+        const known = Boolean(info.configured && !info.allMissing && split && split.batteryShareKnown);
+        if (known) setText(el, `${Math.round(Math.max(0, Math.min(1, split.batterySolarShare)) * 100)} % ${t.fromSolar}`);
+        setHidden(el, !known);
+      }
+
       /** " · 68 % sol" for the EV or battery item, or '' when there is too little to tell. */
       function solarShare(totalKey, solarKey) {
         if (!split || !(split[totalKey] >= 0.05)) return '';
@@ -732,6 +768,8 @@
         if (useToday !== null) useParts.push(`${Math.round(useToday * 100)} % ${t.todayShort}`);
         setTodayItem('selfUse', useParts.length ? useParts.join(' · ') : null);
 
+        setTodayItem('voltage', voltage && voltage.max !== null ? `${fmt0.format(voltage.max)} V` : null);
+
         setHidden(els.today, Object.values(els.todayItems).every((item) => item.root.hidden));
 
       }
@@ -756,9 +794,11 @@
           powers[role] = info.power;
           renderNode(role, info, info.power);
           renderConnector(role, info, info.power);
+          if (role === 'battery') renderBatteryShare(info);
         }
         renderHome(powers, now);
         renderToday(powers);
+        renderVoltage();
         positionExtraConnector();
         renderDebug();
       }
@@ -910,6 +950,13 @@
         scheduleRender();
       });
 
+      Homey.on('energy_voltage', (data) => {
+        if (!data || !voltage || data.gridKey !== voltage.gridKey) return;
+        voltage = data;
+        debugLog('voltage', data);
+        scheduleRender();
+      });
+
       Homey.on('energy_today', (data) => {
         const d = data && sources.get(data.sourceId);
         if (!d) return;
@@ -963,6 +1010,7 @@
             sourceIds: [...sources.keys()],
             split: {
               grid: roleIds.grid, solar: roleIds.solar, ev: roleIds.ev, battery: roleIds.battery, invert,
+              voltageDevice: (settings.voltage_device && settings.voltage_device.id) || '',
             },
           }), API_TIMEOUT_MS);
           const receivedAt = Date.now();
@@ -985,6 +1033,7 @@
           waitingFor = null;
           applySnapshot(result && result.sources);
           split = (result && result.split) || null;
+          voltage = (result && result.voltage) || null;
           hasLoaded = true;
 
           debugInfo.enabled = Boolean(result && result.debug);

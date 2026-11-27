@@ -1,0 +1,66 @@
+{
+  "title": {
+    "en": "Grid voltage reaches a limit",
+    "sv": "Nätspänningen når en gräns",
+    "no": "Nettspenningen når en grense",
+    "da": "Netspændingen når en grænse",
+    "de": "Netzspannung erreicht einen Grenzwert",
+    "nl": "Netspanning bereikt een grens"
+  },
+  "titleFormatted": {
+    "en": "Grid voltage reaches [[volts]] V",
+    "sv": "Nätspänningen når [[volts]] V",
+    "no": "Nettspenningen når [[volts]] V",
+    "da": "Netspændingen når [[volts]] V",
+    "de": "Netzspannung erreicht [[volts]] V",
+    "nl": "Netspanning bereikt [[volts]] V"
+  },
+  "hint": {
+    "en": "Many solar inverters switch off around 253 V. Uses the grid meter or solar inverter chosen in the HousePulse Energy Flow widget, so it needs one that reports voltage. Runs once. It runs again only after the voltage has dropped 2 V below the limit, and at most every 15 minutes.",
+    "sv": "Många solcellsväxelriktare kopplar ifrån vid cirka 253 V. Använder nätmätaren eller solcellsväxelriktaren som valts i widgeten HousePulse Energiflöde, så den måste rapportera spänning. Körs en gång. Den körs igen först när spänningen har sjunkit 2 V under gränsen, och högst var 15:e minut.",
+    "no": "Mange solcelleomformere slår seg av rundt 253 V. Bruker nettmåleren eller solcelleomformeren som er valgt i widgeten HousePulse Energiflyt, så den må rapportere spenning. Kjøres én gang. Den kjøres igjen først når spenningen har falt 2 V under grensen, og høyst hvert 15. minutt.",
+    "da": "Mange solcelleinvertere slukker omkring 253 V. Bruger netmåleren eller solcelleinverteren, der er valgt i widgetten HousePulse Energiflow, så den skal rapportere spænding. Kører én gang. Den kører igen først, når spændingen er faldet 2 V under grænsen, og højst hvert 15. minut.",
+    "de": "Viele Solar-Wechselrichter schalten bei etwa 253 V ab. Nutzt den Netzzähler oder den Solar-Wechselrichter, die im HousePulse-Widget Energiefluss gewählt sind, daher muss das Gerät die Spannung melden. Läuft einmal. Er läuft erst wieder, wenn die Spannung 2 V unter den Grenzwert gefallen ist, und höchstens alle 15 Minuten.",
+    "nl": "Veel omvormers van zonnepanelen schakelen rond 253 V uit. Gebruikt de energiemeter of de omvormer die in de widget HousePulse Energiestroom is gekozen, dus die moet de spanning melden. Wordt één keer uitgevoerd. Het wordt pas opnieuw uitgevoerd als de spanning 2 V onder de grens is gezakt, en hoogstens elke 15 minuten."
+  },
+  "args": [
+    {
+      "name": "volts",
+      "type": "number",
+      "min": 230,
+      "max": 265,
+      "step": 1,
+      "title": {
+        "en": "Voltage in V",
+        "sv": "Spänning i V",
+        "no": "Spenning i V",
+        "da": "Spænding i V",
+        "de": "Spannung in V",
+        "nl": "Spanning in V"
+      },
+      "placeholder": {
+        "en": "For example 253",
+        "sv": "Till exempel 253",
+        "no": "For eksempel 253",
+        "da": "F.eks. 253",
+        "de": "Zum Beispiel 253",
+        "nl": "Bijvoorbeeld 253"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "voltage",
+      "type": "number",
+      "example": 251.4,
+      "title": {
+        "en": "Voltage in V",
+        "sv": "Spänning i V",
+        "no": "Spenning i V",
+        "da": "Spænding i V",
+        "de": "Spannung in V",
+        "nl": "Spanning in V"
+      }
+    }
+  ]
+}

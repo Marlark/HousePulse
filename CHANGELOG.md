@@ -6,6 +6,19 @@ The text shown in the Homey App Store is kept separately, per language, in `.hom
 
 ## [Unreleased]
 
+### Added
+
+- Flow cards: triggers for solar surplus, this hour's power peak forecast and high grid voltage; conditions for exporting, home battery below a level and self-sufficiency above a level.
+- Power peaks: the hour's average and forecast, and the month's three highest hours on different days.
+- Grid voltage: today's highest value in the Energy Flow widget, and a warning from 250 V.
+- **Energy History** widget: 7 or 30 days of bought, solar and sold energy, self-sufficiency and the EV's solar share.
+- The home battery shows how much of what it holds came from solar.
+
+### Changed
+
+- The manifest is now built with Homey Compose (`.homeycompose/`); `app.json` is generated.
+- The grid, solar, EV and battery devices of one Energy Flow widget are listened to for up to 90 days without an open dashboard, for the flow cards and the history.
+
 ## [1.1.1] – 2026-11-26
 
 Fixes for the Homey App Store review.

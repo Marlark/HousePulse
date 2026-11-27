@@ -1,0 +1,89 @@
+{
+  "title": {
+    "en": "Solar surplus is above a limit for a while",
+    "sv": "Solöverskottet är över en gräns en stund",
+    "no": "Soloverskuddet er over en grense en stund",
+    "da": "SolOverskuddet er over en grænse et stykke tid",
+    "de": "Solarüberschuss liegt eine Zeit lang über einem Grenzwert",
+    "nl": "Zonne-overschot is een tijdje boven een grens"
+  },
+  "titleFormatted": {
+    "en": "Solar surplus is above [[watts]] W for [[minutes]] min",
+    "sv": "Solöverskottet är över [[watts]] W i [[minutes]] min",
+    "no": "Soloverskuddet er over [[watts]] W i [[minutes]] min",
+    "da": "Solar overskuddet er over [[watts]] W i [[minutes]] min",
+    "de": "Solarüberschuss ist über [[watts]] W für [[minutes]] Min.",
+    "nl": "Zonne-overschot is boven [[watts]] W gedurende [[minutes]] min"
+  },
+  "hint": {
+    "en": "Surplus is power sent to the grid that does not come from the home battery. Use it to start an EV charger, water heater or pool pump on solar. Uses the grid meter and solar inverter chosen in the HousePulse Energy Flow widget. Runs once. It runs again only after the surplus has dropped clearly below the limit, to under 80 % of it, and then risen above the limit again.",
+    "sv": "Överskott är el som skickas ut på nätet och inte kommer från hembatteriet. Använd den för att starta en laddbox, varmvattenberedare eller poolpump på solel. Använder nätmätaren och solcellsväxelriktaren som valts i widgeten HousePulse Energiflöde. Körs en gång. Den körs igen först när överskottet har sjunkit tydligt under gränsen, till under 80 % av den, och sedan stigit över gränsen igen.",
+    "no": "Overskudd er strøm som sendes ut til nettet og ikke kommer fra hjemmebatteriet. Bruk den til å starte en elbillader, vannbereder eller bassengpumpe på solstrøm. Bruker nettmåleren og solcelleomformeren som er valgt i widgeten HousePulse Energiflyt. Kjøres én gang. Den kjøres igjen først når overskuddet har falt tydelig under grensen, til under 80 % av den, og deretter steget over grensen igjen.",
+    "da": "Overskud er strøm, der sendes ud til nettet og ikke kommer fra hjemmebatteriet. Brug den til at starte en elbillader, vandvarmer eller poolpumpe på solstrøm. Bruger netmåleren og solcelleinverteren, der er valgt i widgetten HousePulse Energiflow. Kører én gang. Den kører igen først, når overskuddet er faldet tydeligt under grænsen, til under 80 % af den, og derefter er steget over grænsen igen.",
+    "de": "Überschuss ist der Strom, der ins Netz eingespeist wird und nicht aus dem Heimspeicher kommt. Nutze ihn, um eine Wallbox, einen Warmwasserspeicher oder eine Poolpumpe mit Solarstrom zu starten. Verwendet den Netzzähler und den Solar-Wechselrichter, die im HousePulse-Widget Energiefluss gewählt sind. Läuft einmal. Er läuft erst wieder, wenn der Überschuss deutlich unter die Grenze, auf unter 80 % davon, gefallen und danach wieder über die Grenze gestiegen ist.",
+    "nl": "Overschot is stroom die naar het net gaat en niet uit de thuisbatterij komt. Gebruik het om een laadpaal, boiler of zwembadpomp op zonne-energie te starten. Gebruikt de energiemeter en de omvormer van zonnepanelen die in de widget HousePulse Energiestroom zijn gekozen. Wordt één keer uitgevoerd. Het wordt pas opnieuw uitgevoerd als het overschot duidelijk onder de grens is gezakt, tot onder 80 % ervan, en daarna weer boven de grens is gestegen."
+  },
+  "args": [
+    {
+      "name": "watts",
+      "type": "number",
+      "min": 50,
+      "max": 100000,
+      "step": 1,
+      "title": {
+        "en": "Limit in W",
+        "sv": "Gräns i W",
+        "no": "Grense i W",
+        "da": "Grænse i W",
+        "de": "Grenzwert in W",
+        "nl": "Grens in W"
+      },
+      "placeholder": {
+        "en": "For example 2000",
+        "sv": "Till exempel 2000",
+        "no": "For eksempel 2000",
+        "da": "F.eks. 2000",
+        "de": "Zum Beispiel 2000",
+        "nl": "Bijvoorbeeld 2000"
+      }
+    },
+    {
+      "name": "minutes",
+      "type": "number",
+      "min": 1,
+      "max": 240,
+      "step": 1,
+      "title": {
+        "en": "Minutes",
+        "sv": "Minuter",
+        "no": "Minutter",
+        "da": "Minutter",
+        "de": "Minuten",
+        "nl": "Minuten"
+      },
+      "placeholder": {
+        "en": "For example 5",
+        "sv": "Till exempel 5",
+        "no": "For eksempel 5",
+        "da": "F.eks. 5",
+        "de": "Zum Beispiel 5",
+        "nl": "Bijvoorbeeld 5"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "surplus",
+      "type": "number",
+      "example": 2300,
+      "title": {
+        "en": "Surplus in W",
+        "sv": "Överskott i W",
+        "no": "Overskudd i W",
+        "da": "Overskud i W",
+        "de": "Überschuss in W",
+        "nl": "Overschot in W"
+      }
+    }
+  ]
+}

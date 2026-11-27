@@ -38,11 +38,11 @@ function loadWidget({ settings = {}, api, language = 'en' } = {}) {
   const handlers = {};
   const homey = {
     calls: [],
-    readyAt: null,
+    callsAtReady: null,
     readyCalls: 0,
     getSettings: () => settings,
     on: (event, fn) => { handlers[event] = fn; },
-    ready() { this.readyCalls++; this.readyAt = Date.now(); },
+    ready() { this.readyCalls++; this.callsAtReady = this.calls.length; },
     setHeight() {},
     getWidgetInstanceId: () => 'test-widget',
     i18n: { getLanguage: () => language },
@@ -51,7 +51,6 @@ function loadWidget({ settings = {}, api, language = 'en' } = {}) {
       return api(apiPath, body);
     },
   };
-  const startedAt = Date.now();
   dom.window.console.error = () => {}; // expected errors (timeouts) are part of the tests
   dom.window.onHomeyReady(homey);
 
@@ -61,7 +60,6 @@ function loadWidget({ settings = {}, api, language = 'en' } = {}) {
   return {
     dom,
     homey,
-    startedAt,
     emit: (event, data) => handlers[event](data),
     text: (selector) => (doc.querySelector(selector) || {}).textContent,
     value: (role) => node(role).querySelector('[data-value]').textContent,
@@ -108,7 +106,7 @@ test('tells Homey it is ready immediately, even when the app never answers', asy
   const w = loadWidget({ api: () => never() });
   await wait(5);
   assert.strictEqual(w.homey.readyCalls, 1, 'ready() although no API call has answered');
-  assert.ok(w.homey.readyAt - w.startedAt < 50);
+  assert.strictEqual(w.homey.callsAtReady, 0, 'ready() before it talks to the app');
   await wait(20);
   assert.strictEqual(w.isHidden('message'), false);
   assert.strictEqual(w.text('#message-title'), 'Looking for energy devices…');
@@ -407,4 +405,35 @@ test('the widget pauses while not visible and catches up when shown again', asyn
   await wait(20);
   assert.ok(!doc.documentElement.classList.contains('is-paused'));
   assert.strictEqual(w.subscribes().length, before + 1, 'fresh values at once');
+});
+
+/* ---------------- Battery solar share and grid voltage ---------------- */
+
+const FOLLOWED = {
+  split: { key: 'k1', batterySolarShare: 0.62, batteryShareKnown: true },
+  voltage: { gridKey: '["grid"]', current: 238, max: 247, maxAt: Date.now() },
+};
+const followedApi = (extra) => api({ subscribe: subscribeWith(DEVICES, extra) });
+
+test('the battery node shows how much of its contents is solar, once enough is counted', async () => {
+  const w = loadWidget({ language: 'sv', api: followedApi(FOLLOWED) });
+  await wait(60);
+  const share = () => w.dom.window.document.querySelector('[data-node="battery"] [data-share]');
+  assert.strictEqual(share().textContent, '62 % sol');
+  assert.strictEqual(share().hidden, false);
+  w.emit('energy_split', { key: 'k1', batterySolarShare: 0, batteryShareKnown: false });
+  await wait(40);
+  assert.strictEqual(share().hidden, true, 'nothing counted: not "0 %"');
+});
+
+test('grid voltage: today\'s highest in the totals, a warning close to where inverters switch off', async () => {
+  const w = loadWidget({ api: followedApi(FOLLOWED) });
+  await wait(60);
+  assert.strictEqual(w.text('[data-today="voltage"] [data-value]'), '247 V');
+  assert.strictEqual(w.isHidden('voltage-hint'), true);
+  w.emit('energy_voltage', { gridKey: '["other"]', current: 260, max: 260 });
+  w.emit('energy_voltage', { gridKey: '["grid"]', current: 251, max: 251 });
+  await wait(40);
+  assert.strictEqual(w.isHidden('voltage-hint'), false);
+  assert.match(w.text('#voltage-hint'), /251 V/);
 });

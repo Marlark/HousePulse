@@ -1,0 +1,191 @@
+/*
+ * HousePulse – Energy History widget
+ * Uses Homey's injected widget CSS variables where available, with fallbacks.
+ */
+
+:root {
+  --eh-text: var(--homey-text-color, #1c1c1e);
+  --eh-text-muted: var(--homey-text-color-light, #6e6e73);
+  --eh-line: color-mix(in srgb, var(--eh-text) 10%, transparent);
+  --eh-font: var(--homey-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+
+  /* Chart colours, checked for colour-blind separation on light and dark surfaces */
+  --eh-bought: #3b82f6;
+  --eh-solar: #d18700;
+  --eh-sold: #d9467a;
+  --eh-self: #1e9e6a;
+  --eh-ev: #8b5cf6;
+}
+
+/* Fallback when Homey variables are absent (e.g. opening index.html directly in a browser) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --eh-text: var(--homey-text-color, #f2f2f7);
+    --eh-text-muted: var(--homey-text-color-light, #a1a1aa);
+    --eh-solar: #c98200;
+  }
+}
+.homey-dark-mode { --eh-solar: #c98200; }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--eh-font);
+  color: var(--eh-text);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#root {
+  padding: 10px 12px 12px;
+}
+
+.message {
+  margin: 0;
+  padding: 16px 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--eh-text-muted);
+}
+
+.chart + .chart {
+  margin-top: 8px;
+}
+
+.chart__svg {
+  display: block;
+  width: 100%;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin-bottom: 4px;
+  font-size: 11px;
+  color: var(--eh-text-muted);
+}
+
+.legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend__swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--series);
+}
+
+.series--bought { --series: var(--eh-bought); }
+.series--solar { --series: var(--eh-solar); }
+.series--sold { --series: var(--eh-sold); }
+.series--selfSufficiency { --series: var(--eh-self); }
+.series--evSolarShare { --series: var(--eh-ev); }
+
+.bar { fill: var(--series); }
+.grid-line { stroke: var(--eh-line); stroke-width: 1; }
+.axis { fill: var(--eh-text-muted); font-size: 9px; }
+.day-selected { fill: var(--eh-line); }
+.hit { fill: transparent; cursor: pointer; }
+
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--homey-line-color, var(--eh-line));
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--eh-text-muted);
+}
+
+.readout__date,
+.readout b,
+.peaks b {
+  font-weight: 600;
+  color: var(--eh-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.readout__item {
+  white-space: nowrap;
+}
+
+.toggle {
+  margin-top: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 11px;
+  color: var(--eh-text-muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.table-wrap {
+  max-height: 220px;
+  overflow: auto;
+}
+
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.table-wrap th,
+.table-wrap td {
+  padding: 3px 4px;
+  border-bottom: 1px solid var(--eh-line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table-wrap th:first-child,
+.table-wrap td:first-child {
+  text-align: left;
+}
+
+.peaks {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--homey-line-color, var(--eh-line));
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--eh-text-muted);
+}
+
+.peaks__line,
+.peaks__title {
+  margin: 0 0 3px;
+}
+
+.peaks__title {
+  margin-top: 5px;
+}
+
+.peaks__list {
+  margin: 0 0 5px;
+  padding-left: 18px;
+}

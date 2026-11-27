@@ -1,0 +1,87 @@
+{
+  "title": {
+    "en": "Self-sufficiency !{{is|is not}} above a level",
+    "sv": "Egen försörjning !{{är|är inte}} över en nivå",
+    "no": "Egen forsyning !{{er|er ikke}} over et nivå",
+    "da": "Egen forsyning !{{er|er ikke}} over et niveau",
+    "de": "Die Autarkie !{{ist|ist nicht}} über einem Niveau",
+    "nl": "De zelfvoorziening !{{is|is niet}} boven een niveau"
+  },
+  "titleFormatted": {
+    "en": "Self-sufficiency [[period]] !{{is|is not}} above [[percent]] %",
+    "sv": "Egen försörjning [[period]] !{{är|är inte}} över [[percent]] %",
+    "no": "Egen forsyning [[period]] !{{er|er ikke}} over [[percent]] %",
+    "da": "Egen forsyning [[period]] !{{er|er ikke}} over [[percent]] %",
+    "de": "Die Autarkie [[period]] !{{ist|ist nicht}} über [[percent]] %",
+    "nl": "De zelfvoorziening [[period]] !{{is|is niet}} boven [[percent]] %"
+  },
+  "hint": {
+    "en": "Share of the home's use, including EV charging, that your own solar covers, directly or via the home battery. Needs a grid meter and a solar inverter chosen in the HousePulse Energy Flow widget.",
+    "sv": "Andelen av hemmets användning, inklusive laddning av elbil, som den egna solelen täcker, direkt eller via hembatteriet. Kräver en nätmätare och en solcellsväxelriktare som valts i widgeten HousePulse Energiflöde.",
+    "no": "Andelen av husets forbruk, inkludert lading av elbil, som egen solstrøm dekker, direkte eller via hjemmebatteriet. Krever en nettmåler og en solcelleomformer som er valgt i widgeten HousePulse Energiflyt.",
+    "da": "Andelen af husets forbrug, inklusive opladning af elbil, som egen solstrøm dækker, direkte eller via hjemmebatteriet. Kræver en netmåler og en solcelleinverter, der er valgt i widgetten HousePulse Energiflow.",
+    "de": "Anteil des Hausverbrauchs, einschließlich Wallbox, den der eigene Solarstrom direkt oder über den Heimspeicher deckt. Benötigt einen Netzzähler und einen Solar-Wechselrichter, die im HousePulse-Widget Energiefluss gewählt sind.",
+    "nl": "Het deel van het huisverbruik, inclusief laden van de elektrische auto, dat je eigen zonne-energie dekt, direct of via de thuisbatterij. Heeft een energiemeter en een omvormer van zonnepanelen nodig die in de widget HousePulse Energiestroom zijn gekozen."
+  },
+  "args": [
+    {
+      "name": "period",
+      "type": "dropdown",
+      "title": {
+        "en": "Period",
+        "sv": "Period",
+        "no": "Periode",
+        "da": "Periode",
+        "de": "Zeitraum",
+        "nl": "Periode"
+      },
+      "values": [
+        {
+          "id": "now",
+          "title": {
+            "en": "right now",
+            "sv": "just nu",
+            "no": "akkurat nå",
+            "da": "lige nu",
+            "de": "jetzt",
+            "nl": "nu"
+          }
+        },
+        {
+          "id": "today",
+          "title": {
+            "en": "today",
+            "sv": "idag",
+            "no": "i dag",
+            "da": "i dag",
+            "de": "heute",
+            "nl": "vandaag"
+          }
+        }
+      ]
+    },
+    {
+      "name": "percent",
+      "type": "number",
+      "min": 0,
+      "max": 99,
+      "step": 1,
+      "title": {
+        "en": "Level in %",
+        "sv": "Nivå i %",
+        "no": "Nivå i %",
+        "da": "Niveau i %",
+        "de": "Niveau in %",
+        "nl": "Niveau in %"
+      },
+      "placeholder": {
+        "en": "For example 50",
+        "sv": "Till exempel 50",
+        "no": "For eksempel 50",
+        "da": "F.eks. 50",
+        "de": "Zum Beispiel 50",
+        "nl": "Bijvoorbeeld 50"
+      }
+    }
+  ]
+}

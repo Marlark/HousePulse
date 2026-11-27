@@ -15,6 +15,10 @@ See how electricity flows through your home, live on your Homey dashboard: grid,
 - [Getting started](#getting-started)
 - [The Energy Flow widget](#the-energy-flow-widget)
 - [Widget settings](#widget-settings)
+- [The Energy History widget](#the-energy-history-widget)
+- [Flow cards](#flow-cards)
+- [Power peaks](#power-peaks)
+- [Grid voltage](#grid-voltage)
 - [Which devices work](#which-devices-work)
 - [Automatic device suggestions](#automatic-device-suggestions)
 - [Today's totals](#todays-totals)
@@ -59,6 +63,7 @@ The widget shows five nodes: **Solar** at the top, **Grid** on the left, **Home*
 - **State of charge** as a ring around the home battery and around the EV charger (the car's battery level), with a % badge. The ring turns red below 20 %.
 - **Home consumption** in the centre: measured by a meter of your choice, or calculated from the other devices (marked *Estimated*). With an extra consumer, Home shows the rest of the house.
 - **Today:** solar production, energy bought and sold, EV charging and home battery charging with the share that came from solar, the extra consumer (kWh), self-sufficiency and solar self-consumption, right now and for today.
+- **Battery:** under the home battery, how much of what it holds came from solar (*62 % solar*), once at least 0.5 kWh has been counted into it.
 - **Status per node:** *Import / Export*, *Producing*, *Charging / Discharging*, *Consuming*, *Idle*, *Offline*, *Device not found*, or *Last 14:02* when a value hasn't been updated for a while.
 - **Light and dark mode** follow the dashboard, and the widget adapts its height to its content.
 
@@ -106,10 +111,55 @@ If the solar device reports production while the sun is down (from Homey's locat
 | Extra consumer | Optional. A big consumer shown as its own node, e.g. a heat pump, sauna or pool. Heating devices are listed first. |
 | Type of extra consumer | Heat pump (default), sauna, pool or other: sets the icon and the default name |
 | Name of the extra consumer | Optional. Empty = the type is used as the name. |
+| Grid voltage meter | Optional. A device that reports the grid voltage, e.g. a three-phase meter. Without it: the grid meter's voltage, otherwise the solar inverter's. |
 | Mark values as old after | 5, 10 (default) or 30 minutes, or never |
 | Show today's totals (kWh) | On by default |
 
 Every device picker starts with **— None —**, to remove a device from the widget (Homey can't empty a picker otherwise).
+
+## The Energy History widget
+
+The last 7 or 30 days as bars: energy **bought**, **solar** production and energy **sold** (kWh), and below them **self-sufficiency** and the EV's **solar share** (%). Tap a day for its figures, including its highest grid voltage, or open the table. Under the charts: this hour's power and forecast, the month's [power peaks](#power-peaks) and the [grid voltage](#grid-voltage) (can be turned off).
+
+| Setting | Notes |
+|---|---|
+| Days to show | 7 (default) or 30 |
+| Show power peaks and voltage | On by default |
+
+The widget has no device settings: it shows the devices of your Energy Flow widget (see below). The history starts the day you install this version and builds up one day at a time. The app writes today's figures every minute, also while no dashboard is open, so a finished day keeps what it showed just before midnight. 62 days are kept. A day when the app wasn't running stays empty.
+
+### Which devices the history and the flow cards follow
+
+Devices are chosen per widget, but flow cards, power peaks, voltage and history need one set for the whole home. The app follows the **grid, solar, EV and home battery of one Energy Flow widget**; it needs a grid meter.
+
+- When that widget's devices are changed, the app follows at once.
+- With several Energy Flow widgets that show different devices, the app stays with the first. Another widget takes over after 24 hours without the first being shown, or after 10 minutes if it has the same grid meter.
+- The devices are listened to without an open dashboard, until no widget has shown them for 90 days.
+- Changing the grid meter starts new power peaks and a new voltage maximum.
+
+## Flow cards
+
+| Card | Type | What it does |
+|---|---|---|
+| Solar surplus is above [W] for [min] | Trigger | To start an EV charger, water heater or pool pump. **Surplus** is power sent to the grid that doesn't come from the home battery, so a battery that sells to the grid doesn't count. Runs once; runs again after the surplus has been below 80 % of the limit. Checked at least every minute. Tag: surplus (W). |
+| This hour's average import is heading above [kW] | Trigger | The forecast for the clock hour, if the current power holds. Checked from 5 minutes into the hour, at most once per hour. Tags: forecast, used so far, the month's third highest peak (kW; 0 with fewer than three days). |
+| Grid voltage reaches [V] | Trigger | Runs once; again after the voltage has dropped 2 V below the limit, at most every 15 minutes. Tag: voltage. |
+| The home is / is not exporting to the grid | Condition | More than 10 W goes to the grid, also when the battery sells |
+| Home battery is / is not below [%] | Condition | Average of the home batteries |
+| Self-sufficiency [right now / today] is / is not above [%] | Condition | The same figures as in the widget. Needs solar. |
+| An energy device stopped reporting / reports again | Triggers | See [When devices disappear or go quiet](#when-devices-disappear-or-go-quiet) |
+
+A condition without a value to judge (no widget yet, device missing) stops the flow with an explanation, instead of answering yes or no. Surplus durations start over when the app restarts.
+
+## Power peaks
+
+For capacity tariffs (used by grid companies in Sweden and Norway, among others): the app works out the average power **bought** in each clock hour, and keeps the month's **three highest hours on three different days**. Rules differ between grid companies, so check yours.
+
+The figures come from the live power of the grid meter, so they are **estimates**: the grid company's meter decides the bill. The last value is held until the next report. Time when the app wasn't running, or the meter was unavailable or hadn't reported for 10 minutes, isn't counted. The triggers use the same rule. The conditions accept a value up to 30 minutes old, because some meters only report when the value changes. Clock hours assume a time zone a whole number of hours from UTC.
+
+## Grid voltage
+
+Solar inverters switch off when the grid voltage gets too high, around 253 V. The app follows the highest phase (`measure_voltage`, also one value per phase) of the **Grid voltage meter** chosen in the widget settings. Without one it uses the grid meter, and otherwise the solar inverter. Choose a meter when neither reports voltage, for example when the grid value comes from a Tibber Pulse or a Huawei SDongle and a separate three-phase meter has the voltage. The Energy Flow widget shows today's highest value, and a warning from 250 V. Solar string and battery voltages are left out, as are values outside 180–280 V.
 
 ## Which devices work
 
@@ -122,6 +172,7 @@ HousePulse doesn't depend on a particular brand. It recognises devices through w
 | `measure_power` and its sub-values (e.g. `measure_power.solar`) | Live power |
 | `measure_battery` | State of charge |
 | `meter_power` and its sub-values (imported/exported, charged/discharged) | Today's kWh |
+| `measure_voltage` and its sub-values | Grid voltage |
 
 **Hybrid inverters and dongles** that report solar, grid and battery in one device are supported: the pickers list each power value of a device separately (e.g. *Inverter – Solar power*), so one device can fill several roles. For batteries there is also a *State of charge only* entry, for when the power comes from another device.
 
@@ -150,7 +201,7 @@ Today's kWh are counted by the app, per device and direction, and reset at midni
 
 - **Midnight:** the meter reading at midnight is estimated between the last reading before and the first one after, so the day boundary is right even when a meter reports rarely.
 - **Restarts:** totals and meter readings are saved, so today's figures continue after Homey or the app restarts. Time when the app wasn't running is covered by kWh meters, but not by calculated (≈) figures: gaps longer than 10 minutes are not guessed.
-- **When no dashboard is open:** the app keeps counting for every device a widget has shown in the last 7 days.
+- **When no dashboard is open:** the app keeps counting for every device a widget has shown in the last 7 days (90 days for the [followed devices](#which-devices-the-history-and-the-flow-cards-follow)).
 
 ## How data is kept up to date
 
@@ -163,7 +214,7 @@ Today's kWh are counted by the app, per device and direction, and reset at midni
 | Device list for pickers and suggestions | Cached for 30 seconds |
 | Saved state | Every 15 minutes, right after midnight and when the app stops, and only when something changed (fewer writes to Homey's flash storage) |
 
-The app only listens to the capabilities it needs from the devices your widgets show. A device you remove from a widget is released right away (today's total is kept until the end of the day, in case you add it back); devices no widget has asked for in 7 days are released as well.
+The app only listens to the capabilities it needs from the devices your widgets show. A device you remove from a widget is released right away (today's total is kept until the end of the day, in case you add it back); devices no widget has asked for in 7 days are released as well. The [followed devices](#which-devices-the-history-and-the-flow-cards-follow) are the exception: the flow cards and the history need them.
 
 On start, the widget tells Homey it is ready before talking to the app, so the dashboard never hangs on a spinner. While data loads, nodes show *…*. Calls to the app time out after 10 seconds, and suggestions are retried every 15 seconds.
 
@@ -211,7 +262,7 @@ It also uses `homey:manager:geolocation` to know when the sun is down at your Ho
 
 - It never controls devices or changes anything in Homey.
 - It makes no network requests: all data stays on your Homey.
-- It stores only which devices the widgets use and today's totals.
+- It stores only which devices the widgets use, today's totals, one row of figures per day for 62 days, the power peaks of the last two months, today's highest grid voltage and the event log.
 
 The full justification for Athom's review is in [`docs/PERMISSIONS.md`](docs/PERMISSIONS.md).
 
@@ -243,11 +294,16 @@ The full justification for Athom's review is in [`docs/PERMISSIONS.md`](docs/PER
 
 ## Development
 
-The app does not use Homey Compose: `app.json` is edited directly.
+The app uses Homey Compose: edit `.homeycompose/` and `widgets/<widget>/widget.compose.json`. `app.json` is generated (by `homey app build`, `run`, `install` and `validate`); don't edit it by hand, but do commit it.
 
 | What | Where |
 |---|---|
-| App manifest, widget settings and APIs | `app.json` |
+| App manifest and app API | `.homeycompose/app.json` |
+| Flow cards | `.homeycompose/flow/` |
+| Widget settings and APIs | `widgets/<widget>/widget.compose.json` |
+| Followed devices and their flow cards | `lib/app/home.js`, `lib/HomeSetup.js`, `lib/ThresholdWatch.js` |
+| Power peaks, grid voltage, daily history | `lib/app/insights.js`, `lib/PowerPeaks.js`, `lib/GridVoltage.js`, `lib/DayHistory.js` |
+| Energy History widget | `widgets/energy_history/` |
 | App life cycle (start, tick, save), logging, the widget's subscribe call | `app.js` |
 | Device listeners, sources, live values, availability | `lib/app/watchers.js` |
 | Today's totals and energy mix pushed to the widgets | `lib/app/totals.js` |
@@ -286,7 +342,9 @@ All texts exist in English, Swedish, Norwegian, Danish, German and Dutch:
 | Texts | Where |
 |---|---|
 | Widget | `STRINGS` in `widgets/energy_flow_dash/public/index.html` |
-| Widget name, settings and hints | `app.json` |
+| Widget names, settings, hints and flow cards | `widgets/<widget>/widget.compose.json`, `.homeycompose/flow/` |
+| Energy History widget texts | `STRINGS` in `widgets/energy_history/public/index.html` |
+| Message of a flow condition without data | `NO_DATA` in `lib/app/constants.js` |
 | Device pickers (*— None —*, *State of charge only*) | `LABELS` in `lib/app/constants.js` |
 | Diagnostics page | `locales/*.json` |
 | App Store description | `README.txt` / `README.<lang>.txt` |

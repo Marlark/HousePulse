@@ -317,6 +317,10 @@ body {
 .today__item--self { --dot-color: var(--ef-battery); }
 .today__item--selfuse { --dot-color: var(--ef-solar); }
 .today__item--extra { --dot-color: var(--ef-extra); }
+.today__item--voltage { --dot-color: var(--ef-warn); }
+
+/* Battery node: solar share of what it holds */
+.node__share { font-variant-numeric: tabular-nums; }
 
 /* ------------------------------------------------------------------ */
 /* Connectors with animated flow dots                                  */

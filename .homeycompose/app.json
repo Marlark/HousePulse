@@ -1,0 +1,63 @@
+{
+  "id": "io.github.marlark.housepulse",
+  "version": "1.1.1",
+  "compatibility": ">=12.3.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "HousePulse",
+    "sv": "HousePulse",
+    "no": "HousePulse",
+    "da": "HousePulse",
+    "de": "HousePulse",
+    "nl": "HousePulse"
+  },
+  "description": {
+    "en": "Watch your home's energy come alive",
+    "sv": "Se hemmets energi få liv",
+    "no": "Se energien i hjemmet få liv",
+    "da": "Se energien i hjemmet få liv",
+    "de": "Erlebe die Energie deines Zuhauses in Bewegung",
+    "nl": "Zie de energie in je huis tot leven komen"
+  },
+  "category": [
+    "energy"
+  ],
+  "permissions": [
+    "homey:manager:api",
+    "homey:manager:geolocation"
+  ],
+  "brandColor": "#1E9E6A",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "icon": "/assets/icon.svg",
+  "author": {
+    "name": "Ted Dÿring",
+    "email": "teddyhq@hotmail.com"
+  },
+  "homepage": "https://github.com/Marlark/housepulse",
+  "support": "https://github.com/Marlark/housepulse/issues",
+  "bugs": {
+    "url": "https://github.com/Marlark/housepulse/issues"
+  },
+  "source": "https://github.com/Marlark/housepulse",
+  "api": {
+    "getDiagnostics": {
+      "method": "GET",
+      "path": "/diagnostics"
+    },
+    "getApps": {
+      "method": "GET",
+      "path": "/apps"
+    },
+    "setWaitForApps": {
+      "method": "PUT",
+      "path": "/wait-for-apps"
+    }
+  }
+}

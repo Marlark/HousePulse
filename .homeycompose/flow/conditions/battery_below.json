@@ -1,0 +1,51 @@
+{
+  "title": {
+    "en": "Home battery !{{is|is not}} below a level",
+    "sv": "Hembatteriet !{{är|är inte}} under en nivå",
+    "no": "Hjemmebatteriet !{{er|er ikke}} under et nivå",
+    "da": "Hjemmebatteriet !{{er|er ikke}} under et niveau",
+    "de": "Der Heimspeicher !{{ist|ist nicht}} unter einem Ladestand",
+    "nl": "De thuisbatterij !{{is|is niet}} onder een niveau"
+  },
+  "titleFormatted": {
+    "en": "Home battery !{{is|is not}} below [[percent]] %",
+    "sv": "Hembatteriet !{{är|är inte}} under [[percent]] %",
+    "no": "Hjemmebatteriet !{{er|er ikke}} under [[percent]] %",
+    "da": "Hjemmebatteriet !{{er|er ikke}} under [[percent]] %",
+    "de": "Der Heimspeicher !{{ist|ist nicht}} unter [[percent]] %",
+    "nl": "De thuisbatterij !{{is|is niet}} onder [[percent]] %"
+  },
+  "hint": {
+    "en": "Average charge level of the home batteries chosen in the HousePulse Energy Flow widget.",
+    "sv": "Medelvärdet av laddnivån för de hembatterier som valts i widgeten HousePulse Energiflöde.",
+    "no": "Gjennomsnittlig ladenivå for hjemmebatteriene som er valgt i widgeten HousePulse Energiflyt.",
+    "da": "Gennemsnitligt ladeniveau for de hjemmebatterier, der er valgt i widgetten HousePulse Energiflow.",
+    "de": "Durchschnittlicher Ladestand der Heimspeicher, die im HousePulse-Widget Energiefluss gewählt sind.",
+    "nl": "Gemiddeld laadniveau van de thuisbatterijen die in de widget HousePulse Energiestroom zijn gekozen."
+  },
+  "args": [
+    {
+      "name": "percent",
+      "type": "number",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "title": {
+        "en": "Level in %",
+        "sv": "Nivå i %",
+        "no": "Nivå i %",
+        "da": "Niveau i %",
+        "de": "Ladestand in %",
+        "nl": "Niveau in %"
+      },
+      "placeholder": {
+        "en": "For example 20",
+        "sv": "Till exempel 20",
+        "no": "For eksempel 20",
+        "da": "F.eks. 20",
+        "de": "Zum Beispiel 20",
+        "nl": "Bijvoorbeeld 20"
+      }
+    }
+  ]
+}

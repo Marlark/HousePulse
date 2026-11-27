@@ -1,31 +1,31 @@
 # Idébank – HousePulse
 
-Idéer på nya funktioner. Ingen av dem bygger på elpris. ★ = rekommenderas först.
+Idéer på nya funktioner. Ingen av dem bygger på elpris. ★ = rekommenderas först. ✅ = byggd, ännu inte släppt.
 
 ## Automation (flödeskort)
 
-1. ★ **Solöverskott-trigger** – "Överskott över X W i Y minuter", för att starta laddbox, varmvattenberedare eller pool på solel.
-2. ★ **Villkor** – "Exporterar just nu", "Batteriet under X %", "Självförsörjning över X %".
-3. **Dagssammanfattning vid midnatt** – dagens siffror (köpt, sålt, sol, självförsörjning, bilens solandel) som flödestaggar eller Homey-variabler.
-4. **Laddsession klar** – "Bilen laddade 18,2 kWh på 3 h, 74 % sol" när bilen slutar ladda.
+1. ✅ **Solöverskott-trigger** – "Överskott över X W i Y minuter", för att starta laddbox, varmvattenberedare eller pool på solel.
+2. ✅ **Villkor** – "Exporterar just nu", "Batteriet under X %", "Självförsörjning över X %".
+3. ★ **Dagssammanfattning vid midnatt** – dagens siffror (köpt, sålt, sol, självförsörjning, bilens solandel) som flödestaggar eller Homey-variabler.
+4. ★ **Laddsession klar** – "Bilen laddade 18,2 kWh på 3 h, 74 % sol" när bilen slutar ladda.
 
 ## Effekt och elnät
 
-5. ★ **Effekttoppar** – timmens snitt och prognos, månadens tre högsta toppar (för effekttariffer i Sverige och Norge), plus en flödestrigger när prognosen går över din gräns.
+5. ✅ **Effekttoppar** – timmens snitt och prognos, månadens tre högsta toppar (för effekttariffer i Sverige och Norge), plus en flödestrigger när prognosen går över din gräns.
 6. **Fasbelastning** – ström per fas (L1–L3) med varning nära huvudsäkringen.
-7. ★ **Nätspänning** – dagens högsta spänning och varning nära 253 V, då växelriktare slår ifrån.
+7. ✅ **Nätspänning** – dagens högsta spänning och varning nära 253 V, då växelriktare slår ifrån.
 8. **Växelriktarbortfall** – varning när solen plötsligt går till 0 mitt på dagen.
 
 ## Batteri (även för batterier som handlar med nätet)
 
-9. ★ **Batteriets solandel på noden** – "81 % · 62 % sol". Appen räknar redan ut den.
-10. **Batterihandel per dag** – laddat från nätet jämfört med från sol, och hur mycket som sålts tillbaka.
+9. ✅ **Batteriets solandel på noden** – "81 % · 62 % sol". Appen räknar redan ut den.
+10. ★ **Batterihandel per dag** – laddat från nätet jämfört med från sol, och hur mycket som sålts tillbaka.
 11. **Batterihälsa** – verkningsgrad (ut ÷ in) per vecka och uppskattat antal cykler.
 12. **Tidsestimat** – "Fullt om 1 h 20 min" / "tomt kl. 03:40".
 
 ## Historik och nyckeltal
 
-13. ★ **Historikwidget** – 7 eller 30 dagars staplar: köpt, sålt, sol, självförsörjning, bilens solandel.
+13. ✅ **Historikwidget** – 7 eller 30 dagars staplar: köpt, sålt, sol, självförsörjning, bilens solandel.
 14. **Månads- och årssummor** – små räknare under "Idag".
 15. **Jämförelse med igår** – vid samma klockslag, med ↑/↓.
 16. **Timmar utan nät** – hur länge huset gick utan att köpa el idag.
@@ -62,8 +62,10 @@ Idéer på nya funktioner. Ingen av dem bygger på elpris. ★ = rekommenderas f
 
 ## Topp 5
 
-1. **Solöverskott-trigger och villkor (1–2)** – störst vardagsnytta för alla.
-2. **Effekttoppar (5)** – direkt nytta i Sverige och Norge.
-3. **Historikwidget (13)** – appen räknar redan siffrorna, men de försvinner vid midnatt.
-4. **Batteriets solandel på noden (9)** – nästan gratis att bygga och visar batterihandeln.
-5. **Nätspänning (7)** – fångar ett vanligt dolt problem för solägare.
+Den första topp 5-listan (idé 1–2, 5, 13, 9 och 7) byggdes 2026-11-27. De är inte testade på en riktig Homey och inte släppta.
+
+1. **Dagssammanfattning vid midnatt (3)** – billigast: daghistoriken har redan siffrorna. Det som saknas är en flödestrigger med taggar.
+2. **Laddsession klar (4)** – en tydlig notis för alla med elbil. Appen räknar redan solandelen per dag, men inte per laddning.
+3. **Batterihandel per dag (10)** – viktig för batterier som handlar med nätet. Laddat från sol och totalt räknas redan. Såld el från batteriet måste räknas separat.
+4. **Virtuell hemmamätare (29)** – gör att Homey Energy visar rätt förbrukning med sol och batteri. Störst arbete: appens första drivrutin.
+5. **Tryck på en nod för detaljer (21)** – förklarar vad widgeten visar och underlättar felsökning. 24-timmarskurvan kräver att appen börjar spara effekt över tid.

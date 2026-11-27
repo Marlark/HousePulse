@@ -1,0 +1,89 @@
+'use strict';
+
+const { test, afterEach } = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+const { JSDOM } = require('jsdom');
+const DayHistory = require('../lib/DayHistory');
+
+const PUBLIC = path.join(__dirname, '..', 'widgets', 'energy_history', 'public');
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const open = [];
+afterEach(() => { for (const dom of open.splice(0)) dom.window.close(); });
+
+function loadWidget({ result, settings = {}, language = 'sv' }) {
+  const html = fs.readFileSync(path.join(PUBLIC, 'index.html'), 'utf8').replace(/<link rel="stylesheet"[^>]*>/, '');
+  const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://homey.local/widget/' });
+  open.push(dom);
+  const calls = [];
+  dom.window.console.error = () => {};
+  dom.window.onHomeyReady({
+    getSettings: () => settings,
+    ready() {},
+    setHeight() {},
+    i18n: { getLanguage: () => language },
+    api: async (method, apiPath) => {
+      calls.push(apiPath);
+      return result();
+    },
+  });
+  const doc = dom.window.document;
+  return {
+    doc, calls, all: (selector) => [...doc.querySelectorAll(selector)], $: (selector) => doc.querySelector(selector),
+  };
+}
+
+function response({ configured = true, filled = true } = {}) {
+  const history = new DayHistory();
+  if (filled) {
+    history.record('2026-06-14', {
+      bought: 4.5, sold: 12, solar: 22, selfSufficiency: 0.81, maxVolts: 251,
+    });
+    history.record('2026-06-15', {
+      bought: 1.25, sold: 3, solar: 9, selfSufficiency: 0.9,
+    });
+  }
+  return {
+    starting: false,
+    configured,
+    days: history.list(30, '2026-06-15'),
+    peaks: configured ? { average: 0.8, forecast: 2.4, top: [{ date: '2026-06-03', kw: 6.2, start: Date.parse('2026-06-03T15:00:00Z') }] } : null,
+    voltage: configured ? { current: 236, max: 249, maxAt: Date.parse('2026-06-15T11:00:00Z') } : null,
+    timeZone: 'Europe/Stockholm',
+    serverTime: Date.now(),
+  };
+}
+
+test('bars per day, today\'s figures, and another day when tapped', async () => {
+  const w = loadWidget({ result: () => response() });
+  await wait(50);
+  assert.deepStrictEqual(w.calls, ['/history']);
+  assert.strictEqual(w.all('[data-chart="energy"] .bar').length, 6);
+  assert.strictEqual(w.all('[data-chart="share"] .bar').length, 2);
+  assert.strictEqual(w.all('[data-chart="share"] .legend__item').length, 1, 'no car series without a car');
+  assert.match(w.$('#readout').textContent, /Idag.*Köpt 1,3 kWh.*Självförsörjning 90\s?%/);
+
+  w.all('[data-chart="energy"] .hit')[5].dispatchEvent(new w.doc.defaultView.MouseEvent('click'));
+  assert.match(w.$('#readout').textContent, /Köpt 4,5 kWh.*Högsta spänning 251 V/);
+
+  w.$('#table-toggle').click();
+  assert.strictEqual(w.all('#table tr').length, 8);
+});
+
+test('peaks and voltage can be turned off; 30 days shows 30', async () => {
+  const shown = loadWidget({ result: () => response() });
+  const hidden = loadWidget({ result: () => response(), settings: { show_peaks: false, days: '30' } });
+  await wait(60);
+  assert.match(shown.$('#peaks').textContent, /prognos 2,4 kW.*6,2 kW.*högst i dag 249 V kl\. 13:00/s);
+  assert.strictEqual(hidden.$('#peaks').hidden, true);
+  assert.strictEqual(hidden.all('[data-chart="energy"] .hit').length, 30);
+  assert.strictEqual(shown.all('[data-chart="energy"] .hit').length, 7);
+});
+
+test('without followed devices it says what to do', async () => {
+  const w = loadWidget({ result: () => response({ configured: false, filled: false }), language: 'en' });
+  await wait(50);
+  assert.strictEqual(w.$('#content').hidden, true);
+  assert.match(w.$('#message').textContent, /Add the Energy Flow widget/);
+});

@@ -135,6 +135,25 @@ async function createApp({
   const realtime = [];
   const flowTriggers = [];
   const autocomplete = {};
+  // Flow cards, like Homey's: one object per card. Tests set `card.args` (the arguments the
+  // user's flows use) and call `card.run(args)` for a condition.
+  const flowCards = new Map();
+  const flowCard = (id) => {
+    if (!flowCards.has(id)) {
+      const card = {
+        args: [],
+        runListener: null,
+        listeners: {},
+        registerRunListener(fn) { this.runListener = fn; return this; },
+        getArgumentValues: async () => card.args,
+        on(event, fn) { this.listeners[event] = fn; return this; },
+        run: (args) => card.runListener(args, {}),
+        trigger: async (tokens, state) => { flowTriggers.push({ id, tokens, ...(state ? { state } : {}) }); },
+      };
+      flowCards.set(id, card);
+    }
+    return flowCards.get(id);
+  };
   const settingsWrites = [];
   const timeouts = new Map(); // id -> fn; run with runTimeouts()
   let nextTimeout = 1;
@@ -154,11 +173,7 @@ async function createApp({
     geolocation: { getLatitude: () => 55.43, getLongitude: () => 13.82 },
     i18n: { getLanguage: () => language },
     api: { realtime: (event, data) => realtime.push({ event, data }) },
-    flow: {
-      getTriggerCard: (id) => ({
-        trigger: async (tokens) => { flowTriggers.push({ id, tokens }); },
-      }),
-    },
+    flow: { getTriggerCard: flowCard, getConditionCard: flowCard },
     dashboards: {
       getWidget: () => ({ registerSettingAutocompleteListener: (id, fn) => { autocomplete[id] = fn; } }),
     },
@@ -188,7 +203,7 @@ async function createApp({
   await app.onInit();
   await flush();
   return {
-    app, homey, devices: byId, realtime, autocomplete, store, settingsWrites, apiCalls, runTimeouts, pendingTimeouts: timeouts, flowTriggers,
+    app, homey, devices: byId, realtime, autocomplete, store, settingsWrites, apiCalls, runTimeouts, pendingTimeouts: timeouts, flowTriggers, flowCard,
   };
 }
 

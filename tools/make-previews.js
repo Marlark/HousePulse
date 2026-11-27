@@ -6,7 +6,7 @@
  *
  *   node tools/make-previews.js
  *
- * Writes widgets/energy_flow_dash/preview-{light,dark}.png, using a local Chrome or Edge to
+ * Writes widgets/<widget>/preview-{light,dark}.png, using a local Chrome or Edge to
  * turn the SVG into PNG. Set CHROME_PATH if your browser is somewhere else.
  */
 
@@ -18,7 +18,7 @@ const { execFileSync } = require('child_process');
 const { pathToFileURL } = require('url');
 
 const SIZE = 1024;
-const OUT = path.join(__dirname, '..', 'widgets', 'energy_flow_dash');
+const WIDGETS = path.join(__dirname, '..', 'widgets');
 
 // Few colours: one neutral, plus the brand green and the solar orange as accents.
 const THEMES = {
@@ -123,6 +123,24 @@ function svg(theme) {
     + `${summary(theme)}</svg>`;
 }
 
+/** The history widget: grouped bars per day over a row of share bars. */
+function historySvg(theme) {
+  const grouped = (days, baseline, colors, barW) => days.map((values, i) => {
+    const slot = 880 / days.length;
+    const groupW = values.length * barW + (values.length - 1) * 6;
+    const x0 = 72 + i * slot + (slot - groupW) / 2;
+    return values.map((h, j) => `<rect x="${(x0 + j * (barW + 6)).toFixed(1)}" y="${baseline - h}" width="${barW}" height="${h}" rx="7" fill="${colors[j]}"/>`).join('');
+  }).join('');
+  const lines = [180, 340, 500, 760, 900].map((y) => `<line x1="72" y1="${y}" x2="952" y2="${y}" stroke="${theme.faint}" stroke-width="6" stroke-linecap="round"/>`).join('');
+  const energy = [[150, 220, 60], [220, 170, 40], [110, 330, 140], [250, 120, 30], [90, 380, 190], [170, 260, 90], [130, 300, 110]];
+  const share = [[110, 70], [90, 50], [170, 130], [60, 40], [190, 160], [130, 100], [150, 120]];
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">`
+    + lines
+    + grouped(energy, 500, [theme.neutral, ORANGE, theme.faint], 28)
+    + grouped(share, 900, [GREEN, theme.neutral], 36)
+    + '</svg>';
+}
+
 function findBrowser() {
   const candidates = [
     process.env.CHROME_PATH,
@@ -156,18 +174,21 @@ function inspectPng(file) {
 
 const browser = findBrowser();
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'housepulse-preview-'));
-for (const [name, theme] of Object.entries(THEMES)) {
-  const page = path.join(work, `${name}.svg`);
-  const target = path.join(OUT, `preview-${name}.png`);
-  fs.writeFileSync(page, svg(theme));
-  execFileSync(browser, [
-    '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
-    `--window-size=${SIZE},${SIZE}`, '--default-background-color=00000000',
-    `--screenshot=${target}`, pathToFileURL(page).href,
-  ], { stdio: 'ignore' });
-  const info = inspectPng(target);
-  if (info.width !== SIZE || info.height !== SIZE || info.colorType !== 6 || info.cornerAlpha !== 0) {
-    throw new Error(`${target} is not a ${SIZE}×${SIZE} transparent PNG: ${JSON.stringify(info)}`);
+const DRAWINGS = { energy_flow_dash: svg, energy_history: historySvg };
+for (const [widget, draw] of Object.entries(DRAWINGS)) {
+  for (const [name, theme] of Object.entries(THEMES)) {
+    const page = path.join(work, `${widget}-${name}.svg`);
+    const target = path.join(WIDGETS, widget, `preview-${name}.png`);
+    fs.writeFileSync(page, draw(theme));
+    execFileSync(browser, [
+      '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+      `--window-size=${SIZE},${SIZE}`, '--default-background-color=00000000',
+      `--screenshot=${target}`, pathToFileURL(page).href,
+    ], { stdio: 'ignore' });
+    const info = inspectPng(target);
+    if (info.width !== SIZE || info.height !== SIZE || info.colorType !== 6 || info.cornerAlpha !== 0) {
+      throw new Error(`${target} is not a ${SIZE}×${SIZE} transparent PNG: ${JSON.stringify(info)}`);
+    }
+    console.log(`${widget}/preview-${name}.png: ${info.width}×${info.height}, transparent background`);
   }
-  console.log(`preview-${name}.png: ${info.width}×${info.height}, transparent background`);
 }

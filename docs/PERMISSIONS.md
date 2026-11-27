@@ -4,24 +4,24 @@ Paste the text below into the App Store submission when Athom asks why the app n
 
 ---
 
-HousePulse is a dashboard widget that visualises the energy flows in a home: grid, solar, EV charger, home battery, electric car and home consumption. These values come from devices that belong to *other* apps (energy meters, inverters, chargers, batteries and cars from many brands). The Web API is the only way for an app to read them, so `homey:manager:api` is required for the app's core function.
+HousePulse is a set of dashboard widgets and flow cards that visualise the energy flows in a home: grid, solar, EV charger, home battery, electric car and home consumption. These values come from devices that belong to *other* apps (energy meters, inverters, chargers, batteries and cars from many brands). The Web API is the only way for an app to read them, so `homey:manager:api` is required for the app's core function.
 
 **What the app reads**
 
-- `devices`: the list of devices and the values of energy capabilities only: `measure_power` (and its sub-capabilities, e.g. `measure_power.solar`), `measure_battery`, and the `meter_power` capabilities named in the device's `energyObj`. It subscribes to these capabilities, and to device availability, for the devices the user selected in the widget settings.
+- `devices`: the list of devices and the values of energy capabilities only: `measure_power` (and its sub-capabilities, e.g. `measure_power.solar`), `measure_battery`, the `meter_power` capabilities named in the device's `energyObj`, and `measure_voltage` (and its sub-capabilities) of the voltage meter the user chose, otherwise of the grid meter or the solar inverter. It subscribes to these capabilities, and to device availability, for the devices the user selected in the widget settings.
 - `devices`: `class`, `virtualClass` and `energyObj`, to suggest suitable devices in the widget settings and to pick the right kWh meters, brand-independently.
 - `zones`: zone names, only to show where a device is in the device picker.
 - `energy.getLiveReport`: Homey's own grid figure, only to recognise which of several meters is the whole-home meter.
 
 **What the app does not do**
 
-- It never controls devices or changes any capability, setting, flow, zone or other data in Homey.
+- It never controls devices or changes any capability, setting, flow, zone or other data in Homey. Its flow cards only start the user's own flows or answer a condition.
 - It makes no network requests. All data stays on the Homey.
-- It stores only its own state in app settings: which devices the widgets use and today's kWh totals per device.
+- It stores only its own state in app settings: which devices the widgets use, today's kWh totals per device, 62 days of daily totals, the power peaks of two months, today's highest grid voltage and an event log.
 
 **Scope and resource use**
 
-- Listeners are only created for devices the user selected (or that the widget suggested), and released when the user removes them from the widget, or after 7 days without any widget showing them.
+- Listeners are only created for devices the user selected (or that the widget suggested), and released when the user removes them from the widget, or after 7 days without any widget showing them. The grid, solar, EV and battery devices of one widget are the exception: the flow cards and the history need them, so they are listened to until no widget has shown them for 90 days.
 - Capability updates are pushed to the widget in real time; there is no polling of devices.
 
 **Diagnostics**

@@ -1,4 +1,5 @@
 {
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "io.github.marlark.housepulse",
   "version": "1.1.1",
   "compatibility": ">=12.3.0",
@@ -63,67 +64,189 @@
   "flow": {
     "triggers": [
       {
-        "id": "source_silent",
         "title": {
-          "en": "An energy device stopped reporting",
-          "sv": "En energienhet slutade rapportera",
-          "no": "En energienhet sluttet å rapportere",
-          "da": "En energienhed holdt op med at rapportere",
-          "de": "Ein Energiegerät meldet keine Werte mehr",
-          "nl": "Een energieapparaat meldt niets meer"
+          "en": "This hour's grid import is heading above a limit",
+          "sv": "Timmens elköp är på väg över en gräns",
+          "no": "Timens strømkjøp er på vei over en grense",
+          "da": "Timens elindkøb er på vej over en grænse",
+          "de": "Der Strombezug dieser Stunde steuert auf einen Grenzwert zu",
+          "nl": "Het stroomverbruik van dit uur gaat boven een grens uit"
+        },
+        "titleFormatted": {
+          "en": "This hour's average import is heading above [[limit]] kW",
+          "sv": "Timmens medelköp är på väg över [[limit]] kW",
+          "no": "Timens gjennomsnittlige kjøp er på vei over [[limit]] kW",
+          "da": "Timens gennemsnitlige indkøb er på vej over [[limit]] kW",
+          "de": "Der Durchschnittsbezug dieser Stunde steuert auf [[limit]] kW zu",
+          "nl": "Het gemiddelde verbruik van dit uur gaat boven [[limit]] kW"
         },
         "hint": {
-          "en": "A device shown in the HousePulse widget has not updated any value for 15 minutes, although its app is running. HousePulse already tried to reconnect. Use it to get a notification or restart the device's app.",
-          "sv": "En enhet i HousePulse-widgeten har inte uppdaterat något värde på 15 minuter, fast dess app körs. HousePulse har redan försökt ansluta igen. Använd den för en notis eller för att starta om enhetens app.",
-          "no": "En enhet i HousePulse-widgeten har ikke oppdatert noen verdi på 15 minutter, selv om appen kjører. HousePulse har allerede prøvd å koble til på nytt. Bruk den til et varsel eller til å starte enhetens app på nytt.",
-          "da": "En enhed i HousePulse-widgetten har ikke opdateret nogen værdi i 15 minutter, selvom dens app kører. HousePulse har allerede prøvet at forbinde igen. Brug den til en notifikation eller til at genstarte enhedens app.",
-          "de": "Ein Gerät im HousePulse-Widget hat seit 15 Minuten keinen Wert aktualisiert, obwohl seine App läuft. HousePulse hat bereits versucht, sich neu zu verbinden. Nutze es für eine Benachrichtigung oder um die App des Geräts neu zu starten.",
-          "nl": "Een apparaat in de HousePulse-widget heeft 15 minuten geen waarde bijgewerkt, hoewel de app draait. HousePulse heeft al opnieuw proberen te verbinden. Gebruik dit voor een melding of om de app van het apparaat te herstarten."
+          "en": "Forecast of the average power bought from the grid during the clock hour, used for capacity tariffs. Uses the grid meter chosen in the HousePulse Energy Flow widget. Checked from 5 minutes into the hour and runs at most once per hour. It is an estimate from live power. The grid company's meter decides the final value.",
+          "sv": "Prognos för medeleffekten som köps från nätet under klockslagets timme, används för kapacitetsabonnemang. Använder elmätaren som valts i widgeten HousePulse Energiflöde. Kontrolleras från 5 minuter in i timmen och körs högst en gång per timme. Det är en uppskattning från direkt effekt. Nätbolagets mätare avgör det slutliga värdet.",
+          "no": "Prognose for gjennomsnittseffekten som kjøpes fra nettet i klokketimen, brukes for kapasitetstariffer. Bruker strømmåleren som er valgt i widgeten HousePulse Energiflyt. Sjekkes fra 5 minutter ut i timen og kjøres høyst én gang per time. Det er et anslag fra direkte effekt. Nettselskapets måler avgjør den endelige verdien.",
+          "da": "Prognose for den gennemsnitlige effekt, der købes fra nettet i klokkeslettets time, bruges til kapacitetstariffer. Bruger elmåleren, der er valgt i widgetten HousePulse Energiflow. Kontrolleres fra 5 minutter inde i timen og kører højst én gang per time. Det er et skøn ud fra den aktuelle effekt. Netselskabets måler afgør den endelige værdi.",
+          "de": "Prognose der durchschnittlichen Leistung, die in der vollen Stunde aus dem Netz bezogen wird, für Leistungspreise. Nutzt den Stromzähler, der im HousePulse-Widget Energiefluss gewählt ist. Wird ab 5 Minuten nach Stundenbeginn geprüft und läuft höchstens einmal pro Stunde. Es ist eine Schätzung aus der aktuellen Leistung. Der Zähler des Netzbetreibers entscheidet über den endgültigen Wert.",
+          "nl": "Prognose van het gemiddelde vermogen dat in het huidige uur van het net wordt afgenomen, bedoeld voor capaciteitstarieven. Gebruikt de energiemeter die in de widget HousePulse Energiestroom is gekozen. Wordt gecontroleerd vanaf 5 minuten na het begin van het uur en wordt hoogstens één keer per uur uitgevoerd. Het is een schatting op basis van het actuele vermogen. De meter van de netbeheerder bepaalt de definitieve waarde."
         },
+        "args": [
+          {
+            "name": "limit",
+            "type": "number",
+            "min": 0.5,
+            "max": 200,
+            "step": 0.1,
+            "title": {
+              "en": "Limit in kW",
+              "sv": "Gräns i kW",
+              "no": "Grense i kW",
+              "da": "Grænse i kW",
+              "de": "Grenzwert in kW",
+              "nl": "Grens in kW"
+            },
+            "placeholder": {
+              "en": "For example 4.5",
+              "sv": "Till exempel 4,5",
+              "no": "For eksempel 4,5",
+              "da": "F.eks. 4,5",
+              "de": "Zum Beispiel 4,5",
+              "nl": "Bijvoorbeeld 4,5"
+            }
+          }
+        ],
         "tokens": [
           {
-            "name": "device",
-            "type": "string",
-            "example": "SDongle A",
+            "name": "forecast",
+            "type": "number",
+            "example": 5.4,
             "title": {
-              "en": "Device",
-              "sv": "Enhet",
-              "no": "Enhet",
-              "da": "Enhed",
-              "de": "Gerät",
-              "nl": "Apparaat"
+              "en": "Forecast for the hour in kW",
+              "sv": "Prognos för timmen i kW",
+              "no": "Prognose for timen i kW",
+              "da": "Prognose for timen i kW",
+              "de": "Prognose für die Stunde in kW",
+              "nl": "Prognose voor het uur in kW"
             }
           },
           {
-            "name": "app",
-            "type": "string",
-            "example": "com.example.solar",
+            "name": "average",
+            "type": "number",
+            "example": 3.1,
             "title": {
-              "en": "App",
-              "sv": "App",
-              "no": "App",
-              "da": "App",
-              "de": "App",
-              "nl": "App"
+              "en": "Used so far, as hourly average in kW",
+              "sv": "Använt hittills, som timmedelvärde i kW",
+              "no": "Brukt så langt, som timesgjennomsnitt i kW",
+              "da": "Brugt indtil nu, som timegennemsnit i kW",
+              "de": "Bisher verbraucht, als Stundendurchschnitt in kW",
+              "nl": "Tot nu toe, als uurgemiddelde in kW"
+            }
+          },
+          {
+            "name": "third_peak",
+            "type": "number",
+            "example": 4.8,
+            "title": {
+              "en": "Third highest peak this month in kW",
+              "sv": "Tredje högsta toppen denna månad i kW",
+              "no": "Tredje høyeste topp denne måneden i kW",
+              "da": "Tredje højeste top denne måned i kW",
+              "de": "Dritthöchste Spitze in diesem Monat in kW",
+              "nl": "Derde hoogste piek deze maand in kW"
+            }
+          }
+        ],
+        "id": "peak_forecast"
+      },
+      {
+        "title": {
+          "en": "Solar surplus is above a limit for a while",
+          "sv": "Solöverskottet är över en gräns en stund",
+          "no": "Soloverskuddet er over en grense en stund",
+          "da": "SolOverskuddet er over en grænse et stykke tid",
+          "de": "Solarüberschuss liegt eine Zeit lang über einem Grenzwert",
+          "nl": "Zonne-overschot is een tijdje boven een grens"
+        },
+        "titleFormatted": {
+          "en": "Solar surplus is above [[watts]] W for [[minutes]] min",
+          "sv": "Solöverskottet är över [[watts]] W i [[minutes]] min",
+          "no": "Soloverskuddet er over [[watts]] W i [[minutes]] min",
+          "da": "Solar overskuddet er over [[watts]] W i [[minutes]] min",
+          "de": "Solarüberschuss ist über [[watts]] W für [[minutes]] Min.",
+          "nl": "Zonne-overschot is boven [[watts]] W gedurende [[minutes]] min"
+        },
+        "hint": {
+          "en": "Surplus is power sent to the grid that does not come from the home battery. Use it to start an EV charger, water heater or pool pump on solar. Uses the grid meter and solar inverter chosen in the HousePulse Energy Flow widget. Runs once. It runs again only after the surplus has dropped clearly below the limit, to under 80 % of it, and then risen above the limit again.",
+          "sv": "Överskott är el som skickas ut på nätet och inte kommer från hembatteriet. Använd den för att starta en laddbox, varmvattenberedare eller poolpump på solel. Använder nätmätaren och solcellsväxelriktaren som valts i widgeten HousePulse Energiflöde. Körs en gång. Den körs igen först när överskottet har sjunkit tydligt under gränsen, till under 80 % av den, och sedan stigit över gränsen igen.",
+          "no": "Overskudd er strøm som sendes ut til nettet og ikke kommer fra hjemmebatteriet. Bruk den til å starte en elbillader, vannbereder eller bassengpumpe på solstrøm. Bruker nettmåleren og solcelleomformeren som er valgt i widgeten HousePulse Energiflyt. Kjøres én gang. Den kjøres igjen først når overskuddet har falt tydelig under grensen, til under 80 % av den, og deretter steget over grensen igjen.",
+          "da": "Overskud er strøm, der sendes ud til nettet og ikke kommer fra hjemmebatteriet. Brug den til at starte en elbillader, vandvarmer eller poolpumpe på solstrøm. Bruger netmåleren og solcelleinverteren, der er valgt i widgetten HousePulse Energiflow. Kører én gang. Den kører igen først, når overskuddet er faldet tydeligt under grænsen, til under 80 % af den, og derefter er steget over grænsen igen.",
+          "de": "Überschuss ist der Strom, der ins Netz eingespeist wird und nicht aus dem Heimspeicher kommt. Nutze ihn, um eine Wallbox, einen Warmwasserspeicher oder eine Poolpumpe mit Solarstrom zu starten. Verwendet den Netzzähler und den Solar-Wechselrichter, die im HousePulse-Widget Energiefluss gewählt sind. Läuft einmal. Er läuft erst wieder, wenn der Überschuss deutlich unter die Grenze, auf unter 80 % davon, gefallen und danach wieder über die Grenze gestiegen ist.",
+          "nl": "Overschot is stroom die naar het net gaat en niet uit de thuisbatterij komt. Gebruik het om een laadpaal, boiler of zwembadpomp op zonne-energie te starten. Gebruikt de energiemeter en de omvormer van zonnepanelen die in de widget HousePulse Energiestroom zijn gekozen. Wordt één keer uitgevoerd. Het wordt pas opnieuw uitgevoerd als het overschot duidelijk onder de grens is gezakt, tot onder 80 % ervan, en daarna weer boven de grens is gestegen."
+        },
+        "args": [
+          {
+            "name": "watts",
+            "type": "number",
+            "min": 50,
+            "max": 100000,
+            "step": 1,
+            "title": {
+              "en": "Limit in W",
+              "sv": "Gräns i W",
+              "no": "Grense i W",
+              "da": "Grænse i W",
+              "de": "Grenzwert in W",
+              "nl": "Grens in W"
+            },
+            "placeholder": {
+              "en": "For example 2000",
+              "sv": "Till exempel 2000",
+              "no": "For eksempel 2000",
+              "da": "F.eks. 2000",
+              "de": "Zum Beispiel 2000",
+              "nl": "Bijvoorbeeld 2000"
             }
           },
           {
             "name": "minutes",
             "type": "number",
-            "example": 15,
+            "min": 1,
+            "max": 240,
+            "step": 1,
             "title": {
-              "en": "Minutes without updates",
-              "sv": "Minuter utan uppdatering",
-              "no": "Minutter uten oppdatering",
-              "da": "Minutter uden opdatering",
-              "de": "Minuten ohne Aktualisierung",
-              "nl": "Minuten zonder update"
+              "en": "Minutes",
+              "sv": "Minuter",
+              "no": "Minutter",
+              "da": "Minutter",
+              "de": "Minuten",
+              "nl": "Minuten"
+            },
+            "placeholder": {
+              "en": "For example 5",
+              "sv": "Till exempel 5",
+              "no": "For eksempel 5",
+              "da": "F.eks. 5",
+              "de": "Zum Beispiel 5",
+              "nl": "Bijvoorbeeld 5"
             }
           }
-        ]
+        ],
+        "tokens": [
+          {
+            "name": "surplus",
+            "type": "number",
+            "example": 2300,
+            "title": {
+              "en": "Surplus in W",
+              "sv": "Överskott i W",
+              "no": "Overskudd i W",
+              "da": "Overskud i W",
+              "de": "Überschuss in W",
+              "nl": "Overschot in W"
+            }
+          }
+        ],
+        "id": "solar_surplus"
       },
       {
-        "id": "source_back",
         "title": {
           "en": "An energy device reports again",
           "sv": "En energienhet rapporterar igen",
@@ -180,13 +303,301 @@
               "nl": "Minuten stil"
             }
           }
-        ]
+        ],
+        "id": "source_back"
+      },
+      {
+        "title": {
+          "en": "An energy device stopped reporting",
+          "sv": "En energienhet slutade rapportera",
+          "no": "En energienhet sluttet å rapportere",
+          "da": "En energienhed holdt op med at rapportere",
+          "de": "Ein Energiegerät meldet keine Werte mehr",
+          "nl": "Een energieapparaat meldt niets meer"
+        },
+        "hint": {
+          "en": "A device shown in the HousePulse widget has not updated any value for 15 minutes, although its app is running. HousePulse already tried to reconnect. Use it to get a notification or restart the device's app.",
+          "sv": "En enhet i HousePulse-widgeten har inte uppdaterat något värde på 15 minuter, fast dess app körs. HousePulse har redan försökt ansluta igen. Använd den för en notis eller för att starta om enhetens app.",
+          "no": "En enhet i HousePulse-widgeten har ikke oppdatert noen verdi på 15 minutter, selv om appen kjører. HousePulse har allerede prøvd å koble til på nytt. Bruk den til et varsel eller til å starte enhetens app på nytt.",
+          "da": "En enhed i HousePulse-widgetten har ikke opdateret nogen værdi i 15 minutter, selvom dens app kører. HousePulse har allerede prøvet at forbinde igen. Brug den til en notifikation eller til at genstarte enhedens app.",
+          "de": "Ein Gerät im HousePulse-Widget hat seit 15 Minuten keinen Wert aktualisiert, obwohl seine App läuft. HousePulse hat bereits versucht, sich neu zu verbinden. Nutze es für eine Benachrichtigung oder um die App des Geräts neu zu starten.",
+          "nl": "Een apparaat in de HousePulse-widget heeft 15 minuten geen waarde bijgewerkt, hoewel de app draait. HousePulse heeft al opnieuw proberen te verbinden. Gebruik dit voor een melding of om de app van het apparaat te herstarten."
+        },
+        "tokens": [
+          {
+            "name": "device",
+            "type": "string",
+            "example": "SDongle A",
+            "title": {
+              "en": "Device",
+              "sv": "Enhet",
+              "no": "Enhet",
+              "da": "Enhed",
+              "de": "Gerät",
+              "nl": "Apparaat"
+            }
+          },
+          {
+            "name": "app",
+            "type": "string",
+            "example": "com.example.solar",
+            "title": {
+              "en": "App",
+              "sv": "App",
+              "no": "App",
+              "da": "App",
+              "de": "App",
+              "nl": "App"
+            }
+          },
+          {
+            "name": "minutes",
+            "type": "number",
+            "example": 15,
+            "title": {
+              "en": "Minutes without updates",
+              "sv": "Minuter utan uppdatering",
+              "no": "Minutter uten oppdatering",
+              "da": "Minutter uden opdatering",
+              "de": "Minuten ohne Aktualisierung",
+              "nl": "Minuten zonder update"
+            }
+          }
+        ],
+        "id": "source_silent"
+      },
+      {
+        "title": {
+          "en": "Grid voltage reaches a limit",
+          "sv": "Nätspänningen når en gräns",
+          "no": "Nettspenningen når en grense",
+          "da": "Netspændingen når en grænse",
+          "de": "Netzspannung erreicht einen Grenzwert",
+          "nl": "Netspanning bereikt een grens"
+        },
+        "titleFormatted": {
+          "en": "Grid voltage reaches [[volts]] V",
+          "sv": "Nätspänningen når [[volts]] V",
+          "no": "Nettspenningen når [[volts]] V",
+          "da": "Netspændingen når [[volts]] V",
+          "de": "Netzspannung erreicht [[volts]] V",
+          "nl": "Netspanning bereikt [[volts]] V"
+        },
+        "hint": {
+          "en": "Many solar inverters switch off around 253 V. Uses the grid meter or solar inverter chosen in the HousePulse Energy Flow widget, so it needs one that reports voltage. Runs once. It runs again only after the voltage has dropped 2 V below the limit, and at most every 15 minutes.",
+          "sv": "Många solcellsväxelriktare kopplar ifrån vid cirka 253 V. Använder nätmätaren eller solcellsväxelriktaren som valts i widgeten HousePulse Energiflöde, så den måste rapportera spänning. Körs en gång. Den körs igen först när spänningen har sjunkit 2 V under gränsen, och högst var 15:e minut.",
+          "no": "Mange solcelleomformere slår seg av rundt 253 V. Bruker nettmåleren eller solcelleomformeren som er valgt i widgeten HousePulse Energiflyt, så den må rapportere spenning. Kjøres én gang. Den kjøres igjen først når spenningen har falt 2 V under grensen, og høyst hvert 15. minutt.",
+          "da": "Mange solcelleinvertere slukker omkring 253 V. Bruger netmåleren eller solcelleinverteren, der er valgt i widgetten HousePulse Energiflow, så den skal rapportere spænding. Kører én gang. Den kører igen først, når spændingen er faldet 2 V under grænsen, og højst hvert 15. minut.",
+          "de": "Viele Solar-Wechselrichter schalten bei etwa 253 V ab. Nutzt den Netzzähler oder den Solar-Wechselrichter, die im HousePulse-Widget Energiefluss gewählt sind, daher muss das Gerät die Spannung melden. Läuft einmal. Er läuft erst wieder, wenn die Spannung 2 V unter den Grenzwert gefallen ist, und höchstens alle 15 Minuten.",
+          "nl": "Veel omvormers van zonnepanelen schakelen rond 253 V uit. Gebruikt de energiemeter of de omvormer die in de widget HousePulse Energiestroom is gekozen, dus die moet de spanning melden. Wordt één keer uitgevoerd. Het wordt pas opnieuw uitgevoerd als de spanning 2 V onder de grens is gezakt, en hoogstens elke 15 minuten."
+        },
+        "args": [
+          {
+            "name": "volts",
+            "type": "number",
+            "min": 230,
+            "max": 265,
+            "step": 1,
+            "title": {
+              "en": "Voltage in V",
+              "sv": "Spänning i V",
+              "no": "Spenning i V",
+              "da": "Spænding i V",
+              "de": "Spannung in V",
+              "nl": "Spanning in V"
+            },
+            "placeholder": {
+              "en": "For example 253",
+              "sv": "Till exempel 253",
+              "no": "For eksempel 253",
+              "da": "F.eks. 253",
+              "de": "Zum Beispiel 253",
+              "nl": "Bijvoorbeeld 253"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "voltage",
+            "type": "number",
+            "example": 251.4,
+            "title": {
+              "en": "Voltage in V",
+              "sv": "Spänning i V",
+              "no": "Spenning i V",
+              "da": "Spænding i V",
+              "de": "Spannung in V",
+              "nl": "Spanning in V"
+            }
+          }
+        ],
+        "id": "voltage_high"
+      }
+    ],
+    "conditions": [
+      {
+        "title": {
+          "en": "Home battery !{{is|is not}} below a level",
+          "sv": "Hembatteriet !{{är|är inte}} under en nivå",
+          "no": "Hjemmebatteriet !{{er|er ikke}} under et nivå",
+          "da": "Hjemmebatteriet !{{er|er ikke}} under et niveau",
+          "de": "Der Heimspeicher !{{ist|ist nicht}} unter einem Ladestand",
+          "nl": "De thuisbatterij !{{is|is niet}} onder een niveau"
+        },
+        "titleFormatted": {
+          "en": "Home battery !{{is|is not}} below [[percent]] %",
+          "sv": "Hembatteriet !{{är|är inte}} under [[percent]] %",
+          "no": "Hjemmebatteriet !{{er|er ikke}} under [[percent]] %",
+          "da": "Hjemmebatteriet !{{er|er ikke}} under [[percent]] %",
+          "de": "Der Heimspeicher !{{ist|ist nicht}} unter [[percent]] %",
+          "nl": "De thuisbatterij !{{is|is niet}} onder [[percent]] %"
+        },
+        "hint": {
+          "en": "Average charge level of the home batteries chosen in the HousePulse Energy Flow widget.",
+          "sv": "Medelvärdet av laddnivån för de hembatterier som valts i widgeten HousePulse Energiflöde.",
+          "no": "Gjennomsnittlig ladenivå for hjemmebatteriene som er valgt i widgeten HousePulse Energiflyt.",
+          "da": "Gennemsnitligt ladeniveau for de hjemmebatterier, der er valgt i widgetten HousePulse Energiflow.",
+          "de": "Durchschnittlicher Ladestand der Heimspeicher, die im HousePulse-Widget Energiefluss gewählt sind.",
+          "nl": "Gemiddeld laadniveau van de thuisbatterijen die in de widget HousePulse Energiestroom zijn gekozen."
+        },
+        "args": [
+          {
+            "name": "percent",
+            "type": "number",
+            "min": 1,
+            "max": 100,
+            "step": 1,
+            "title": {
+              "en": "Level in %",
+              "sv": "Nivå i %",
+              "no": "Nivå i %",
+              "da": "Niveau i %",
+              "de": "Ladestand in %",
+              "nl": "Niveau in %"
+            },
+            "placeholder": {
+              "en": "For example 20",
+              "sv": "Till exempel 20",
+              "no": "For eksempel 20",
+              "da": "F.eks. 20",
+              "de": "Zum Beispiel 20",
+              "nl": "Bijvoorbeeld 20"
+            }
+          }
+        ],
+        "id": "battery_below"
+      },
+      {
+        "title": {
+          "en": "The home !{{is|is not}} exporting to the grid",
+          "sv": "Hemmet !{{säljer|säljer inte}} el till nätet",
+          "no": "Hjemmet !{{selger|selger ikke}} strøm til nettet",
+          "da": "Hjemmet !{{sælger|sælger ikke}} strøm til nettet",
+          "de": "Das Haus !{{speist|speist nicht}} ins Netz ein",
+          "nl": "Het huis !{{levert|levert niet}} aan het net"
+        },
+        "hint": {
+          "en": "True while more than 10 W goes out to the grid, also when the battery sells. Uses the grid meter chosen in the HousePulse Energy Flow widget.",
+          "sv": "Sant medan mer än 10 W går ut på nätet, även när batteriet säljer. Använder nätmätaren som valts i widgeten HousePulse Energiflöde.",
+          "no": "Sann mens mer enn 10 W går ut på nettet, også når batteriet selger. Bruker nettmåleren som er valgt i widgeten HousePulse Energiflyt.",
+          "da": "Sand mens mere end 10 W går ud på nettet, også når batteriet sælger. Bruger netmåleren, der er valgt i widgetten HousePulse Energiflow.",
+          "de": "Wahr, solange mehr als 10 W ins Netz fließen, auch wenn der Speicher einspeist. Nutzt den Netzzähler, der im HousePulse-Widget Energiefluss gewählt ist.",
+          "nl": "Waar zolang meer dan 10 W naar het net gaat, ook wanneer de batterij levert. Gebruikt de energiemeter die in de widget HousePulse Energiestroom is gekozen."
+        },
+        "id": "is_exporting"
+      },
+      {
+        "title": {
+          "en": "Self-sufficiency !{{is|is not}} above a level",
+          "sv": "Egen försörjning !{{är|är inte}} över en nivå",
+          "no": "Egen forsyning !{{er|er ikke}} over et nivå",
+          "da": "Egen forsyning !{{er|er ikke}} over et niveau",
+          "de": "Die Autarkie !{{ist|ist nicht}} über einem Niveau",
+          "nl": "De zelfvoorziening !{{is|is niet}} boven een niveau"
+        },
+        "titleFormatted": {
+          "en": "Self-sufficiency [[period]] !{{is|is not}} above [[percent]] %",
+          "sv": "Egen försörjning [[period]] !{{är|är inte}} över [[percent]] %",
+          "no": "Egen forsyning [[period]] !{{er|er ikke}} over [[percent]] %",
+          "da": "Egen forsyning [[period]] !{{er|er ikke}} over [[percent]] %",
+          "de": "Die Autarkie [[period]] !{{ist|ist nicht}} über [[percent]] %",
+          "nl": "De zelfvoorziening [[period]] !{{is|is niet}} boven [[percent]] %"
+        },
+        "hint": {
+          "en": "Share of the home's use, including EV charging, that your own solar covers, directly or via the home battery. Needs a grid meter and a solar inverter chosen in the HousePulse Energy Flow widget.",
+          "sv": "Andelen av hemmets användning, inklusive laddning av elbil, som den egna solelen täcker, direkt eller via hembatteriet. Kräver en nätmätare och en solcellsväxelriktare som valts i widgeten HousePulse Energiflöde.",
+          "no": "Andelen av husets forbruk, inkludert lading av elbil, som egen solstrøm dekker, direkte eller via hjemmebatteriet. Krever en nettmåler og en solcelleomformer som er valgt i widgeten HousePulse Energiflyt.",
+          "da": "Andelen af husets forbrug, inklusive opladning af elbil, som egen solstrøm dækker, direkte eller via hjemmebatteriet. Kræver en netmåler og en solcelleinverter, der er valgt i widgetten HousePulse Energiflow.",
+          "de": "Anteil des Hausverbrauchs, einschließlich Wallbox, den der eigene Solarstrom direkt oder über den Heimspeicher deckt. Benötigt einen Netzzähler und einen Solar-Wechselrichter, die im HousePulse-Widget Energiefluss gewählt sind.",
+          "nl": "Het deel van het huisverbruik, inclusief laden van de elektrische auto, dat je eigen zonne-energie dekt, direct of via de thuisbatterij. Heeft een energiemeter en een omvormer van zonnepanelen nodig die in de widget HousePulse Energiestroom zijn gekozen."
+        },
+        "args": [
+          {
+            "name": "period",
+            "type": "dropdown",
+            "title": {
+              "en": "Period",
+              "sv": "Period",
+              "no": "Periode",
+              "da": "Periode",
+              "de": "Zeitraum",
+              "nl": "Periode"
+            },
+            "values": [
+              {
+                "id": "now",
+                "title": {
+                  "en": "right now",
+                  "sv": "just nu",
+                  "no": "akkurat nå",
+                  "da": "lige nu",
+                  "de": "jetzt",
+                  "nl": "nu"
+                }
+              },
+              {
+                "id": "today",
+                "title": {
+                  "en": "today",
+                  "sv": "idag",
+                  "no": "i dag",
+                  "da": "i dag",
+                  "de": "heute",
+                  "nl": "vandaag"
+                }
+              }
+            ]
+          },
+          {
+            "name": "percent",
+            "type": "number",
+            "min": 0,
+            "max": 99,
+            "step": 1,
+            "title": {
+              "en": "Level in %",
+              "sv": "Nivå i %",
+              "no": "Nivå i %",
+              "da": "Niveau i %",
+              "de": "Niveau in %",
+              "nl": "Niveau in %"
+            },
+            "placeholder": {
+              "en": "For example 50",
+              "sv": "Till exempel 50",
+              "no": "For eksempel 50",
+              "da": "F.eks. 50",
+              "de": "Zum Beispiel 50",
+              "nl": "Bijvoorbeeld 50"
+            }
+          }
+        ],
+        "id": "self_sufficiency_above"
       }
     ]
   },
   "widgets": {
     "energy_flow_dash": {
-      "id": "energy_flow_dash",
       "name": {
         "en": "Energy Flow",
         "sv": "Energiflöde",
@@ -383,6 +794,26 @@
             "nl": "Teken batterij omkeren"
           },
           "value": false
+        },
+        {
+          "id": "voltage_device",
+          "type": "autocomplete",
+          "title": {
+            "en": "Grid voltage meter (optional)",
+            "sv": "Nätspänningsmätare (valfri)",
+            "no": "Nettspenningsmåler (valgfri)",
+            "da": "Netspændingsmåler (valgfri)",
+            "de": "Netzspannungszähler (optional)",
+            "nl": "Netspanningsmeter (optioneel)"
+          },
+          "hint": {
+            "en": "A device that reports the grid voltage, e.g. a three-phase meter. Without it, the grid meter's voltage is used, otherwise the solar inverter's. Shows today's highest voltage and warns close to where solar inverters switch off.",
+            "sv": "En enhet som rapporterar nätspänningen, t.ex. en trefasmätare. Utan den används spänningen från elmätaren, annars från solcellsväxelriktaren. Visar dagens högsta spänning och varnar nära den nivå där solcellsväxelriktare stängs av.",
+            "no": "En enhet som rapporterer nettspenningen, f.eks. en trefasmåler. Uten den brukes spenningen fra nettmåleren, ellers fra solcelleomformeren. Viser dagens høyeste spenning og varsler nær nivået der solcelleomformere kobler ut.",
+            "da": "En enhed, der rapporterer netspændingen, f.eks. en trefaset måler. Uden den bruges spændingen fra netmåleren, ellers fra solcelleinverteren. Viser dagens højeste spænding og advarer tæt på det niveau, hvor solcelleinvertere slukker.",
+            "de": "Ein Gerät, das die Netzspannung meldet, z. B. ein Dreiphasen-Zähler. Ohne es wird die Spannung des Netzzählers verwendet, sonst die des Solar-Wechselrichters. Zeigt die höchste Spannung des Tages und warnt nahe dem Wert, bei dem Solar-Wechselrichter abschalten.",
+            "nl": "Een apparaat dat de netspanning meldt, bijv. een driefasenmeter. Zonder dit apparaat wordt de spanning van de netmeter gebruikt, anders die van de zonnestroomomvormer. Toont de hoogste spanning van vandaag en waarschuwt dicht bij het punt waarop zonne-omvormers uitschakelen."
+          }
         },
         {
           "id": "home_device",
@@ -586,7 +1017,87 @@
           "method": "GET",
           "path": "/suggest"
         }
-      }
+      },
+      "id": "energy_flow_dash"
+    },
+    "energy_history": {
+      "name": {
+        "en": "Energy History",
+        "sv": "Energihistorik",
+        "no": "Energihistorikk",
+        "da": "Energihistorik",
+        "de": "Energieverlauf",
+        "nl": "Energiegeschiedenis"
+      },
+      "height": 360,
+      "transparent": false,
+      "settings": [
+        {
+          "id": "days",
+          "type": "dropdown",
+          "title": {
+            "en": "Days to show",
+            "sv": "Dagar att visa",
+            "no": "Dager å vise",
+            "da": "Dage at vise",
+            "de": "Anzahl Tage anzeigen",
+            "nl": "Dagen tonen"
+          },
+          "value": "7",
+          "values": [
+            {
+              "id": "7",
+              "title": {
+                "en": "7 days",
+                "sv": "7 dagar",
+                "no": "7 dager",
+                "da": "7 dage",
+                "de": "7 Tage",
+                "nl": "7 dagen"
+              }
+            },
+            {
+              "id": "30",
+              "title": {
+                "en": "30 days",
+                "sv": "30 dagar",
+                "no": "30 dager",
+                "da": "30 dage",
+                "de": "30 Tage",
+                "nl": "30 dagen"
+              }
+            }
+          ]
+        },
+        {
+          "id": "show_peaks",
+          "type": "checkbox",
+          "title": {
+            "en": "Show power peaks and voltage",
+            "sv": "Visa effekttoppar och spänning",
+            "no": "Vis effekttopper og spenning",
+            "da": "Vis effekttoppe og spænding",
+            "de": "Leistungsspitzen und Spannung anzeigen",
+            "nl": "Vermogenspieken en spanning tonen"
+          },
+          "value": true,
+          "hint": {
+            "en": "This hour's average and forecast, the month's three highest peaks on different days, and today's highest grid voltage.",
+            "sv": "Timmens medelvärde och prognos, månadens tre högsta toppar på olika dagar och dagens högsta nätspänning.",
+            "no": "Timens gjennomsnitt og prognose, månedens tre høyeste topper på ulike dager og dagens høyeste nettspenning.",
+            "da": "Timens gennemsnit og prognose, månedens tre højeste toppe på forskellige dage og dagens højeste netspænding.",
+            "de": "Der Stundendurchschnitt und die Prognose, die drei höchsten Spitzen des Monats an verschiedenen Tagen und die höchste Netzspannung des Tages.",
+            "nl": "Het uurgemiddelde en de prognose, de drie hoogste pieken van de maand op verschillende dagen en de hoogste netspanning van vandaag."
+          }
+        }
+      ],
+      "api": {
+        "getHistory": {
+          "method": "GET",
+          "path": "/history"
+        }
+      },
+      "id": "energy_history"
     }
   }
 }

@@ -9,7 +9,7 @@
  */
 module.exports = {
 
-  // POST /subscribe  { instanceId, sourceIds, split } → { sources, split, debug, serverTime }
+  // POST /subscribe  { instanceId, sourceIds, split } → { sources, split, voltage, debug, serverTime }
   // split: { grid, solar, ev, battery: [sourceId], invert: { grid, battery } } for "charged from solar"
   async subscribe({ homey, body }) {
     const { instanceId, sourceIds, split } = body || {};

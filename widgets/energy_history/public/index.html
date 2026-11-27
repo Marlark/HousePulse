@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- homey-widget-full: no Homey padding; the widget has its own spacing (and auto height measures it) -->
+<body class="homey-widget-full">
+<main id="root">
+
+  <p id="message" class="message" hidden></p>
+
+  <div id="content" hidden>
+    <section class="chart" data-chart="energy">
+      <div class="legend" data-legend></div>
+      <svg class="chart__svg" data-svg role="img"></svg>
+    </section>
+
+    <section class="chart" data-chart="share">
+      <div class="legend" data-legend></div>
+      <svg class="chart__svg" data-svg role="img"></svg>
+    </section>
+
+    <!-- Figures of the tapped day (today until one is tapped) -->
+    <div id="readout" class="readout" aria-live="polite"></div>
+
+    <button id="table-toggle" class="toggle" type="button" aria-expanded="false"></button>
+    <div id="table-wrap" class="table-wrap" hidden><table id="table"></table></div>
+
+    <section id="peaks" class="peaks" hidden></section>
+  </div>
+
+</main>
+
+  <script>
+    'use strict';
+
+    const REFRESH_MS = 60 * 1000;
+    const API_TIMEOUT_MS = 10 * 1000;
+    const STARTING_RETRY_MS = 5 * 1000;
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const CHARTS = {
+      energy: { height: 110, series: ['bought', 'solar', 'sold'] },
+      share: { height: 78, series: ['selfSufficiency', 'evSolarShare'], max: 1 },
+    };
+
+    // Languages follow Homey's language codes (en, sv, no, da, de, nl).
+    const STRINGS = {
+      en: {
+        loading: 'Loading history…', starting: 'HousePulse is starting…', error: 'Could not load the history. Retrying shortly…',
+        notConfigured: 'Add the Energy Flow widget and choose a grid meter. The history follows its devices.',
+        empty: 'The history starts today. It fills up one day at a time.',
+        bought: 'Bought', solar: 'Solar', sold: 'Sold', ev: 'EV', selfSufficiency: 'Self-sufficient', evSolarShare: 'EV from solar',
+        maxVolts: 'Max voltage', today: 'Today', date: 'Date', showTable: 'Show table', hideTable: 'Hide table',
+        thisHour: 'This hour', average: 'used {value}', forecast: 'forecast {value}', monthPeaks: 'Top peaks this month',
+        noPeaks: 'No full hour yet this month.', voltage: 'Grid voltage', voltageNow: 'now {value}', voltageMax: 'today max {value} at {time}',
+      },
+      sv: {
+        loading: 'Hämtar historik…', starting: 'HousePulse startar…', error: 'Kunde inte hämta historiken. Försöker igen strax…',
+        notConfigured: 'Lägg till widgeten Energiflöde och välj en elmätare. Historiken följer dess enheter.',
+        empty: 'Historiken börjar i dag. Den fylls på en dag i taget.',
+        bought: 'Köpt', solar: 'Sol', sold: 'Sålt', ev: 'Bil', selfSufficiency: 'Självförsörjning', evSolarShare: 'Bilens solandel',
+        maxVolts: 'Högsta spänning', today: 'Idag', date: 'Datum', showTable: 'Visa tabell', hideTable: 'Dölj tabell',
+        thisHour: 'Den här timmen', average: 'hittills {value}', forecast: 'prognos {value}', monthPeaks: 'Månadens högsta toppar',
+        noPeaks: 'Ingen hel timme ännu den här månaden.', voltage: 'Nätspänning', voltageNow: 'nu {value}', voltageMax: 'högst i dag {value} kl. {time}',
+      },
+      no: {
+        loading: 'Henter historikk…', starting: 'HousePulse starter…', error: 'Kunne ikke hente historikken. Prøver igjen snart…',
+        notConfigured: 'Legg til widgeten Energiflyt og velg en strømmåler. Historikken følger enhetene der.',
+        empty: 'Historikken starter i dag. Den fylles opp én dag om gangen.',
+        bought: 'Kjøpt', solar: 'Sol', sold: 'Solgt', ev: 'Bil', selfSufficiency: 'Selvforsyning', evSolarShare: 'Bilens solandel',
+        maxVolts: 'Høyeste spenning', today: 'I dag', date: 'Dato', showTable: 'Vis tabell', hideTable: 'Skjul tabell',
+        thisHour: 'Denne timen', average: 'så langt {value}', forecast: 'prognose {value}', monthPeaks: 'Månedens høyeste topper',
+        noPeaks: 'Ingen hel time ennå denne måneden.', voltage: 'Nettspenning', voltageNow: 'nå {value}', voltageMax: 'høyest i dag {value} kl. {time}',
+      },
+      da: {
+        loading: 'Henter historik…', starting: 'HousePulse starter…', error: 'Kunne ikke hente historikken. Prøver igen om lidt…',
+        notConfigured: 'Tilføj widgetten Energiflow og vælg en elmåler. Historikken følger dens enheder.',
+        empty: 'Historikken starter i dag. Den fyldes op én dag ad gangen.',
+        bought: 'Købt', solar: 'Sol', sold: 'Solgt', ev: 'Bil', selfSufficiency: 'Selvforsyning', evSolarShare: 'Bilens solandel',
+        maxVolts: 'Højeste spænding', today: 'I dag', date: 'Dato', showTable: 'Vis tabel', hideTable: 'Skjul tabel',
+        thisHour: 'Denne time', average: 'indtil nu {value}', forecast: 'prognose {value}', monthPeaks: 'Månedens højeste spidser',
+        noPeaks: 'Ingen hel time endnu i denne måned.', voltage: 'Netspænding', voltageNow: 'nu {value}', voltageMax: 'højest i dag {value} kl. {time}',
+      },
+      de: {
+        loading: 'Verlauf wird geladen…', starting: 'HousePulse startet…', error: 'Verlauf konnte nicht geladen werden. Neuer Versuch in Kürze…',
+        notConfigured: 'Füge das Widget Energiefluss hinzu und wähle einen Stromzähler. Der Verlauf folgt dessen Geräten.',
+        empty: 'Der Verlauf beginnt heute. Er füllt sich Tag für Tag.',
+        bought: 'Bezogen', solar: 'Solar', sold: 'Eingespeist', ev: 'Auto', selfSufficiency: 'Autarkie', evSolarShare: 'Auto aus Solar',
+        maxVolts: 'Max. Spannung', today: 'Heute', date: 'Datum', showTable: 'Tabelle zeigen', hideTable: 'Tabelle ausblenden',
+        thisHour: 'Diese Stunde', average: 'bisher {value}', forecast: 'Prognose {value}', monthPeaks: 'Höchste Spitzen diesen Monat',
+        noPeaks: 'Noch keine volle Stunde in diesem Monat.', voltage: 'Netzspannung', voltageNow: 'jetzt {value}', voltageMax: 'heute max. {value} um {time}',
+      },
+      nl: {
+        loading: 'Geschiedenis laden…', starting: 'HousePulse start…', error: 'Kon de geschiedenis niet laden. Zo meteen opnieuw…',
+        notConfigured: 'Voeg de widget Energiestroom toe en kies een energiemeter. De geschiedenis volgt die apparaten.',
+        empty: 'De geschiedenis begint vandaag. Er komt elke dag een dag bij.',
+        bought: 'Afgenomen', solar: 'Zon', sold: 'Teruggeleverd', ev: 'Auto', selfSufficiency: 'Zelfvoorziening', evSolarShare: 'Auto op zon',
+        maxVolts: 'Hoogste spanning', today: 'Vandaag', date: 'Datum', showTable: 'Tabel tonen', hideTable: 'Tabel verbergen',
+        thisHour: 'Dit uur', average: 'tot nu {value}', forecast: 'verwacht {value}', monthPeaks: 'Hoogste pieken deze maand',
+        noPeaks: 'Nog geen vol uur deze maand.', voltage: 'Netspanning', voltageNow: 'nu {value}', voltageMax: 'vandaag max. {value} om {time}',
+      },
+    };
+
+    function pickLanguage(Homey) {
+      let lang = null;
+      try {
+        if (Homey.i18n && typeof Homey.i18n.getLanguage === 'function') lang = Homey.i18n.getLanguage();
+      } catch (err) { /* fall through */ }
+      lang = String(lang || navigator.language || 'en').slice(0, 2).toLowerCase();
+      if (lang === 'nb' || lang === 'nn') lang = 'no'; // browser codes for Norwegian
+      return STRINGS[lang] ? lang : 'en';
+    }
+
+    function withTimeout(promise, ms) {
+      let timer;
+      return Promise.race([
+        promise,
+        new Promise((resolve, reject) => {
+          timer = setTimeout(() => reject(new Error(`Timed out after ${ms} ms`)), ms);
+        }),
+      ]).finally(() => clearTimeout(timer));
+    }
+
+    /** A round number at or above `value` for the top of the kWh axis. */
+    function niceMax(value) {
+      if (!(value > 0)) return 1;
+      const step = 10 ** Math.floor(Math.log10(value));
+      return [1, 2, 4, 5, 10].map((f) => f * step).find((max) => max >= value);
+    }
+
+    // eslint-disable-next-line no-unused-vars
+    async function onHomeyReady(Homey) {
+      const lang = pickLanguage(Homey);
+      const t = STRINGS[lang];
+      const settings = (await Promise.resolve(Homey.getSettings())) || {};
+      const dayCount = settings.days === '30' ? 30 : 7;
+      const showPeaks = settings.show_peaks !== false;
+      const number = (value, digits) => new Intl.NumberFormat(lang, {
+        minimumFractionDigits: digits, maximumFractionDigits: digits,
+      }).format(value);
+
+      const format = (key, value) => {
+        if (value === null || value === undefined) return '—';
+        if (key === 'selfSufficiency' || key === 'evSolarShare') return `${number(value * 100, 0)} %`;
+        if (key === 'maxVolts') return `${number(value, 0)} V`;
+        return `${number(value, value >= 100 ? 0 : 1)} kWh`;
+      };
+      const kw = (value) => (value === null ? '—' : `${number(value, 1)} kW`);
+      const volts = (value) => (value === null ? '—' : `${number(value, 0)} V`);
+
+      const $ = (id) => document.getElementById(id);
+      let data = null;
+      let selected = null; // date of the tapped day; null follows today
+      let tableOpen = false;
+      let reportedHeight = 0;
+
+      /** A calendar date (YYYY-MM-DD) as text, independent of the browser's time zone. */
+      const dateText = (date, options) => new Date(`${date}T12:00:00Z`).toLocaleDateString(lang, { timeZone: 'UTC', ...options });
+      const timeText = (ts, options) => {
+        const base = { hour: '2-digit', minute: '2-digit', ...options };
+        try {
+          return new Date(ts).toLocaleString(lang, { ...base, timeZone: data && data.timeZone });
+        } catch (err) {
+          return new Date(ts).toLocaleString(lang, base);
+        }
+      };
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function svgEl(tag, attributes) {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+        return node;
+      }
+
+      function legendItem(series, text) {
+        const item = el('span', `legend__item series--${series}`);
+        item.append(el('span', 'legend__swatch'), el('span', null, text));
+        return item;
+      }
+
+      const has = (key) => data.days.some((day) => day[key] !== null);
+
+      /** A bar with a rounded data end, standing on the baseline. */
+      function barPath(x, y, width, height) {
+        const r = Math.min(3, width / 2, height);
+        return `M${x} ${y + height}V${y + r}Q${x} ${y} ${x + r} ${y}H${x + width - r}Q${x + width} ${y} ${x + width} ${y + r}V${y + height}Z`;
+      }
+
+      function select(date) {
+        selected = date;
+        render();
+      }
+
+      function renderChart(name) {
+        const section = document.querySelector(`[data-chart="${name}"]`);
+        const spec = CHARTS[name];
+        const series = spec.series.filter(has);
+        section.hidden = !series.length;
+        if (!series.length) return;
+
+        const legend = section.querySelector('[data-legend]');
+        legend.replaceChildren(...series.map((key) => legendItem(key, t[key])));
+
+        const svg = section.querySelector('[data-svg]');
+        const width = Math.max(200, svg.clientWidth || document.body.clientWidth - 24 || 300);
+        const { height } = spec;
+        const left = 28;
+        const top = 6;
+        const axis = 14; // room for the day labels
+        const plotW = width - left;
+        const plotH = height - top - axis;
+        const max = spec.max || niceMax(Math.max(...data.days.flatMap((day) => series.map((key) => day[key] || 0))));
+        svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        svg.setAttribute('height', height);
+        svg.setAttribute('aria-label', series.map((key) => t[key]).join(', '));
+        const parts = [];
+
+        for (const fraction of [0, 0.5, 1]) {
+          const y = top + plotH * (1 - fraction);
+          parts.push(svgEl('line', { class: 'grid-line', x1: left, x2: width, y1: y, y2: y }));
+          const label = svgEl('text', { class: 'axis', x: left - 4, y: y + 3, 'text-anchor': 'end' });
+          label.textContent = spec.max ? `${fraction * 100} %` : number(max * fraction, max < 2 ? 1 : 0);
+          parts.push(label);
+        }
+
+        const slot = plotW / data.days.length;
+        const gap = slot > 20 ? 2 : 1; // between the bars of one day
+        const barW = Math.max(1, Math.min(12, (slot * 0.8 - gap * (series.length - 1)) / series.length));
+        const groupW = barW * series.length + gap * (series.length - 1);
+        const shownDate = selected || data.days[data.days.length - 1].date;
+        const every = data.days.length > 10 ? 7 : 1; // day labels
+
+        data.days.forEach((day, i) => {
+          const x0 = left + i * slot;
+          if (day.date === shownDate) {
+            parts.push(svgEl('rect', { class: 'day-selected', x: x0, y: top, width: slot, height: plotH }));
+          }
+          series.forEach((key, j) => {
+            if (!(day[key] > 0)) return;
+            const h = Math.max(1, (Math.min(day[key], max) / max) * plotH);
+            parts.push(svgEl('path', {
+              class: `bar series--${key}`,
+              d: barPath(x0 + (slot - groupW) / 2 + j * (barW + gap), top + plotH - h, barW, h),
+            }));
+          });
+          if ((data.days.length - 1 - i) % every === 0) {
+            const label = svgEl('text', { class: 'axis', x: x0 + slot / 2, y: height - 3, 'text-anchor': 'middle' });
+            label.textContent = every === 1 ? dateText(day.date, { weekday: 'short' }) : String(Number(day.date.slice(8)));
+            // A label at the edge must not be cut off.
+            if (every > 1 && i === data.days.length - 1) label.setAttribute('text-anchor', 'end');
+            if (every > 1 && i === data.days.length - 1) label.setAttribute('x', width);
+            parts.push(label);
+          }
+          // The whole column is the target, much bigger than the bars.
+          const hit = svgEl('rect', { class: 'hit', x: x0, y: 0, width: slot, height, 'data-date': day.date });
+          const title = svgEl('title', {});
+          title.textContent = `${dateText(day.date, { day: 'numeric', month: 'short' })}: ${series.map((key) => `${t[key]} ${format(key, day[key])}`).join(', ')}`;
+          hit.append(title);
+          hit.addEventListener('click', () => select(day.date));
+          parts.push(hit);
+        });
+        svg.replaceChildren(...parts);
+      }
+
+      function renderReadout() {
+        const today = data.days[data.days.length - 1].date;
+        const day = data.days.find((d) => d.date === selected) || data.days[data.days.length - 1];
+        const title = el('b', 'readout__date', day.date === today ? t.today
+          : dateText(day.date, { weekday: 'short', day: 'numeric', month: 'short' }));
+        const items = ['bought', 'solar', 'sold', 'ev', 'selfSufficiency', 'evSolarShare', 'maxVolts']
+          .filter((key) => has(key))
+          .map((key) => {
+            const item = el('span', 'readout__item');
+            item.append(el('span', null, t[key]), document.createTextNode(' '), el('b', null, format(key, day[key])));
+            return item;
+          });
+        $('readout').replaceChildren(title, ...items);
+      }
+
+      function renderTable() {
+        const toggle = $('table-toggle');
+        toggle.textContent = tableOpen ? t.hideTable : t.showTable;
+        toggle.setAttribute('aria-expanded', String(tableOpen));
+        $('table-wrap').hidden = !tableOpen;
+        if (!tableOpen) return;
+        const keys = ['bought', 'solar', 'sold', 'ev', 'selfSufficiency', 'evSolarShare', 'maxVolts'].filter(has);
+        const row = (cells, tag) => {
+          const tr = el('tr');
+          tr.append(...cells.map((text) => el(tag, null, text)));
+          return tr;
+        };
+        $('table').replaceChildren(
+          row([t.date, ...keys.map((key) => t[key])], 'th'),
+          ...[...data.days].reverse().map((day) => row([
+            dateText(day.date, { day: 'numeric', month: 'short' }), ...keys.map((key) => format(key, day[key])),
+          ], 'td')),
+        );
+      }
+
+      function renderPeaks() {
+        const section = $('peaks');
+        const { peaks, voltage } = data;
+        section.hidden = !showPeaks || !peaks;
+        if (section.hidden) return;
+        const line = (label, text) => {
+          const p = el('p', 'peaks__line');
+          p.append(el('span', null, label), document.createTextNode(' '), el('b', null, text));
+          return p;
+        };
+        const parts = [line(t.thisHour, [
+          t.average.replace('{value}', kw(peaks.average)), t.forecast.replace('{value}', kw(peaks.forecast)),
+        ].join(' · '))];
+        parts.push(el('p', 'peaks__title', t.monthPeaks));
+        if (peaks.top.length) {
+          const list = el('ol', 'peaks__list');
+          list.append(...peaks.top.map((peak) => {
+            const li = el('li');
+            li.append(el('b', null, kw(peak.kw)), document.createTextNode(' '),
+              el('span', null, timeText(peak.start, { day: 'numeric', month: 'short' })));
+            return li;
+          }));
+          parts.push(list);
+        } else {
+          parts.push(el('p', 'peaks__line', t.noPeaks));
+        }
+        if (voltage) {
+          const text = [];
+          if (voltage.current !== null) text.push(t.voltageNow.replace('{value}', volts(voltage.current)));
+          if (voltage.max !== null) {
+            text.push(t.voltageMax.replace('{value}', volts(voltage.max)).replace('{time}', timeText(voltage.maxAt)));
+          }
+          parts.push(line(t.voltage, text.join(' · ')));
+        }
+        section.replaceChildren(...parts);
+      }
+
+      function showMessage(text) {
+        $('message').textContent = text;
+        $('message').hidden = false;
+        $('content').hidden = true;
+      }
+
+      function measureHeight() {
+        const style = window.getComputedStyle(document.body);
+        const padding = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
+        return Math.ceil($('root').getBoundingClientRect().height + padding);
+      }
+      function updateHeight() {
+        const height = measureHeight();
+        if (height <= 0 || Math.abs(height - reportedHeight) < 2) return;
+        reportedHeight = height;
+        if (typeof Homey.setHeight === 'function') Homey.setHeight(height);
+      }
+
+      function render() {
+        if (!data) return;
+        if (data.starting) {
+          showMessage(t.starting);
+          return;
+        }
+        const anyHistory = data.days.some((day) => Object.keys(day).some((key) => key !== 'date' && day[key] !== null));
+        if (!anyHistory && !data.peaks) {
+          showMessage(data.configured ? t.empty : t.notConfigured);
+          return;
+        }
+        $('message').hidden = true;
+        $('content').hidden = false;
+        renderChart('energy');
+        renderChart('share');
+        $('readout').hidden = !anyHistory;
+        $('table-toggle').hidden = !anyHistory;
+        if (anyHistory) renderReadout();
+        renderTable();
+        renderPeaks();
+        // Not (or no longer) configured, but there is older history: say so under it.
+        if (!data.configured) {
+          $('message').textContent = t.notConfigured;
+          $('message').hidden = false;
+        }
+        updateHeight();
+      }
+
+      let retryTimer = null;
+      let loading = false;
+      async function load() {
+        if (loading) return;
+        loading = true;
+        try {
+          const result = await withTimeout(Homey.api('GET', '/history'), API_TIMEOUT_MS);
+          // The app sends the longest period; this widget shows the days chosen in its settings.
+          if (result.days) result.days = result.days.slice(-dayCount);
+          data = result;
+          render();
+          if (data.starting && !retryTimer) {
+            retryTimer = setTimeout(() => { retryTimer = null; load(); }, STARTING_RETRY_MS);
+          }
+        } catch (err) {
+          console.error('HousePulse: could not load the history', err);
+          if (!data || data.starting) showMessage(t.error);
+        } finally {
+          loading = false;
+        }
+        updateHeight();
+      }
+
+      $('table-toggle').addEventListener('click', () => {
+        tableOpen = !tableOpen;
+        renderTable();
+        updateHeight();
+      });
+
+      // Tell Homey the widget is ready before talking to the app, which may still be starting.
+      showMessage(t.loading);
+      reportedHeight = measureHeight();
+      Homey.ready({ height: reportedHeight || undefined });
+      load();
+
+      if (typeof ResizeObserver === 'function') {
+        let width = 0;
+        // Redraw the charts when the column width changes.
+        new ResizeObserver(() => requestAnimationFrame(() => {
+          const now = $('root').clientWidth;
+          if (now !== width) {
+            width = now;
+            render();
+          }
+          updateHeight();
+        })).observe($('root'));
+      }
+
+      // Paused while the dashboard is not visible; caught up when it is shown again.
+      let timer = null;
+      const start = () => { if (!timer) timer = setInterval(load, REFRESH_MS); };
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          clearInterval(timer);
+          timer = null;
+          return;
+        }
+        start();
+        load();
+      });
+      if (document.visibilityState !== 'hidden') start();
+    }
+  </script>
+</body>
+</html>
