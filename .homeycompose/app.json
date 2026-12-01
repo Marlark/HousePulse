@@ -74,6 +74,10 @@
     "getHistoryCsv": {
       "method": "GET",
       "path": "/history-csv"
+    },
+    "getSetup": {
+      "method": "GET",
+      "path": "/setup"
     }
   }
 }

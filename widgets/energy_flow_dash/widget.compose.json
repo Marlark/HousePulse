@@ -375,16 +375,16 @@
         "pl": "Główny bezpiecznik"
       },
       "hint": {
-        "en": "The widget warns when a phase reaches 90 % of this.",
-        "sv": "Widgeten varnar när en fas når 90 % av detta.",
-        "no": "Widgeten varsler når en fase når 90 % av dette.",
-        "da": "Widgetten advarer, når en fase når 90 % af dette.",
-        "de": "Das Widget warnt, wenn eine Phase 90 % davon erreicht.",
-        "nl": "De widget waarschuwt wanneer een fase 90 % hiervan bereikt.",
-        "fr": "Le widget prévient lorsqu'une phase atteint 90 % de cette valeur.",
-        "es": "El widget avisa cuando una fase llega al 90 % de este valor.",
-        "it": "Il widget avvisa quando una fase raggiunge il 90 % di questo valore.",
-        "pl": "Widżet ostrzega, gdy faza osiągnie 90 % tej wartości."
+        "en": "The widget warns when a phase reaches 90 % of this. The app also uses this value for the flow tag with the free current on the most loaded phase. The tag does not protect the fuse.",
+        "sv": "Widgeten varnar när en fas når 90 % av detta. Appen använder också värdet för flödestaggen med ledig ström på den mest belastade fasen. Taggen skyddar inte säkringen.",
+        "no": "Widgeten varsler når en fase når 90 % av dette. Appen bruker også verdien til flyt-taggen med ledig strøm på den mest belastede fasen. Taggen beskytter ikke sikringen.",
+        "da": "Widgetten advarer, når en fase når 90 % af dette. Appen bruger også værdien til flow-tagget med ledig strøm på den mest belastede fase. Tagget beskytter ikke sikringen.",
+        "de": "Das Widget warnt, wenn eine Phase 90 % davon erreicht. Die App nutzt den Wert außerdem für das Flow-Tag mit dem freien Strom auf der am stärksten belasteten Phase. Das Tag schützt die Sicherung nicht.",
+        "nl": "De widget waarschuwt wanneer een fase 90 % hiervan bereikt. De app gebruikt de waarde ook voor de flow-tag met de vrije stroom op de zwaarst belaste fase. De tag beschermt de zekering niet.",
+        "fr": "Le widget prévient lorsqu'une phase atteint 90 % de cette valeur. L'application utilise aussi cette valeur pour le jeton de flux indiquant le courant disponible sur la phase la plus chargée. Ce jeton ne protège pas le disjoncteur.",
+        "es": "El widget avisa cuando una fase llega al 90 % de este valor. La app también usa este valor para la etiqueta de flujo con la corriente libre en la fase más cargada. La etiqueta no protege el fusible.",
+        "it": "Il widget avvisa quando una fase raggiunge il 90 % di questo valore. L'app usa questo valore anche per il token di flusso con la corrente libera sulla fase più carica. Il token non protegge il fusibile.",
+        "pl": "Widżet ostrzega, gdy faza osiągnie 90 % tej wartości. Aplikacja używa tej wartości także do znacznika przepływu z wolnym prądem na najbardziej obciążonej fazie. Znacznik nie chroni bezpiecznika."
       },
       "value": "0",
       "values": [

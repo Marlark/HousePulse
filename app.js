@@ -13,11 +13,17 @@ const DayHistory = require('./lib/DayHistory');
 const ThresholdWatch = require('./lib/ThresholdWatch');
 const ChargeSession = require('./lib/ChargeSession');
 const PowerHistory = require('./lib/PowerHistory');
+const ChargeLog = require('./lib/ChargeLog');
+const PeriodTotals = require('./lib/PeriodTotals');
+const DayPeaks = require('./lib/DayPeaks');
+const DayGaps = require('./lib/DayGaps');
+const DaySnapshots = require('./lib/DaySnapshots');
 const {
   MAX_SOURCES_PER_INSTANCE, MAX_SOURCE_ID_LENGTH, INSTANCE_TTL_MS, SOURCE_RETENTION_MS,
   TICK_INTERVAL_MS, SAVE_INTERVAL_MS, MAX_RECENT_ERRORS, HOUR_MS, EVENT_LOG_SETTING, DEBUG_ENABLED,
   DEBUG_STATUS_INTERVAL_MS, NONE_ID, HOME_SETUP_SETTING, PEAKS_SETTING, VOLTAGE_SETTING, HISTORY_SETTING,
-  CHARGE_SETTING, POWER_HISTORY_SETTING, CURRENT_SETTING,
+  CHARGE_SETTING, POWER_HISTORY_SETTING, CURRENT_SETTING, CHARGE_LOG_SETTING, PERIOD_TOTALS_SETTING,
+  DAY_PEAKS_SETTING, DAY_GAPS_SETTING, DAY_SNAPSHOTS_SETTING,
 } = require('./lib/app/constants');
 
 // The app's methods, one module per responsibility (see the header of each file).
@@ -31,6 +37,7 @@ const PARTS = [
   require('./lib/app/reports'),
   require('./lib/app/details'),
   require('./lib/app/homeMeter'),
+  require('./lib/app/setup'),
   require('./lib/app/watchdog'),
   require('./lib/app/diagnostics'),
 ];
@@ -50,6 +57,7 @@ const PARTS = [
  *   details.js     the last 24 hours of power, for the widget's node details
  *   homeMeter.js   the virtual devices: home meter and today's figures (drivers/)
  *   watchdog.js    self-repair, silent devices, event log
+ *   setup.js       the settings page's overview of the followed devices, and its checklist
  *   diagnostics.js the diagnostics report and debug logging
  */
 class HousePulseApp extends Homey.App {
@@ -87,6 +95,11 @@ class HousePulseApp extends Homey.App {
     this.thresholds = new ThresholdWatch();
     this.charge = new ChargeSession({ data: this.homey.settings.get(CHARGE_SETTING) });
     this.powerHistory = new PowerHistory({ data: this.homey.settings.get(POWER_HISTORY_SETTING) });
+    this.chargeLog = new ChargeLog({ data: this.homey.settings.get(CHARGE_LOG_SETTING) });
+    this.periodTotals = new PeriodTotals({ data: this.homey.settings.get(PERIOD_TOTALS_SETTING) });
+    this.dayPeaks = new DayPeaks({ data: this.homey.settings.get(DAY_PEAKS_SETTING) });
+    this.dayGaps = new DayGaps({ today, data: this.homey.settings.get(DAY_GAPS_SETTING) });
+    this.daySnapshots = new DaySnapshots({ data: this.homey.settings.get(DAY_SNAPSHOTS_SETTING) });
     this.flowArgs = new Map(); // trigger card id -> the arguments the user's flows use
     this.voltageKeys = new Set(); // "<deviceId>|<capability>" currently read as grid voltage
     this.currentKeys = new Set(); // the same for the phase currents
@@ -111,6 +124,7 @@ class HousePulseApp extends Homey.App {
 
     this.registerAutocompleteListeners();
     this.registerFlowCards();
+    this.createFreeCurrentToken();
     this.tickTimer = this.homey.setInterval(() => this.onTick(), TICK_INTERVAL_MS);
     this.saveTimer = this.homey.setInterval(() => this.saveState(), SAVE_INTERVAL_MS);
 
@@ -149,6 +163,7 @@ class HousePulseApp extends Homey.App {
   async onUninit() {
     this.homey.clearInterval(this.tickTimer);
     this.homey.clearInterval(this.saveTimer);
+    this.clearFreeCurrent();
     if (this.debugTimer) this.homey.clearInterval(this.debugTimer);
 
     this.ledger.tick();
@@ -212,7 +227,9 @@ class HousePulseApp extends Homey.App {
         voltageDevice: meter(split.voltageDevice),
         currentDevice: meter(split.currentDevice),
         batteryCapacity: split.batteryCapacity,
+        mainFuse: split.mainFuse,
       }, instanceId, now);
+      this.updateFreeCurrent(now); // a lower fuse or another meter counts at once
     }
     this.widgetInstances.set(instanceId, { sourceIds: wanted, lastSeen: now, splitKey });
     // Hour precision is plenty for the 7-day retention, and avoids a storage write every minute.
@@ -271,6 +288,8 @@ class HousePulseApp extends Homey.App {
       split: splitKey ? { key: splitKey, ...this.split.get(splitKey) } : null,
       voltage: this.voltageFor(split && split.grid, now),
       current: this.currentFor(split && split.grid, now),
+      periods: this.periodsFor(split, now),
+      yesterday: this.yesterdayFor(split, now),
       debug: DEBUG_ENABLED,
       serverTime: Date.now(),
     };
@@ -308,6 +327,8 @@ class HousePulseApp extends Homey.App {
       if (!this.isStarting) {
         this.history.close(endedDate);
         this.sendDaySummary(endedDate);
+        // The ended day was added to its month by this tick (see recordHistory).
+        if (endedDate.slice(0, 7) !== date.slice(0, 7)) this.sendMonthSummary(endedDate.slice(0, 7));
       }
       this.saveState();
     }

@@ -160,6 +160,7 @@ async function createApp({
     return flowCards.get(id);
   };
   const settingsWrites = [];
+  const flowTokens = new Map();
   const timeouts = new Map(); // id -> fn; run with runTimeouts()
   let nextTimeout = 1;
   const homey = {
@@ -178,7 +179,16 @@ async function createApp({
     geolocation: { getLatitude: () => 55.43, getLongitude: () => 13.82 },
     i18n: { getLanguage: () => language },
     api: { realtime: (event, data) => realtime.push({ event, data }) },
-    flow: { getTriggerCard: flowCard, getConditionCard: flowCard },
+    flow: {
+      getTriggerCard: flowCard,
+      getConditionCard: flowCard,
+      // Global flow tags: tests read `flowTokens.get(id).value`.
+      createToken: async (id, options) => {
+        const token = { ...options, async setValue(value) { this.value = value; } };
+        flowTokens.set(id, token);
+        return token;
+      },
+    },
     drivers: { getDriver: (id) => ({ getDevices: () => (id === 'day_figures' ? dayDevices : homeMeters) }) },
     dashboards: {
       getWidget: () => ({ registerSettingAutocompleteListener: (id, fn) => { autocomplete[id] = fn; } }),
@@ -209,7 +219,7 @@ async function createApp({
   await app.onInit();
   await flush();
   return {
-    app, homey, devices: byId, realtime, autocomplete, store, settingsWrites, apiCalls, runTimeouts, pendingTimeouts: timeouts, flowTriggers, flowCard,
+    app, homey, devices: byId, realtime, autocomplete, store, settingsWrites, apiCalls, runTimeouts, pendingTimeouts: timeouts, flowTriggers, flowCard, flowTokens,
   };
 }
 

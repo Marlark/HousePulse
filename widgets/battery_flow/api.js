@@ -11,4 +11,9 @@ module.exports = {
     return homey.app.getBatteryFlow();
   },
 
+  // GET /now → { live: { solar, grid, home, ev, sold } (W) or null }
+  async getNow({ homey }) {
+    return homey.app.getNow();
+  },
+
 };

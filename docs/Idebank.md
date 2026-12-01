@@ -2,54 +2,55 @@
 
 Idéer på nya funktioner. Ingen av dem bygger på elpris.
 
+## Prioritering
+
+Ett förslag från 2026-12-01. Ordningen bygger på nytta, arbete och risk för fel. Arbetet är en grov uppskattning från idébeskrivningarna. Koden är inte genomgången för varje idé.
+
+Före nya idéer: testa det som är [byggt men inte släppt](#byggt-ännu-inte-släppt) på en riktig Homey.
+
+Prio 1 (idé 19, 16, 14, 22, 7 och 1) och Prio 2 (idé 6, 20, 2, 15, 9 och 18) från den första listan är byggda och finns under [byggt men inte släppt](#byggt-ännu-inte-släppt).
+
+### Kvar att bygga (tidigare Prio 3)
+
+| Idé | Arbete | Varför den väntar |
+|---|---|---|
+| 3. Timmar utan nät | Litet | Mindre nytta. |
+| 8. Batteriets reservnivå | Medel | Nyttig för färre användare. |
+| 11. Kompakt widget | Medel | Visar inget nytt. |
+| 21. Fasström i en egen widget | Medel | Energy Flow-widgeten visar redan fasströmmen. |
+| 5. Rekord | Medel | Kräver egen lagring. Mest för nöjes skull. |
+| 17. Batteriet står stilla | Litet–medel | En planerad paus kan ge falsklarm. |
+| 4. Grundlast | Medel–stort | Det är svårt att avgöra vilken nivå som är stabil. Batteri och billaddning på natten stör mätningen. |
+
 ## Historik och nyckeltal
 
-1. **Månads- och årssummor** – små räknare under "Idag". Daghistoriken sparar bara 62 dagar, så årssummor kräver egna räknare.
-2. **Jämförelse med igår** – vid samma klockslag, med ↑/↓.
-3. **Timmar utan nät** – hur länge huset gick utan att köpa el idag.
-4. **Grundlast** – lägsta stabila förbrukning nattetid, med trend.
-5. **Rekord** – bästa soldag, högsta självförsörjning, längsta tid utan köp. Rekorden måste sparas separat från daghistoriken.
-6. **Månadsrapport** – ett flödeskort den första varje månad med förra månadens köpta, sålda och producerade energi. Kräver samma sparade månadssummor som idé 1.
-7. **Laddhistorik** – de senaste laddningarna med tid, kWh och solandel. Appen mäter redan varje laddning men sparar ingen lista.
+- **3. Timmar utan nät** – hur länge huset gick utan att köpa el idag.
+- **4. Grundlast** – lägsta stabila förbrukning nattetid, med trend.
+- **5. Rekord** – bästa soldag, högsta självförsörjning, längsta tid utan köp. Rekorden måste sparas separat från daghistoriken.
 
 ## Batteri
 
-8. **Batteriets reservnivå** – hur lågt batteriet har varit varje dag, och hur länge det låg under en nivå som du väljer.
-
-## Elnät och säkring
-
-9. **Ledig ström på huvudsäkringen** – en flödestagg med hur många ampere som är kvar på den mest belastade fasen. Ska inte användas som skydd för säkringen.
-10. **Svag solsträng** – varning när en solsträng ger sämre resultat än tidigare. Strängar i olika väderstreck gör jämförelsen svårare.
+- **8. Batteriets reservnivå** – hur lågt batteriet har varit varje dag, och hur länge det låg under en nivå som du väljer.
 
 ## Widget och användbarhet
 
-11. **Kompakt widget** – en rad med nät, sol och hem för små platser.
-12. **Effekt på linjerna** – till exempel hur mycket av solen som går till bilen just nu.
-
-## Tillförlitlighet och felsökning
-
-13. **Fyll luckor efter omstart** – hämta värden från Homeys Insights, så att dagens kWh inte tappar tiden då appen var avstängd. Först behöver det kontrolleras att appen kan läsa dem.
-14. **Visa hur siffrorna räknas** – inställningssidan visar vilka enheter och värden som används, också av flödeskorten och historiken, om kWh kommer från en mätare eller räknas från effekten, och när värdet senast kom.
-15. **Datakvalitet per dag** – historiken markerar dagar där värden saknas under en längre tid.
+- **11. Kompakt widget** – en rad med nät, sol och hem för små platser.
 
 ## Batteri, överblick och komma igång
 
-16. **Bilen laddar ur hembatteriet** – flödeskort när en tydlig del av billaddningen kommer från batteriet, till exempel för att pausa laddboxen. Appen räknar redan batteriets effekt till bilen.
-17. **Batteriet står stilla** – varning när batteriet varken laddar eller laddar ur under en tid som du väljer. En planerad paus kan ge falsklarm.
-18. **Just nu i batteriwidgeten** – rörliga linjer som visar var strömmen kommer från och vart den går i denna stund.
-19. **Batteriets el i dagssammanfattningen** – flödestaggar för hur mycket som gick till huset och bilen. Siffrorna finns redan.
-20. **Dagens toppar** – högsta soleffekt, förbrukning och köpta effekt för dagen, med klockslag.
-21. **Fasström i en egen widget** – en mätare per fas som visar hur nära huvudsäkringen du är.
-22. **Kontrollista för inställningen** – inställningssidan visar vad som saknas för att varje funktion ska fungera, till exempel en solenhet för batteriflödena. Kan byggas ihop med idé 14.
+- **17. Batteriet står stilla** – varning när batteriet varken laddar eller laddar ur under en tid som du väljer. En planerad paus kan ge falsklarm.
+- **21. Fasström i en egen widget** – en mätare per fas som visar hur nära huvudsäkringen du är.
 
 ## Byggt, ännu inte släppt
 
-Byggt 2026-11-27. Inte testat på en riktig Homey. Detaljer finns i [CHANGELOG.md](../CHANGELOG.md).
+Byggt 2026-11-27 och 2026-12-01. Inte testat på en riktig Homey. Detaljer finns i [CHANGELOG.md](../CHANGELOG.md).
 
 - **Flödeskort:** solöverskott, villkor, dagssammanfattning, laddsession klar.
 - **Elnät:** effekttoppar, fasbelastning, nätspänning, växelriktarbortfall.
 - **Batteri:** solandel på noden, batterihandel per dag, batterihälsa, vart batteriets el går.
-- **Widgetar:** historikwidget, tryck på en nod för detaljer, batteriets flöden.
+- **Widgetar:** historikwidget, tryck på en nod för detaljer, batteriets flöden, solandelen på linjen till laddboxen (idé 12).
 - **Enheter:** virtuell hemmamätare, dagens siffror i Insights.
 - **Inställningssidan:** händelselogg, CSV-export.
+- **Prio 1 (idé 19, 16, 7, 1, 14 och 22):** batteriets el i dagssammanfattningen, flödeskort när bilen laddar ur hembatteriet, laddhistorik i Energy History, månads- och årssummor i kWh (utan självförsörjning), och översikt med kontrollista på inställningssidan.
+- **Prio 2 (idé 6, 20, 2, 15, 9 och 18):** månadsrapport som flödeskort, dagens toppar och markering av dagar med saknade värden i Energy History, pilar mot igår, flödestagg med ledig ström på huvudsäkringen, och "just nu" i batteriwidgeten.
 - **Språk:** franska, spanska, italienska och polska, med en översättningskontroll för alla texter. Finskan är utelämnad, eftersom Homeys egna texter inte finns på finska.

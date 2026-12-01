@@ -126,6 +126,14 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.gap-mark {
+  fill: #d97706;
+}
+
+.readout__gap {
+  color: #d97706;
+}
+
 .readout__item {
   white-space: nowrap;
 }

@@ -1,0 +1,138 @@
+{
+  "title": {
+    "en": "The EV is charging from the home battery",
+    "sv": "Bilen laddar ur hembatteriet",
+    "no": "Bilen lader fra hjemmebatteriet",
+    "da": "Bilen lades fra husbatteriet",
+    "de": "Das Auto wird aus dem Heimspeicher geladen",
+    "nl": "De auto laadt van de thuisbatterij",
+    "fr": "La voiture se charge depuis la batterie domestique",
+    "es": "El coche se carga desde la batería de casa",
+    "it": "L'auto si ricarica dalla batteria di casa",
+    "pl": "EV ładuje się z baterii domowej"
+  },
+  "titleFormatted": {
+    "en": "More than [[watts]] W from the home battery goes to the EV for [[minutes]] min",
+    "sv": "Mer än [[watts]] W från hembatteriet går till bilen i [[minutes]] min",
+    "no": "Mer enn [[watts]] W fra hjemmebatteriet går til bilen i [[minutes]] min",
+    "da": "Mere end [[watts]] W fra husbatteriet går til bilen i [[minutes]] min",
+    "de": "Mehr als [[watts]] W aus dem Heimspeicher gehen für [[minutes]] Min. ins Auto",
+    "nl": "Meer dan [[watts]] W uit de thuisbatterij gaat naar de auto gedurende [[minutes]] min",
+    "fr": "Plus de [[watts]] W de la batterie domestique vont à la voiture pendant [[minutes]] min",
+    "es": "Más de [[watts]] W de la batería de casa van al coche durante [[minutes]] min",
+    "it": "Più di [[watts]] W dalla batteria di casa vanno all'auto per [[minutes]] min",
+    "pl": "Ponad [[watts]] W z baterii domowej idzie do EV przez [[minutes]] min"
+  },
+  "hint": {
+    "en": "It is an estimate: everything that uses power gets the same mix of solar, grid and battery. HousePulse does not pause or control the charger; add your charger app's own action to the flow. Uses the grid meter, EV charger and home battery chosen in the HousePulse Energy Flow widget. Runs once. It runs again only after the power has dropped to under 80 % of the limit and then risen above it again.",
+    "sv": "Det är en uppskattning: allt som använder el får samma blandning av sol, nät och batteri. HousePulse pausar eller styr inte laddaren; lägg till din laddboxapps egna åtgärd i flödet. Använder nätmätaren, laddboxen och hembatteriet som valts i widgeten HousePulse Energiflöde. Körs en gång. Den körs igen först när effekten har sjunkit till under 80 % av gränsen och sedan stigit över gränsen igen.",
+    "no": "Det er et anslag: alt som bruker strøm får samme blanding av sol, nett og batteri. HousePulse stopper eller styrer ikke laderen; legg til laderappens egen handling i flyten. Bruker nettmåleren, elbilladeren og hjemmebatteriet som er valgt i widgeten HousePulse Energiflyt. Kjøres én gang. Den kjøres igjen først når effekten har falt til under 80 % av grensen og deretter steget over grensen igjen.",
+    "da": "Det er et skøn: alt, der bruger strøm, får samme blanding af sol, net og batteri. HousePulse stopper eller styrer ikke laderen; tilføj laderappens egen handling til flowet. Bruger netmåleren, elbilladeren og husbatteriet, der er valgt i widgetten HousePulse Energiflow. Kører én gang. Den kører igen først, når effekten er faldet til under 80 % af grænsen og derefter er steget over grænsen igen.",
+    "de": "Es ist eine Schätzung: Alles, was Strom verbraucht, bekommt den gleichen Mix aus Solar, Netz und Speicher. HousePulse pausiert oder steuert die Wallbox nicht; füge die eigene Aktion deiner Wallbox-App zum Flow hinzu. Nutzt den Netzzähler, die Wallbox und den Heimspeicher, die im Widget HousePulse Energiefluss gewählt sind. Läuft einmal. Er läuft erst wieder, wenn die Leistung auf unter 80 % der Grenze gefallen und danach wieder darüber gestiegen ist.",
+    "nl": "Het is een schatting: alles wat stroom gebruikt, krijgt dezelfde mix van zon, net en batterij. HousePulse pauzeert of bestuurt de laadpaal niet; voeg de eigen actie van je laadpaal-app toe aan de stroom. Gebruikt de energiemeter, laadpaal en thuisbatterij die in de widget HousePulse Energiestroom zijn gekozen. Wordt één keer uitgevoerd. Het wordt pas opnieuw uitgevoerd als het vermogen onder 80 % van de grens is gezakt en daarna weer boven de grens is gestegen.",
+    "fr": "C'est une estimation : tout ce qui consomme de l'énergie reçoit le même mélange de solaire, réseau et batterie. HousePulse ne met pas en pause et ne pilote pas la borne ; ajoutez l'action propre à l'application de votre borne dans le flux. Utilise le compteur de réseau, la borne de recharge et la batterie domestique choisis dans le widget HousePulse Flux énergétique. Se déclenche une fois. Il se déclenche à nouveau seulement après que la puissance est repassée sous 80 % de la limite, puis a de nouveau dépassé la limite.",
+    "es": "Es una estimación: todo lo que usa energía recibe la misma mezcla de solar, red y batería. HousePulse no pausa ni controla el cargador; añade a la secuencia la acción propia de la app de tu cargador. Usa el contador de red, el cargador del coche y la batería de casa elegidos en el widget Flujo de energía de HousePulse. Se activa una vez. Vuelve a activarse solo cuando la potencia haya bajado a menos del 80 % del límite y después haya subido otra vez por encima.",
+    "it": "È una stima: tutto ciò che usa energia riceve lo stesso mix di solare, rete e batteria. HousePulse non mette in pausa né controlla la wallbox; aggiungi al flusso l'azione dell'app della tua wallbox. Usa il contatore di rete, la wallbox e la batteria di casa scelti nel widget Flusso energetico di HousePulse. Si attiva una volta. Si attiva di nuovo solo dopo che la potenza è scesa sotto l'80 % del limite e poi è risalita sopra il limite.",
+    "pl": "To szacunek: wszystko, co zużywa moc, dostaje taki sam miks z fotowoltaiki, sieci i baterii. HousePulse nie wstrzymuje ani nie steruje ładowarką; dodaj do przepływu własną akcję aplikacji ładowarki. Używa licznika sieci, ładowarki EV i baterii domowej wybranych w widżecie Przepływ energii HousePulse. Uruchamia się raz. Uruchomi się ponownie dopiero po tym, jak moc spadnie poniżej 80 % limitu, a potem znowu przekroczy limit."
+  },
+  "args": [
+    {
+      "name": "watts",
+      "type": "number",
+      "min": 50,
+      "max": 100000,
+      "step": 1,
+      "title": {
+        "en": "Limit in W",
+        "sv": "Gräns i W",
+        "no": "Grense i W",
+        "da": "Grænse i W",
+        "de": "Grenzwert in W",
+        "nl": "Grens in W",
+        "fr": "Limite en W",
+        "es": "Límite en W",
+        "it": "Limite in W",
+        "pl": "Limit w W"
+      },
+      "placeholder": {
+        "en": "For example 1000",
+        "sv": "Till exempel 1000",
+        "no": "For eksempel 1000",
+        "da": "F.eks. 1000",
+        "de": "Zum Beispiel 1000",
+        "nl": "Bijvoorbeeld 1000",
+        "fr": "Par exemple 1000",
+        "es": "Por ejemplo 1000",
+        "it": "Per esempio 1000",
+        "pl": "Na przykład 1000"
+      }
+    },
+    {
+      "name": "minutes",
+      "type": "number",
+      "min": 1,
+      "max": 240,
+      "step": 1,
+      "title": {
+        "en": "Minutes",
+        "sv": "Minuter",
+        "no": "Minutter",
+        "da": "Minutter",
+        "de": "Minuten",
+        "nl": "Minuten",
+        "fr": "Minutes",
+        "es": "Minutos",
+        "it": "Minuti",
+        "pl": "Minuty"
+      },
+      "placeholder": {
+        "en": "For example 5",
+        "sv": "Till exempel 5",
+        "no": "For eksempel 5",
+        "da": "F.eks. 5",
+        "de": "Zum Beispiel 5",
+        "nl": "Bijvoorbeeld 5",
+        "fr": "Par exemple 5",
+        "es": "Por ejemplo 5",
+        "it": "Per esempio 5",
+        "pl": "Na przykład 5"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "power",
+      "type": "number",
+      "example": 1800,
+      "title": {
+        "en": "Battery power to the EV in W",
+        "sv": "Batteriets effekt till bilen i W",
+        "no": "Batteriets effekt til bilen i W",
+        "da": "Batteriets effekt til bilen i W",
+        "de": "Speicherleistung ins Auto in W",
+        "nl": "Batterijvermogen naar de auto in W",
+        "fr": "Puissance de la batterie vers la voiture en W",
+        "es": "Potencia de la batería al coche en W",
+        "it": "Potenza dalla batteria all'auto in W",
+        "pl": "Moc z baterii do EV w W"
+      }
+    },
+    {
+      "name": "share",
+      "type": "number",
+      "example": 55,
+      "title": {
+        "en": "Share of the EV charging in %",
+        "sv": "Andel av billaddningen i %",
+        "no": "Andel av billadingen i %",
+        "da": "Andel af bilopladningen i %",
+        "de": "Anteil am Autoladen in %",
+        "nl": "Aandeel van het autoladen in %",
+        "fr": "Part de la recharge de la voiture en %",
+        "es": "Parte de la carga del coche en %",
+        "it": "Quota della ricarica dell'auto in %",
+        "pl": "Udział w ładowaniu EV w %"
+      }
+    }
+  ]
+}

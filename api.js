@@ -21,6 +21,11 @@ module.exports = {
     return homey.app.getHistoryCsv();
   },
 
+  // GET /setup: the followed devices, where their figures come from, and a checklist
+  async getSetup({ homey }) {
+    return homey.app.getSetup();
+  },
+
   // GET /apps: installed apps, which ones to wait for at startup, and how the last start went
   async getApps({ homey }) {
     return homey.app.getAppsOverview();

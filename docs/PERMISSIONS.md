@@ -18,7 +18,7 @@ HousePulse is a set of dashboard widgets and flow cards that visualise the energ
 
 - It never controls other apps' devices or changes any capability, setting, flow, zone or other data in Homey. The only capabilities it sets are those of its own virtual devices (the calculated home consumption and today's figures). Its flow cards only start the user's own flows or answer a condition.
 - It makes no network requests. All data stays on the Homey.
-- It stores only its own state in app settings: which devices the widgets use, today's kWh totals per device, 62 days of daily totals, the power peaks of two months, today's highest grid voltage and phase current, the last 24 hours of power in quarter hours, an ongoing charging session and an event log.
+- It stores only its own state in app settings: which devices the widgets use, today's kWh totals per device, 62 days of daily totals, the power peaks of two months, today's highest grid voltage and phase current, the last 24 hours of power in quarter hours, kWh totals per month (25 months) and year (10 years), an ongoing charging session, the 20 latest finished ones, today's peaks, the count of today's missing minutes, today's and yesterday's totals per quarter of an hour and an event log.
 
 **Scope and resource use**
 

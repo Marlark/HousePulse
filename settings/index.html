@@ -131,6 +131,24 @@
       overflow-wrap: anywhere;
     }
 
+    .sub-title {
+      margin: 10px 0 2px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--homey-color-text, #181818);
+    }
+
+    .check::before {
+      content: '\2713\00a0';
+      color: #1e9e6a;
+      font-weight: 700;
+    }
+
+    .check--missing::before {
+      content: '!\00a0';
+      color: #d97706;
+    }
+
     .export-download {
       text-align: center;
       text-decoration: none;
@@ -196,6 +214,17 @@
     </div>
   </fieldset>
   <p class="status" id="wait-message"></p>
+
+  <h2 class="section-title" data-i18n="settings.setupTitle"></h2>
+  <p class="hint" data-i18n="settings.setupText"></p>
+  <p class="status" id="setup-status"></p>
+  <div id="setup-result" hidden>
+    <h3 class="sub-title" data-i18n="settings.setupChecklist"></h3>
+    <ul class="events" id="setup-checklist"></ul>
+    <h3 class="sub-title" data-i18n="settings.setupDevices"></h3>
+    <ul class="events" id="setup-devices"></ul>
+  </div>
+  <button class="homey-button-secondary-small" id="setup-refresh" data-i18n="settings.setupRefresh"></button>
 
   <h2 class="section-title" data-i18n="settings.eventsTitle"></h2>
   <p class="hint" data-i18n="settings.eventsText"></p>

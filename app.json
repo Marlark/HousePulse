@@ -75,6 +75,10 @@
     "getHistoryCsv": {
       "method": "GET",
       "path": "/history-csv"
+    },
+    "getSetup": {
+      "method": "GET",
+      "path": "/setup"
     }
   },
   "flow": {
@@ -388,9 +392,330 @@
               "it": "Batteria venduta alla rete (kWh)",
               "pl": "Bateria sprzedana do sieci (kWh)"
             }
+          },
+          {
+            "name": "battery_to_home",
+            "type": "number",
+            "example": 3.1,
+            "title": {
+              "en": "Battery to home (kWh)",
+              "sv": "Batteri till hemmet (kWh)",
+              "no": "Batteri til hjemmet (kWh)",
+              "da": "Batteri til hjemmet (kWh)",
+              "de": "Speicher ins Haus (kWh)",
+              "nl": "Batterij naar huis (kWh)",
+              "fr": "Batterie vers la maison (kWh)",
+              "es": "Batería a casa (kWh)",
+              "it": "Batteria verso casa (kWh)",
+              "pl": "Bateria do domu (kWh)"
+            }
+          },
+          {
+            "name": "battery_to_ev",
+            "type": "number",
+            "example": 1.8,
+            "title": {
+              "en": "Battery to EV (kWh)",
+              "sv": "Batteri till bilen (kWh)",
+              "no": "Batteri til bilen (kWh)",
+              "da": "Batteri til bilen (kWh)",
+              "de": "Speicher ins Auto (kWh)",
+              "nl": "Batterij naar auto (kWh)",
+              "fr": "Batterie vers la voiture (kWh)",
+              "es": "Batería al coche (kWh)",
+              "it": "Batteria verso auto (kWh)",
+              "pl": "Bateria do EV (kWh)"
+            }
           }
         ],
         "id": "day_summary"
+      },
+      {
+        "title": {
+          "en": "The EV is charging from the home battery",
+          "sv": "Bilen laddar ur hembatteriet",
+          "no": "Bilen lader fra hjemmebatteriet",
+          "da": "Bilen lades fra husbatteriet",
+          "de": "Das Auto wird aus dem Heimspeicher geladen",
+          "nl": "De auto laadt van de thuisbatterij",
+          "fr": "La voiture se charge depuis la batterie domestique",
+          "es": "El coche se carga desde la batería de casa",
+          "it": "L'auto si ricarica dalla batteria di casa",
+          "pl": "EV ładuje się z baterii domowej"
+        },
+        "titleFormatted": {
+          "en": "More than [[watts]] W from the home battery goes to the EV for [[minutes]] min",
+          "sv": "Mer än [[watts]] W från hembatteriet går till bilen i [[minutes]] min",
+          "no": "Mer enn [[watts]] W fra hjemmebatteriet går til bilen i [[minutes]] min",
+          "da": "Mere end [[watts]] W fra husbatteriet går til bilen i [[minutes]] min",
+          "de": "Mehr als [[watts]] W aus dem Heimspeicher gehen für [[minutes]] Min. ins Auto",
+          "nl": "Meer dan [[watts]] W uit de thuisbatterij gaat naar de auto gedurende [[minutes]] min",
+          "fr": "Plus de [[watts]] W de la batterie domestique vont à la voiture pendant [[minutes]] min",
+          "es": "Más de [[watts]] W de la batería de casa van al coche durante [[minutes]] min",
+          "it": "Più di [[watts]] W dalla batteria di casa vanno all'auto per [[minutes]] min",
+          "pl": "Ponad [[watts]] W z baterii domowej idzie do EV przez [[minutes]] min"
+        },
+        "hint": {
+          "en": "It is an estimate: everything that uses power gets the same mix of solar, grid and battery. HousePulse does not pause or control the charger; add your charger app's own action to the flow. Uses the grid meter, EV charger and home battery chosen in the HousePulse Energy Flow widget. Runs once. It runs again only after the power has dropped to under 80 % of the limit and then risen above it again.",
+          "sv": "Det är en uppskattning: allt som använder el får samma blandning av sol, nät och batteri. HousePulse pausar eller styr inte laddaren; lägg till din laddboxapps egna åtgärd i flödet. Använder nätmätaren, laddboxen och hembatteriet som valts i widgeten HousePulse Energiflöde. Körs en gång. Den körs igen först när effekten har sjunkit till under 80 % av gränsen och sedan stigit över gränsen igen.",
+          "no": "Det er et anslag: alt som bruker strøm får samme blanding av sol, nett og batteri. HousePulse stopper eller styrer ikke laderen; legg til laderappens egen handling i flyten. Bruker nettmåleren, elbilladeren og hjemmebatteriet som er valgt i widgeten HousePulse Energiflyt. Kjøres én gang. Den kjøres igjen først når effekten har falt til under 80 % av grensen og deretter steget over grensen igjen.",
+          "da": "Det er et skøn: alt, der bruger strøm, får samme blanding af sol, net og batteri. HousePulse stopper eller styrer ikke laderen; tilføj laderappens egen handling til flowet. Bruger netmåleren, elbilladeren og husbatteriet, der er valgt i widgetten HousePulse Energiflow. Kører én gang. Den kører igen først, når effekten er faldet til under 80 % af grænsen og derefter er steget over grænsen igen.",
+          "de": "Es ist eine Schätzung: Alles, was Strom verbraucht, bekommt den gleichen Mix aus Solar, Netz und Speicher. HousePulse pausiert oder steuert die Wallbox nicht; füge die eigene Aktion deiner Wallbox-App zum Flow hinzu. Nutzt den Netzzähler, die Wallbox und den Heimspeicher, die im Widget HousePulse Energiefluss gewählt sind. Läuft einmal. Er läuft erst wieder, wenn die Leistung auf unter 80 % der Grenze gefallen und danach wieder darüber gestiegen ist.",
+          "nl": "Het is een schatting: alles wat stroom gebruikt, krijgt dezelfde mix van zon, net en batterij. HousePulse pauzeert of bestuurt de laadpaal niet; voeg de eigen actie van je laadpaal-app toe aan de stroom. Gebruikt de energiemeter, laadpaal en thuisbatterij die in de widget HousePulse Energiestroom zijn gekozen. Wordt één keer uitgevoerd. Het wordt pas opnieuw uitgevoerd als het vermogen onder 80 % van de grens is gezakt en daarna weer boven de grens is gestegen.",
+          "fr": "C'est une estimation : tout ce qui consomme de l'énergie reçoit le même mélange de solaire, réseau et batterie. HousePulse ne met pas en pause et ne pilote pas la borne ; ajoutez l'action propre à l'application de votre borne dans le flux. Utilise le compteur de réseau, la borne de recharge et la batterie domestique choisis dans le widget HousePulse Flux énergétique. Se déclenche une fois. Il se déclenche à nouveau seulement après que la puissance est repassée sous 80 % de la limite, puis a de nouveau dépassé la limite.",
+          "es": "Es una estimación: todo lo que usa energía recibe la misma mezcla de solar, red y batería. HousePulse no pausa ni controla el cargador; añade a la secuencia la acción propia de la app de tu cargador. Usa el contador de red, el cargador del coche y la batería de casa elegidos en el widget Flujo de energía de HousePulse. Se activa una vez. Vuelve a activarse solo cuando la potencia haya bajado a menos del 80 % del límite y después haya subido otra vez por encima.",
+          "it": "È una stima: tutto ciò che usa energia riceve lo stesso mix di solare, rete e batteria. HousePulse non mette in pausa né controlla la wallbox; aggiungi al flusso l'azione dell'app della tua wallbox. Usa il contatore di rete, la wallbox e la batteria di casa scelti nel widget Flusso energetico di HousePulse. Si attiva una volta. Si attiva di nuovo solo dopo che la potenza è scesa sotto l'80 % del limite e poi è risalita sopra il limite.",
+          "pl": "To szacunek: wszystko, co zużywa moc, dostaje taki sam miks z fotowoltaiki, sieci i baterii. HousePulse nie wstrzymuje ani nie steruje ładowarką; dodaj do przepływu własną akcję aplikacji ładowarki. Używa licznika sieci, ładowarki EV i baterii domowej wybranych w widżecie Przepływ energii HousePulse. Uruchamia się raz. Uruchomi się ponownie dopiero po tym, jak moc spadnie poniżej 80 % limitu, a potem znowu przekroczy limit."
+        },
+        "args": [
+          {
+            "name": "watts",
+            "type": "number",
+            "min": 50,
+            "max": 100000,
+            "step": 1,
+            "title": {
+              "en": "Limit in W",
+              "sv": "Gräns i W",
+              "no": "Grense i W",
+              "da": "Grænse i W",
+              "de": "Grenzwert in W",
+              "nl": "Grens in W",
+              "fr": "Limite en W",
+              "es": "Límite en W",
+              "it": "Limite in W",
+              "pl": "Limit w W"
+            },
+            "placeholder": {
+              "en": "For example 1000",
+              "sv": "Till exempel 1000",
+              "no": "For eksempel 1000",
+              "da": "F.eks. 1000",
+              "de": "Zum Beispiel 1000",
+              "nl": "Bijvoorbeeld 1000",
+              "fr": "Par exemple 1000",
+              "es": "Por ejemplo 1000",
+              "it": "Per esempio 1000",
+              "pl": "Na przykład 1000"
+            }
+          },
+          {
+            "name": "minutes",
+            "type": "number",
+            "min": 1,
+            "max": 240,
+            "step": 1,
+            "title": {
+              "en": "Minutes",
+              "sv": "Minuter",
+              "no": "Minutter",
+              "da": "Minutter",
+              "de": "Minuten",
+              "nl": "Minuten",
+              "fr": "Minutes",
+              "es": "Minutos",
+              "it": "Minuti",
+              "pl": "Minuty"
+            },
+            "placeholder": {
+              "en": "For example 5",
+              "sv": "Till exempel 5",
+              "no": "For eksempel 5",
+              "da": "F.eks. 5",
+              "de": "Zum Beispiel 5",
+              "nl": "Bijvoorbeeld 5",
+              "fr": "Par exemple 5",
+              "es": "Por ejemplo 5",
+              "it": "Per esempio 5",
+              "pl": "Na przykład 5"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "power",
+            "type": "number",
+            "example": 1800,
+            "title": {
+              "en": "Battery power to the EV in W",
+              "sv": "Batteriets effekt till bilen i W",
+              "no": "Batteriets effekt til bilen i W",
+              "da": "Batteriets effekt til bilen i W",
+              "de": "Speicherleistung ins Auto in W",
+              "nl": "Batterijvermogen naar de auto in W",
+              "fr": "Puissance de la batterie vers la voiture en W",
+              "es": "Potencia de la batería al coche en W",
+              "it": "Potenza dalla batteria all'auto in W",
+              "pl": "Moc z baterii do EV w W"
+            }
+          },
+          {
+            "name": "share",
+            "type": "number",
+            "example": 55,
+            "title": {
+              "en": "Share of the EV charging in %",
+              "sv": "Andel av billaddningen i %",
+              "no": "Andel av billadingen i %",
+              "da": "Andel af bilopladningen i %",
+              "de": "Anteil am Autoladen in %",
+              "nl": "Aandeel van het autoladen in %",
+              "fr": "Part de la recharge de la voiture en %",
+              "es": "Parte de la carga del coche en %",
+              "it": "Quota della ricarica dell'auto in %",
+              "pl": "Udział w ładowaniu EV w %"
+            }
+          }
+        ],
+        "id": "ev_from_battery"
+      },
+      {
+        "title": {
+          "en": "Last month's energy summary is ready",
+          "sv": "Förra månadens energisammanfattning är klar",
+          "no": "Forrige måneds energioppsummering er klar",
+          "da": "Sidste måneds energioversigt er klar",
+          "de": "Die Energiezusammenfassung des letzten Monats ist fertig",
+          "nl": "Energieoverzicht van vorige maand is klaar",
+          "fr": "Le résumé d'énergie du mois dernier est prêt",
+          "es": "El resumen de energía del mes pasado está listo",
+          "it": "Il riepilogo energetico del mese scorso è pronto",
+          "pl": "Podsumowanie energii za poprzedni miesiąc jest gotowe"
+        },
+        "hint": {
+          "en": "Runs just after midnight on the first day of a month, for the month that ended. Uses the same devices as the history. Only days HousePulse has counted are included; the days token says how many. Does not run if HousePulse was not running when the month changed. A figure that is not known is 0 in the tokens and left out of the summary text.",
+          "sv": "Körs strax efter midnatt första dagen i en månad, för den månad som just tog slut. Använder samma enheter som historiken. Endast dagar som HousePulse har räknat ingår; taggen days visar hur många. Körs inte om HousePulse inte var igång när månaden bytte. Ett okänt värde är 0 i sin tagg och utelämnas i texten summary.",
+          "no": "Kjøres kort tid etter midnatt første dagen i en måned, for måneden som nettopp er over. Bruker de samme enhetene som historikken. Med er bare dager HousePulse har registrert; taggen days viser hvor mange. Kjøres ikke hvis HousePulse ikke kjørte da måneden skiftet. Et tall som ikke er kjent er 0 i taggene og utelates fra teksten summary.",
+          "da": "Kører kort efter midnat på månedens første dag, for den måned, der lige er gået. Bruger de samme enheder som historikken. Kun dage, som HousePulse har talt, er med; tokenet days viser hvor mange. Kører ikke, hvis HousePulse ikke kørte, da måneden skiftede. Et tal, der ikke er kendt, er 0 i tokens og udelades fra teksten summary.",
+          "de": "Läuft kurz nach Mitternacht am ersten Tag eines Monats, für den Monat, der gerade geendet hat. Nutzt dieselben Geräte wie der Verlauf. Es sind nur Tage enthalten, die HousePulse gezählt hat; das Token days zeigt, wie viele es sind. Läuft nicht, wenn HousePulse nicht lief, als der Monat wechselte. Eine unbekannte Zahl ist 0 in den Tokens und wird im Text summary weggelassen.",
+          "nl": "Wordt kort na middernacht op de eerste dag van een maand uitgevoerd, voor de maand die net voorbij is. Gebruikt dezelfde apparaten als de geschiedenis. Alleen dagen die HousePulse heeft geteld zijn meegerekend; de token days geeft aan hoeveel het er zijn. Wordt niet uitgevoerd als HousePulse niet draaide toen de maand wisselde. Een onbekend getal is 0 in de tokens en wordt weggelaten uit de tekst summary.",
+          "fr": "Se déclenche peu après minuit le premier jour d'un mois, pour le mois qui vient de se terminer. Utilise les mêmes appareils que l'historique. Seuls les jours comptés par HousePulse sont inclus ; le jeton days indique combien. Ne se déclenche pas si HousePulse ne fonctionnait pas au changement de mois. Un chiffre inconnu vaut 0 dans les jetons et est omis du texte summary.",
+          "es": "Se activa poco después de medianoche el primer día de un mes, para el mes que terminó. Usa los mismos dispositivos que el historial. Solo se incluyen los días que HousePulse ha contado; la etiqueta days indica cuántos son. No se activa si HousePulse no estaba en marcha cuando cambió el mes. Un dato desconocido es 0 en las etiquetas y se omite del texto del resumen (summary).",
+          "it": "Si attiva poco dopo mezzanotte il primo giorno di un mese, per il mese appena terminato. Usa gli stessi dispositivi dello storico. Sono inclusi solo i giorni che HousePulse ha conteggiato; il token days indica quanti sono. Non si attiva se HousePulse non era in funzione quando è cambiato il mese. Un numero non noto è 0 nei token e viene omesso dal testo summary.",
+          "pl": "Uruchamia się krótko po północy pierwszego dnia miesiąca, dla miesiąca, który się skończył. Używa tych samych urządzeń co historia. Uwzględniane są tylko dni, które HousePulse policzył; znacznik days pokazuje, ile ich jest. Nie uruchamia się, jeśli HousePulse nie działał, gdy miesiąc się zmienił. Nieznana wartość wynosi 0 w znacznikach i jest pomijana w tekście summary."
+        },
+        "tokens": [
+          {
+            "name": "summary",
+            "type": "string",
+            "example": "November: bought 312 kWh, sold 240 kWh, solar 410 kWh, EV 95 kWh",
+            "title": {
+              "en": "Summary",
+              "sv": "Sammanfattning",
+              "no": "Oppsummering",
+              "da": "Opsummering",
+              "de": "Zusammenfassung",
+              "nl": "Samenvatting",
+              "fr": "Résumé",
+              "es": "Resumen",
+              "it": "Riepilogo",
+              "pl": "Podsumowanie"
+            }
+          },
+          {
+            "name": "month",
+            "type": "string",
+            "example": "2026-11",
+            "title": {
+              "en": "Month",
+              "sv": "Månad",
+              "no": "Måned",
+              "da": "Måned",
+              "de": "Monat",
+              "nl": "Maand",
+              "fr": "Mois",
+              "es": "Mes",
+              "it": "Mese",
+              "pl": "Miesiąc"
+            }
+          },
+          {
+            "name": "bought",
+            "type": "number",
+            "example": 312,
+            "title": {
+              "en": "Bought from grid (kWh)",
+              "sv": "Köpt från nätet (kWh)",
+              "no": "Kjøpt fra nettet (kWh)",
+              "da": "Købt fra nettet (kWh)",
+              "de": "Aus dem Netz bezogen (kWh)",
+              "nl": "Van net afgenomen (kWh)",
+              "fr": "Acheté au réseau (kWh)",
+              "es": "Comprado a la red (kWh)",
+              "it": "Acquistato dalla rete (kWh)",
+              "pl": "Kupione z sieci (kWh)"
+            }
+          },
+          {
+            "name": "sold",
+            "type": "number",
+            "example": 240,
+            "title": {
+              "en": "Sold to grid (kWh)",
+              "sv": "Såld till nätet (kWh)",
+              "no": "Solgt til nettet (kWh)",
+              "da": "Solgt til nettet (kWh)",
+              "de": "Ins Netz eingespeist (kWh)",
+              "nl": "Aan net teruggeleverd (kWh)",
+              "fr": "Vendu au réseau (kWh)",
+              "es": "Vendido a la red (kWh)",
+              "it": "Venduto alla rete (kWh)",
+              "pl": "Sprzedane do sieci (kWh)"
+            }
+          },
+          {
+            "name": "solar",
+            "type": "number",
+            "example": 410,
+            "title": {
+              "en": "Solar production (kWh)",
+              "sv": "Solproduktion (kWh)",
+              "no": "Solproduksjon (kWh)",
+              "da": "Solproduktion (kWh)",
+              "de": "Solarertrag (kWh)",
+              "nl": "Zonne-opbrengst (kWh)",
+              "fr": "Production solaire (kWh)",
+              "es": "Producción solar (kWh)",
+              "it": "Produzione solare (kWh)",
+              "pl": "Produkcja fotowoltaiki (kWh)"
+            }
+          },
+          {
+            "name": "ev",
+            "type": "number",
+            "example": 95,
+            "title": {
+              "en": "EV charging (kWh)",
+              "sv": "Billaddning (kWh)",
+              "no": "Billading (kWh)",
+              "da": "Bilopladning (kWh)",
+              "de": "Autoladung (kWh)",
+              "nl": "Autoladen (kWh)",
+              "fr": "Recharge de la voiture (kWh)",
+              "es": "Carga del coche (kWh)",
+              "it": "Ricarica auto (kWh)",
+              "pl": "Ładowanie EV (kWh)"
+            }
+          },
+          {
+            "name": "days",
+            "type": "number",
+            "example": 30,
+            "title": {
+              "en": "Days counted",
+              "sv": "Antal dagar som räknats",
+              "no": "Antall dager talt",
+              "da": "Antal dage talt",
+              "de": "Gezählte Tage",
+              "nl": "Geteld aantal dagen",
+              "fr": "Jours comptés",
+              "es": "Días contados",
+              "it": "Giorni conteggiati",
+              "pl": "Liczba policzonych dni"
+            }
+          }
+        ],
+        "id": "month_summary"
       },
       {
         "title": {
@@ -1529,6 +1854,10 @@
         "getFlow": {
           "method": "GET",
           "path": "/flow"
+        },
+        "getNow": {
+          "method": "GET",
+          "path": "/now"
         }
       },
       "id": "battery_flow"
@@ -1910,16 +2239,16 @@
             "pl": "Główny bezpiecznik"
           },
           "hint": {
-            "en": "The widget warns when a phase reaches 90 % of this.",
-            "sv": "Widgeten varnar när en fas når 90 % av detta.",
-            "no": "Widgeten varsler når en fase når 90 % av dette.",
-            "da": "Widgetten advarer, når en fase når 90 % af dette.",
-            "de": "Das Widget warnt, wenn eine Phase 90 % davon erreicht.",
-            "nl": "De widget waarschuwt wanneer een fase 90 % hiervan bereikt.",
-            "fr": "Le widget prévient lorsqu'une phase atteint 90 % de cette valeur.",
-            "es": "El widget avisa cuando una fase llega al 90 % de este valor.",
-            "it": "Il widget avvisa quando una fase raggiunge il 90 % di questo valore.",
-            "pl": "Widżet ostrzega, gdy faza osiągnie 90 % tej wartości."
+            "en": "The widget warns when a phase reaches 90 % of this. The app also uses this value for the flow tag with the free current on the most loaded phase. The tag does not protect the fuse.",
+            "sv": "Widgeten varnar när en fas når 90 % av detta. Appen använder också värdet för flödestaggen med ledig ström på den mest belastade fasen. Taggen skyddar inte säkringen.",
+            "no": "Widgeten varsler når en fase når 90 % av dette. Appen bruker også verdien til flyt-taggen med ledig strøm på den mest belastede fasen. Taggen beskytter ikke sikringen.",
+            "da": "Widgetten advarer, når en fase når 90 % af dette. Appen bruger også værdien til flow-tagget med ledig strøm på den mest belastede fase. Tagget beskytter ikke sikringen.",
+            "de": "Das Widget warnt, wenn eine Phase 90 % davon erreicht. Die App nutzt den Wert außerdem für das Flow-Tag mit dem freien Strom auf der am stärksten belasteten Phase. Das Tag schützt die Sicherung nicht.",
+            "nl": "De widget waarschuwt wanneer een fase 90 % hiervan bereikt. De app gebruikt de waarde ook voor de flow-tag met de vrije stroom op de zwaarst belaste fase. De tag beschermt de zekering niet.",
+            "fr": "Le widget prévient lorsqu'une phase atteint 90 % de cette valeur. L'application utilise aussi cette valeur pour le jeton de flux indiquant le courant disponible sur la phase la plus chargée. Ce jeton ne protège pas le disjoncteur.",
+            "es": "El widget avisa cuando una fase llega al 90 % de este valor. La app también usa este valor para la etiqueta de flujo con la corriente libre en la fase más cargada. La etiqueta no protege el fusible.",
+            "it": "Il widget avvisa quando una fase raggiunge il 90 % di questo valore. L'app usa questo valore anche per il token di flusso con la corrente libera sulla fase più carica. Il token non protegge il fusibile.",
+            "pl": "Widżet ostrzega, gdy faza osiągnie 90 % tej wartości. Aplikacja używa tej wartości także do znacznika przepływu z wolnym prądem na najbardziej obciążonej fazie. Znacznik nie chroni bezpiecznika."
           },
           "value": "0",
           "values": [

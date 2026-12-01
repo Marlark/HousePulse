@@ -90,7 +90,7 @@ function loadWidget({ result, settings = {}, language = 'sv' }) {
     i18n: { getLanguage: () => language },
     api: async (method, apiPath) => {
       calls.push(`${method} ${apiPath}`);
-      const value = result();
+      const value = result(apiPath);
       if (value instanceof Error) throw value;
       return value;
     },
@@ -120,7 +120,7 @@ const answer = (extra = {}) => () => ({
 test('page: today\'s parts with shares and totals; the tabs change the period', async () => {
   const w = loadWidget({ result: answer() });
   await wait(60);
-  assert.deepStrictEqual(w.calls, ['GET /flow']);
+  assert.deepStrictEqual(w.calls, ['GET /flow', 'GET /now']);
   assert.deepStrictEqual(w.nodes(), ['solar', 'grid', 'home', 'ev', 'sold']);
   const text = w.$('drawing').textContent;
   assert.match(text, /Huset9,0 kWh43\s%/);
@@ -186,6 +186,29 @@ test('page: says that level and solar share are now; warns about cut-off days; a
   assert.match(w.$('note').textContent, /Dagar där slutet kan saknas: 1\./);
   assert.match(noPower.$('message').textContent, /rapporterar effekt/);
   assert.strictEqual(noPower.$('content').hidden, true);
+});
+
+test('page: what the battery does right now, with moving lines only on the parts that carry power', async () => {
+  const withLive = (live) => (apiPath) => (apiPath === '/now' ? { live } : answer()());
+  const idle = {
+    solar: 0, grid: 0, home: 0, ev: 0, sold: 0,
+  };
+  const giving = loadWidget({ result: withLive({ ...idle, home: 900, ev: 2100, sold: 20 }) });
+  const charging = loadWidget({ result: withLive({ ...idle, solar: 1500, grid: 500 }) });
+  const resting = loadWidget({ result: withLive(idle) });
+  const unknown = loadWidget({ result: withLive(null) });
+  await wait(60);
+  const moving = (w) => [...w.doc.querySelectorAll('.flow-now.is-flowing')].map((el) => el.getAttribute('data-live'));
+  assert.strictEqual(giving.$('live').textContent, 'Just nu: ger 3,0 kW (Huset 900 W · Bilen 2,1 kW)');
+  assert.deepStrictEqual(moving(giving), ['home', 'ev']);
+  assert.strictEqual(charging.$('live').textContent, 'Just nu: laddar 2,0 kW (Sol 1,5 kW · Nät 500 W)');
+  assert.deepStrictEqual(moving(charging), ['solar', 'grid']);
+  assert.strictEqual(resting.$('live').textContent, 'Just nu: batteriet vilar');
+  assert.strictEqual(unknown.$('live').textContent, 'Just nu: okänt');
+  assert.deepStrictEqual(moving(unknown), []);
+  // The lines keep moving after another period is chosen.
+  giving.click(giving.tab('week'));
+  assert.deepStrictEqual(moving(giving), ['home', 'ev']);
 });
 
 /* ---------------- The app ---------------- */

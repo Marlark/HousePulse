@@ -259,12 +259,49 @@
     };
   }
 
+  /**
+   * Where the battery's output goes right now (W), from an energyMix(). Export and the EV get the
+   * same mix as every other consumer; the home gets the rest, so the three add up to the output,
+   * also when the meters don't (more going out than coming in).
+   */
+  function batteryOutput({
+    supply, discharge, exp, car,
+  }) {
+    if (!(supply > 0 && discharge > 0)) return { sold: 0, ev: 0, home: 0 };
+    const sold = Math.min(discharge, (exp * discharge) / supply);
+    const ev = Math.min(discharge - sold, (car * discharge) / supply);
+    return { sold, ev, home: Math.max(0, discharge - sold - ev) };
+  }
+
   /** Self-sufficiency now: share (0–1) of the house's use (home + EV) covered by solar, or null. */
   function selfSufficiencyNow(powers, batteryShare = 0) {
     if (powers.grid === null || powers.grid === undefined) return null;
     const m = energyMix(powers, batteryShare);
     if (m.home + m.car < IDLE_THRESHOLD_W) return null;
     return m.solarShare;
+  }
+
+  /**
+   * How much of a consumer's power (W) is solar right now: with one energy mix, every consumer
+   * gets the same share. null without a grid value, or when the consumer or its solar part is idle.
+   */
+  function solarPart(powers, batteryShare, watts) {
+    if (powers.grid === null || powers.grid === undefined) return null;
+    if (!(watts >= IDLE_THRESHOLD_W)) return null;
+    const part = watts * energyMix(powers, batteryShare).solarShare;
+    return part >= IDLE_THRESHOLD_W ? part : null;
+  }
+
+  /**
+   * Colours for a connector's `count` flow dots by where the power comes from: the solar share of
+   * them 'solar' (rounded, so a very small share colours none), the rest the larger other source,
+   * 'grid' or 'battery'.
+   */
+  function dotSources(powers, batteryShare, count) {
+    const m = energyMix(powers, batteryShare);
+    const solarDots = Math.round(m.solarShare * count);
+    const other = m.discharge * (1 - clamp01(batteryShare || 0)) > m.imp ? 'battery' : 'grid';
+    return Array.from({ length: count }, (_, i) => (i < solarDots ? 'solar' : other));
   }
 
   /** Self-sufficiency today from the app's totals (see lib/SolarSplit.js), or null. */
@@ -365,6 +402,9 @@
     homeCurve,
     signHintKind,
     energyMix,
+    batteryOutput,
+    solarPart,
+    dotSources,
     selfSufficiencyNow,
     selfSufficiencyToday,
     selfConsumptionNow,

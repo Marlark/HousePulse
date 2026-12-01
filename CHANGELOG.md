@@ -8,6 +8,18 @@ The text shown in the Homey App Store is kept separately, per language, in `.hom
 
 ### Added
 
+- Flow card **Last month's energy summary is ready**: on the first day of a month, with bought, sold, solar, EV and how many days were counted.
+- Flow tag **Free current on the main fuse**: the amps left on the most loaded phase, from the main fuse set in the Energy Flow widget. 0 when unknown. It does not protect the fuse.
+- Energy History widget: today's highest solar power, use (home + EV, 5-minute average) and bought power, with the time.
+- Energy History widget and CSV export: for how long values were missing each day; days with 30 minutes or more are marked.
+- Energy Flow widget: arrows compare today's solar, bought, sold and EV with yesterday at the same time.
+- Battery Flows widget: what the battery does right now, with moving lines on the parts that carry power.
+- Flow card **The EV is charging from the home battery**: more than a chosen power from the battery goes to the EV for a chosen time. It is an estimate, and HousePulse does not control the charger.
+- The daily summary flow card has two new tags: how much of the battery's energy went to the home and to the EV.
+- The Energy History widget lists the latest EV charging sessions: when, how much energy and the solar share. The last 20 are kept.
+- Energy Flow widget: this month's and this year's solar, bought, sold and EV kWh under today's totals. The count starts with the days already in the history.
+- Settings page: **What HousePulse uses** lists the followed devices and values, whether kWh come from a meter or are calculated, when each value last came, and a checklist of what is missing.
+- Energy Flow widget: how much of the EV charger's power is solar right now, shown beside its line, with the line's dots coloured by source. For the extra consumer, the same figure is in its details. It is an estimate: every consumer gets the same mix. It is hidden when the solar device reports production at night, since that value includes the battery.
 - Export the daily history as a CSV file from the app's settings page.
 - French, Spanish, Italian and Polish.
 - A test that checks every text the user can see in all languages.

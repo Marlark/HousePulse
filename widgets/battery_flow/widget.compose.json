@@ -95,6 +95,10 @@
     "getFlow": {
       "method": "GET",
       "path": "/flow"
+    },
+    "getNow": {
+      "method": "GET",
+      "path": "/now"
     }
   }
 }

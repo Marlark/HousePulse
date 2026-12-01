@@ -101,3 +101,29 @@ test('battery health: efficiency and cycles, why one is missing, and it can be t
   assert.match(waiting.$('#battery').textContent, /efter 7 hela dagar/);
   assert.strictEqual(hidden.$('#battery').hidden, true);
 });
+
+test('the latest charges are listed with time, energy and solar share', async () => {
+  const charge = (hour, kwh, solarShare) => ({
+    startedAt: Date.parse(`2026-06-15T${hour}:00:00Z`), endedAt: Date.parse(`2026-06-15T${hour}:45:00Z`), kwh, solarShare,
+  });
+  const charges = [charge('10', 12.5, 0.74), charge('08', 3, null)];
+  const w = loadWidget({ result: () => ({ ...response(), charges }) });
+  const none = loadWidget({ result: () => response() });
+  await wait(60);
+  assert.match(w.$('#charges').textContent, /Senaste laddningarna.*15 juni.*12:00 – 12:45.*12,5 kWh · 74\s?% sol.*3,0 kWh/s);
+  assert.strictEqual(none.$('#charges').hidden, true);
+});
+
+test('today\'s peaks with their times, and a mark on days with missing values', async () => {
+  const result = response();
+  result.days.at(-1).gapMinutes = 80;
+  result.days.at(-2).gapMinutes = 5;
+  result.dayPeaks = { solar: { watts: 6200, at: Date.parse('2026-06-15T11:30:00Z') }, use: null, import: null };
+  const w = loadWidget({ result: () => result });
+  await wait(50);
+  assert.match(w.$('#day-peaks').textContent, /Dagens toppar.*Sol 6,2 kW kl\. 13:30/s);
+  assert.strictEqual(w.all('[data-chart="energy"] .gap-mark').length, 1, 'only the long gap is marked');
+  assert.match(w.$('#readout').textContent, /Värden saknas i 1 h 20 min/);
+  w.$('#table-toggle').click();
+  assert.match(w.$('#table').textContent, /Värden saknas.*1 h 20 min/s);
+});

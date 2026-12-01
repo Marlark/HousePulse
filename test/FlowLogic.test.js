@@ -178,6 +178,25 @@ test('energy mix: every consumer gets the same share of solar', () => {
   assert.strictEqual(F.energyMix({ grid: -500, solar: 0, battery: 0 }).solarShare, 0, 'nothing flows in');
 });
 
+test('solar part of a consumer: the same share as the whole mix', () => {
+  const powers = { grid: 1000, solar: 3000, ev: 3200, battery: 0 };
+  close(F.solarPart(powers, 0, 3200), 2400);
+  close(F.solarPart(powers, 0, 500), 375);
+  close(F.solarPart({ grid: -1000, solar: 7000, ev: 3680 }, 0, 3680), 3680); // exporting: all solar
+  close(F.solarPart({ grid: 0, solar: 0, ev: 2000, battery: -2000 }, 0.5, 2000), 1000); // from the battery
+  assert.strictEqual(F.solarPart({ grid: null, solar: 3000, ev: 3200 }, 0, 3200), null);
+  assert.strictEqual(F.solarPart(powers, 0, 5), null, 'idle consumer');
+  assert.strictEqual(F.solarPart(powers, 0, null), null);
+  assert.strictEqual(F.solarPart({ grid: 3000, solar: 0, ev: 3000 }, 0, 3000), null, 'no sun');
+});
+
+test('flow dots are coloured by source', () => {
+  assert.deepStrictEqual(F.dotSources({ grid: 1000, solar: 3000 }, 0, 3), ['solar', 'solar', 'grid']);
+  assert.deepStrictEqual(F.dotSources({ grid: -500, solar: 3000 }, 0, 3), ['solar', 'solar', 'solar']);
+  assert.deepStrictEqual(F.dotSources({ grid: 9000, solar: 500 }, 0, 3), ['grid', 'grid', 'grid'], '5 % solar colours no dot');
+  assert.deepStrictEqual(F.dotSources({ grid: 100, solar: 1000, battery: -2000 }, 0, 3), ['solar', 'battery', 'battery']);
+});
+
 test('self-sufficiency now and today', () => {
   assert.strictEqual(F.selfSufficiencyNow({ grid: -1850, solar: 7000, ev: 3680, battery: 1200 }), 1, 'exporting');
   close(F.selfSufficiencyNow({ grid: 1000, solar: 3000, ev: 0, battery: 0 }), 0.75);

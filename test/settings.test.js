@@ -68,6 +68,52 @@ test('every text the settings page uses exists in all languages', () => {
   }
 });
 
+/* ---------------- The followed devices ---------------- */
+
+test('every text built for the followed devices exists in all languages', () => {
+  const keys = [
+    ...['grid', 'solar', 'ev', 'battery', 'voltage', 'current'].flatMap((r) => [`setupRole_${r}`, `setupUse_${r}`]),
+    ...['bought', 'sold', 'solar', 'ev', 'charged', 'discharged'].map((k) => `setupKwh_${k}`),
+    ...['grid', 'solar', 'ev', 'battery', 'capacity', 'voltage', 'current']
+      .flatMap((id) => [`setupCheck_${id}_ok`, `setupCheck_${id}_missing`]),
+    'setupCheck_solarNight_missing',
+  ];
+  for (const lang of LANGUAGES) {
+    for (const key of keys) assert.ok(lookup(locales[lang], `settings.${key}`), `${lang}: missing ${key}`);
+  }
+});
+
+test('the followed devices are listed with their values, kWh source and a checklist', () => {
+  const page = fakePage();
+  const setup = {
+    starting: false,
+    configured: true,
+    timeZone: 'Europe/Stockholm',
+    checklist: [{ id: 'grid', ok: true }, { id: 'ev', ok: false }],
+    roles: [{
+      role: 'grid',
+      sources: [{
+        name: 'Elmätare', missing: false, available: true, power: 'measure_power', soc: null, lastAt: Date.parse('2026-06-15T10:00:00Z'),
+        energy: [{ label: 'bought', meter: 'meter_power.imported' }, { label: 'sold', meter: null }],
+      }],
+    }],
+    meters: [{ role: 'voltage', values: [{ name: 'Mätare', capability: 'measure_voltage.phase1', lastAt: null }] }],
+  };
+  Settings.init(fakeHomey({ lang: 'sv', respond: (p) => (p === '/setup' ? setup : {}) }), page.doc, fakeWindow());
+  const text = page.els['setup-devices'].textContent;
+  assert.match(text, /Nät: Elmätare.*measure_power.*meter_power\.imported.*Nätspänning: Mätare.*measure_voltage\.phase1/s);
+  assert.ok(text.includes(lookup(locales.sv, 'settings.setupFromPower')));
+  assert.strictEqual(page.els['setup-checklist'].children.length, 2);
+  assert.strictEqual(page.doc.querySelectorAll('.check--missing').length, 1);
+});
+
+test('without a followed setup, the page says how to get one', () => {
+  const page = fakePage();
+  Settings.init(fakeHomey({ respond: (p) => (p === '/setup' ? { starting: false, configured: false } : {}) }), page.doc, fakeWindow());
+  assert.strictEqual(page.els['setup-result'].hidden, true);
+  assert.strictEqual(page.els['setup-status'].textContent, lookup(locales.en, 'settings.setupNone'));
+});
+
 /* ---------------- Behaviour ---------------- */
 
 test('init translates the page, loads an anonymized report and tells Homey it is ready', () => {
@@ -76,7 +122,7 @@ test('init translates the page, loads an anonymized report and tells Homey it is
   Settings.init(homey, page.doc, fakeWindow());
 
   assert.strictEqual(page.doc.querySelector('[data-i18n="settings.title"]').textContent, 'Diagnostik');
-  assert.deepStrictEqual(homey.calls.map((c) => c.path), ['/apps', '/events', '/diagnostics?anonymize=1']);
+  assert.deepStrictEqual(homey.calls.map((c) => c.path), ['/apps', '/setup', '/events', '/diagnostics?anonymize=1']);
   assert.deepStrictEqual(JSON.parse(page.els.report.value), { app: { id: 'x' }, anonymized: true });
   assert.strictEqual(page.els.status.textContent, locales.sv.settings.ready);
   assert.strictEqual(homey.readyCalled, true);

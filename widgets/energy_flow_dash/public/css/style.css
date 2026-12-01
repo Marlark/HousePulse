@@ -284,6 +284,24 @@ body {
   color: var(--ef-text-muted);
 }
 
+.periods {
+  margin: 0 12px 8px;
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--ef-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.periods__line {
+  margin: 0 0 2px;
+}
+
+.today__arrow {
+  font-weight: 700;
+  color: var(--ef-text);
+}
+
 .today__title {
   font-weight: 600;
   color: var(--ef-text);
@@ -433,6 +451,40 @@ body {
   width: 0;
   margin: 0;
   transform-origin: 0 50%;
+}
+
+/* Solar part of the EV charger's power: left of its line, away from the extra node's connector */
+.conn__label {
+  position: absolute;
+  right: calc(100% + 4px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ef-solar) 60%, transparent);
+  background: var(--ef-surface);
+  font-size: 10px;
+  line-height: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ef-text-muted);
+}
+
+.conn__label b {
+  font-weight: 600;
+  color: var(--ef-text);
+}
+
+.conn__label svg {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: var(--ef-solar);
+  stroke-width: 2.2;
+  stroke-linecap: round;
 }
 
 .conn.is-active .conn__line {
@@ -633,4 +685,16 @@ body {
   .node__value { font-size: 11px; }
   .node__label { font-size: 11px; }
   .node__status { font-size: 10px; }
+  /* Two rows: sun and solar power above, "of …" below */
+  .conn__label {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    column-gap: 3px;
+    padding: 0 5px;
+    border-radius: 7px;
+    font-size: 9px;
+    line-height: 12px;
+  }
+  .conn__label span { grid-column: 1 / -1; text-align: right; }
 }

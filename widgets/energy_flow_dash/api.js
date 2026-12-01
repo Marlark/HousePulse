@@ -11,7 +11,7 @@ module.exports = {
 
   // POST /subscribe  { instanceId, sourceIds, split } → { sources, split, voltage, current, debug, serverTime }
   // split: { grid, solar, ev, battery: [sourceId], invert: { grid, battery } } for "charged from solar",
-  //        voltageDevice, currentDevice, batteryCapacity (see lib/HomeSetup.js)
+  //        voltageDevice, currentDevice, batteryCapacity, mainFuse (see lib/HomeSetup.js)
   async subscribe({ homey, body }) {
     const { instanceId, sourceIds, split } = body || {};
     return homey.app.subscribeWidget({ instanceId, sourceIds, split });

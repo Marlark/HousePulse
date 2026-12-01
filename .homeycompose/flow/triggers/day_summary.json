@@ -210,6 +210,40 @@
         "it": "Batteria venduta alla rete (kWh)",
         "pl": "Bateria sprzedana do sieci (kWh)"
       }
+    },
+    {
+      "name": "battery_to_home",
+      "type": "number",
+      "example": 3.1,
+      "title": {
+        "en": "Battery to home (kWh)",
+        "sv": "Batteri till hemmet (kWh)",
+        "no": "Batteri til hjemmet (kWh)",
+        "da": "Batteri til hjemmet (kWh)",
+        "de": "Speicher ins Haus (kWh)",
+        "nl": "Batterij naar huis (kWh)",
+        "fr": "Batterie vers la maison (kWh)",
+        "es": "Batería a casa (kWh)",
+        "it": "Batteria verso casa (kWh)",
+        "pl": "Bateria do domu (kWh)"
+      }
+    },
+    {
+      "name": "battery_to_ev",
+      "type": "number",
+      "example": 1.8,
+      "title": {
+        "en": "Battery to EV (kWh)",
+        "sv": "Batteri till bilen (kWh)",
+        "no": "Batteri til bilen (kWh)",
+        "da": "Batteri til bilen (kWh)",
+        "de": "Speicher ins Auto (kWh)",
+        "nl": "Batterij naar auto (kWh)",
+        "fr": "Batterie vers la voiture (kWh)",
+        "es": "Batería al coche (kWh)",
+        "it": "Batteria verso auto (kWh)",
+        "pl": "Bateria do EV (kWh)"
+      }
     }
   ]
 }

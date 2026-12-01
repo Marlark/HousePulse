@@ -161,6 +161,50 @@ test('a failing first subscribe shows an error instead of an empty widget', asyn
   assert.strictEqual(w.text('#message-title'), 'Could not load devices');
 });
 
+/* ---------------- Solar part of a consumer ---------------- */
+
+const SOLAR_MIX = {
+  ...DEVICES, grid: snap('grid', { power: 1000 }), solar: snap('solar', { power: 3000 }),
+  zappi: snap('zappi', { power: 3200 }), bat: snap('bat', { power: 0, soc: 62 }), pump: snap('pump', { power: 500 }),
+};
+
+test('the line to the EV charger shows how much of its power is solar', async () => {
+  const w = loadWidget({ api: api({ subscribe: subscribeWith(SOLAR_MIX) }), language: 'sv' });
+  await wait(50);
+  const conn = w.dom.window.document.querySelector('[data-conn="ev"]');
+  const colours = () => [...conn.querySelectorAll('.conn__dot')].map((d) => d.style.getPropertyValue('--dot-color'));
+  assert.strictEqual(w.isHidden('ev-solar'), false);
+  assert.strictEqual(w.text('#ev-solar-value'), '2,40 kW');
+  assert.strictEqual(w.text('#ev-solar-of'), 'av 3,20 kW');
+  assert.deepStrictEqual(colours(), ['var(--ef-solar)', 'var(--ef-solar)', 'var(--ef-grid)']);
+  // The stagger of the dots counts children: three dots after the line, the label last.
+  assert.strictEqual(conn.querySelectorAll('.conn__dot').length, 3);
+  assert.strictEqual(conn.lastElementChild.id, 'ev-solar');
+
+  w.emit('energy_update', { deviceId: 'zappi', capability: 'measure_power', value: 0, ts: now() });
+  await wait(40);
+  assert.strictEqual(w.isHidden('ev-solar'), true);
+  assert.deepStrictEqual(colours(), ['', '', ''], 'back to the EV colour');
+});
+
+test('no solar label when the solar device produces at night (its value includes the battery)', async () => {
+  const subscribe = subscribeWith(SOLAR_MIX, { split: { nightSolarKwh: 1.2 } });
+  const w = loadWidget({ api: api({ subscribe }) });
+  await wait(50);
+  assert.strictEqual(w.isHidden('solar-hint'), false);
+  assert.strictEqual(w.isHidden('ev-solar'), true);
+});
+
+test('the extra node\'s details show its solar part right now', async () => {
+  const live = api({ subscribe: subscribeWith(SOLAR_MIX) });
+  const w = loadWidget({ settings: { extra_device: { id: 'pump', name: 'Pump' } }, language: 'sv',
+    api: (apiPath, body) => (apiPath === '/details' ? never() : live(apiPath, body)) });
+  await wait(50);
+  w.dom.window.document.querySelector('[data-node="extra"]').click();
+  await wait(40);
+  assert.match(w.text('#details-today'), /Sol just nu: 375 W/);
+});
+
 /* ---------------- Live updates ---------------- */
 
 test('live values, status changes and today\'s totals update the view', async () => {
@@ -548,4 +592,38 @@ test('the battery details say where its output went today, with each part\'s sha
   const text = w.text('#details-today');
   assert.match(text, /Batteri till huset ≈ 6,0 kWh \(60 %\) · Batteri sålt ≈ 4,0 kWh \(40 %\)/);
   assert.ok(!text.includes('till bilen'), 'nothing to the EV: left out');
+});
+
+test('month and year totals show under today, and hide with it', async () => {
+  const totals = (bought) => ({
+    bought, sold: 0, solar: 212, ev: null,
+  });
+  const periods = {
+    month: totals(80), year: totals(950), since: '2026-06-14', date: '2026-06-20',
+  };
+  const subscribe = subscribeWith(DEVICES, { periods });
+  const w = loadWidget({ api: api({ subscribe }), language: 'sv' });
+  const hidden = loadWidget({ api: api({ subscribe }), settings: { show_today: false } });
+  const none = loadWidget({ api: api() });
+  await wait(60);
+  assert.match(w.text('#periods-month'), /^Denna månad \(sedan 14 juni\): Sol 212 kWh · Köpt 80,0 kWh$/);
+  assert.match(w.text('#periods-year'), /^I år \(sedan 14 juni\): .*Köpt 950 kWh/);
+  assert.strictEqual(hidden.isHidden('periods'), true);
+  assert.strictEqual(none.isHidden('periods'), true);
+});
+
+test('arrows compare today with yesterday at the same time, only for clear differences', async () => {
+  // Bought 5.2 and sold 3.1 kWh today (see DEVICES.grid).
+  const yesterday = {
+    bought: 3, sold: 3.05, solar: null, ev: null,
+  };
+  const w = loadWidget({ api: api({ subscribe: subscribeWith(DEVICES, { yesterday }) }), language: 'sv' });
+  const none = loadWidget({ api: api() });
+  await wait(60);
+  const arrow = (key) => w.dom.window.document.querySelector(`[data-today="${key}"] .today__arrow`);
+  assert.strictEqual(arrow('import').textContent, '↑');
+  assert.strictEqual(arrow('import').getAttribute('aria-label'), 'Igår vid samma tid: 3,0 kWh');
+  assert.strictEqual(arrow('export').hidden, true, 'too small a difference');
+  assert.strictEqual(w.isHidden('arrows-note'), false);
+  assert.strictEqual(none.isHidden('arrows-note'), true);
 });

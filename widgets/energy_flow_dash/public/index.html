@@ -36,6 +36,15 @@
     <div class="conn conn--v" data-conn="ev" data-in="reverse" style="grid-area: c-ev">
       <span class="conn__line"></span>
       <span class="conn__dot"></span><span class="conn__dot"></span><span class="conn__dot"></span>
+      <!-- How much of the EV charger's power is solar right now (keep after the dots) -->
+      <span id="ev-solar" class="conn__label" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+        </svg>
+        <b id="ev-solar-value"></b>
+        <span id="ev-solar-of"></span>
+      </span>
     </div>
     <!-- Diagonal Home → extra consumer: a horizontal connector, rotated and placed in JS -->
     <div class="conn conn--h conn--d" data-conn="extra" data-in="reverse">
@@ -199,6 +208,14 @@
     </span>
   </div>
 
+  <p id="arrows-note" class="periods" hidden></p>
+
+  <!-- This month's and this year's kWh, for the devices the app follows -->
+  <div id="periods" class="periods" hidden>
+    <p class="periods__line" id="periods-month"></p>
+    <p class="periods__line" id="periods-year"></p>
+  </div>
+
   <!-- Shown when the calculated home consumption stays negative (likely a sign setting) -->
   <p id="sign-hint" class="sign-hint" hidden></p>
 
@@ -276,6 +293,8 @@
         solarNightHint: 'The solar device reports production when the sun is down, so its value probably includes the battery. Choose the inverter’s PV input (for example "Solar Input Power") as the solar device.',
         todayDischarged: 'Discharged', detailsClose: 'Close details', last24h: 'Last 24 hours', loadingDetails: 'Loading…', detailsError: 'Could not load the details.', noCurve: 'No curve yet. It fills up over 24 hours.', noDevice: 'No device chosen.', reads: 'Values read', chargeLevel: 'Charge level', kwhMeters: 'kWh from {caps}', kwhCalculated: 'kWh calculated from power', calculatedHome: 'Calculated: grid + solar − battery charging − EV charger.', belowGrid: 'Below the line: sold.', belowBattery: 'Below the line: discharging.',
         todayCurrent: 'Phase current', currentMax: 'max {amps} A', fuseHint: '{phase} is at {amps} A, close to the {fuse} A main fuse.',
+        evSolarOf: 'of {total}', solarNow: 'Solar now: {power}',
+        yesterdaySame: 'Yesterday at this time: {value}', arrowsNote: '↑↓ compared with yesterday at this time', thisMonth: 'This month', thisYear: 'This year', countedSince: 'since {date}',
         todayVoltage: 'Max voltage', voltageHint: 'Grid voltage is {volts} V. Solar inverters can switch off around 253 V.',
       },
       sv: {
@@ -301,6 +320,8 @@
         solarNightHint: 'Solenheten rapporterar produktion när solen är nere, så värdet räknar troligen med batteriet. Välj växelriktarens solcellsingång (till exempel "Solar Input Power") som solenhet.',
         todayDischarged: 'Urladdat', detailsClose: 'Stäng detaljer', last24h: 'Senaste 24 timmarna', loadingDetails: 'Hämtar…', detailsError: 'Kunde inte hämta detaljerna.', noCurve: 'Ingen kurva ännu. Den fylls på under 24 timmar.', noDevice: 'Ingen enhet vald.', reads: 'Värden som läses', chargeLevel: 'Laddnivå', kwhMeters: 'kWh från {caps}', kwhCalculated: 'kWh beräknas från effekten', calculatedHome: 'Beräknat: nät + sol − batteriladdning − laddbox.', belowGrid: 'Under linjen: sålt.', belowBattery: 'Under linjen: urladdning.',
         todayCurrent: 'Fasström', currentMax: 'högst {amps} A', fuseHint: '{phase} drar {amps} A, nära huvudsäkringen på {fuse} A.',
+        evSolarOf: 'av {total}', solarNow: 'Sol just nu: {power}',
+        yesterdaySame: 'Igår vid samma tid: {value}', arrowsNote: '↑↓ jämfört med igår vid samma tid', thisMonth: 'Denna månad', thisYear: 'I år', countedSince: 'sedan {date}',
         todayVoltage: 'Högsta spänning', voltageHint: 'Nätspänningen är {volts} V. Solcellsväxelriktare kan slå ifrån vid ungefär 253 V.',
       },
       no: {
@@ -326,6 +347,8 @@
         solarNightHint: 'Solenheten rapporterer produksjon når solen er nede, så verdien inkluderer trolig batteriet. Velg vekselretterens solcelleinngang (for eksempel "Solar Input Power") som solenhet.',
         todayDischarged: 'Utladet', detailsClose: 'Lukk detaljer', last24h: 'Siste 24 timer', loadingDetails: 'Henter…', detailsError: 'Kunne ikke hente detaljene.', noCurve: 'Ingen kurve ennå. Den fylles opp i løpet av 24 timer.', noDevice: 'Ingen enhet valgt.', reads: 'Verdier som leses', chargeLevel: 'Ladenivå', kwhMeters: 'kWh fra {caps}', kwhCalculated: 'kWh beregnes fra effekten', calculatedHome: 'Beregnet: nett + sol − batterilading − elbillader.', belowGrid: 'Under linjen: solgt.', belowBattery: 'Under linjen: utlading.',
         todayCurrent: 'Fasestrøm', currentMax: 'høyest {amps} A', fuseHint: '{phase} trekker {amps} A, nær hovedsikringen på {fuse} A.',
+        evSolarOf: 'av {total}', solarNow: 'Sol akkurat nå: {power}',
+        yesterdaySame: 'I går på samme tid: {value}', arrowsNote: '↑↓ sammenlignet med i går på samme tid', thisMonth: 'Denne måneden', thisYear: 'I år', countedSince: 'siden {date}',
         todayVoltage: 'Høyeste spenning', voltageHint: 'Nettspenningen er {volts} V. Solcelleomformere kan koble ut ved omtrent 253 V.',
       },
       da: {
@@ -351,6 +374,8 @@
         solarNightHint: 'Solenheden rapporterer produktion, når solen er nede, så værdien medregner sandsynligvis batteriet. Vælg inverterens solcelleindgang (for eksempel "Solar Input Power") som solenhed.',
         todayDischarged: 'Afladet', detailsClose: 'Luk detaljer', last24h: 'Seneste 24 timer', loadingDetails: 'Henter…', detailsError: 'Kunne ikke hente detaljerne.', noCurve: 'Ingen kurve endnu. Den fyldes op i løbet af 24 timer.', noDevice: 'Ingen enhed valgt.', reads: 'Værdier, der læses', chargeLevel: 'Ladeniveau', kwhMeters: 'kWh fra {caps}', kwhCalculated: 'kWh beregnes ud fra effekten', calculatedHome: 'Beregnet: net + sol − batteriopladning − elbillader.', belowGrid: 'Under linjen: solgt.', belowBattery: 'Under linjen: afladning.',
         todayCurrent: 'Fasestrøm', currentMax: 'højest {amps} A', fuseHint: '{phase} trækker {amps} A, tæt på hovedsikringen på {fuse} A.',
+        evSolarOf: 'af {total}', solarNow: 'Sol lige nu: {power}',
+        yesterdaySame: 'I går på samme tid: {value}', arrowsNote: '↑↓ sammenlignet med i går på samme tid', thisMonth: 'Denne måned', thisYear: 'I år', countedSince: 'siden {date}',
         todayVoltage: 'Højeste spænding', voltageHint: 'Netspændingen er {volts} V. Solcelleinvertere kan koble fra ved cirka 253 V.',
       },
       de: {
@@ -376,6 +401,8 @@
         solarNightHint: 'Das Solargerät meldet Erzeugung, obwohl die Sonne untergegangen ist – der Wert enthält wahrscheinlich den Speicher. Wähle den PV-Eingang des Wechselrichters (zum Beispiel "Solar Input Power") als Solargerät.',
         todayDischarged: 'Entladen', detailsClose: 'Details schließen', last24h: 'Letzte 24 Stunden', loadingDetails: 'Wird geladen…', detailsError: 'Details konnten nicht geladen werden.', noCurve: 'Noch keine Kurve. Sie füllt sich über 24 Stunden.', noDevice: 'Kein Gerät gewählt.', reads: 'Gelesene Werte', chargeLevel: 'Ladestand', kwhMeters: 'kWh aus {caps}', kwhCalculated: 'kWh aus der Leistung berechnet', calculatedHome: 'Berechnet: Netz + Solar − Speicherladung − Wallbox.', belowGrid: 'Unter der Linie: eingespeist.', belowBattery: 'Unter der Linie: Entladung.',
         todayCurrent: 'Phasenstrom', currentMax: 'max. {amps} A', fuseHint: '{phase} liegt bei {amps} A, nahe an der {fuse}-A-Hauptsicherung.',
+        evSolarOf: 'von {total}', solarNow: 'Solar jetzt: {power}',
+        yesterdaySame: 'Gestern um diese Zeit: {value}', arrowsNote: '↑↓ im Vergleich zu gestern um diese Zeit', thisMonth: 'Dieser Monat', thisYear: 'Dieses Jahr', countedSince: 'seit {date}',
         todayVoltage: 'Max. Spannung', voltageHint: 'Die Netzspannung beträgt {volts} V. Solar-Wechselrichter können sich bei etwa 253 V abschalten.',
       },
       nl: {
@@ -401,6 +428,8 @@
         solarNightHint: 'Het zonne-apparaat meldt opwek terwijl de zon onder is, dus de waarde bevat waarschijnlijk de batterij. Kies de PV-ingang van de omvormer (bijvoorbeeld "Solar Input Power") als zonne-apparaat.',
         todayDischarged: 'Ontladen', detailsClose: 'Details sluiten', last24h: 'Laatste 24 uur', loadingDetails: 'Laden…', detailsError: 'Kon de details niet laden.', noCurve: 'Nog geen grafiek. Die vult zich in 24 uur.', noDevice: 'Geen apparaat gekozen.', reads: 'Gelezen waarden', chargeLevel: 'Laadniveau', kwhMeters: 'kWh uit {caps}', kwhCalculated: 'kWh berekend uit het vermogen', calculatedHome: 'Berekend: net + zon − batterij laden − laadpaal.', belowGrid: 'Onder de lijn: teruggeleverd.', belowBattery: 'Onder de lijn: ontladen.',
         todayCurrent: 'Fasestroom', currentMax: 'max. {amps} A', fuseHint: '{phase} staat op {amps} A, dicht bij de hoofdzekering van {fuse} A.',
+        evSolarOf: 'van {total}', solarNow: 'Zon nu: {power}',
+        yesterdaySame: 'Gisteren op dit tijdstip: {value}', arrowsNote: '↑↓ vergeleken met gisteren op dit tijdstip', thisMonth: 'Deze maand', thisYear: 'Dit jaar', countedSince: 'sinds {date}',
         todayVoltage: 'Hoogste spanning', voltageHint: 'De netspanning is {volts} V. Omvormers kunnen rond 253 V uitschakelen.',
       },
       fr: {
@@ -470,6 +499,8 @@
         todayCurrent: 'Courant par phase',
         currentMax: 'max {amps} A',
         fuseHint: '{phase} est à {amps} A, proche du disjoncteur principal de {fuse} A.',
+        evSolarOf: 'sur {total}', solarNow: 'Solaire en ce moment : {power}',
+        yesterdaySame: 'Hier à la même heure : {value}', arrowsNote: '↑↓ par rapport à hier à la même heure', thisMonth: 'Ce mois-ci', thisYear: 'Cette année', countedSince: 'depuis le {date}',
         todayVoltage: 'Tension max',
         voltageHint: 'La tension du réseau est de {volts} V. Les onduleurs solaires peuvent se couper vers 253 V.',
       },
@@ -540,6 +571,8 @@
         todayCurrent: 'Corriente por fase',
         currentMax: 'máx. {amps} A',
         fuseHint: '{phase} tiene {amps} A, cerca del fusible principal de {fuse} A.',
+        evSolarOf: 'de {total}', solarNow: 'Solar ahora: {power}',
+        yesterdaySame: 'Ayer a esta hora: {value}', arrowsNote: '↑↓ comparado con ayer a esta hora', thisMonth: 'Este mes', thisYear: 'Este año', countedSince: 'desde el {date}',
         todayVoltage: 'Tensión máxima',
         voltageHint: 'La tensión de red es de {volts} V. Los inversores solares pueden desconectarse hacia 253 V.',
       },
@@ -610,6 +643,8 @@
         todayCurrent: 'Corrente di fase',
         currentMax: 'max {amps} A',
         fuseHint: '{phase} è a {amps} A, vicino al fusibile principale da {fuse} A.',
+        evSolarOf: 'di {total}', solarNow: 'Solare ora: {power}',
+        yesterdaySame: 'Ieri a quest\'ora: {value}', arrowsNote: '↑↓ rispetto a ieri alla stessa ora', thisMonth: 'Questo mese', thisYear: 'Quest\'anno', countedSince: 'dal {date}',
         todayVoltage: 'Tensione max',
         voltageHint: 'La tensione di rete è {volts} V. Gli inverter fotovoltaici possono spegnersi intorno a 253 V.',
       },
@@ -680,6 +715,8 @@
         todayCurrent: 'Prąd fazowy',
         currentMax: 'maks. {amps} A',
         fuseHint: '{phase} pobiera {amps} A, blisko głównego bezpiecznika {fuse} A.',
+        evSolarOf: 'z {total}', solarNow: 'Teraz z fotowoltaiki: {power}',
+        yesterdaySame: 'Wczoraj o tej porze: {value}', arrowsNote: '↑↓ w porównaniu z wczoraj o tej porze', thisMonth: 'Ten miesiąc', thisYear: 'Ten rok', countedSince: 'od {date}',
         todayVoltage: 'Najwyższe napięcie',
         voltageHint: 'Napięcie sieci wynosi {volts} V. Falowniki fotowoltaiczne mogą się wyłączyć przy około 253 V.',
       },
@@ -868,6 +905,8 @@
         setHidden(els.message, false);
         setHidden(els.flow, true);
         setHidden(els.today, true);
+        setHidden($('periods'), true);
+        setHidden($('arrows-note'), true);
         setHidden(els.autoNote, true);
         setHidden(els.signHint, true);
         setHidden(els.solarHint, true);
@@ -1026,6 +1065,41 @@
       // "Charged from solar" totals from the app for this widget's roles, or null.
       let split = null;
 
+      // Yesterday's totals at this time of day, from the app, or null.
+      let yesterday = null;
+
+      // This month's and this year's kWh from the app, when this widget shows the followed devices.
+      let periods = null;
+
+      const PERIOD_FIGURES = [['solar', 'todaySolar'], ['bought', 'todayImport'], ['sold', 'todayExport'], ['ev', 'todayEv']];
+
+      /** "This month: Solar 212 kWh · Bought 80 kWh …", with "since …" while it isn't the whole period. */
+      function renderPeriod(id, title, totals, firstDay) {
+        const parts = PERIOD_FIGURES
+          .filter(([key]) => totals[key] !== null && (key !== 'sold' || totals.sold >= 0.05))
+          .map(([key, label]) => `${t[label]} ${formatKwh(totals[key], false)}`);
+        const el = $(id);
+        setHidden(el, !parts.length);
+        if (!parts.length) return;
+        let heading = title;
+        if (periods.since > firstDay) {
+          const date = new Date(`${periods.since}T12:00:00Z`)
+            .toLocaleDateString(lang, { timeZone: 'UTC', day: 'numeric', month: 'short' });
+          heading += ` (${t.countedSince.replace('{date}', date)})`;
+        }
+        setText(el, `${heading}: ${parts.join(' · ')}`);
+      }
+
+      function renderPeriods() {
+        const known = Boolean(showToday && periods);
+        if (known) {
+          // "since" is compared with the period's first day, taken from the app's own date.
+          renderPeriod('periods-month', t.thisMonth, periods.month, `${periods.date.slice(0, 7)}-01`);
+          renderPeriod('periods-year', t.thisYear, periods.year, `${periods.date.slice(0, 4)}-01-01`);
+        }
+        setHidden($('periods'), !known || ($('periods-month').hidden && $('periods-year').hidden));
+      }
+
       // Grid voltage from the app, when this widget shows the meter the app follows, or null.
       let voltage = null;
 
@@ -1064,11 +1138,68 @@
         setHidden(el, !known);
       }
 
+      // The solar share of what the home battery holds (0 until the app knows it).
+      const batterySolarShare = () => (split ? split.batterySolarShare || 0 : 0);
+
+      // How much of a consumer is solar right now, or null. Also null when the solar device
+      // produces at night: its value then includes the battery (see the solar hint).
+      const solarPartNow = (powers, watts) => (FlowLogic.solarAtNight(split)
+        ? null : FlowLogic.solarPart(powers, batterySolarShare(), watts));
+
+      /**
+       * "2.40 kW of 3.20 kW" with a sun beside the line to the EV charger, and the line's dots in
+       * the colours of their sources. Without a solar part, the line looks as before.
+       */
+      function renderEvSolar(powers) {
+        const part = els.conns.ev.classList.contains('is-active')
+          ? solarPartNow(powers, powers.ev) : null;
+        const dots = els.conns.ev.querySelectorAll('.conn__dot');
+        if (part === null) {
+          for (const dot of dots) dot.style.removeProperty('--dot-color');
+        } else {
+          setText($('ev-solar-value'), formatPower(part));
+          setText($('ev-solar-of'), t.evSolarOf.replace('{total}', formatPower(powers.ev)));
+          FlowLogic.dotSources(powers, batterySolarShare(), dots.length)
+            .forEach((source, i) => setStyle(dots[i], '--dot-color', `var(--ef-${source})`));
+        }
+        setHidden($('ev-solar'), part === null);
+      }
+
       /** " · 68 % sol" for the EV or battery item, or '' when there is too little to tell. */
       function solarShare(totalKey, solarKey) {
         if (!split || !(split[totalKey] >= 0.05)) return '';
         const share = Math.max(0, Math.min(1, split[solarKey] / split[totalKey]));
         return ` · ${Math.round(share * 100)} % ${t.fromSolar}`;
+      }
+
+      // Below both, a difference says nothing (kWh, and share of yesterday's figure).
+      const ARROW_MIN_KWH = 0.1;
+      const ARROW_MIN_SHARE = 0.05;
+
+      /**
+       * ↑ or ↓ after a figure of today, compared with yesterday at the same time (from the app).
+       * Returns whether an arrow is shown.
+       */
+      function markYesterday(item, today, before) {
+        const known = today !== null && typeof before === 'number';
+        const difference = known ? today - before : 0;
+        const show = Math.abs(difference) >= Math.max(ARROW_MIN_KWH, ARROW_MIN_SHARE * (before || 0));
+        const el = els.todayItems[item];
+        let arrow = el.arrow;
+        if (!arrow) {
+          arrow = document.createElement('span');
+          arrow.className = 'today__arrow';
+          el.root.append(arrow);
+          el.arrow = arrow;
+        }
+        setHidden(arrow, !show);
+        const text = show ? t.yesterdaySame.replace('{value}', formatKwh(before, false)) : '';
+        setTitle(el.root, text);
+        if (show) {
+          setText(arrow, difference > 0 ? '↑' : '↓');
+          if (arrow.getAttribute('aria-label') !== text) arrow.setAttribute('aria-label', text);
+        }
+        return show;
       }
 
       function renderToday(powers) {
@@ -1099,7 +1230,7 @@
 
         // Self-sufficiency: share of the house's use covered by solar (directly or via the battery).
         // "Today" is counted moment by moment by the app (split), see lib/SolarSplit.js.
-        const batteryShare = split ? split.batterySolarShare || 0 : 0;
+        const batteryShare = batterySolarShare();
         const parts = [];
         const shareNow = FlowLogic.selfSufficiencyNow(powers, batteryShare);
         if (shareNow !== null) parts.push(`${Math.round(shareNow * 100)} % ${t.now}`);
@@ -1114,6 +1245,15 @@
         const useToday = FlowLogic.selfConsumptionToday(split);
         if (useToday !== null) useParts.push(`${Math.round(useToday * 100)} % ${t.todayShort}`);
         setTodayItem('selfUse', useParts.length ? useParts.join(' · ') : null);
+
+        const total = (value) => (value ? value.in + value.out : null);
+        const compared = [
+          ['solar', total(solar), 'solar'], ['import', grid ? grid.in : null, 'bought'],
+          ['export', grid ? grid.out : null, 'sold'], ['ev', total(ev), 'ev'],
+        ].map(([item, now, field]) => markYesterday(item, now, yesterday ? yesterday[field] : null)
+          && !els.todayItems[item].root.hidden);
+        setText($('arrows-note'), t.arrowsNote);
+        setHidden($('arrows-note'), !compared.some(Boolean));
 
         setTodayItem('voltage', voltage && voltage.max !== null ? `${fmt0.format(voltage.max)} V` : null);
         setTodayItem('current', currentText());
@@ -1144,8 +1284,10 @@
           renderConnector(role, info, info.power);
           if (role === 'battery') renderBatteryShare(info);
         }
+        renderEvSolar(powers);
         renderHome(powers, now);
         renderToday(powers);
+        renderPeriods();
         renderVoltage();
         renderFuseWarning();
         renderDetails(powers);
@@ -1510,7 +1652,10 @@
         const role = detailRole;
         panel.style.setProperty('--accent', `var(--ef-${role})`);
         setText($('details-title'), role === 'extra' ? extraLabel : t[role]);
-        const today = detailTodayText(role);
+        // The extra consumer has no label on its line: its solar part right now is shown here.
+        const solarNow = role === 'extra' ? solarPartNow(powers, powers.extra) : null;
+        const today = [detailTodayText(role), solarNow === null ? '' : t.solarNow.replace('{power}', formatPower(solarNow))]
+          .filter(Boolean).join(' · ');
         setText($('details-today'), today);
         setHidden($('details-today'), !today);
 
@@ -1637,6 +1782,7 @@
               voltageDevice: (settings.voltage_device && settings.voltage_device.id) || '',
               currentDevice: (settings.current_device && settings.current_device.id) || '',
               batteryCapacity: toNumber(settings.battery_capacity) || 0,
+              mainFuse,
             },
           }), API_TIMEOUT_MS);
           const receivedAt = Date.now();
@@ -1660,6 +1806,8 @@
           applySnapshot(result && result.sources);
           split = (result && result.split) || null;
           voltage = (result && result.voltage) || null;
+          periods = (result && result.periods) || null;
+          yesterday = (result && result.yesterday) || null;
           current = (result && result.current) || null;
           hasLoaded = true;
 

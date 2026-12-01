@@ -1,0 +1,147 @@
+{
+  "title": {
+    "en": "Last month's energy summary is ready",
+    "sv": "Förra månadens energisammanfattning är klar",
+    "no": "Forrige måneds energioppsummering er klar",
+    "da": "Sidste måneds energioversigt er klar",
+    "de": "Die Energiezusammenfassung des letzten Monats ist fertig",
+    "nl": "Energieoverzicht van vorige maand is klaar",
+    "fr": "Le résumé d'énergie du mois dernier est prêt",
+    "es": "El resumen de energía del mes pasado está listo",
+    "it": "Il riepilogo energetico del mese scorso è pronto",
+    "pl": "Podsumowanie energii za poprzedni miesiąc jest gotowe"
+  },
+  "hint": {
+    "en": "Runs just after midnight on the first day of a month, for the month that ended. Uses the same devices as the history. Only days HousePulse has counted are included; the days token says how many. Does not run if HousePulse was not running when the month changed. A figure that is not known is 0 in the tokens and left out of the summary text.",
+    "sv": "Körs strax efter midnatt första dagen i en månad, för den månad som just tog slut. Använder samma enheter som historiken. Endast dagar som HousePulse har räknat ingår; taggen days visar hur många. Körs inte om HousePulse inte var igång när månaden bytte. Ett okänt värde är 0 i sin tagg och utelämnas i texten summary.",
+    "no": "Kjøres kort tid etter midnatt første dagen i en måned, for måneden som nettopp er over. Bruker de samme enhetene som historikken. Med er bare dager HousePulse har registrert; taggen days viser hvor mange. Kjøres ikke hvis HousePulse ikke kjørte da måneden skiftet. Et tall som ikke er kjent er 0 i taggene og utelates fra teksten summary.",
+    "da": "Kører kort efter midnat på månedens første dag, for den måned, der lige er gået. Bruger de samme enheder som historikken. Kun dage, som HousePulse har talt, er med; tokenet days viser hvor mange. Kører ikke, hvis HousePulse ikke kørte, da måneden skiftede. Et tal, der ikke er kendt, er 0 i tokens og udelades fra teksten summary.",
+    "de": "Läuft kurz nach Mitternacht am ersten Tag eines Monats, für den Monat, der gerade geendet hat. Nutzt dieselben Geräte wie der Verlauf. Es sind nur Tage enthalten, die HousePulse gezählt hat; das Token days zeigt, wie viele es sind. Läuft nicht, wenn HousePulse nicht lief, als der Monat wechselte. Eine unbekannte Zahl ist 0 in den Tokens und wird im Text summary weggelassen.",
+    "nl": "Wordt kort na middernacht op de eerste dag van een maand uitgevoerd, voor de maand die net voorbij is. Gebruikt dezelfde apparaten als de geschiedenis. Alleen dagen die HousePulse heeft geteld zijn meegerekend; de token days geeft aan hoeveel het er zijn. Wordt niet uitgevoerd als HousePulse niet draaide toen de maand wisselde. Een onbekend getal is 0 in de tokens en wordt weggelaten uit de tekst summary.",
+    "fr": "Se déclenche peu après minuit le premier jour d'un mois, pour le mois qui vient de se terminer. Utilise les mêmes appareils que l'historique. Seuls les jours comptés par HousePulse sont inclus ; le jeton days indique combien. Ne se déclenche pas si HousePulse ne fonctionnait pas au changement de mois. Un chiffre inconnu vaut 0 dans les jetons et est omis du texte summary.",
+    "es": "Se activa poco después de medianoche el primer día de un mes, para el mes que terminó. Usa los mismos dispositivos que el historial. Solo se incluyen los días que HousePulse ha contado; la etiqueta days indica cuántos son. No se activa si HousePulse no estaba en marcha cuando cambió el mes. Un dato desconocido es 0 en las etiquetas y se omite del texto del resumen (summary).",
+    "it": "Si attiva poco dopo mezzanotte il primo giorno di un mese, per il mese appena terminato. Usa gli stessi dispositivi dello storico. Sono inclusi solo i giorni che HousePulse ha conteggiato; il token days indica quanti sono. Non si attiva se HousePulse non era in funzione quando è cambiato il mese. Un numero non noto è 0 nei token e viene omesso dal testo summary.",
+    "pl": "Uruchamia się krótko po północy pierwszego dnia miesiąca, dla miesiąca, który się skończył. Używa tych samych urządzeń co historia. Uwzględniane są tylko dni, które HousePulse policzył; znacznik days pokazuje, ile ich jest. Nie uruchamia się, jeśli HousePulse nie działał, gdy miesiąc się zmienił. Nieznana wartość wynosi 0 w znacznikach i jest pomijana w tekście summary."
+  },
+  "tokens": [
+    {
+      "name": "summary",
+      "type": "string",
+      "example": "November: bought 312 kWh, sold 240 kWh, solar 410 kWh, EV 95 kWh",
+      "title": {
+        "en": "Summary",
+        "sv": "Sammanfattning",
+        "no": "Oppsummering",
+        "da": "Opsummering",
+        "de": "Zusammenfassung",
+        "nl": "Samenvatting",
+        "fr": "Résumé",
+        "es": "Resumen",
+        "it": "Riepilogo",
+        "pl": "Podsumowanie"
+      }
+    },
+    {
+      "name": "month",
+      "type": "string",
+      "example": "2026-11",
+      "title": {
+        "en": "Month",
+        "sv": "Månad",
+        "no": "Måned",
+        "da": "Måned",
+        "de": "Monat",
+        "nl": "Maand",
+        "fr": "Mois",
+        "es": "Mes",
+        "it": "Mese",
+        "pl": "Miesiąc"
+      }
+    },
+    {
+      "name": "bought",
+      "type": "number",
+      "example": 312,
+      "title": {
+        "en": "Bought from grid (kWh)",
+        "sv": "Köpt från nätet (kWh)",
+        "no": "Kjøpt fra nettet (kWh)",
+        "da": "Købt fra nettet (kWh)",
+        "de": "Aus dem Netz bezogen (kWh)",
+        "nl": "Van net afgenomen (kWh)",
+        "fr": "Acheté au réseau (kWh)",
+        "es": "Comprado a la red (kWh)",
+        "it": "Acquistato dalla rete (kWh)",
+        "pl": "Kupione z sieci (kWh)"
+      }
+    },
+    {
+      "name": "sold",
+      "type": "number",
+      "example": 240,
+      "title": {
+        "en": "Sold to grid (kWh)",
+        "sv": "Såld till nätet (kWh)",
+        "no": "Solgt til nettet (kWh)",
+        "da": "Solgt til nettet (kWh)",
+        "de": "Ins Netz eingespeist (kWh)",
+        "nl": "Aan net teruggeleverd (kWh)",
+        "fr": "Vendu au réseau (kWh)",
+        "es": "Vendido a la red (kWh)",
+        "it": "Venduto alla rete (kWh)",
+        "pl": "Sprzedane do sieci (kWh)"
+      }
+    },
+    {
+      "name": "solar",
+      "type": "number",
+      "example": 410,
+      "title": {
+        "en": "Solar production (kWh)",
+        "sv": "Solproduktion (kWh)",
+        "no": "Solproduksjon (kWh)",
+        "da": "Solproduktion (kWh)",
+        "de": "Solarertrag (kWh)",
+        "nl": "Zonne-opbrengst (kWh)",
+        "fr": "Production solaire (kWh)",
+        "es": "Producción solar (kWh)",
+        "it": "Produzione solare (kWh)",
+        "pl": "Produkcja fotowoltaiki (kWh)"
+      }
+    },
+    {
+      "name": "ev",
+      "type": "number",
+      "example": 95,
+      "title": {
+        "en": "EV charging (kWh)",
+        "sv": "Billaddning (kWh)",
+        "no": "Billading (kWh)",
+        "da": "Bilopladning (kWh)",
+        "de": "Autoladung (kWh)",
+        "nl": "Autoladen (kWh)",
+        "fr": "Recharge de la voiture (kWh)",
+        "es": "Carga del coche (kWh)",
+        "it": "Ricarica auto (kWh)",
+        "pl": "Ładowanie EV (kWh)"
+      }
+    },
+    {
+      "name": "days",
+      "type": "number",
+      "example": 30,
+      "title": {
+        "en": "Days counted",
+        "sv": "Antal dagar som räknats",
+        "no": "Antall dager talt",
+        "da": "Antal dage talt",
+        "de": "Gezählte Tage",
+        "nl": "Geteld aantal dagen",
+        "fr": "Jours comptés",
+        "es": "Días contados",
+        "it": "Giorni conteggiati",
+        "pl": "Liczba policzonych dni"
+      }
+    }
+  ]
+}

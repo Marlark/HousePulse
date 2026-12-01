@@ -114,6 +114,43 @@ body {
 .label--name { font-weight: 600; }
 .label--muted { fill: var(--bf-text-muted); font-size: 10px; }
 
+/*
+ * Where energy moves right now: dashes along the band. Twelve steps a second instead of every
+ * frame, to spare wall tablets that show the dashboard all day.
+ */
+.flow-now {
+  display: none;
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 2 10;
+}
+
+.flow-now.is-flowing {
+  display: inline;
+  animation: flow-now 1s steps(12) infinite;
+}
+
+.is-paused .flow-now { animation-play-state: paused; }
+
+@keyframes flow-now {
+  to { stroke-dashoffset: -12; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-now.is-flowing { animation: none; }
+}
+
+.live {
+  margin: 8px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 .battery { fill: none; stroke: var(--bf-text-muted); stroke-width: 2; }
 .battery-cap { fill: var(--bf-text-muted); }
 .battery-level { fill: var(--bf-home); opacity: 0.28; }

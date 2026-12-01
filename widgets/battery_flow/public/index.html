@@ -18,6 +18,8 @@
       <button type="button" class="tab" data-period="month"></button>
     </div>
 
+    <p id="live" class="live" aria-live="off" hidden></p>
+
     <div id="figures">
       <div class="heads"><span id="from"></span><span id="to"></span></div>
       <svg id="drawing" class="drawing" role="img"></svg>
@@ -39,6 +41,10 @@
     'use strict';
 
     const REFRESH_MS = 60 * 1000;
+    // What the battery does right now is asked more often (a light call).
+    const LIVE_MS = 10 * 1000;
+    // Smaller than this (W) is standby noise, not a flow.
+    const LIVE_MIN_W = 50;
     const API_TIMEOUT_MS = 10 * 1000;
     const STARTING_RETRY_MS = 5 * 1000;
     const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -57,7 +63,7 @@
         charged: 'Charged', discharged: 'Discharged', difference: 'Difference', fromSolar: '{value} solar',
         empty: 'No battery energy counted yet for this period.', counted: 'Days counted: {days} of {wanted}.',
         note: 'Estimated from power. The difference is what stayed in the battery or was lost, or, when negative, came from earlier.',
-        now: "now", noPower: "The flows are counted from power. Choose a home battery that reports power in the Energy Flow widget.",
+        now: "now", liveCharging: 'Right now: charging {total} ({parts})', liveDischarging: 'Right now: giving {total} ({parts})', liveIdle: 'Right now: the battery is idle', liveUnknown: 'Right now: unknown', noPower: "The flows are counted from power. Choose a home battery that reports power in the Energy Flow widget.",
         incomplete: "Days that may be missing their last part: {days}.",
       },
       sv: {
@@ -69,7 +75,7 @@
         charged: 'Laddat', discharged: 'Urladdat', difference: 'Skillnad', fromSolar: '{value} sol',
         empty: 'Ingen batterienergi har räknats för perioden ännu.', counted: 'Räknade dagar: {days} av {wanted}.',
         note: 'Uppskattat från effekten. Skillnaden är det som finns kvar i batteriet eller gått förlorat, eller, om den är negativ, kommer från tidigare.',
-        now: "nu", noPower: "Flödena räknas från effekten. Välj ett hembatteri som rapporterar effekt i widgeten Energiflöde.",
+        now: "nu", liveCharging: 'Just nu: laddar {total} ({parts})', liveDischarging: 'Just nu: ger {total} ({parts})', liveIdle: 'Just nu: batteriet vilar', liveUnknown: 'Just nu: okänt', noPower: "Flödena räknas från effekten. Välj ett hembatteri som rapporterar effekt i widgeten Energiflöde.",
         incomplete: "Dagar där slutet kan saknas: {days}.",
       },
       no: {
@@ -95,7 +101,7 @@
         empty: "Ingen batteri-energi er talt for denne perioden ennå.",
         counted: "Dager talt: {days} av {wanted}.",
         note: "Anslått ut fra effekten. Differansen er det som ble igjen i batteriet eller gikk tapt, eller, når den er negativ, kom fra tidligere.",
-        now: "nå", noPower: "Flytene regnes ut fra effekten. Velg et hjemmebatteri som rapporterer effekt i widgeten Energiflyt.",
+        now: "nå", liveCharging: 'Akkurat nå: lader {total} ({parts})', liveDischarging: 'Akkurat nå: gir {total} ({parts})', liveIdle: 'Akkurat nå: batteriet hviler', liveUnknown: 'Akkurat nå: ukjent', noPower: "Flytene regnes ut fra effekten. Velg et hjemmebatteri som rapporterer effekt i widgeten Energiflyt.",
         incomplete: "Dager der slutten kan mangle: {days}.",
       },
       da: {
@@ -121,7 +127,7 @@
         empty: "Ingen batteri-energi er talt for perioden endnu.",
         counted: "Dage talt: {days} af {wanted}.",
         note: "Anslået ud fra effekten. Forskellen er det, der blev i batteriet eller gik tabt, eller, når den er negativ, kom fra tidligere.",
-        now: "nu", noPower: "Flowene beregnes ud fra effekten. Vælg et hjemmebatteri, der rapporterer effekt, i widgetten Energiflow.",
+        now: "nu", liveCharging: 'Lige nu: lader {total} ({parts})', liveDischarging: 'Lige nu: giver {total} ({parts})', liveIdle: 'Lige nu: batteriet hviler', liveUnknown: 'Lige nu: ukendt', noPower: "Flowene beregnes ud fra effekten. Vælg et hjemmebatteri, der rapporterer effekt, i widgetten Energiflow.",
         incomplete: "Dage, hvor slutningen kan mangle: {days}.",
       },
       de: {
@@ -147,7 +153,7 @@
         empty: "Für diesen Zeitraum wurde noch keine Speicherenergie gezählt.",
         counted: "Gezählte Tage: {days} von {wanted}.",
         note: "Aus der Leistung geschätzt. Die Differenz ist, was im Speicher blieb oder verloren ging, oder, wenn sie negativ ist, aus früher stammt.",
-        now: "jetzt", noPower: "Die Flüsse werden aus der Leistung berechnet. Wähle im Widget Energiefluss einen Heimspeicher, der Leistung meldet.",
+        now: "jetzt", liveCharging: 'Jetzt: lädt {total} ({parts})', liveDischarging: 'Jetzt: gibt {total} ab ({parts})', liveIdle: 'Jetzt: der Speicher ruht', liveUnknown: 'Jetzt: unbekannt', noPower: "Die Flüsse werden aus der Leistung berechnet. Wähle im Widget Energiefluss einen Heimspeicher, der Leistung meldet.",
         incomplete: "Tage, bei denen das Ende fehlen kann: {days}.",
       },
       nl: {
@@ -173,7 +179,7 @@
         empty: "Nog geen batterij-energie geteld voor deze periode.",
         counted: "Dagen geteld: {days} van {wanted}.",
         note: "Geschat uit het vermogen. Het verschil is wat in de batterij bleef of verloren ging, of, als het negatief is, van eerder kwam.",
-        now: "nu", noPower: "De stromen worden uit het vermogen berekend. Kies in de widget Energiestroom een thuisbatterij die vermogen meldt.",
+        now: "nu", liveCharging: 'Nu: laadt {total} ({parts})', liveDischarging: 'Nu: levert {total} ({parts})', liveIdle: 'Nu: de batterij rust', liveUnknown: 'Nu: onbekend', noPower: "De stromen worden uit het vermogen berekend. Kies in de widget Energiestroom een thuisbatterij die vermogen meldt.",
         incomplete: "Dagen waarvan het einde kan ontbreken: {days}.",
       },
       fr: {
@@ -199,7 +205,7 @@
         empty: "Aucune énergie de batterie n'est encore comptée pour cette période.",
         counted: "Jours comptés : {days} sur {wanted}.",
         note: "Estimé à partir de la puissance. La différence est ce qui est resté dans la batterie ou a été perdu, ou, si elle est négative, venait d'avant.",
-        now: "actuel", noPower: "Les flux sont calculés à partir de la puissance. Choisissez dans le widget Flux énergétique une batterie domestique qui indique sa puissance.",
+        now: "actuel", liveCharging: 'En ce moment : charge {total} ({parts})', liveDischarging: 'En ce moment : fournit {total} ({parts})', liveIdle: 'En ce moment : la batterie est au repos', liveUnknown: 'En ce moment : inconnu', noPower: "Les flux sont calculés à partir de la puissance. Choisissez dans le widget Flux énergétique une batterie domestique qui indique sa puissance.",
         incomplete: "Jours dont la fin peut manquer : {days}.",
       },
       es: {
@@ -225,7 +231,7 @@
         empty: "Todavía no se ha contado energía de batería para este periodo.",
         counted: "Días contados: {days} de {wanted}.",
         note: "Estimado a partir de la potencia. La diferencia es lo que quedó en la batería o se perdió, o, si es negativa, vino de antes.",
-        now: "ahora", noPower: "Los flujos se calculan a partir de la potencia. Elige en el widget Flujo de energía una batería de casa que informe de la potencia.",
+        now: "ahora", liveCharging: 'Ahora: carga {total} ({parts})', liveDischarging: 'Ahora: entrega {total} ({parts})', liveIdle: 'Ahora: la batería está en reposo', liveUnknown: 'Ahora: desconocido', noPower: "Los flujos se calculan a partir de la potencia. Elige en el widget Flujo de energía una batería de casa que informe de la potencia.",
         incomplete: "Días en los que puede faltar el final: {days}.",
       },
       it: {
@@ -251,7 +257,7 @@
         empty: "Nessuna energia della batteria è ancora conteggiata per questo periodo.",
         counted: "Giorni conteggiati: {days} su {wanted}.",
         note: "Stimato dalla potenza. La differenza è ciò che è rimasto nella batteria o è andato perso, oppure, se è negativa, arriva da prima.",
-        now: "ora", noPower: "I flussi si calcolano dalla potenza. Scegli nel widget Flusso energetico una batteria di casa che invii la potenza.",
+        now: "ora", liveCharging: 'Ora: in carica {total} ({parts})', liveDischarging: 'Ora: eroga {total} ({parts})', liveIdle: 'Ora: la batteria è a riposo', liveUnknown: 'Ora: sconosciuto', noPower: "I flussi si calcolano dalla potenza. Scegli nel widget Flusso energetico una batteria di casa che invii la potenza.",
         incomplete: "Giorni in cui può mancare la parte finale: {days}.",
       },
       pl: {
@@ -277,7 +283,7 @@
         empty: "Dla tego okresu nie policzono jeszcze energii baterii.",
         counted: "Policzone dni: {days} z {wanted}.",
         note: "Szacowane na podstawie mocy. Różnica to energia, która została w baterii lub została utracona, a gdy jest ujemna, pochodzi z wcześniej.",
-        now: "teraz", noPower: "Przepływy są liczone z mocy. Wybierz w widżecie Przepływ energii baterię domową, która zgłasza moc.",
+        now: "teraz", liveCharging: 'Teraz: ładowanie {total} ({parts})', liveDischarging: 'Teraz: oddaje {total} ({parts})', liveIdle: 'Teraz: bateria w spoczynku', liveUnknown: 'Teraz: nieznane', noPower: "Przepływy są liczone z mocy. Wybierz w widżecie Przepływ energii baterię domową, która zgłasza moc.",
         incomplete: "Dni, w których może brakować końcówki: {days}.",
       },
     };
@@ -310,6 +316,7 @@
       const settings = (await Promise.resolve(Homey.getSettings())) || {};
       let period = PERIODS[settings.period] ? settings.period : 'today';
       let data = null;
+      let live; // undefined until asked, null when unknown
       let reportedHeight = 0;
 
       const oneDecimal = new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -357,9 +364,19 @@
         const share = node.share === 0 ? `<${percent(1)}` : percent(node.share);
         const title = `${t[node.id]}: ${kwh(node.kwh)} (${share})`;
         const group = svgEl('g', { class: series, 'data-node': node.id });
+        // The line along the middle of the band, in the direction of the energy.
+        const half = node.band / 2;
+        const [x0, y0, x1, y1] = isSource
+          ? [nodeX + NODE_WIDTH, node.y + half, battery.x, node.batteryY + half]
+          : [battery.x + battery.width, node.batteryY + half, nodeX, node.y + half];
+        const m = (x0 + x1) / 2;
+        const flowLine = svgEl('path', {
+          class: 'flow-now', 'data-live': node.id, d: `M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}`,
+        });
         group.append(
           svgEl('title', {}, title),
           svgEl('path', { class: 'band', d: band }),
+          flowLine,
           svgEl('rect', {
             class: 'node', x: nodeX, y: node.y, width: NODE_WIDTH, height: node.band, rx: 2,
           }),
@@ -430,6 +447,43 @@
         );
       }
 
+      const power = (watts) => (watts < 1000 ? `${noDecimals.format(watts)} W` : `${oneDecimal.format(watts / 1000)} kW`);
+
+      /** The "right now" line, and which bands move. Only classes and text change here. */
+      function renderLive() {
+        const flowing = (id) => Boolean(live && live[id] >= LIVE_MIN_W);
+        for (const line of document.querySelectorAll('[data-live]')) line.classList.toggle('is-flowing', flowing(line.dataset.live));
+        const el = $('live');
+        el.hidden = live === undefined;
+        if (el.hidden) return;
+        const side = (ids, template) => {
+          const active = ids.filter(flowing);
+          if (!active.length) return null;
+          return template.replace('{total}', power(active.reduce((sum, id) => sum + live[id], 0)))
+            .replace('{parts}', active.map((id) => `${t[id]} ${power(live[id])}`).join(' · '));
+        };
+        const text = live === null ? t.liveUnknown
+          : side(['solar', 'grid'], t.liveCharging) || side(['home', 'ev', 'sold'], t.liveDischarging) || t.liveIdle;
+        if (el.textContent !== text) el.textContent = text;
+      }
+
+      let loadingLive = false;
+      async function loadLive() {
+        // Nothing to show without the figures (no battery, no solar, app starting).
+        if (loadingLive || !data || $('content').hidden) return;
+        loadingLive = true;
+        try {
+          const result = await withTimeout(Homey.api('GET', '/now'), API_TIMEOUT_MS);
+          live = (result && result.live) || null;
+        } catch (err) {
+          live = null;
+        } finally {
+          loadingLive = false;
+        }
+        renderLive();
+        updateHeight();
+      }
+
       function renderTotal(id, label, text) {
         const value = document.createElement('b');
         value.textContent = text;
@@ -488,8 +542,10 @@
         if (shown && totals.incomplete) note.push(t.incomplete.replace('{days}', totals.incomplete));
         if (shown) note.push(t.note);
         $('note').textContent = note.join(' ');
+        renderLive();
         if (!shown) return;
         renderDrawing(totals);
+        renderLive();
         renderTotal('charged', t.charged, kwh(totals.charged));
         const difference = totals.charged - totals.discharged;
         renderTotal('difference', t.difference, `${signed.format(Math.abs(difference) < 0.05 ? 0 : difference)} kWh`);
@@ -510,8 +566,10 @@
         if (loading) return;
         loading = true;
         try {
+          const first = !data || data.starting;
           data = await withTimeout(Homey.api('GET', '/flow'), API_TIMEOUT_MS);
           render();
+          if (first) loadLive();
           if (data.starting) retrySoon();
         } catch (err) {
           console.error('HousePulse: could not load the battery flows', err);
@@ -546,15 +604,24 @@
 
       // Paused while the dashboard is not visible; caught up when it is shown again.
       let timer = null;
-      const start = () => { if (!timer) timer = setInterval(load, REFRESH_MS); };
+      let liveTimer = null;
+      const start = () => {
+        if (!timer) timer = setInterval(load, REFRESH_MS);
+        if (!liveTimer) liveTimer = setInterval(loadLive, LIVE_MS);
+        $('root').classList.remove('is-paused');
+      };
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'hidden') {
           clearInterval(timer);
+          clearInterval(liveTimer);
           timer = null;
+          liveTimer = null;
+          $('root').classList.add('is-paused');
           return;
         }
         start();
         load();
+        loadLive();
       });
       if (document.visibilityState !== 'hidden') start();
     }

@@ -184,6 +184,90 @@
       });
     }
 
+    /* ---------- The followed devices ---------- */
+
+    const fill = (key, name, value) => tr(key).replace(`{${name}}`, () => value);
+
+    function listItem(className, title, lines) {
+      const item = doc.createElement('li');
+      item.className = className;
+      const text = doc.createElement('span');
+      text.textContent = title;
+      item.append(text, ...lines.map((line) => {
+        const meta = doc.createElement('span');
+        meta.className = 'app__meta';
+        meta.textContent = line;
+        return meta;
+      }));
+      return item;
+    }
+
+    const checkRow = ({ id, ok }) => listItem(
+      `event check${ok ? '' : ' check--missing'}`,
+      tr(`settings.setupCheck_${id}_${ok ? 'ok' : 'missing'}`),
+      [],
+    );
+
+    const lastValue = (at, timeZone) => (at === null
+      ? tr('settings.setupNoValue') : fill('settings.setupLastValue', 'time', eventTime(at, timeZone)));
+
+    function sourceRow(role, source, timeZone) {
+      const lines = [tr(`settings.setupUse_${role}`)];
+      if (source.missing) lines.push(tr('settings.setupMissing'));
+      else {
+        if (!source.available) lines.push(tr('settings.setupOffline'));
+        lines.push(source.power ? fill('settings.setupPower', 'cap', source.power) : tr('settings.setupNoPower'));
+        if (source.soc) lines.push(fill('settings.setupSoc', 'cap', source.soc));
+        for (const { label, meter } of source.energy) {
+          const from = meter ? fill('settings.setupFromMeter', 'cap', meter) : tr('settings.setupFromPower');
+          lines.push(`${tr(`settings.setupKwh_${label}`)}: ${from}`);
+        }
+        lines.push(lastValue(source.lastAt, timeZone));
+      }
+      return listItem('event', `${tr(`settings.setupRole_${role}`)}: ${source.name}`, lines);
+    }
+
+    /** Voltage and current: one row per device, with the values read from it. */
+    function meterRows(role, values, timeZone) {
+      const byName = new Map();
+      for (const value of values) byName.set(value.name, [...(byName.get(value.name) || []), value]);
+      return [...byName].map(([name, list]) => {
+        const times = list.map((v) => v.lastAt).filter((at) => at !== null);
+        return listItem('event', `${tr(`settings.setupRole_${role}`)}: ${name}`, [
+          tr(`settings.setupUse_${role}`),
+          fill('settings.setupReads', 'cap', list.map((v) => v.capability).join(', ')),
+          lastValue(times.length ? Math.max(...times) : null, timeZone),
+        ]);
+      });
+    }
+
+    function renderSetup(result) {
+      const shown = Boolean(result && result.configured);
+      $('setup-result').hidden = !shown;
+      if (!shown) {
+        $('setup-status').textContent = tr(result && result.starting ? 'settings.setupStarting' : 'settings.setupNone');
+        return;
+      }
+      $('setup-status').textContent = '';
+      $('setup-checklist').replaceChildren(...result.checklist.map(checkRow));
+      $('setup-devices').replaceChildren(
+        ...result.roles.flatMap(({ role, sources }) => sources.map((source) => sourceRow(role, source, result.timeZone))),
+        ...result.meters.flatMap(({ role, values }) => meterRows(role, values, result.timeZone)),
+      );
+    }
+
+    function loadSetup() {
+      $('setup-status').textContent = tr('settings.setupLoading');
+      Homey.api('GET', '/setup', null, (err, result) => {
+        if (err) {
+          $('setup-result').hidden = true;
+          $('setup-status').textContent = `${tr('settings.setupError')}: ${err.message || err}`;
+          return;
+        }
+        renderSetup(result);
+      });
+    }
+
     /* ---------- Recent events ---------- */
 
     function eventTime(at, timeZone) {
@@ -298,12 +382,15 @@
     $('app-search').addEventListener('input', filterAll);
     $('app-search').placeholder = tr('settings.searchApps');
 
+    $('setup-refresh').addEventListener('click', loadSetup);
+
     loadApps();
+    loadSetup();
     loadEvents();
     load();
     Homey.ready();
     return {
-      load, copy, loadApps, loadEvents,
+      load, copy, loadApps, loadEvents, loadSetup,
     };
   }
 
