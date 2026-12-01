@@ -61,7 +61,7 @@ async function setUp({ ev = true } = {}) {
   };
 }
 
-/* ---------------- The settings page's overview (ideas 14 and 22) ---------------- */
+/* ---------------- The settings page's overview ---------------- */
 
 test('the overview lists each followed source, its kWh source and last value, and what is missing', async () => {
   const { app, pass } = await setUp({ ev: false });
@@ -96,7 +96,7 @@ test('the checklist warns when the solar value produces at night', () => {
   assert.deepStrictEqual(setupChecklist(overview, { solarAtNight: true }).at(-1), { id: 'solarNight', ok: false });
 });
 
-/* ---------------- Charge history (idea 7) ---------------- */
+/* ---------------- Charge history ---------------- */
 
 test('a finished charge is listed with its times, energy and solar share, and survives a restart', async () => {
   const { app, pass } = await setUp();
@@ -125,7 +125,7 @@ test('the charge list keeps the newest 20 and drops broken rows', () => {
   assert.strictEqual(log.list()[0].solarShare, null);
 });
 
-/* ---------------- Month and year totals (idea 1) ---------------- */
+/* ---------------- Month and year totals ---------------- */
 
 const day = (bought, solar = null) => ({
   bought, sold: 0, solar, ev: null,
@@ -177,7 +177,7 @@ test('the app counts month totals across midnight, and only for a widget with th
   assert.strictEqual(app.homey.settings.get('periodTotals').through, '2026-06-15');
 });
 
-/* ---------------- The day summary's battery figures (idea 19) ---------------- */
+/* ---------------- The day summary's battery figures ---------------- */
 
 test('the day summary says how much of the battery went to the home and to the EV', async () => {
   const { pass, fired } = await setUp();
@@ -192,7 +192,7 @@ test('the day summary says how much of the battery went to the home and to the E
   near(tokens.battery_to_home, 1, 0.15);
 });
 
-/* ---------------- EV charging from the home battery (idea 16) ---------------- */
+/* ---------------- EV charging from the home battery ---------------- */
 
 test('battery output: export and the EV get their part of the mix, the home the rest', () => {
   // 6 kW from the battery and 2 kW solar: half of the supply to the EV.

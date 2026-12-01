@@ -26,8 +26,8 @@ Byggt 2026-11-27 och 2026-12-01. Inte testat på en riktig Homey. Detaljer finns
 - **Flödestaggar:** ledig ström på huvudsäkringen.
 - **Elnät:** effekttoppar, fasbelastning, nätspänning, växelriktarbortfall.
 - **Batteri:** solandel på noden, batterihandel per dag, batterihälsa, vart batteriets el går.
-- **Widgetar:** historikwidget, tryck på en nod för detaljer, batteriets flöden med "just nu", solandelen på linjen till laddboxen.
-- **Energy History:** laddhistorik, månads- och årssummor i kWh (utan självförsörjning), dagens toppar, markering av dagar med saknade värden, pilar mot igår.
+- **Widgetar:** historikwidget, tryck på en nod för detaljer, batteriets flöden med "just nu", solandelen på linjen till laddboxen, månads- och årssummor i kWh (utan självförsörjning) och pilar mot igår i Energy Flow.
+- **Energy History:** laddhistorik, dagens toppar och markering av dagar med saknade värden.
 - **Enheter:** virtuell hemmamätare, dagens siffror i Insights.
 - **Inställningssidan:** händelselogg, CSV-export, översikt med kontrollista.
 - **Språk:** franska, spanska, italienska och polska, med en översättningskontroll för alla texter. Finskan är utelämnad, eftersom Homeys egna texter inte finns på finska.

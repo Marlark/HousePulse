@@ -72,7 +72,7 @@ const IDLE = {
   grid: 500, sun: 0, bat: 0, car: 0,
 };
 
-/* ---------------- Monthly summary (idea 6) ---------------- */
+/* ---------------- Monthly summary ---------------- */
 
 test('the monthly summary runs once, after the month\'s last day, with every tag', async () => {
   // 30 June, noon in Stockholm.
@@ -110,7 +110,7 @@ test('month day counts are kept over a restart; the text is Swedish in Swedish',
     'November 2026: köpt 2,0 kWh, sålt 0,0 kWh (2 av 30 dagar räknade)');
 });
 
-/* ---------------- Free current on the main fuse (idea 9) ---------------- */
+/* ---------------- Free current on the main fuse ---------------- */
 
 async function withFuse(mainFuse = 20) {
   const world = await setUp({ mainFuse, currents: true });
@@ -230,7 +230,7 @@ test('widgets with the same devices but different fuses: the lowest counts', asy
   assert.strictEqual(app.homeSetup.mainFuse(), 35);
 });
 
-/* ---------------- Today's peaks (idea 20) ---------------- */
+/* ---------------- Today's peaks ---------------- */
 
 test('today\'s peaks: solar and bought from live values, use as a minute average', async () => {
   const { app, pass, devices } = await setUp();
@@ -281,7 +281,7 @@ test('after a restart, a silent idle charger does not stop the use peak', async 
   assert.strictEqual(app.isReportedLive('ev'), false);
 });
 
-/* ---------------- Data quality (idea 15) ---------------- */
+/* ---------------- Data quality ---------------- */
 
 test('missing minutes: while something is missing, and while the app was off the same day', () => {
   const today = (ts) => (ts < 100 * HOUR ? 'd1' : 'd2');
@@ -315,7 +315,7 @@ test('the history row says how long values were missing; a count alone makes no 
   assert.strictEqual(history.days.size, 0);
 });
 
-/* ---------------- Yesterday at the same time (idea 2) ---------------- */
+/* ---------------- Yesterday at the same time ---------------- */
 
 test('yesterday at this time is read between its two nearest samples, and only for the day before', () => {
   const snapshots = new DaySnapshots();
@@ -349,7 +349,7 @@ test('the app compares with yesterday, only for a widget with the followed devic
   assert.ok(app.homey.settings.get('daySnapshots').yesterday);
 });
 
-/* ---------------- The battery right now (idea 18) ---------------- */
+/* ---------------- The battery right now ---------------- */
 
 test('a charger that has been idle and silent for hours does not make "right now" unknown', async () => {
   const { app, devices } = await setUp();
