@@ -6,6 +6,8 @@ The text shown in the Homey App Store is kept separately, per language, in `.hom
 
 ## [Unreleased]
 
+## [1.2.0] – 2026-12-02
+
 ### Added
 
 - Flow card **Last month's energy summary is ready**: on the first day of a month, with bought, sold, solar, EV and how many days were counted.
@@ -111,7 +113,8 @@ First build, uploaded to the Homey developer portal for testing (not published i
 - Light and dark mode; English, Swedish, Norwegian, Danish, German and Dutch.
 - Tests (node:test and jsdom) and a GitHub Actions workflow running them and Homey's publish validation.
 
-[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/Marlark/HousePulse/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/Marlark/HousePulse/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Marlark/HousePulse/compare/6c2afc3...v1.1.0
 [1.0.0]: https://github.com/Marlark/HousePulse/compare/ce168dc...6c2afc3
