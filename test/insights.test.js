@@ -360,3 +360,45 @@ test('a separate voltage meter can be chosen, like a three-phase meter beside th
   assert.strictEqual(world.app.voltage.get(), null, 'solar strings are not the grid');
   assert.strictEqual(world.app.watchers.has('dtsu'), false, 'released');
 });
+
+/* ---------------- Names with an underscore (Fronius: measure_voltage_l1) ---------------- */
+
+test('voltage and current: values named with an underscore are read from the grid meter', async () => {
+  const fronius = new FakeDevice({
+    id: 'grid',
+    name: 'Fronius Grid 1 Primärzähler',
+    capabilities: {
+      measure_power: 583,
+      meter_power: 8171,
+      'meter_power.exported': 26139,
+      measure_frequency_grid: 49.9,
+      measure_voltage_l1: 235.6,
+      measure_voltage_l2: 234.5,
+      measure_voltage_l3: 236.7,
+      measure_current_l1: 1.2,
+      measure_current_l2: 1.5,
+      measure_current_l3: 1,
+    },
+    energyObj: { cumulative: true, cumulativeImportedCapability: 'meter_power', cumulativeExportedCapability: 'meter_power.exported' },
+  });
+  assert.deepStrictEqual(GridVoltage.voltageCapabilities(fronius), ['measure_voltage_l1', 'measure_voltage_l2', 'measure_voltage_l3']);
+
+  mock.timers.enable({ apis: ['Date'], now: NOON });
+  const { app } = await createApp({ devices: [fronius, panels()] });
+  await app.subscribeWidget({
+    instanceId: 'w1', sourceIds: ['grid', 'sun'], split: { ...SPLIT, grid: ['grid'], battery: [] },
+  });
+  await flush();
+  const voltage = app.voltage.get(NOON);
+  assert.ok(voltage && Math.round(voltage.current * 10) === 2367, 'the highest phase voltage is read');
+  const current = app.phases.get(NOON);
+  assert.deepStrictEqual(current.phases.map((p) => p.phase).sort(), ['L1', 'L2', 'L3']);
+  assert.strictEqual(current.max, 1.5);
+});
+
+test('voltage: with an underscore only phase names count', () => {
+  const of = (...capabilities) => GridVoltage.voltageCapabilities({ capabilities });
+  assert.deepStrictEqual(of('measure_voltage_l1', 'measure_voltage_phase2', 'measure_voltage_max', 'measure_voltage_avg',
+    'measure_voltage_dc', 'measure_voltage_pv1', 'measure_voltage_battery', 'measure_voltage_input'),
+  ['measure_voltage_l1', 'measure_voltage_phase2']);
+});

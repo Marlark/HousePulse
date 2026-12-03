@@ -111,3 +111,37 @@ test('hybrid inverter + dongle: the dongle\'s solar value is suggested, not the 
   // A plain inverter without a hybrid device stays the suggestion
   assert.deepStrictEqual(R.suggest([sun2000, luna], null).solar.map((s) => s.id), ['inv']);
 });
+
+test('grid: a meter app that gives the grid meter the class "socket" is suggested when it matches Homey', () => {
+  const caps = ['measure_power', 'meter_power.imported', 'meter_power.exported'];
+  const energyObj = {
+    cumulative: true, cumulativeImportedCapability: 'meter_power.imported', cumulativeExportedCapability: 'meter_power.exported',
+  };
+  const fronius = dev('fronius', 'Fronius Grid', 'socket', caps, energyObj, { measure_power: 618 });
+  const plug = dev('plug', 'Plug', 'socket', ['measure_power', 'meter_power.exported'],
+    { cumulative: true, cumulativeExportedCapability: 'meter_power.exported' }, { measure_power: 618 });
+  // Same power as Homey's grid figure, with import and export meters: suggested
+  assert.deepStrictEqual(R.suggest([fronius], { totalCumulative: { W: 618 } }).grid.map((s) => s.id), ['fronius']);
+  // A plug that has no import meter is never the grid meter, even at the same power
+  assert.deepStrictEqual(R.suggest([plug], { totalCumulative: { W: 618 } }).grid, []);
+  // Not the figure Homey reports (or no report): still left out, as before
+  assert.deepStrictEqual(R.suggest([fronius], { totalCumulative: { W: 3000 } }).grid, []);
+  assert.deepStrictEqual(R.suggest([fronius], null).grid, []);
+});
+
+test('grid: the socket rule finds the meters by name when Homey\'s metadata does not name them', () => {
+  // As the Fronius Smart Meter: class socket, "cumulative", but no named import and export capability
+  const fronius = dev('fronius', 'Fronius Grid', 'socket', ['measure_power', 'meter_power.imported', 'meter_power.exported'],
+    { cumulative: true }, { measure_power: 583 });
+  assert.deepStrictEqual(R.suggest([fronius], { totalCumulative: { W: 583 } }).grid.map((s) => s.id), ['fronius']);
+});
+
+test('grid: near 0 W a real meter wins over a socket that also matches', () => {
+  const energyObj = {
+    cumulative: true, cumulativeImportedCapability: 'meter_power.imported', cumulativeExportedCapability: 'meter_power.exported',
+  };
+  const caps = ['measure_power', 'meter_power.imported', 'meter_power.exported'];
+  const balconyPlug = dev('plug', 'Balcony plug', 'socket', caps, energyObj, { measure_power: -20 });
+  const p1 = dev('p1', 'P1 meter', 'sensor', caps, energyObj, { measure_power: 10 });
+  assert.deepStrictEqual(R.suggest([balconyPlug, p1], { totalCumulative: { W: 0 } }).grid.map((s) => s.id), ['p1']);
+});

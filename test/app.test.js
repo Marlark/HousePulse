@@ -465,3 +465,22 @@ test('the app API validates the wait-for-apps body', async () => {
   assert.deepStrictEqual(await api.setWaitForApps({ homey, body: { ids: ['com.a'] } }), { waitFor: ['com.a'] });
   assert.strictEqual(app.getWaitForApps()[0], 'com.a');
 });
+
+test('diagnostics: voltage and current values are listed, whatever their names', async () => {
+  const meter = new FakeDevice({
+    id: 'fronius', name: 'Fronius Grid', capabilities: { measure_power: 600, measure_voltage_l1: 235, measure_current_l1: 1.2, measure_frequency_grid: 50 },
+    energyObj: { cumulative: true },
+  });
+  const { app } = await createApp({ devices: [meter] });
+  const report = await app.buildDiagnostics({ anonymize: false });
+  const listed = Object.keys(report.devices.find((d) => d.name === 'Fronius Grid').capabilities);
+  assert.deepStrictEqual(listed.sort(), ['measure_current_l1', 'measure_power', 'measure_voltage_l1']);
+});
+
+test('diagnostics: a device with only voltage and current values is listed', async () => {
+  const phaseMeter = new FakeDevice({ id: 'pm', name: 'Phase meter', capabilities: { measure_voltage_l1: 235, measure_current_l1: 1.2 } });
+  const { app } = await createApp({ devices: [phaseMeter] });
+  const report = await app.buildDiagnostics({ anonymize: false });
+  assert.deepStrictEqual(Object.keys(report.devices.find((d) => d.name === 'Phase meter').capabilities).sort(),
+    ['measure_current_l1', 'measure_voltage_l1']);
+});

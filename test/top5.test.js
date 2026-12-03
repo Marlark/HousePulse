@@ -348,3 +348,19 @@ test('history CSV API: all stored days, not only the widget\'s 30', async () => 
   assert.ok(result.days >= 40);
   assert.match(result.filename, /^housepulse-history-2026-06-15\.csv$/);
 });
+
+test('current capabilities: an underscore works like a dot (Fronius: measure_current_l1)', () => {
+  const of = (...capabilities) => PhaseCurrent.currentCapabilities({ capabilities });
+  assert.deepStrictEqual(of('measure_current_l1', 'measure_current_l2', 'measure_current_l3'),
+    ['measure_current_l1', 'measure_current_l2', 'measure_current_l3']);
+  assert.deepStrictEqual(of('measure_current_pv1', 'measure_current_total'), []);
+  assert.deepStrictEqual(['measure_current_l1', 'measure_current_l2', 'measure_current_phase3', 'measure_current_a'].map(PhaseCurrent.phaseName),
+    ['L1', 'L2', 'L3', 'L1']);
+});
+
+test('current capabilities: with an underscore only phase names count, and the plain value stays', () => {
+  const of = (...capabilities) => PhaseCurrent.currentCapabilities({ capabilities });
+  assert.deepStrictEqual(of('measure_current', 'measure_current_limit'), ['measure_current']);
+  assert.deepStrictEqual(of('measure_current_l1', 'measure_current_l2', 'measure_current_l3', 'measure_current_l1_max', 'measure_current_max'),
+    ['measure_current_l1', 'measure_current_l2', 'measure_current_l3']);
+});

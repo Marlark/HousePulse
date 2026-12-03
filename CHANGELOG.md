@@ -6,6 +6,15 @@ The text shown in the Homey App Store is kept separately, per language, in `.hom
 
 ## [Unreleased]
 
+### Fixed
+
+- Grid voltage and phase current were not found on meters that name their values with an underscore, such as `measure_voltage_l1` and `measure_current_l1` (the Fronius Smart Meter). The meter did not show in the voltage and current pickers either. Both names now work.
+- A grid meter with the device class `socket` (the Fronius Smart Meter) is now suggested automatically when it has meters for imported and exported energy and its power is the figure Homey reports for the grid.
+
+### Changed
+
+- The diagnostics report lists the voltage and current values of each device, whatever their names.
+
 ## [1.2.0] – 2026-12-02
 
 ### Added
