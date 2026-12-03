@@ -6,6 +6,8 @@ The text shown in the Homey App Store is kept separately, per language, in `.hom
 
 ## [Unreleased]
 
+## [1.2.1] – 2026-12-03
+
 ### Fixed
 
 - Grid voltage and phase current were not found on meters that name their values with an underscore, such as `measure_voltage_l1` and `measure_current_l1` (the Fronius Smart Meter). The meter did not show in the voltage and current pickers either. Both names now work.
@@ -14,6 +16,7 @@ The text shown in the Homey App Store is kept separately, per language, in `.hom
 ### Changed
 
 - The diagnostics report lists the voltage and current values of each device, whatever their names.
+- Phase current: a meter that reports a phase only when it changes no longer loses that phase after 10 minutes. A phase up to 2 hours old counts while the same meter has reported another phase within 10 minutes. The free current on the main fuse is not changed: it still needs a recent value from all three phases.
 
 ## [1.2.0] – 2026-12-02
 
@@ -122,7 +125,8 @@ First build, uploaded to the Homey developer portal for testing (not published i
 - Light and dark mode; English, Swedish, Norwegian, Danish, German and Dutch.
 - Tests (node:test and jsdom) and a GitHub Actions workflow running them and Homey's publish validation.
 
-[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/Marlark/HousePulse/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/Marlark/HousePulse/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/Marlark/HousePulse/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Marlark/HousePulse/compare/6c2afc3...v1.1.0
