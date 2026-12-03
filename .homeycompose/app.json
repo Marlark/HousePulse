@@ -54,6 +54,7 @@
     "url": "https://github.com/Marlark/housepulse/issues"
   },
   "source": "https://github.com/Marlark/housepulse",
+  "homeyCommunityTopicId": 163021,
   "api": {
     "getDiagnostics": {
       "method": "GET",
