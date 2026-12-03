@@ -364,3 +364,34 @@ test('current capabilities: with an underscore only phase names count, and the p
   assert.deepStrictEqual(of('measure_current_l1', 'measure_current_l2', 'measure_current_l3', 'measure_current_l1_max', 'measure_current_max'),
     ['measure_current_l1', 'measure_current_l2', 'measure_current_l3']);
 });
+
+test('phase current: a steady phase still counts while the same meter reports another one', () => {
+  const MIN = 60 * 1000;
+  const now = Date.parse('2026-06-15T12:00:00Z');
+  const make = () => new PhaseCurrent({ today: () => '2026-06-15' });
+  const phases = (current) => current.get(now).phases.map((p) => p.phase);
+
+  const steady = make();
+  steady.add('meter|measure_current_l1', 'measure_current_l1', 1.2, now - 27 * MIN);
+  steady.add('meter|measure_current_l2', 'measure_current_l2', 1.5, now - 2 * MIN);
+  steady.add('meter|measure_current_l3', 'measure_current_l3', 1, now - 4 * MIN);
+  assert.deepStrictEqual(phases(steady), ['L1', 'L2', 'L3']);
+
+  // No phase of the meter was reported lately: the meter is silent, all are old
+  const silent = make();
+  silent.add('meter|measure_current_l1', 'measure_current_l1', 1.2, now - 27 * MIN);
+  silent.add('meter|measure_current_l2', 'measure_current_l2', 1.5, now - 20 * MIN);
+  assert.strictEqual(silent.get(now).phases.length, 0);
+
+  // Too old even beside a fresh phase
+  const ancient = make();
+  ancient.add('meter|measure_current_l1', 'measure_current_l1', 1.2, now - 3 * 60 * MIN);
+  ancient.add('meter|measure_current_l2', 'measure_current_l2', 1.5, now - MIN);
+  assert.deepStrictEqual(phases(ancient), ['L2']);
+
+  // Another meter's fresh phase does not keep this meter's old phase
+  const other = make();
+  other.add('a|measure_current_l1', 'measure_current_l1', 1.2, now - 27 * MIN);
+  other.add('b|measure_current_l2', 'measure_current_l2', 1.5, now - MIN);
+  assert.deepStrictEqual(phases(other), ['L2']);
+});

@@ -402,3 +402,28 @@ test('voltage: with an underscore only phase names count', () => {
     'measure_voltage_dc', 'measure_voltage_pv1', 'measure_voltage_battery', 'measure_voltage_input'),
   ['measure_voltage_l1', 'measure_voltage_phase2']);
 });
+
+test('phase current: a meter that reports a steady phase rarely still shows all phases, but the free current stays strict', async () => {
+  mock.timers.enable({ apis: ['Date'], now: NOON });
+  const ago = (minutes) => new Date(NOON - minutes * MIN);
+  const fronius = new FakeDevice({
+    id: 'grid',
+    name: 'Fronius',
+    capabilities: {
+      measure_power: 583, meter_power: 1, 'meter_power.exported': 2, measure_current_l1: 1.2, measure_current_l2: 1.5, measure_current_l3: 1,
+    },
+    energyObj: { cumulative: true, cumulativeImportedCapability: 'meter_power', cumulativeExportedCapability: 'meter_power.exported' },
+  });
+  // As the user's meter: L1 last changed 27 minutes ago, L2 2 minutes and L3 4 minutes ago
+  fronius.capabilitiesObj.measure_current_l1.lastUpdated = ago(27);
+  fronius.capabilitiesObj.measure_current_l2.lastUpdated = ago(2);
+  fronius.capabilitiesObj.measure_current_l3.lastUpdated = ago(4);
+  const { app } = await createApp({ devices: [fronius, panels()] });
+  await app.subscribeWidget({
+    instanceId: 'w1', sourceIds: ['grid', 'sun'], split: { ...SPLIT, battery: [], mainFuse: 20 },
+  });
+  await flush();
+  assert.deepStrictEqual(app.phases.get(NOON).phases.map((p) => p.phase), ['L1', 'L2', 'L3']);
+  // Switching a charger's current is never based on a value that old
+  assert.strictEqual(app.freeCurrent(NOON), null);
+});
