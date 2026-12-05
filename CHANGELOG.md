@@ -8,6 +8,16 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+### Fixed
+
+- A device at rest is no longer reported as silent. A battery that neither charges nor discharges writes nothing for hours in many apps (such as Huawei's), and HousePulse reconnected to it over and over and could run the flow card **An energy device stopped reporting**. Only a device that was working (more than 10 W) can now go silent.
+
+### Changed
+
+- Free current on the main fuse: a phase that has not changed counts for up to 5 minutes while the same meter has reported another phase in the last 90 seconds. Meters that write a value only when it changes made the tag jump to 0 A. The tag still needs a recent value from all three phases.
+- A device that keeps going unavailable and available again becomes one entry with a count in the event log, instead of filling it.
+- The diagnostics report shows the main fuse, battery capacity and sign settings, the current meter and number of current values, and the role each source is followed as.
+
 ## [1.2.1] – 2026-12-03
 
 ### Fixed

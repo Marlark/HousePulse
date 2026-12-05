@@ -104,6 +104,7 @@
     "event_source_resolved": "Found the values of {name}",
     "event_device_available": "{name} is available again",
     "event_device_unavailable": "{name} is unavailable",
+    "event_device_flapping": "{name} keeps switching between available and unavailable",
     "event_solar_stopped": "Solar production from {name} stopped in daylight",
     "event_unknownName": "a device",
     "exportTitle": "Export history",

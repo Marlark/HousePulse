@@ -153,13 +153,20 @@ test('the free current is 0 when a phase is silent, the device is gone or no fus
   amps([4, 5, 6]);
   await flush();
   assert.strictEqual(tag(), 14);
-  // Only two phases keep reporting: the third's old value must not count.
+  // Only two phases keep reporting. The third one's value is a steady one (meters write only changes)
+  // while the same meter reports the others, but only for five minutes.
   for (let m = 0; m < 2; m++) {
     devices.grid.report('measure_current.phase1', 4, new Date());
     devices.grid.report('measure_current.phase2', 5, new Date());
     await pass(1, IDLE);
   }
-  assert.strictEqual(app.freeCurrent(), null);
+  assert.strictEqual(app.freeCurrent(), 14, 'a steady phase of a meter that still reports the others');
+  for (let m = 0; m < 5; m++) {
+    devices.grid.report('measure_current.phase1', 4, new Date());
+    devices.grid.report('measure_current.phase2', 5, new Date());
+    await pass(1, IDLE);
+  }
+  assert.strictEqual(app.freeCurrent(), null, 'not for ever');
   assert.strictEqual(tag(), 0);
   amps([4, 5, 6]);
   app.healthOf('grid').missingSince = Date.now();
@@ -380,4 +387,20 @@ test('the battery\'s live figures: where charging comes from and where discharge
   near(out.sold, 1000, 5);
   near(out.ev, 2000, 5);
   near(out.home, 1000, 5);
+});
+
+test('free current: a steady phase counts while its meter reports the others, never when the whole meter is silent', async () => {
+  const { amps, app, devices } = await withFuse();
+  mock.timers.tick(MIN);
+  amps([4, 5, 6]);
+  await flush();
+  assert.strictEqual(app.freeCurrent(), 14);
+  // 2 minutes on, phase 1 and 2 have reported again (phase 3 has not changed)
+  mock.timers.tick(2 * MIN);
+  devices.grid.report('measure_current.phase1', 4, new Date());
+  devices.grid.report('measure_current.phase2', 5, new Date());
+  assert.strictEqual(app.freeCurrent(), 14);
+  // Nothing from the meter for 3 more minutes: no phase is fresh, so none counts
+  mock.timers.tick(3 * MIN);
+  assert.strictEqual(app.freeCurrent(), null);
 });

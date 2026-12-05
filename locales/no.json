@@ -104,6 +104,7 @@
     "event_source_resolved": "Fant verdiene fra {name}",
     "event_device_available": "{name} er tilgjengelig igjen",
     "event_device_unavailable": "{name} er utilgjengelig",
+    "event_device_flapping": "{name} bytter hele tiden mellom tilgjengelig og utilgjengelig",
     "event_solar_stopped": "Solproduksjonen fra {name} stoppet i dagslys",
     "event_unknownName": "en enhet",
     "exportTitle": "Eksporter historikk",

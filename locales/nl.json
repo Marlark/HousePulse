@@ -104,6 +104,7 @@
     "event_source_resolved": "Waarden van {name} gevonden",
     "event_device_available": "{name} is weer beschikbaar",
     "event_device_unavailable": "{name} is niet beschikbaar",
+    "event_device_flapping": "{name} wisselt steeds tussen beschikbaar en niet beschikbaar",
     "event_solar_stopped": "Zonne-opbrengst van {name} stopte overdag",
     "event_unknownName": "een apparaat",
     "exportTitle": "Geschiedenis exporteren",

@@ -10,6 +10,7 @@ const assert = require('node:assert');
 const { FakeDevice, createApp, flush } = require('./helpers/fakeHomey');
 const EventLog = require('../lib/EventLog');
 const DeviceHealth = require('../lib/DeviceHealth');
+const LANGUAGES = require('./helpers/languages');
 
 delete process.env.DEBUG;
 
@@ -196,4 +197,69 @@ test('a car that only reports its battery level is never called silent (cars sle
   await app.checkHealth(t0 + 12 * MIN);
   assert.strictEqual(flowTriggers.length, 0);
   assert.ok(!types(app).includes('reconnected'));
+});
+
+/* ---------------- A device at rest is not silent ---------------- */
+
+test('isSilent: a device at rest (0 W) is not silent, one that stopped while working is', () => {
+  const now = Date.UTC(2026, 0, 1, 12);
+  const device = (watts) => ({ capabilitiesObj: { measure_power: { value: watts, lastUpdated: new Date(now - 3 * 60 * MIN) } } });
+  const options = { powerCapabilities: ['measure_power'], idleWatts: 10 };
+  assert.strictEqual(DeviceHealth.isSilent(device(0), now, 15 * MIN, options), false, 'at rest');
+  assert.strictEqual(DeviceHealth.isSilent(device(-1470), now, 15 * MIN, options), true, 'stopped while discharging');
+  assert.strictEqual(DeviceHealth.isSilent(device(0), now, 15 * MIN), true, 'without the options it is the old rule');
+});
+
+test('a battery at rest that writes nothing for hours is not reconnected or reported as silent', async () => {
+  const battery = new FakeDevice({
+    id: 'luna', name: 'Luna', capabilities: { measure_power: 0, measure_battery: 28 }, driverId: driver,
+  });
+  const { app, flowTriggers } = await createApp({ devices: [battery], apps: running() });
+  await app.subscribeWidget({ instanceId: 'w1', sourceIds: ['luna'] });
+  const t0 = Date.now(); // the fake device's values are an hour old
+  await app.checkHealth(t0 + 6 * MIN);
+  await app.checkHealth(t0 + 12 * MIN);
+  assert.strictEqual(flowTriggers.length, 0);
+  assert.ok(!types(app).includes('reconnected') && !types(app).includes('device_silent'));
+});
+
+/* ---------------- A device that keeps changing availability ---------------- */
+
+test('event log: a device going unavailable and available over and over becomes one entry with a count', () => {
+  const log = new EventLog();
+  const at = (minutes) => Date.UTC(2026, 0, 1, 3, minutes);
+  const device = { deviceId: 'd3', device: 'Luna', app: 'com.example' };
+  const other = { deviceId: 'd2', device: 'Inverter', app: 'com.example' };
+  for (let i = 0; i < 3; i++) {
+    log.add('device_unavailable', device, at(i * 10));
+    log.add('device_unavailable', other, at(i * 10));
+    log.add('device_available', device, at(i * 10 + 5));
+  }
+  // Three changes of "Luna" are still single entries; the fourth makes them one
+  log.add('device_unavailable', device, at(30));
+  const luna = log.list().filter((e) => e.deviceId === 'd3');
+  assert.strictEqual(luna.length, 1);
+  assert.deepStrictEqual([luna[0].type, luna[0].count, luna[0].state, luna[0].device], ['device_flapping', 7, 'unavailable', 'Luna']);
+  assert.strictEqual(luna[0].detail, '7 changes');
+  // The other device keeps its own entries
+  assert.ok(log.list().filter((e) => e.deviceId === 'd2').every((e) => e.type === 'device_unavailable'));
+  // It stays the newest and counts on
+  log.add('device_available', device, at(33));
+  assert.strictEqual(log.list()[0].count, 8);
+  assert.strictEqual(log.list().filter((e) => e.deviceId === 'd3').length, 1);
+});
+
+test('event log: changes more than an hour apart are not flapping', () => {
+  const log = new EventLog();
+  const device = { deviceId: 'd3', device: 'Luna' };
+  for (let i = 0; i < 6; i++) log.add(i % 2 ? 'device_available' : 'device_unavailable', device, Date.UTC(2026, 0, 1, i * 2));
+  assert.strictEqual(log.list().length, 6);
+  assert.ok(log.list().every((e) => e.type !== 'device_flapping'));
+});
+
+test('the flapping event has a text in every language', () => {
+  for (const lang of LANGUAGES) {
+    const { settings } = require(`../locales/${lang}.json`);
+    assert.ok(/\{name\}/.test(settings.event_device_flapping || ''), `${lang}: event_device_flapping`);
+  }
 });

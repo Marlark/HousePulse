@@ -207,7 +207,7 @@ The flow tag **Free current on the main fuse (A)** is how many amps are left on 
 
 **It does not protect your fuse.** The values come from another app, can be several seconds or minutes late, and a flow reacts later still. Use a load balancer for protection.
 
-- A tag can't be empty, so it is **0 when the app doesn't know**: no main fuse set, a meter unavailable, or any followed phase without a value for 90 seconds. It also stays 0 unless **L1, L2 and L3** are all read (one value, a sum or an average could hide a full phase, so it does not work for a one-phase connection), and when the currents come from the same Homey device as the EV charger (also if you chose it), or as the solar or battery, unless you chose that device as the **current meter** (check under *What HousePulse uses* what is read). A meter that reports seldom, or only changes, therefore gives 0 much of the time. Check what your flow does at 0.
+- A tag can't be empty, so it is **0 when the app doesn't know**: no main fuse set, a meter unavailable, or any followed phase without a value for 90 seconds (a phase that has not changed counts for up to 5 minutes, while the same meter has reported another phase in the last 90 seconds). It also stays 0 unless **L1, L2 and L3** are all read (one value, a sum or an average could hide a full phase, so it does not work for a one-phase connection), and when the currents come from the same Homey device as the EV charger (also if you chose it), or as the solar or battery, unless you chose that device as the **current meter** (check under *What HousePulse uses* what is read). A meter that reports seldom therefore gives 0 much of the time. Check what your flow does at 0.
 - Less room is passed on at once. More room only after it has lasted 10 seconds, as the lowest value seen in that time.
 - With several Energy Flow widgets showing the same grid meter, the **lowest** main fuse set among those seen the last day counts, also after the app restarts.
 - It is set to 0 when the app stops.
@@ -341,11 +341,11 @@ The devices in the widget belong to other apps, and those apps sometimes lose th
 | A value is missing when HousePulse connects (the app is still setting up its devices) | Listens again as soon as the device gets the value. |
 | The device's app stops and runs again | Notices within a minute and listens to that app's devices afresh. |
 | Homey has newer values than HousePulse received | Reconnects to the device; if that happens twice in a row, renews its whole connection to Homey. |
-| A device has updated none of its values for 15 minutes, although its app runs | Reconnects first. If it stays quiet, the flow card **An energy device stopped reporting** runs once; **An energy device reports again** runs when it is back. |
+| A device that was working (more than 10 W) has updated none of its values for 15 minutes, although its app runs | Reconnects first. If it stays quiet, the flow card **An energy device stopped reporting** runs once; **An energy device reports again** runs when it is back. |
 
-The flow cards have the device name, the app id and the number of minutes as tags. Use them for a notification, or to restart the device's app from a flow when its connection to the hardware hangs. Devices that only report a battery level (cars) are never called quiet: they sleep for hours.
+The flow cards have the device name, the app id and the number of minutes as tags. Use them for a notification, or to restart the device's app from a flow when its connection to the hardware hangs. Devices that only report a battery level (cars) are never called quiet: they sleep for hours. Neither is a device at rest (below 10 W, such as a battery that neither charges nor discharges): many apps write a value only when it changes, so it can be silent for hours without being broken.
 
-The ten latest events are listed in plain words under **Recent events** on the app's settings page, and the last 50 under **Events** in the diagnostics report, so you can see afterwards why the widget had no data.
+The ten latest events are listed in plain words under **Recent events** on the app's settings page, and the last 50 under **Events** in the diagnostics report, so you can see afterwards why the widget had no data. A device that keeps going unavailable and available again becomes one entry with a count, so it does not fill the log.
 
 ## What HousePulse uses
 
@@ -353,7 +353,7 @@ The ten latest events are listed in plain words under **Recent events** on the a
 
 ## Diagnostics
 
-Open **Apps → HousePulse → Settings** for the recent events and a diagnostics report: how the app sees your energy devices (class, Homey energy settings, chosen kWh meters, driver), which devices the widgets use and their values, today's totals, the automatic suggestions, Homey's live energy figures, memory use, the most recent errors and events (devices missing, back, quiet, reconnected; other apps stopping and starting).
+Open **Apps → HousePulse → Settings** for the recent events and a diagnostics report: how the app sees your energy devices (class, Homey energy settings, chosen kWh meters, driver), which devices the widgets use and their values, the role each is followed as, the main fuse, battery capacity and sign settings, today's totals, the automatic suggestions, Homey's live energy figures, memory use, the most recent errors and events (devices missing, back, quiet, reconnected; other apps stopping and starting).
 
 - **Hide device and zone names** is on by default, so the report can be shared as it is.
 - **Copy report** copies it to the clipboard (or selects the text when copying isn't allowed).

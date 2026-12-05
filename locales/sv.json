@@ -104,6 +104,7 @@
     "event_source_resolved": "Hittade värdena från {name}",
     "event_device_available": "{name} är tillgänglig igen",
     "event_device_unavailable": "{name} är inte tillgänglig",
+    "event_device_flapping": "{name} växlar hela tiden mellan tillgänglig och otillgänglig",
     "event_solar_stopped": "Solproduktionen från {name} stannade i dagsljus",
     "event_unknownName": "en enhet",
     "exportTitle": "Exportera historik",

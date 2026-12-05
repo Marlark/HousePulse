@@ -484,3 +484,29 @@ test('diagnostics: a device with only voltage and current values is listed', asy
   assert.deepStrictEqual(Object.keys(report.devices.find((d) => d.name === 'Phase meter').capabilities).sort(),
     ['measure_current_l1', 'measure_voltage_l1']);
 });
+
+test('diagnostics: the settings the figures depend on, and the role each source is followed as', async () => {
+  const meter = new FakeDevice({
+    id: 'grid', name: 'Main meter', capabilities: { measure_power: 600, meter_power: 5, 'meter_power.exported': 1, measure_current_l1: 1, measure_current_l2: 1, measure_current_l3: 1 },
+    energyObj: { cumulative: true, cumulativeImportedCapability: 'meter_power', cumulativeExportedCapability: 'meter_power.exported' },
+  });
+  const sun = new FakeDevice({ id: 'sun', name: 'Solar', capabilities: { measure_power: 100 } });
+  const { app } = await createApp({ devices: [meter, sun, car()] });
+  await app.subscribeWidget({
+    instanceId: 'w1',
+    sourceIds: ['grid', 'sun', 'car'],
+    split: {
+      grid: ['grid'], solar: ['sun'], ev: [], battery: [], invert: { grid: false, battery: true }, mainFuse: 20, batteryCapacity: 13.5,
+    },
+  });
+  const report = await app.buildDiagnostics({ anonymize: false });
+  assert.strictEqual(report.followed.mainFuse, 20);
+  assert.strictEqual(report.followed.batteryCapacity, 13.5);
+  assert.deepStrictEqual(report.followed.invert, { grid: false, battery: true });
+  assert.strictEqual(report.followed.currentValues, 3);
+  assert.strictEqual(report.followed.currentMeter, null);
+  const role = (name) => report.sources.find((s) => s.device === name).followedAs;
+  assert.strictEqual(role('Main meter'), 'grid');
+  assert.strictEqual(role('Solar'), 'solar');
+  assert.strictEqual(role('My EV'), null);
+});
