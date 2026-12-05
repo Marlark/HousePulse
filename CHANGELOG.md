@@ -8,6 +8,8 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+## [1.2.2] – 2026-12-05
+
 ### Fixed
 
 - A device at rest is no longer reported as silent. A battery that neither charges nor discharges writes nothing for hours in many apps (such as Huawei's), and HousePulse reconnected to it over and over and could run the flow card **An energy device stopped reporting**. A device at rest (below 10 W) is now called silent only after 6 hours, a working one after 15 minutes.
@@ -141,7 +143,8 @@ First build, uploaded to the Homey developer portal for testing (not published i
 - Light and dark mode; English, Swedish, Norwegian, Danish, German and Dutch.
 - Tests (node:test and jsdom) and a GitHub Actions workflow running them and Homey's publish validation.
 
-[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/Marlark/HousePulse/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/Marlark/HousePulse/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/Marlark/HousePulse/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/Marlark/HousePulse/compare/v1.1.0...v1.1.1
