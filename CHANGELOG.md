@@ -10,7 +10,7 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ### Fixed
 
-- A device at rest is no longer reported as silent. A battery that neither charges nor discharges writes nothing for hours in many apps (such as Huawei's), and HousePulse reconnected to it over and over and could run the flow card **An energy device stopped reporting**. Only a device that was working (more than 10 W) can now go silent.
+- A device at rest is no longer reported as silent. A battery that neither charges nor discharges writes nothing for hours in many apps (such as Huawei's), and HousePulse reconnected to it over and over and could run the flow card **An energy device stopped reporting**. A device at rest (below 10 W) is now called silent only after 6 hours, a working one after 15 minutes.
 
 ### Changed
 

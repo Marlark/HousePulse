@@ -204,10 +204,20 @@ test('a car that only reports its battery level is never called silent (cars sle
 test('isSilent: a device at rest (0 W) is not silent, one that stopped while working is', () => {
   const now = Date.UTC(2026, 0, 1, 12);
   const device = (watts) => ({ capabilitiesObj: { measure_power: { value: watts, lastUpdated: new Date(now - 3 * 60 * MIN) } } });
-  const options = { powerCapabilities: ['measure_power'], idleWatts: 10 };
+  const options = { powerCapabilities: ['measure_power'], idleWatts: 10, idleSilentMs: 6 * 60 * MIN };
   assert.strictEqual(DeviceHealth.isSilent(device(0), now, 15 * MIN, options), false, 'at rest');
   assert.strictEqual(DeviceHealth.isSilent(device(-1470), now, 15 * MIN, options), true, 'stopped while discharging');
   assert.strictEqual(DeviceHealth.isSilent(device(0), now, 15 * MIN), true, 'without the options it is the old rule');
+});
+
+test('isSilent: a device at rest still goes silent after the long limit; a missing power value is not rest', () => {
+  const now = Date.UTC(2026, 0, 1, 12);
+  const device = (watts, hours) => ({ capabilitiesObj: { measure_power: { value: watts, lastUpdated: new Date(now - hours * 60 * MIN) } } });
+  const options = { powerCapabilities: ['measure_power'], idleWatts: 10, idleSilentMs: 6 * 60 * MIN };
+  assert.strictEqual(DeviceHealth.isSilent(device(0, 5), now, 15 * MIN, options), false, 'at rest for 5 h');
+  assert.strictEqual(DeviceHealth.isSilent(device(0, 7), now, 15 * MIN, options), true, 'at rest for 7 h');
+  assert.strictEqual(DeviceHealth.isSilent(device(null, 1), now, 15 * MIN, options), true, 'null power');
+  assert.strictEqual(DeviceHealth.isSilent(device(10, 1), now, 15 * MIN, options), true, 'exactly 10 W is working');
 });
 
 test('a battery at rest that writes nothing for hours is not reconnected or reported as silent', async () => {

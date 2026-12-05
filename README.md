@@ -341,9 +341,9 @@ The devices in the widget belong to other apps, and those apps sometimes lose th
 | A value is missing when HousePulse connects (the app is still setting up its devices) | Listens again as soon as the device gets the value. |
 | The device's app stops and runs again | Notices within a minute and listens to that app's devices afresh. |
 | Homey has newer values than HousePulse received | Reconnects to the device; if that happens twice in a row, renews its whole connection to Homey. |
-| A device that was working (more than 10 W) has updated none of its values for 15 minutes, although its app runs | Reconnects first. If it stays quiet, the flow card **An energy device stopped reporting** runs once; **An energy device reports again** runs when it is back. |
+| A device has updated none of its values for 15 minutes (6 hours when it is at rest, below 10 W), although its app runs | Reconnects first. If it stays quiet, the flow card **An energy device stopped reporting** runs once; **An energy device reports again** runs when it is back. |
 
-The flow cards have the device name, the app id and the number of minutes as tags. Use them for a notification, or to restart the device's app from a flow when its connection to the hardware hangs. Devices that only report a battery level (cars) are never called quiet: they sleep for hours. Neither is a device at rest (below 10 W, such as a battery that neither charges nor discharges): many apps write a value only when it changes, so it can be silent for hours without being broken.
+The flow cards have the device name, the app id and the number of minutes as tags. Use them for a notification, or to restart the device's app from a flow when its connection to the hardware hangs. Devices that only report a battery level (cars) are never called quiet: they sleep for hours. A device at rest (below 10 W, such as a battery that neither charges nor discharges) is given 6 hours instead: many apps write a value only when it changes.
 
 The ten latest events are listed in plain words under **Recent events** on the app's settings page, and the last 50 under **Events** in the diagnostics report, so you can see afterwards why the widget had no data. A device that keeps going unavailable and available again becomes one entry with a count, so it does not fill the log.
 
