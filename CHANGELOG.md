@@ -4,6 +4,8 @@ All notable changes to HousePulse. The format follows [Keep a Changelog](https:/
 
 The text shown in the Homey App Store is kept separately, per language, in `.homeychangelog.json`.
 
+People from the [Homey Community](https://community.homey.app/t/163021) who help to find a bug are named in the version that fixes it, under **Thanks**.
+
 ## [Unreleased]
 
 ## [1.2.1] – 2026-12-03
@@ -17,6 +19,10 @@ The text shown in the Homey App Store is kept separately, per language, in `.hom
 
 - The diagnostics report lists the voltage and current values of each device, whatever their names.
 - Phase current: a meter that reports a phase only when it changes no longer loses that phase after 10 minutes. A phase up to 2 hours old counts while the same meter has reported another phase within 10 minutes. The free current on the main fuse is not changed: it still needs a recent value from all three phases.
+
+### Thanks
+
+- **Rammstein** on the Homey Community, who tested HousePulse with a Fronius GEN24 and sent the diagnostics report and the device details that led to the fixes above.
 
 ## [1.2.0] – 2026-12-02
 
