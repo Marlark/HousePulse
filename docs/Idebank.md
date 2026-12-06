@@ -4,6 +4,26 @@ Idéer på nya funktioner. Ingen av dem bygger på elpris.
 
 Före nya idéer: samla in felrapporter och synpunkter om det som är [byggt och släppt som testversion](#byggt-och-släppt-som-testversion), i [tråden på Homey Community](https://community.homey.app/t/163021).
 
+## Prioritetslista
+
+En gemensam ordning för idéerna nedan och optimeringarna (O1–O10), uppdaterad 2026-12-05. Ordningen bygger på nytta för användarna, litet arbete och låg risk. Idéer som inte står här väntar tills någon ber om dem.
+
+| Plats | Idé | Arbete | Varför här |
+|---|---|---|---|
+| 1 | O1. Mät först | Litet | Gör alla optimeringar mätbara. Utan den är O2–O8 gissningar. |
+| 2 | Rester från granskningen av 1.2.2 | Litet | Händelseloggen ska visa om en enhet som växlar fortfarande är otillgänglig, och när växlandet började. Det saknas också tester för tiden som ledig ström räknar med, och för en enhet som saknar effektvärde. |
+| 3 | 15. Release-skript med versionstest | Litet | En release ändrar versionen i fem filer och butikstexten på 10 språk. Det är lätt att glömma något. |
+| 4 | 6. Batteriet står stilla | Litet–medel | Fångar ett batteri som slutat arbeta, vilket vilofallet i 1.2.2 inte gör. Se till att en planerad paus inte ger falsklarm. |
+| 5 | 12. Egna namn på noderna | Litet | Syns direkt för alla som använder widgeten. |
+| 6 | 1. Timmar utan nät | Litet | En enkel siffra med tydlig nytta. |
+| 7 | O9. Inställningen "Animationer av" | Litet | Hjälper gamla väggplattor. |
+| 8 | O6. Skicka bara när någon lyssnar | Litet | Kontrollera först med O1 att det behövs. |
+| 9 | O2. Spara historiksvaret en kort stund | Litet–medel | Mest värt när flera dashboards är öppna. Gör den före O4. |
+| 10 | 2. Batteriets reservnivå | Medel | Nyttig för användare med batteri. |
+| 11 | 11. Batteriets kapacitet uppskattas automatiskt | Medel | Gör batterihälsan enklare, men värdet är osäkert. Bygg den med en tydlig markering att det är en uppskattning. |
+
+Efter plats 11 följer resten i den ordning som tabellerna nedan har.
+
 ## Kvar att bygga
 
 Numren följer prioriteten. Förslaget är från 2026-12-01. Ordningen bygger på nytta, arbete och risk för fel. Arbetet är en grov uppskattning från idébeskrivningarna. Koden är inte genomgången för varje idé.
