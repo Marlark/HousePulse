@@ -8,6 +8,15 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+### Added
+
+- The diagnostics report shows how much work the app does: messages sent to the widgets, writes to Homey's storage, calls from the widgets, the size of what is stored per key, and how long the start took. It helps to find out whether the app needs to do less.
+- `npm run release` changes the version in every file and prepares the changelog, and a test checks that the versions agree and that every language has the store text.
+
+### Changed
+
+- The settings page tells, for a device that keeps switching between available and unavailable, how many changes it made, since when, and whether it is available now. A renamed device shows its new name.
+
 ## [1.2.2] – 2026-12-05
 
 ### Fixed

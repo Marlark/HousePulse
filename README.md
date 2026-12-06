@@ -446,7 +446,9 @@ The app uses Homey Compose: edit `.homeycompose/` and `widgets/<widget>/widget.c
 
 `homey app run --remote` runs the app on your Homey, `homey app install` installs it permanently and `homey app validate --level publish` checks it before publishing.
 
-**Tests:** `npm test` runs all tests in `test/` with Node's built-in test runner (Node 22 or later). They use a stand-in for the Homey runtime and devices (`test/helpers/fakeHomey.js`) and run the real widget in [jsdom](https://github.com/jsdom/jsdom), a development dependency that isn't packed into the app. They cover role recognition and suggestions, today's kWh including midnight and restarts, device listeners, releasing and live updates, saving, the widget's start-up, rendering and calculations, the diagnostics page, that every text exists in every language and memory statistics in Homey's sandbox.
+**Release:** `npm run release -- 1.2.3` changes the version in every file that holds it (`package.json`, `package-lock.json`, `.homeycompose/app.json`, `app.json`) and turns the CHANGELOG's *Unreleased* part into the new version, with today's date and the comparison links. Then add the store text for the version to `.homeychangelog.json` in every language, run `npm run validate` and `npm test`. The test `test/release.test.js` fails while a file has another version or the store text is missing.
+
+**Tests:** `npm test` runs all tests in `test/` with Node's built-in test runner (Node 22 or later). They use a stand-in for the Homey runtime and devices (`test/helpers/fakeHomey.js`) and run the real widget in [jsdom](https://github.com/jsdom/jsdom), a development dependency that isn't packed into the app. They cover role recognition and suggestions, today's kWh including midnight and restarts, device listeners, releasing and live updates, saving, the widget's start-up, rendering and calculations, the diagnostics page and its load figures, the release files, that every text exists in every language and memory statistics in Homey's sandbox.
 
 **Debug logging:** with `homey app run` (which sets `DEBUG=1`), the app logs, marked `[DEBUG]`:
 
