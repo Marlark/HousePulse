@@ -4,6 +4,7 @@ const Homey = require('homey');
 const EnergyLedger = require('./lib/EnergyLedger');
 const SolarSplit = require('./lib/SolarSplit');
 const EventLog = require('./lib/EventLog');
+const Metrics = require('./lib/Metrics');
 const HomeSetup = require('./lib/HomeSetup');
 const PowerPeaks = require('./lib/PowerPeaks');
 const GridVoltage = require('./lib/GridVoltage');
@@ -64,6 +65,7 @@ class HousePulseApp extends Homey.App {
 
   async onInit() {
     this.apiPromise = null;
+    this.metrics = new Metrics(); // how much work the app does (diagnostics report)
 
     // deviceId -> watcher (see ensureWatcher)
     this.watchers = new Map();
@@ -120,6 +122,7 @@ class HousePulseApp extends Homey.App {
       trackedDevices: JSON.stringify(this.tracked),
       ...Object.fromEntries(Object.entries(this.homeState()).map(([key, value]) => [key, JSON.stringify(value)])),
     };
+    for (const [key, json] of Object.entries(this.savedJson)) this.metrics.size(key, json);
     this.deviceCache = null;
 
     this.registerAutocompleteListeners();
@@ -153,6 +156,7 @@ class HousePulseApp extends Homey.App {
     };
     this.startupPromise = this.waitForDependencies()
       .then(() => this.restoreSources())
+      .then(() => { this.startup.restoredAt = Date.now(); })
       .then(() => this.ensureMeterDevices())
       .then(() => this.refreshHome())
       .catch((err) => this.error('Could not restore listeners:', err.message));
@@ -212,6 +216,7 @@ class HousePulseApp extends Homey.App {
       .slice(0, MAX_SOURCES_PER_INSTANCE));
 
     const now = Date.now();
+    this.metrics.count('subscribeCalls');
     const previous = this.widgetInstances.get(instanceId);
     // The roles (grid, solar, EV, battery) for "charged from solar". Only sources this widget shows.
     let splitKey = null;
@@ -386,6 +391,8 @@ class HousePulseApp extends Homey.App {
         }
         this.homey.settings.set(key, value);
         this.savedJson[key] = json;
+        this.metrics.count('storageWrites');
+        this.metrics.size(key, json);
       }
     } catch (err) {
       this.error('Could not save state:', err.message);
