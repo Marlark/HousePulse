@@ -51,3 +51,19 @@ test('diagnostics show the load: widget messages, storage writes, widget calls a
   assert.ok(startup.readyAfterMs >= 0 && startup.restoredAfterMs >= 0);
   assert.ok(!JSON.stringify(load).includes('Grid'), 'no device names in the load figures');
 });
+
+test('every realtime message to the widgets is counted', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const files = [path.join(__dirname, '../app.js'), ...fs.readdirSync(path.join(__dirname, '../lib/app')).map((f) => path.join(__dirname, '../lib/app', f))];
+  const lines = [];
+  for (const file of files) {
+    fs.readFileSync(file, 'utf8').split('\n').forEach((line, i, all) => {
+      if (/homey\.api\.realtime\(/.test(line)) lines.push({ file: path.basename(file), line: i + 1, before: all[i - 1] });
+    });
+  }
+  assert.ok(lines.length >= 6, 'the realtime calls are found');
+  for (const { file, line, before } of lines) {
+    assert.match(before, /metrics\.count\('realtime\w+'\)/, `${file}:${line} sends a realtime message that is not counted`);
+  }
+});

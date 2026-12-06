@@ -113,3 +113,8 @@ test('release changes every file, and nothing at all when one does not fit', () 
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('localDate is the local date, with the month and day padded', () => {
+  assert.strictEqual(release.localDate(new Date(2026, 0, 5, 0, 30)), '2026-01-05');
+  assert.strictEqual(release.localDate(new Date(2026, 11, 31, 23, 59)), '2026-12-31');
+});

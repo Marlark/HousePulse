@@ -28,6 +28,12 @@ const dots = (version) => version.replace(/[.]/g, String.raw`\.`);
 /** `"version": "<version>"`, with what comes before it in group 1. */
 const versionPattern = (version, flags) => new RegExp(String.raw`("version":\s*)"${dots(version)}"`, flags);
 
+/** Today's date where the release is made (not UTC: a late release is not dated yesterday). */
+function localDate(now = new Date()) {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
+
 /** True when `a` is a later version than `b`. */
 function isNewer(a, b) {
   const [x, y] = [a, b].map((version) => version.split('.').map(Number));
@@ -98,7 +104,7 @@ function release(to, date, root = ROOT) {
 }
 
 module.exports = {
-  isNewer, setVersion, setLockVersion, releaseChangelog, release,
+  isNewer, localDate, setVersion, setLockVersion, releaseChangelog, release,
 };
 
 if (require.main === module) {
@@ -106,7 +112,7 @@ if (require.main === module) {
   try {
     if (!version) throw new Error('Usage: node tools/release.js 1.2.3 [--date YYYY-MM-DD]');
     if (flag && flag !== '--date') throw new Error(`Unknown option ${flag}`);
-    const from = release(version, date || new Date().toISOString().slice(0, 10));
+    const from = release(version, date || localDate());
     console.log(`Version ${from} → ${version}. Still to do:`);
     console.log(`  1. Add "${version}" to .homeychangelog.json: the store text, in every language.`);
     console.log('  2. npm run validate && npm test');
