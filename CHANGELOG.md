@@ -8,6 +8,8 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+## [1.2.4] – 2026-12-06
+
 ### Changed
 
 - HousePulse sends live values to the Energy Flow widget only while one is open: when no widget has asked for 5 minutes, nothing is sent. A widget gets everything at once when it is shown again. A report from a real home showed that more than 98 % of the messages went to no one.
@@ -160,7 +162,8 @@ First build, uploaded to the Homey developer portal for testing (not published i
 - Light and dark mode; English, Swedish, Norwegian, Danish, German and Dutch.
 - Tests (node:test and jsdom) and a GitHub Actions workflow running them and Homey's publish validation.
 
-[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.2.3...HEAD
+[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.2.4...HEAD
+[1.2.4]: https://github.com/Marlark/HousePulse/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/Marlark/HousePulse/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/Marlark/HousePulse/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/Marlark/HousePulse/compare/v1.2.0...v1.2.1

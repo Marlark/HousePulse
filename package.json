@@ -1,6 +1,6 @@
 {
   "name": "io.github.marlark.housepulse",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "Homey Dashboard widget showing live power flows between grid, solar, EV charger and home battery.",
   "license": "MIT",
   "main": "app.js",
