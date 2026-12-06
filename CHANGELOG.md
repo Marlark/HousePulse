@@ -8,6 +8,8 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+## [1.2.3] – 2026-12-06
+
 ### Added
 
 - The diagnostics report shows how much work the app does: messages sent to the widgets, writes to Homey's storage, calls from the widgets, the size of what is stored per key, and how long the start took. It helps to find out whether the app needs to do less.
@@ -153,7 +155,8 @@ First build, uploaded to the Homey developer portal for testing (not published i
 - Light and dark mode; English, Swedish, Norwegian, Danish, German and Dutch.
 - Tests (node:test and jsdom) and a GitHub Actions workflow running them and Homey's publish validation.
 
-[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.2.2...HEAD
+[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.2.3...HEAD
+[1.2.3]: https://github.com/Marlark/HousePulse/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/Marlark/HousePulse/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/Marlark/HousePulse/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/Marlark/HousePulse/compare/v1.1.1...v1.2.0
