@@ -13,9 +13,9 @@ test('Metrics: counts, rates per minute and per day, and sizes', () => {
   metrics.count('a', 59);
   metrics.count('b', 2);
   metrics.size('ledger', '{"x":"åäö"}');
-  const early = metrics.snapshot(30 * 1000);
+  const early = metrics.snapshot(9 * MIN);
   assert.strictEqual(early.counts.a.total, 60);
-  assert.strictEqual(early.counts.a.perMinute, null, 'less than a minute is too little to tell');
+  assert.strictEqual(early.counts.a.perMinute, null, 'under 10 minutes is too little to tell');
   const snap = metrics.snapshot(10 * MIN);
   assert.deepStrictEqual(snap.counts.a, { total: 60, perMinute: 6, perDay: 8640 });
   assert.strictEqual(snap.counts.b.perMinute, 0.2);
