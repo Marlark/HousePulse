@@ -162,6 +162,7 @@ async function createApp({
   const settingsWrites = [];
   const flowTokens = new Map();
   const timeouts = new Map(); // id -> fn; run with runTimeouts()
+  const timeoutDelays = new Map(); // id -> the delay (ms) it was set with
   let nextTimeout = 1;
   const homey = {
     manifest: { id: 'io.github.marlark.housepulse', version: '1.0.0' },
@@ -197,12 +198,13 @@ async function createApp({
     // runTimeouts() runs pending timeouts (regardless of their delay).
     setInterval: () => ({}),
     clearInterval: () => {},
-    setTimeout: (fn) => {
+    setTimeout: (fn, ms) => {
       const id = nextTimeout++;
       timeouts.set(id, fn);
+      timeoutDelays.set(id, ms);
       return id;
     },
-    clearTimeout: (id) => { timeouts.delete(id); },
+    clearTimeout: (id) => { timeouts.delete(id); timeoutDelays.delete(id); },
   };
   const runTimeouts = () => {
     const pending = [...timeouts.entries()];
@@ -219,7 +221,7 @@ async function createApp({
   await app.onInit();
   await flush();
   return {
-    app, homey, devices: byId, realtime, autocomplete, store, settingsWrites, apiCalls, runTimeouts, pendingTimeouts: timeouts, flowTriggers, flowCard, flowTokens,
+    app, homey, devices: byId, realtime, autocomplete, store, settingsWrites, apiCalls, runTimeouts, pendingTimeouts: timeouts, timeoutDelays, flowTriggers, flowCard, flowTokens,
   };
 }
 

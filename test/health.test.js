@@ -273,3 +273,45 @@ test('the flapping event has a text in every language', () => {
     assert.ok(/\{name\}/.test(settings.event_device_flapping || ''), `${lang}: event_device_flapping`);
   }
 });
+
+test('event log: the flapping entry keeps when it began, the latest state and the latest name', () => {
+  const log = new EventLog();
+  const at = (minutes) => Date.UTC(2026, 0, 1, 3, minutes);
+  const device = (name) => ({ deviceId: 'd3', device: name, app: 'com.example' });
+  for (let i = 0; i < 4; i++) log.add(i % 2 ? 'device_available' : 'device_unavailable', device('Luna'), at(i * 5));
+  log.add('device_unavailable', device('Luna 2'), at(20));
+  const [entry] = log.list();
+  assert.strictEqual(entry.type, 'device_flapping');
+  assert.strictEqual(entry.count, 5);
+  assert.strictEqual(entry.since, new Date(at(0)).toISOString(), 'the first change of the run');
+  assert.strictEqual(entry.state, 'unavailable');
+  assert.strictEqual(entry.device, 'Luna 2', 'a renamed device shows its new name');
+});
+
+test('event log: a saved flapping entry without a count counts on, and a full log stays at its limit', () => {
+  const at = (minutes) => Date.UTC(2026, 0, 1, 3, minutes);
+  const saved = [{
+    at: new Date(at(0)).toISOString(), type: 'device_flapping', deviceId: 'd3', device: 'Luna',
+  }];
+  const log = new EventLog({ data: saved });
+  log.add('device_available', { deviceId: 'd3', device: 'Luna' }, at(5));
+  assert.strictEqual(log.list()[0].count, 1);
+
+  const full = new EventLog({ max: 5 });
+  for (let i = 0; i < 5; i++) full.add('device_missing', { deviceId: `x${i}` }, at(i));
+  for (let i = 0; i < 8; i++) full.add(i % 2 ? 'device_available' : 'device_unavailable', { deviceId: 'd3' }, at(10 + i));
+  assert.ok(full.list().length <= 5, 'never more than the limit');
+  assert.strictEqual(full.list()[0].type, 'device_flapping');
+});
+
+test('the recent events carry the flapping count, state and start for the settings page', async () => {
+  const { app } = await createApp({ devices: [] });
+  const watcher = { deviceId: 'd3', name: 'Luna' };
+  for (let i = 0; i < 4; i++) app.logEvent(i % 2 ? 'device_available' : 'device_unavailable', watcher);
+  const { events } = await app.getRecentEvents();
+  const [first] = events;
+  assert.strictEqual(first.type, 'device_flapping');
+  assert.strictEqual(first.count, 4);
+  assert.strictEqual(first.state, 'available');
+  assert.ok(first.since);
+});

@@ -105,6 +105,8 @@
     "event_device_available": "Ponownie dostępne: {name}",
     "event_device_unavailable": "Niedostępne: {name}",
     "event_device_flapping": "{name} ciągle przełącza się między dostępny a niedostępny",
+    "eventFlapping_available": "{count} zmian od {time}, teraz dostępne",
+    "eventFlapping_unavailable": "{count} zmian od {time}, teraz niedostępne",
     "event_solar_stopped": "Produkcja fotowoltaiki ({name}) zatrzymała się w dzień",
     "event_unknownName": "urządzenie",
     "exportTitle": "Eksport historii",

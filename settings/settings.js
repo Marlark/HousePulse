@@ -282,7 +282,7 @@
     }
 
     function eventRow({
-      at, type, name, detail,
+      at, type, name, detail, count, state, since,
     }, timeZone) {
       const item = doc.createElement('li');
       item.className = 'event';
@@ -293,7 +293,11 @@
       text.textContent = sentence === key ? type : sentence.replace('{name}', name || tr('settings.event_unknownName'));
       const meta = doc.createElement('span');
       meta.className = 'app__meta';
-      meta.textContent = [eventTime(at, timeZone), detail].filter(Boolean).join(' · ');
+      let more = detail;
+      if (type === 'device_flapping' && count && since && (state === 'available' || state === 'unavailable')) {
+        more = tr(`settings.eventFlapping_${state}`).replace('{count}', String(count)).replace('{time}', eventTime(since, timeZone));
+      }
+      meta.textContent = [eventTime(at, timeZone), more].filter(Boolean).join(' · ');
       item.append(text, meta);
       return item;
     }

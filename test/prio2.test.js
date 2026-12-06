@@ -30,12 +30,15 @@ afterEach(() => mock.timers.reset());
 
 const device = (id, capabilities) => new FakeDevice({ id, name: id, capabilities });
 
-async function setUp({ now = NOON, mainFuse = 0, currents = false } = {}) {
+async function setUp({
+  now = NOON, mainFuse = 0, currents = false, extraCurrent = null,
+} = {}) {
   mock.timers.enable({ apis: ['Date'], now });
   const devices = [
     device('grid', {
       measure_power: 0,
       ...(currents ? { 'measure_current.phase1': 0, 'measure_current.phase2': 0, 'measure_current.phase3': 0 } : {}),
+      ...(extraCurrent ? { [extraCurrent]: 0 } : {}),
     }),
     device('sun', { measure_power: 0 }),
     device('bat', { measure_power: 0, measure_battery: 40 }),
@@ -112,8 +115,8 @@ test('month day counts are kept over a restart; the text is Swedish in Swedish',
 
 /* ---------------- Free current on the main fuse ---------------- */
 
-async function withFuse(mainFuse = 20) {
-  const world = await setUp({ mainFuse, currents: true });
+async function withFuse(mainFuse = 20, extraCurrent = null) {
+  const world = await setUp({ mainFuse, currents: true, extraCurrent });
   const report = (values) => values.forEach((v, i) => world.devices.grid.report(`measure_current.phase${i + 1}`, v, new Date()));
   /** Report, and again 11 seconds later: more room is only told once it has lasted. */
   const amps = (values) => {
@@ -402,5 +405,29 @@ test('free current: a steady phase counts while its meter reports the others, ne
   assert.strictEqual(app.freeCurrent(), 14);
   // Nothing from the meter for 3 more minutes: no phase is fresh, so none counts
   mock.timers.tick(3 * MIN);
+  assert.strictEqual(app.freeCurrent(), null);
+});
+
+test('free current: the check is set for the moment the next value stops counting, not the steady limit', async () => {
+  const { amps, app, timeoutDelays } = await withFuse();
+  mock.timers.tick(MIN);
+  amps([4, 5, 6]);
+  await flush();
+  assert.strictEqual(app.freeCurrent(), 14);
+  const delay = timeoutDelays.get(app.freeCurrentTimer);
+  // The values are fresh for 90 s (and one more second): after that the steady phases take over
+  assert.ok(delay >= 90 * 1000 && delay <= 91 * 1000, `the timer is set for ${delay} ms`);
+});
+
+test('free current: a value that is not a phase (an average) does not keep a steady phase alive', async () => {
+  const { amps, app, devices } = await withFuse(20, 'measure_current.avg');
+  mock.timers.tick(MIN);
+  devices.grid.report('measure_current.avg', 5, new Date());
+  amps([4, 5, 6]);
+  await flush();
+  assert.strictEqual(app.freeCurrent(), 14);
+  // Two minutes on, only the average reports. No real phase has been heard from in the last 90 s.
+  mock.timers.tick(2 * MIN);
+  devices.grid.report('measure_current.avg', 5, new Date());
   assert.strictEqual(app.freeCurrent(), null);
 });

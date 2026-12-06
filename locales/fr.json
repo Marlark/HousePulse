@@ -105,6 +105,8 @@
     "event_device_available": "{name} est de nouveau disponible",
     "event_device_unavailable": "{name} est indisponible",
     "event_device_flapping": "{name} passe sans cesse de disponible à indisponible",
+    "eventFlapping_available": "{count} changements depuis {time}, maintenant disponible",
+    "eventFlapping_unavailable": "{count} changements depuis {time}, maintenant indisponible",
     "event_solar_stopped": "La production solaire de {name} s'est arrêtée en plein jour",
     "event_unknownName": "un appareil",
     "exportTitle": "Exporter l'historique",

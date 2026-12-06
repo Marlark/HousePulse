@@ -105,6 +105,8 @@
     "event_device_available": "{name} è di nuovo disponibile",
     "event_device_unavailable": "{name} non è disponibile",
     "event_device_flapping": "{name} passa continuamente da disponibile a non disponibile",
+    "eventFlapping_available": "{count} cambi da {time}, ora disponibile",
+    "eventFlapping_unavailable": "{count} cambi da {time}, ora non disponibile",
     "event_solar_stopped": "La produzione solare da {name} si è fermata in piena luce",
     "event_unknownName": "un dispositivo",
     "exportTitle": "Esporta storico",

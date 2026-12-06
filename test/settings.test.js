@@ -403,3 +403,19 @@ test('history export: shows the CSV with a download link; says when there is not
     check(page);
   }
 });
+
+test('recent events: a device that keeps switching shows how many changes, since when and its state now', () => {
+  const page = fakePage();
+  const respond = (apiPath) => (apiPath === '/events' ? {
+    timeZone: 'Europe/Stockholm',
+    events: [{
+      at: '2026-06-15T10:00:00Z', type: 'device_flapping', name: 'Luna', detail: '7 changes', count: 7, state: 'unavailable', since: '2026-06-15T08:00:00Z',
+    }],
+  } : {});
+  Settings.init(fakeHomey({ lang: 'sv', respond }), page.doc, fakeWindow());
+  const [row] = [...page.els.events.querySelectorAll('li')];
+  assert.strictEqual(row.querySelector('.event__text').textContent, locales.sv.settings.event_device_flapping.replace('{name}', 'Luna'));
+  const meta = row.querySelector('.app__meta').textContent;
+  assert.match(meta, /7 ändringar sedan .*10:00, nu otillgänglig$/);
+  assert.ok(!meta.includes('7 changes'), 'the English detail is not shown');
+});

@@ -105,6 +105,8 @@
     "event_device_available": "{name} er tilgængelig igen",
     "event_device_unavailable": "{name} er utilgængelig",
     "event_device_flapping": "{name} skifter hele tiden mellem tilgængelig og utilgængelig",
+    "eventFlapping_available": "{count} ændringer siden {time}, nu tilgængelig",
+    "eventFlapping_unavailable": "{count} ændringer siden {time}, nu utilgængelig",
     "event_solar_stopped": "Solproduktionen fra {name} stoppede i dagslys",
     "event_unknownName": "en enhed",
     "exportTitle": "Eksporter historik",
