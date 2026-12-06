@@ -66,6 +66,9 @@ class HousePulseApp extends Homey.App {
   async onInit() {
     this.apiPromise = null;
     this.metrics = new Metrics(); // how much work the app does (diagnostics report)
+    // Right after a start no widget has subscribed yet, but open ones still listen: send anyway
+    // until they have had time to subscribe again.
+    this.listenAfterStartUntil = Date.now() + INSTANCE_TTL_MS;
 
     // deviceId -> watcher (see ensureWatcher)
     this.watchers = new Map();
@@ -217,6 +220,8 @@ class HousePulseApp extends Homey.App {
 
     const now = Date.now();
     this.metrics.count('subscribeCalls');
+    // The first widget after a quiet spell: what was last sent is no longer what widgets show.
+    if (!this.hasListeners(now)) this.resetRealtimeBaselines();
     const previous = this.widgetInstances.get(instanceId);
     // The roles (grid, solar, EV, battery) for "charged from solar". Only sources this widget shows.
     let splitKey = null;

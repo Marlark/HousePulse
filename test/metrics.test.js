@@ -29,7 +29,7 @@ test('Metrics: counts, rates per minute and per day, and sizes', () => {
   metrics.wrote('eventLog', '[]');
   const after = metrics.snapshot(10 * MIN);
   assert.strictEqual(after.counts.storageWrites.total, 3);
-  assert.deepStrictEqual(after.storageWrites.ledger, { total: 2, perDay: 288 });
+  assert.deepStrictEqual(after.storageWritesByKey.ledger, { total: 2, perDay: 288 });
   assert.strictEqual(after.storageBytes.keys.ledger, 7, 'the size of the last write');
 });
 
@@ -87,6 +87,7 @@ test('nothing is sent while no widget listens; a widget that subscribes gets the
 
   // The dashboard is closed: after 5 minutes without a subscribe nothing more is sent
   app.widgetInstances.get('w1').lastSeen -= 6 * 60 * 1000;
+  app.listenAfterStartUntil = 0; // the first minutes after the start are over
   assert.strictEqual(app.hasListeners(), false);
   const before = realtime.length;
   grid.report('measure_power', 900);
@@ -106,4 +107,31 @@ test('changing the apps to wait for counts as a storage write', async () => {
   const before = app.metrics.get('storageWrites');
   app.setWaitForApps(['com.example.app']);
   assert.strictEqual(app.metrics.get('storageWrites'), before + 1);
+});
+
+test('right after a start values are sent before any widget has subscribed again', async () => {
+  const grid = new FakeDevice({
+    id: 'g', name: 'Grid', class: 'other', capabilities: { measure_power: 100 }, driverId: 'homey:app:x:y',
+  });
+  const { app } = await createApp({ devices: [grid] });
+  assert.strictEqual(app.widgetInstances.size, 0);
+  assert.strictEqual(app.hasListeners(), true, 'an open widget may not have subscribed yet');
+  app.listenAfterStartUntil = 0;
+  assert.strictEqual(app.hasListeners(), false);
+});
+
+test('the first widget after a quiet spell gets the next change even if it is small', async () => {
+  const { app } = await createApp({ devices: [] });
+  app.listenAfterStartUntil = 0;
+  app.lastVoltageShown = 'old';
+  app.lastCurrentShown = 'old';
+  app.lastEmittedSplit.set('k', {});
+  await app.subscribeWidget({ instanceId: 'w1', sourceIds: [] });
+  assert.strictEqual(app.lastVoltageShown, null);
+  assert.strictEqual(app.lastCurrentShown, null);
+  assert.strictEqual(app.lastEmittedSplit.size, 0);
+  // A widget that already listens does not reset them
+  app.lastVoltageShown = 'kept';
+  await app.subscribeWidget({ instanceId: 'w2', sourceIds: [] });
+  assert.strictEqual(app.lastVoltageShown, 'kept');
 });
