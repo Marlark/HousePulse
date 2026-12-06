@@ -315,3 +315,16 @@ test('the recent events carry the flapping count, state and start for the settin
   assert.strictEqual(first.state, 'available');
   assert.ok(first.since);
 });
+
+test('event log: a change without a device name does not erase the name an earlier change had', () => {
+  const log = new EventLog();
+  const at = (minutes) => Date.UTC(2026, 0, 1, 3, minutes);
+  for (let i = 0; i < 4; i++) log.add(i % 2 ? 'device_available' : 'device_unavailable', { deviceId: 'd', device: 'Luna' }, at(i * 5));
+  log.add('device_unavailable', { deviceId: 'd', device: undefined, app: undefined }, at(20));
+  assert.strictEqual(log.list()[0].device, 'Luna');
+  // The same when the very change that makes the run flapping has no name
+  const other = new EventLog();
+  for (let i = 0; i < 3; i++) other.add(i % 2 ? 'device_available' : 'device_unavailable', { deviceId: 'd', device: 'Luna' }, at(i * 5));
+  other.add('device_available', { deviceId: 'd', device: undefined }, at(15));
+  assert.strictEqual(other.list()[0].type, 'device_flapping');
+});

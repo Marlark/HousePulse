@@ -118,3 +118,13 @@ test('localDate is the local date, with the month and day padded', () => {
   assert.strictEqual(release.localDate(new Date(2026, 0, 5, 0, 30)), '2026-01-05');
   assert.strictEqual(release.localDate(new Date(2026, 11, 31, 23, 59)), '2026-12-31');
 });
+
+test('release refuses a date that does not exist', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'housepulse-release-'));
+  try {
+    assert.throws(() => release.release('99.0.0', '2026-13-45', dir), /not a date/);
+    assert.throws(() => release.release('99.0.0', '2026-02-30', dir), /not a date/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

@@ -67,3 +67,10 @@ test('every realtime message to the widgets is counted', () => {
     assert.match(before, /metrics\.count\('realtime\w+'\)/, `${file}:${line} sends a realtime message that is not counted`);
   }
 });
+
+test('changing the apps to wait for counts as a storage write', async () => {
+  const { app } = await createApp({ devices: [] });
+  const before = app.metrics.get('storageWrites');
+  app.setWaitForApps(['com.example.app']);
+  assert.strictEqual(app.metrics.get('storageWrites'), before + 1);
+});

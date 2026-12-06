@@ -62,6 +62,7 @@ function setLockVersion(text, from, to) {
     count++;
     return count <= 2 ? `${head}"${to}"` : match;
   });
+  if (count < 2) throw new Error('package-lock.json: the version was not found in both places');
   return changed;
 }
 
@@ -86,7 +87,9 @@ function releaseChangelog(text, from, to, date) {
 /** Change every file under `root`. Returns the version that was replaced. */
 function release(to, date, root = ROOT) {
   if (!SEMVER.test(to)) throw new Error(`"${to}" is not a version like 1.2.3`);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`"${date}" is not a date like 2026-12-24`);
+  const parsed = new Date(date);
+  const realDate = /^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date;
+  if (!realDate) throw new Error(`"${date}" is not a date like 2026-12-24`);
   const from = JSON.parse(read(root, 'package.json')).version;
   if (!isNewer(to, from)) throw new Error(`${to} is not newer than ${from}`);
   const files = {
@@ -111,7 +114,7 @@ if (require.main === module) {
   const [version, flag, date] = process.argv.slice(2);
   try {
     if (!version) throw new Error('Usage: node tools/release.js 1.2.3 [--date YYYY-MM-DD]');
-    if (flag && flag !== '--date') throw new Error(`Unknown option ${flag}`);
+    if (flag && (flag !== '--date' || !date)) throw new Error('Use --date YYYY-MM-DD');
     const from = release(version, date || localDate());
     console.log(`Version ${from} → ${version}. Still to do:`);
     console.log(`  1. Add "${version}" to .homeychangelog.json: the store text, in every language.`);
