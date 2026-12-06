@@ -441,7 +441,7 @@ The app uses Homey Compose: edit `.homeycompose/` and `widgets/<widget>/widget.c
 | Widget calculations (no DOM, shared with the tests) | `widgets/energy_flow_dash/public/js/flow-logic.js` |
 | Widget styling | `widgets/energy_flow_dash/public/css/style.css` |
 | Self-repair, watchdog, event log | `lib/app/watchdog.js`, `lib/DeviceHealth.js`, `lib/EventLog.js` |
-| Settings page (apps to wait for, events, history export, diagnostics) | `settings/index.html`, `settings/settings.js` |
+| Settings page, in three tabs: Overview (what HousePulse uses, events), Startup (apps to wait for), Tools (history export, diagnostics) | `settings/index.html`, `settings/settings.js` |
 | History as CSV | `lib/HistoryCsv.js` |
 
 `homey app run --remote` runs the app on your Homey, `homey app install` installs it permanently and `homey app validate --level publish` checks it before publishing.

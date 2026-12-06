@@ -419,3 +419,43 @@ test('recent events: a device that keeps switching shows how many changes, since
   assert.match(meta, /7 ändringar sedan .*10:00, nu otillgänglig$/);
   assert.ok(!meta.includes('7 changes'), 'the English detail is not shown');
 });
+
+/* ---------------- Tabs ---------------- */
+
+test('the page has three tabs; the overview shows first and each tab shows only its own sections', () => {
+  const page = fakePage();
+  Settings.init(fakeHomey(), page.doc, fakeWindow());
+  const panels = ['overview', 'startup', 'tools'].map((id) => page.els[`panel-${id}`]);
+  assert.deepStrictEqual(panels.map((p) => p.hidden), [false, true, true]);
+  assert.strictEqual(page.els['tab-overview'].getAttribute('aria-selected'), 'true');
+  // Every section lives in exactly one panel
+  const where = (id) => panels.findIndex((p) => p.contains(page.els[id]));
+  assert.deepStrictEqual(['setup-checklist', 'events'].map(where), [0, 0]);
+  assert.strictEqual(where('apps'), 1);
+  assert.deepStrictEqual(['export-create', 'report'].map(where), [2, 2]);
+  assert.strictEqual(page.doc.querySelectorAll('h2').length, 5, 'no section was lost');
+  // The tab names come from the texts
+  assert.strictEqual(page.els['tab-tools'].textContent, locales.en.settings.tabTools);
+});
+
+test('clicking a tab shows its panel; the arrow keys, Home and End move between the tabs', () => {
+  const page = fakePage();
+  Settings.init(fakeHomey(), page.doc, fakeWindow());
+  const shown = () => ['overview', 'startup', 'tools'].filter((id) => !page.els[`panel-${id}`].hidden);
+  page.els['tab-startup'].click();
+  assert.deepStrictEqual(shown(), ['startup']);
+  assert.strictEqual(page.els['tab-startup'].tabIndex, 0);
+  assert.strictEqual(page.els['tab-overview'].tabIndex, -1);
+  const key = (el, name) => el.dispatchEvent(new page.dom.window.KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true }));
+  key(page.els['tab-startup'], 'ArrowRight');
+  assert.deepStrictEqual(shown(), ['tools']);
+  key(page.els['tab-tools'], 'ArrowRight');
+  assert.deepStrictEqual(shown(), ['overview'], 'wraps round');
+  key(page.els['tab-overview'], 'ArrowLeft');
+  assert.deepStrictEqual(shown(), ['tools']);
+  key(page.els['tab-tools'], 'Home');
+  assert.deepStrictEqual(shown(), ['overview']);
+  key(page.els['tab-overview'], 'End');
+  assert.deepStrictEqual(shown(), ['tools']);
+  assert.strictEqual(page.doc.activeElement, page.els['tab-tools']);
+});

@@ -15,6 +15,7 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ### Changed
 
+- The settings page is divided into three tabs: **Overview** (what HousePulse uses and recent events), **Startup** (apps to wait for) and **Tools** (history export and the diagnostics report). The arrow keys move between the tabs.
 - The settings page tells, for a device that keeps switching between available and unavailable, how many changes it made, since when, and whether it is available now. A renamed device shows its new name.
 
 ## [1.2.2] – 2026-12-05

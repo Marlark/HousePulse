@@ -376,6 +376,33 @@
       });
     }
 
+    /* ---------- Tabs ---------- */
+
+    const tabs = [...doc.querySelectorAll('[role="tab"]')];
+    function selectTab(tab, focus = false) {
+      for (const other of tabs) {
+        const selected = other === tab;
+        other.setAttribute('aria-selected', String(selected));
+        other.tabIndex = selected ? 0 : -1;
+        $(other.getAttribute('aria-controls')).hidden = !selected;
+      }
+      if (focus) tab.focus();
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(tab));
+      // Arrow keys, Home and End move between the tabs, as in a native tab bar.
+      tab.addEventListener('keydown', (event) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        let next = null;
+        if (step) next = tabs[(index + step + tabs.length) % tabs.length];
+        else if (event.key === 'Home') [next] = tabs;
+        else if (event.key === 'End') next = tabs[tabs.length - 1];
+        if (!next) return;
+        event.preventDefault();
+        selectTab(next, true);
+      });
+    });
+
     $('refresh').addEventListener('click', load);
     $('anonymize').addEventListener('change', load);
     $('copy').addEventListener('click', copy);

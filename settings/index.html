@@ -80,6 +80,31 @@
       flex: 1;
     }
 
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin: 8px 0 4px;
+      border-bottom: 1px solid var(--homey-color-line, #dddee2);
+    }
+
+    .tab {
+      padding: 8px 14px;
+      margin-bottom: -1px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: none;
+      font: inherit;
+      font-size: 15px;
+      color: var(--homey-color-text-light, #939496);
+      cursor: pointer;
+    }
+
+    .tab[aria-selected="true"] {
+      border-bottom-color: var(--homey-color-highlight, #1e9e6a);
+      color: var(--homey-color-text, #181818);
+      font-weight: 600;
+    }
+
     .section-title {
       margin: 20px 0 4px;
       font-size: 17px;
@@ -198,70 +223,82 @@
     <h1 class="homey-title">HousePulse</h1>
   </header>
 
-  <h2 class="section-title" data-i18n="settings.waitTitle"></h2>
-  <p class="hint" data-i18n="settings.waitText"></p>
-  <p class="status" id="wait-status"></p>
-  <button class="homey-button-secondary-small" id="pick-widget-apps" data-i18n="settings.pickWidgetApps" hidden></button>
-  <fieldset class="homey-form-fieldset">
-    <div class="apps" id="apps"></div>
-    <button type="button" class="more hy-nostyle" id="more-energy" hidden></button>
-    <div class="apps" id="apps-energy" hidden></div>
-    <button type="button" class="more hy-nostyle" id="more-all" hidden></button>
-    <div id="apps-all-section" hidden>
-      <input class="homey-form-input app-search" id="app-search" type="text" autocomplete="off">
-      <p class="hint" id="app-search-empty" data-i18n="settings.searchNoMatch" hidden></p>
-      <div class="apps" id="apps-all"></div>
-    </div>
-  </fieldset>
-  <p class="status" id="wait-message"></p>
-
-  <h2 class="section-title" data-i18n="settings.setupTitle"></h2>
-  <p class="hint" data-i18n="settings.setupText"></p>
-  <p class="status" id="setup-status"></p>
-  <div id="setup-result" hidden>
-    <h3 class="sub-title" data-i18n="settings.setupChecklist"></h3>
-    <ul class="events" id="setup-checklist"></ul>
-    <h3 class="sub-title" data-i18n="settings.setupDevices"></h3>
-    <ul class="events" id="setup-devices"></ul>
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab hy-nostyle" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-i18n="settings.tabOverview"></button>
+    <button type="button" class="tab hy-nostyle" role="tab" id="tab-startup" aria-controls="panel-startup" aria-selected="false" tabindex="-1" data-i18n="settings.tabStartup"></button>
+    <button type="button" class="tab hy-nostyle" role="tab" id="tab-tools" aria-controls="panel-tools" aria-selected="false" tabindex="-1" data-i18n="settings.tabTools"></button>
   </div>
-  <button class="homey-button-secondary-small" id="setup-refresh" data-i18n="settings.setupRefresh"></button>
 
-  <h2 class="section-title" data-i18n="settings.eventsTitle"></h2>
-  <p class="hint" data-i18n="settings.eventsText"></p>
-  <p class="status" id="events-status"></p>
-  <ul class="events" id="events"></ul>
-  <button class="homey-button-secondary-small" id="events-refresh" data-i18n="settings.eventsRefresh"></button>
+  <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+    <h2 class="section-title" data-i18n="settings.setupTitle"></h2>
+    <p class="hint" data-i18n="settings.setupText"></p>
+    <p class="status" id="setup-status"></p>
+    <div id="setup-result" hidden>
+      <h3 class="sub-title" data-i18n="settings.setupChecklist"></h3>
+      <ul class="events" id="setup-checklist"></ul>
+      <h3 class="sub-title" data-i18n="settings.setupDevices"></h3>
+      <ul class="events" id="setup-devices"></ul>
+    </div>
+    <button class="homey-button-secondary-small" id="setup-refresh" data-i18n="settings.setupRefresh"></button>
 
-  <h2 class="section-title" data-i18n="settings.exportTitle"></h2>
-  <p class="hint" data-i18n="settings.exportText"></p>
-  <button class="homey-button-secondary-small" id="export-create" data-i18n="settings.exportCreate"></button>
-  <p class="status" id="export-status"></p>
-  <div id="export-result" hidden>
+    <h2 class="section-title" data-i18n="settings.eventsTitle"></h2>
+    <p class="hint" data-i18n="settings.eventsText"></p>
+    <p class="status" id="events-status"></p>
+    <ul class="events" id="events"></ul>
+    <button class="homey-button-secondary-small" id="events-refresh" data-i18n="settings.eventsRefresh"></button>
+  </div>
+
+  <div role="tabpanel" id="panel-startup" aria-labelledby="tab-startup" hidden>
+    <h2 class="section-title" data-i18n="settings.waitTitle"></h2>
+    <p class="hint" data-i18n="settings.waitText"></p>
+    <p class="status" id="wait-status"></p>
+    <button class="homey-button-secondary-small" id="pick-widget-apps" data-i18n="settings.pickWidgetApps" hidden></button>
+    <fieldset class="homey-form-fieldset">
+      <div class="apps" id="apps"></div>
+      <button type="button" class="more hy-nostyle" id="more-energy" hidden></button>
+      <div class="apps" id="apps-energy" hidden></div>
+      <button type="button" class="more hy-nostyle" id="more-all" hidden></button>
+      <div id="apps-all-section" hidden>
+        <input class="homey-form-input app-search" id="app-search" type="text" autocomplete="off">
+        <p class="hint" id="app-search-empty" data-i18n="settings.searchNoMatch" hidden></p>
+        <div class="apps" id="apps-all"></div>
+      </div>
+    </fieldset>
+    <p class="status" id="wait-message"></p>
+  </div>
+
+  <div role="tabpanel" id="panel-tools" aria-labelledby="tab-tools" hidden>
+    <h2 class="section-title" data-i18n="settings.exportTitle"></h2>
+    <p class="hint" data-i18n="settings.exportText"></p>
+    <button class="homey-button-secondary-small" id="export-create" data-i18n="settings.exportCreate"></button>
+    <p class="status" id="export-status"></p>
+    <div id="export-result" hidden>
+      <div class="buttons">
+        <button class="homey-button-primary-small" id="export-copy" data-i18n="settings.exportCopy"></button>
+        <a class="homey-button-secondary-small export-download" id="export-download" data-i18n="settings.exportDownload"></a>
+      </div>
+      <textarea class="report" id="export-csv" readonly spellcheck="false"></textarea>
+    </div>
+
+    <h2 class="section-title" data-i18n="settings.title"></h2>
+    <p class="hint" data-i18n="settings.subtitle"></p>
+
+    <fieldset class="homey-form-fieldset">
+      <label class="homey-form-checkbox">
+        <input class="homey-form-checkbox-input" type="checkbox" id="anonymize" checked>
+        <span class="homey-form-checkbox-checkmark"></span>
+        <span class="homey-form-checkbox-text" data-i18n="settings.anonymize"></span>
+      </label>
+    </fieldset>
+
     <div class="buttons">
-      <button class="homey-button-primary-small" id="export-copy" data-i18n="settings.exportCopy"></button>
-      <a class="homey-button-secondary-small export-download" id="export-download" data-i18n="settings.exportDownload"></a>
+      <button class="homey-button-secondary-small" id="refresh" data-i18n="settings.refresh"></button>
+      <button class="homey-button-primary-small" id="copy" data-i18n="settings.copy"></button>
     </div>
-    <textarea class="report" id="export-csv" readonly spellcheck="false"></textarea>
+
+    <p class="status" id="status"></p>
+    <textarea class="report" id="report" readonly spellcheck="false"></textarea>
   </div>
-
-  <h2 class="section-title" data-i18n="settings.title"></h2>
-  <p class="hint" data-i18n="settings.subtitle"></p>
-
-  <fieldset class="homey-form-fieldset">
-    <label class="homey-form-checkbox">
-      <input class="homey-form-checkbox-input" type="checkbox" id="anonymize" checked>
-      <span class="homey-form-checkbox-checkmark"></span>
-      <span class="homey-form-checkbox-text" data-i18n="settings.anonymize"></span>
-    </label>
-  </fieldset>
-
-  <div class="buttons">
-    <button class="homey-button-secondary-small" id="refresh" data-i18n="settings.refresh"></button>
-    <button class="homey-button-primary-small" id="copy" data-i18n="settings.copy"></button>
-  </div>
-
-  <p class="status" id="status"></p>
-  <textarea class="report" id="report" readonly spellcheck="false"></textarea>
 
   <script type="text/javascript">
     // eslint-disable-next-line no-unused-vars
