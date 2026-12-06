@@ -391,8 +391,7 @@ class HousePulseApp extends Homey.App {
         }
         this.homey.settings.set(key, value);
         this.savedJson[key] = json;
-        this.metrics.count('storageWrites');
-        this.metrics.size(key, json);
+        this.metrics.wrote(key, json);
       }
     } catch (err) {
       this.error('Could not save state:', err.message);

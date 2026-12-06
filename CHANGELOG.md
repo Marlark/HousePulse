@@ -8,6 +8,11 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+### Changed
+
+- HousePulse sends live values to the Energy Flow widget only while one is open: when no widget has asked for 5 minutes, nothing is sent. A widget gets everything at once when it is shown again. A report from a real home showed that more than 98 % of the messages went to no one.
+- The diagnostics report shows how often each value is written to Homey's storage. The note for 1.1.0 says about 100 writes a day: that counted saves, and each save writes about 7 values.
+
 ## [1.2.3] – 2026-12-06
 
 ### Added

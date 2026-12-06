@@ -23,6 +23,14 @@ test('Metrics: counts, rates per minute and per day, and sizes', () => {
   assert.strictEqual(snap.storageBytes.total, Buffer.byteLength('{"x":"åäö"}'), 'bytes, not characters');
   assert.deepStrictEqual(Object.keys(snap.storageBytes.keys), ['ledger']);
   assert.strictEqual(metrics.get('missing'), 0);
+
+  metrics.wrote('ledger', '{}');
+  metrics.wrote('ledger', '{"a":1}');
+  metrics.wrote('eventLog', '[]');
+  const after = metrics.snapshot(10 * MIN);
+  assert.strictEqual(after.counts.storageWrites.total, 3);
+  assert.deepStrictEqual(after.storageWrites.ledger, { total: 2, perDay: 288 });
+  assert.strictEqual(after.storageBytes.keys.ledger, 7, 'the size of the last write');
 });
 
 test('diagnostics show the load: widget messages, storage writes, widget calls and start times', async () => {
@@ -52,20 +60,45 @@ test('diagnostics show the load: widget messages, storage writes, widget calls a
   assert.ok(!JSON.stringify(load).includes('Grid'), 'no device names in the load figures');
 });
 
-test('every realtime message to the widgets is counted', () => {
+test('every realtime message goes through sendRealtime, which counts it', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const files = [path.join(__dirname, '../app.js'), ...fs.readdirSync(path.join(__dirname, '../lib/app')).map((f) => path.join(__dirname, '../lib/app', f))];
-  const lines = [];
-  for (const file of files) {
-    fs.readFileSync(file, 'utf8').split('\n').forEach((line, i, all) => {
-      if (/homey\.api\.realtime\(/.test(line)) lines.push({ file: path.basename(file), line: i + 1, before: all[i - 1] });
-    });
-  }
-  assert.ok(lines.length >= 6, 'the realtime calls are found');
-  for (const { file, line, before } of lines) {
-    assert.match(before, /metrics\.count\('realtime\w+'\)/, `${file}:${line} sends a realtime message that is not counted`);
-  }
+  const calls = files.flatMap((file) => fs.readFileSync(file, 'utf8').split('\n')
+    .map((line, i) => ({ file: path.basename(file), line: i + 1, text: line }))
+    .filter(({ text }) => text.includes('homey.api.realtime(')));
+  assert.deepStrictEqual(calls.map((c) => c.file), ['watchers.js'], 'only sendRealtime sends');
+  const senders = files.flatMap((file) => fs.readFileSync(file, 'utf8').match(/sendRealtime\('realtime\w+'/g) || []);
+  assert.ok(senders.length >= 6, 'every kind of message has a counter');
+});
+
+test('nothing is sent while no widget listens; a widget that subscribes gets the whole state', async () => {
+  const grid = new FakeDevice({
+    id: 'g', name: 'Grid', class: 'other', capabilities: { measure_power: 100 }, driverId: 'homey:app:x:y',
+  });
+  const { app, realtime, runTimeouts } = await createApp({ devices: [grid] });
+  const listening = await app.subscribeWidget({ instanceId: 'w1', sourceIds: ['g|measure_power'] });
+  assert.strictEqual(listening.sources[0].power.value, 100);
+  await flush();
+  const sent = realtime.length;
+  grid.report('measure_power', 300);
+  await flush();
+  assert.ok(realtime.length > sent, 'sent while the widget listens');
+
+  // The dashboard is closed: after 5 minutes without a subscribe nothing more is sent
+  app.widgetInstances.get('w1').lastSeen -= 6 * 60 * 1000;
+  assert.strictEqual(app.hasListeners(), false);
+  const before = realtime.length;
+  grid.report('measure_power', 900);
+  runTimeouts(); // a value sent within a second of the last one waits for a timer
+  await flush();
+  assert.strictEqual(realtime.length, before, 'nothing sent without a listener');
+  assert.ok(app.metrics.get('realtimeSkipped') > 0, 'what was not sent is counted');
+
+  // Shown again: the subscribe answer has the value that was not sent
+  const again = await app.subscribeWidget({ instanceId: 'w1', sourceIds: ['g|measure_power'] });
+  assert.strictEqual(again.sources[0].power.value, 900);
+  assert.strictEqual(app.hasListeners(), true);
 });
 
 test('changing the apps to wait for counts as a storage write', async () => {

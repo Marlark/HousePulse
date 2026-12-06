@@ -6,20 +6,19 @@ Före nya idéer: samla in felrapporter och synpunkter om det som är [byggt och
 
 ## Prioritetslista
 
-En gemensam ordning för idéerna nedan och optimeringarna (O2–O9), uppdaterad 2026-12-06. Ordningen bygger på nytta för användarna, litet arbete och låg risk. Idéer som inte står här väntar tills någon ber om dem.
+En gemensam ordning för idéerna nedan och optimeringarna (O-numren), uppdaterad 2026-12-06. Ordningen bygger på nytta för användarna, litet arbete och låg risk. Idéer som inte står här väntar tills någon ber om dem.
 
 | Plats | Idé | Arbete | Varför här |
 |---|---|---|---|
 | 1 | 6. Batteriet står stilla | Litet–medel | Fångar ett batteri som slutat arbeta, vilket vilofallet i 1.2.2 inte gör. Se till att en planerad paus inte ger falsklarm. |
 | 2 | 12. Egna namn på noderna | Litet | Syns direkt för alla som använder widgeten. |
 | 3 | 1. Timmar utan nät | Litet | En enkel siffra med tydlig nytta. |
-| 4 | O9. Inställningen "Animationer av" | Litet | Hjälper gamla väggplattor. |
-| 5 | O6. Skicka bara när någon lyssnar | Litet | Kontrollera först med belastningssiffrorna i diagnostikrapporten att det behövs. |
-| 6 | O2. Spara historiksvaret en kort stund | Litet–medel | Mest värt när flera dashboards är öppna. Gör den före O4. |
-| 7 | 2. Batteriets reservnivå | Medel | Nyttig för användare med batteri. |
-| 8 | 11. Batteriets kapacitet uppskattas automatiskt | Medel | Gör batterihälsan enklare, men värdet är osäkert. Bygg den med en tydlig markering att det är en uppskattning. |
+| 4 | O11. Färre skrivningar till lagringen | Litet–medel | Appen skriver cirka 640 gånger per dygn. Vänta på en rapport med skrivningar per nyckel, och minska sedan de nycklar som skrivs oftast. |
+| 5 | O9. Inställningen "Animationer av" | Litet | Hjälper gamla väggplattor. |
+| 6 | 2. Batteriets reservnivå | Medel | Nyttig för användare med batteri. |
+| 7 | 11. Batteriets kapacitet uppskattas automatiskt | Medel | Gör batterihälsan enklare, men värdet är osäkert. Bygg den med en tydlig markering att det är en uppskattning. |
 
-Efter plats 8 följer resten i den ordning som tabellerna nedan har.
+Efter plats 7 följer resten i den ordning som tabellerna nedan har.
 
 ## Kvar att bygga
 
@@ -44,7 +43,7 @@ Numren följer prioriteten. Förslaget är från 2026-12-01. Ordningen bygger p�
 
 ## Optimeringar
 
-Idéer för att göra appen snabbare och lättare. Appen är redan väl optimerad på flera sätt: realtidsvärden skickas högst en gång per sekund, sparningen skriver bara det som har ändrats, widgetarna skriver bara till sidan när något har ändrats, och enhetslistan sparas i 30 sekunder. En användares rapport visade 26 MB minne efter 383 minuters drift. Vinsterna här är därför små, och mätningen (O1) är gjord och visas i diagnostikrapporten, så mät först. Numren O2–O9 är en egen lista och hör inte ihop med numren ovan. Förslaget är från 2026-12-03.
+Idéer för att göra appen snabbare och lättare. Appen är redan väl optimerad på flera sätt: realtidsvärden skickas högst en gång per sekund, sparningen skriver bara det som har ändrats, widgetarna skriver bara till sidan när något har ändrats, och enhetslistan sparas i 30 sekunder. En användares rapport visade 26 MB minne efter 383 minuters drift. Vinsterna här är därför små, och mätningen (O1) är gjord och visas i diagnostikrapporten, så mät först. Numren O2–O11 är en egen lista (O1, O6 och O10 är byggda) och hör inte ihop med numren ovan. Förslaget är från 2026-12-03.
 
 | Idé | Beskrivning | Arbete | Notering |
 |---|---|---|---|
@@ -52,10 +51,16 @@ Idéer för att göra appen snabbare och lättare. Appen är redan väl optimera
 | O3. Skicka bara de dagar widgeten visar | Appen skickar alltid 62 dagar, och widgeten klipper bort resten. Widgeten kan be om 7 eller 30 dagar. | Litet | Liten vinst per anrop. |
 | O4. Skicka en signal i stället för att fråga | Historik- och batteri-widgetarna hämtar data varje minut, även när inget har ändrats. Appen kan skicka en signal när siffrorna ändras. | Medel | Mer kod än O2 för ungefär samma vinst. Gör O2 först. |
 | O5. Dela upp språken i separata filer | Energy Flow-widgeten bär alla 10 språken inbyggda, ungefär 45 kB text, och använder bara ett. Varje språk kan ligga i en egen fil som läses in vid behov. | Medel | Går snabbare att starta på väggplattor. Översättningstestet måste också läsa de nya filerna. |
-| O6. Skicka bara när någon lyssnar | Appen skickar realtidsvärden även när ingen widget är öppen. Skicka bara när det finns en aktiv widget-instans. | Litet | Kostnaden när ingen lyssnar är okänd. Kontrollera med belastningssiffrorna att det behövs. |
 | O7. Lätt förnyelse i stället för full prenumeration | Energy Flow förnyar sin prenumeration var 60:e sekund. Varje gång konfigurerar appen om rollerna, kontrollerar mätarna och bygger om hela svaret. När inget är ändrat räcker en lätt signal som visar att widgeten lever. | Litet–medel | Den fulla förnyelsen rättar missade händelser och klockskillnader, så den behövs ändå då och då, till exempel var femte minut. |
 | O8. Samla hemuppdateringen | Varje värde från varje följd enhet kör åtta kontroller: effekttoppar, laddning, dagens toppar, solstopp och flödeskort. Kontrollerna körs högst en gång per sekund i stället. | Litet–medel | Effekttopparna räknas på tid och måste testas noga så att de inte blir fel. Mät först med diagnostikrapportens belastningssiffror. |
 | O9. Inställningen "Animationer av" | Prickarna på linjerna rör sig hela tiden, och det kostar på gamla väggplattor. En inställning i widgeten stänger av dem. Idag stängs animationen bara av om enheten ber om minskad rörelse. | Litet | Texten måste översättas till alla 10 språk. |
+| O11. Färre skrivningar till lagringen | Varje sparning var 15:e minut skriver ungefär 7 nycklar, cirka 640 skrivningar per dygn. Nycklar som ändras ofta men inte är viktiga kan sparas mer sällan, eller slås ihop till en. | Litet–medel | Rapporten visar skrivningar per nyckel sedan 2026-12-06. Det är inte känt om Homey skriver varje nyckel till flashminnet direkt.
+
+**Mätning 2026-12-06** (en användare, 11 timmar, dashboarden sällan öppen):
+- Cirka 8 500 realtidsmeddelanden per dygn. Mer än 98 % skickades när ingen widget lyssnade. Därför byggdes O6.
+- Cirka 640 skrivningar till lagringen per dygn, inte 100 som CHANGELOG för 1.1.0 säger. Den siffran räknade sparningar, inte nycklar. Se O11.
+- Cirka 20 anrop från widgetarna per dygn. O2, O3, O4 och O7 ger därför lite för den här användaren. De kan ge mer med en väggplatta som alltid visar widgetarna.
+- Minnet låg kvar på 22 MB efter 11 timmar, och starten tog 0,3 sekunder.
 
 ## Byggt och släppt som testversion
 
@@ -71,8 +76,13 @@ Byggt 2026-11-27 till 2026-12-01 och släppt som testversion i 1.2.0 (2026-12-02
 - **Inställningssidan:** händelselogg, CSV-export, översikt med kontrollista.
 - **Språk:** franska, spanska, italienska och polska, med en översättningskontroll för alla texter. Finskan är utelämnad, eftersom Homeys egna texter inte finns på finska.
 
-Byggt 2026-12-06, ännu inte släppt:
+Byggt 2026-12-06 och släppt i 1.2.3:
 
 - **Belastning i diagnostikrapporten (O1, O10):** realtidsmeddelanden, skrivningar till lagringen, anrop från widgetar, lagringens storlek per nyckel och starttid.
 - **Händelseloggen:** en enhet som växlar visar antal ändringar, sedan när och om den är tillgänglig nu.
 - **Release-skript (15):** `npm run release -- 1.2.3` och ett test av versionerna och butikstexten.
+
+Byggt 2026-12-06, ännu inte släppt:
+
+- **Skicka bara när någon lyssnar (O6):** inga realtidsmeddelanden när ingen Energy Flow-widget har hört av sig på 5 minuter.
+- **Skrivningar per nyckel:** diagnostikrapporten visar hur ofta varje nyckel skrivs till lagringen, som underlag för O11.
