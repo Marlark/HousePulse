@@ -87,7 +87,7 @@ Byggt 2026-12-07 och släppt i 1.2.6 (prioritetslistan):
 - **Batteriets reservnivå (2):** lägsta laddnivån per dag, och tiden under en reservnivå som väljs i Energy Flow-widgeten. Båda visas i Energy History-widgeten.
 - **Batteriets kapacitet uppskattas (11):** från batteriets egna långa laddningar (minst 30 procentenheter), median av de fem senaste. Visas som förslag i kontrollistan på inställningssidan och i diagnostikrapporten. Skriver aldrig över kapaciteten som användaren angett.
 
-Byggt 2026-12-07, ännu inte släppt:
+Byggt 2026-12-07 och släppt i 1.2.7:
 
 - **CSV-exporten** har tre nya kolumner sist: tid utan nät, batteriets lägsta nivå och tid under reservnivån.
 - **Batteriet står stilla** använder reservnivån från Energy Flow-widgeten som gräns för "nästan tomt" (upp till 2 procentenheter över), och 10 % utan reservnivå.

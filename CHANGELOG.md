@@ -8,6 +8,8 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+## [1.2.7] – 2026-12-07
+
 ### Added
 
 - The history export (CSV) has three new columns at the end: `without_grid_min`, `battery_lowest_level_pct` and `battery_below_reserve_min`.
@@ -187,7 +189,8 @@ First build, uploaded to the Homey developer portal for testing (not published i
 - Light and dark mode; English, Swedish, Norwegian, Danish, German and Dutch.
 - Tests (node:test and jsdom) and a GitHub Actions workflow running them and Homey's publish validation.
 
-[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.2.6...HEAD
+[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.2.7...HEAD
+[1.2.7]: https://github.com/Marlark/HousePulse/compare/v1.2.6...v1.2.7
 [1.2.6]: https://github.com/Marlark/HousePulse/compare/v1.2.5...v1.2.6
 [1.2.5]: https://github.com/Marlark/HousePulse/compare/v1.2.4...v1.2.5
 [1.2.4]: https://github.com/Marlark/HousePulse/compare/v1.2.3...v1.2.4
