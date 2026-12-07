@@ -111,6 +111,7 @@
     "eventFlapping_available": "{count} wijzigingen sinds {time}, nu beschikbaar",
     "eventFlapping_unavailable": "{count} wijzigingen sinds {time}, nu niet beschikbaar",
     "event_solar_stopped": "Zonne-opbrengst van {name} stopte overdag",
+    "event_battery_idle": "De thuisbatterij ({name}) heeft stilgestaan",
     "event_unknownName": "een apparaat",
     "exportTitle": "Geschiedenis exporteren",
     "exportText": "Alle opgeslagen dagen (tot 62) als CSV-bestand, voor een spreadsheet. De kolommen staan in elke taal in het Engels.",

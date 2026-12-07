@@ -1,0 +1,107 @@
+{
+  "title": {
+    "en": "The home battery has stood still",
+    "sv": "Hembatteriet har stått stilla",
+    "no": "Hjemmebatteriet har stått stille",
+    "da": "Husbatteriet har stået stille",
+    "de": "Der Heimspeicher stand still",
+    "nl": "De thuisbatterij heeft stilgestaan",
+    "fr": "La batterie domestique est restée à l'arrêt",
+    "es": "La batería de casa ha estado parada",
+    "it": "La batteria di casa è rimasta ferma",
+    "pl": "Bateria domowa stała w bezruchu"
+  },
+  "titleFormatted": {
+    "en": "The home battery has stood still for [[minutes]] min",
+    "sv": "Hembatteriet har stått stilla i [[minutes]] min",
+    "no": "Hjemmebatteriet har stått stille i [[minutes]] min",
+    "da": "Husbatteriet har stået stille i [[minutes]] min",
+    "de": "Der Heimspeicher stand still für [[minutes]] Min.",
+    "nl": "De thuisbatterij heeft stilgestaan gedurende [[minutes]] min",
+    "fr": "La batterie domestique est restée à l'arrêt pendant [[minutes]] min",
+    "es": "La batería de casa ha estado parada durante [[minutes]] min",
+    "it": "La batteria di casa è rimasta ferma per [[minutes]] min",
+    "pl": "Bateria domowa stała w bezruchu przez [[minutes]] min"
+  },
+  "hint": {
+    "en": "Uses the home batteries chosen in the HousePulse Energy Flow widget. They count as standing still when together they charge or discharge less than 50 W. Standing still does not count when the battery is at 10 % or less while the house buys power, or at 95 % or more while power goes out to the grid. Runs once. It runs again only after the batteries have worked at more than 200 W. A planned pause also sets it off, for example a battery that waits for a better price or is paused by its own app: add a time or a condition to the flow. With another reserve level, add the condition \"Home battery is not below a level\".",
+    "sv": "Använder hembatterierna som valts i widgeten HousePulse Energiflöde. De räknas som stillastående när de tillsammans laddar eller laddar ur mindre än 50 W. Stillastående räknas inte när batteriet ligger på 10 % eller lägre medan huset köper el, eller på 95 % eller mer medan el matas ut på nätet. Körs en gång. Den körs igen först när batterierna har arbetat med mer än 200 W. En planerad paus utlöser den också, till exempel ett batteri som väntar på ett bättre pris eller pausas av sin egen app: lägg till en tid eller ett villkor i flödet. Med en annan reservnivå lägger du till villkoret \"Hembatteriet är inte under en nivå\".",
+    "no": "Bruker hjemmebatteriene som er valgt i widgeten HousePulse Energiflyt. De regnes som stille når de sammen lader eller lader ut mindre enn 50 W. Stillstand regnes ikke når batteriet er på 10 % eller lavere mens huset kjøper strøm, eller på 95 % eller mer mens strøm går ut på nettet. Kjøres én gang. Den kjøres igjen først når batteriene har jobbet med mer enn 200 W. En planlagt pause utløser den også, for eksempel et batteri som venter på en bedre pris eller settes på pause av sin egen app: legg til et tidspunkt eller en betingelse i flyten. Med et annet reservenivå legger du til betingelsen \"Hjemmebatteriet er ikke under et nivå\".",
+    "da": "Bruger husbatterierne, der er valgt i widgetten HousePulse Energiflow. De tæller som stillestående, når de sammen lader eller aflader mindre end 50 W. Stilstand tæller ikke, når batteriet er på 10 % eller derunder, mens huset køber strøm, eller på 95 % eller derover, mens strøm går ud til nettet. Kører én gang. Den kører igen først, når batterierne har arbejdet med mere end 200 W. En planlagt pause udløser den også, for eksempel et batteri, der venter på en bedre pris, eller som sættes på pause af sin egen app: tilføj et tidspunkt eller en betingelse til flowet. Med et andet reserveniveau tilføjer du betingelsen \"Hjemmebatteriet er ikke under et niveau\".",
+    "de": "Nutzt die Heimspeicher, die im HousePulse-Widget Energiefluss gewählt sind. Sie gelten als stillstehend, wenn sie zusammen weniger als 50 W laden oder entladen. Stillstand zählt nicht, wenn der Heimspeicher bei 10 % oder weniger ist, während das Haus Strom kauft, oder bei 95 % oder mehr, während Strom ins Netz geht. Läuft einmal. Er läuft erst wieder, wenn die Heimspeicher mit mehr als 200 W gearbeitet haben. Eine geplante Pause löst ihn ebenfalls aus, zum Beispiel ein Heimspeicher, der auf einen besseren Preis wartet oder von seiner eigenen App pausiert wird: Füge dem Flow eine Zeit oder eine Bedingung hinzu. Bei einer anderen Reserve fügst du die Bedingung \"Der Heimspeicher ist nicht unter einem Ladestand\" hinzu.",
+    "nl": "Gebruikt de thuisbatterijen die in de widget HousePulse Energiestroom zijn gekozen. Ze tellen als stilstaand wanneer ze samen minder dan 50 W laden of ontladen. Stilstand telt niet mee als de batterij op 10 % of lager staat terwijl het huis stroom koopt, of op 95 % of hoger terwijl stroom naar het net gaat. Wordt één keer uitgevoerd. Het wordt pas opnieuw uitgevoerd als de batterijen met meer dan 200 W hebben gewerkt. Een geplande pauze activeert het ook, bijvoorbeeld een batterij die op een betere prijs wacht of door de eigen app wordt gepauzeerd: voeg een tijd of een voorwaarde aan de stroom toe. Met een ander reserveniveau voeg je de voorwaarde \"De thuisbatterij is niet onder een niveau\" toe.",
+    "fr": "Utilise les batteries domestiques choisies dans le widget HousePulse Flux énergétique. Elles sont considérées comme à l'arrêt lorsqu'ensemble elles chargent ou déchargent moins de 50 W. L'arrêt ne compte pas lorsque la batterie est à 10 % ou moins alors que la maison achète de l'électricité, ou à 95 % ou plus alors que de l'électricité part vers le réseau. Se déclenche une fois. Il se déclenche à nouveau seulement après que les batteries ont fonctionné à plus de 200 W. Une pause planifiée le déclenche aussi, par exemple une batterie qui attend un meilleur prix ou qui est mise en pause par sa propre application : ajoutez une durée ou une condition au flux. Avec un autre niveau de réserve, ajoutez la condition \"La batterie domestique n'est pas sous un niveau\".",
+    "es": "Usa las baterías de casa elegidas en el widget Flujo de energía de HousePulse. Se consideran paradas cuando, juntas, cargan o descargan menos de 50 W. No cuenta como parada cuando la batería está al 10 % o menos mientras la casa compra energía, ni al 95 % o más mientras la energía sale hacia la red. Se activa una vez. Vuelve a activarse solo cuando las baterías hayan trabajado con más de 200 W. Una pausa planificada también lo activa, por ejemplo una batería que espera un precio mejor o que su propia app pausa: añade a la secuencia una hora o una condición. Con otro nivel de reserva, añade la condición \"La batería de casa no está por debajo de un nivel\".",
+    "it": "Usa le batterie di casa scelte nel widget Flusso energetico di HousePulse. Sono considerate ferme quando insieme caricano o scaricano meno di 50 W. La quiete non conta quando la batteria è al 10 % o meno mentre la casa compra energia, oppure al 95 % o più mentre l'energia va in rete. Si attiva una volta. Si attiva di nuovo solo dopo che le batterie hanno lavorato a più di 200 W. Anche una pausa pianificata lo attiva, ad esempio una batteria che aspetta un prezzo migliore o che viene messa in pausa dalla propria app: aggiungi al flusso un orario o una condizione. Con un altro livello di riserva, aggiungi la condizione \"La batteria di casa non è sotto un livello\".",
+    "pl": "Używa baterii domowych wybranych w widżecie Przepływ energii HousePulse. Uznaje się je za bezczynne, gdy razem ładują lub rozładowują mniej niż 50 W. Bezczynność nie liczy się, gdy bateria ma 10 % lub mniej, a dom kupuje prąd, albo 95 % lub więcej, a prąd oddawany jest do sieci. Uruchamia się raz. Uruchomi się ponownie dopiero po tym, jak baterie pracowały z mocą większą niż 200 W. Zaplanowana przerwa też go uruchamia, na przykład bateria czekająca na lepszą cenę albo wstrzymana przez własną aplikację: dodaj do przepływu czas lub warunek. Przy innym poziomie rezerwy dodaj warunek \"Bateria domowa nie jest poniżej poziomu\"."
+  },
+  "args": [
+    {
+      "name": "minutes",
+      "type": "number",
+      "min": 5,
+      "max": 1440,
+      "step": 1,
+      "title": {
+        "en": "Time in minutes",
+        "sv": "Tid i minuter",
+        "no": "Tid i minutter",
+        "da": "Tid i minutter",
+        "de": "Zeit in Minuten",
+        "nl": "Tijd in minuten",
+        "fr": "Durée en minutes",
+        "es": "Tiempo en minutos",
+        "it": "Tempo in minuti",
+        "pl": "Czas w minutach"
+      },
+      "placeholder": {
+        "en": "For example 120",
+        "sv": "Till exempel 120",
+        "no": "For eksempel 120",
+        "da": "F.eks. 120",
+        "de": "Zum Beispiel 120",
+        "nl": "Bijvoorbeeld 120",
+        "fr": "Par exemple 120",
+        "es": "Por ejemplo 120",
+        "it": "Per esempio 120",
+        "pl": "Na przykład 120"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "minutes",
+      "type": "number",
+      "example": 120,
+      "title": {
+        "en": "Minutes standing still",
+        "sv": "Minuter stillastående",
+        "no": "Minutter stille",
+        "da": "Minutter i ro",
+        "de": "Minuten still gestanden",
+        "nl": "Minuten stilgestaan",
+        "fr": "Minutes à l'arrêt",
+        "es": "Minutos parada",
+        "it": "Minuti fermi",
+        "pl": "Minuty w bezruchu"
+      }
+    },
+    {
+      "name": "soc",
+      "type": "number",
+      "example": 45,
+      "title": {
+        "en": "Battery level in % (0 when unknown)",
+        "sv": "Batterinivå i % (0 när okänd)",
+        "no": "Batterinivå i % (0 når ukjent)",
+        "da": "Batteriniveau i % (0 når ukendt)",
+        "de": "Ladestand in % (0 wenn unbekannt)",
+        "nl": "Batterijniveau in % (0 als onbekend)",
+        "fr": "Niveau de la batterie en % (0 si inconnu)",
+        "es": "Nivel de la batería en % (0 si se desconoce)",
+        "it": "Livello della batteria in % (0 se sconosciuto)",
+        "pl": "Poziom baterii w % (0 gdy nieznany)"
+      }
+    }
+  ]
+}

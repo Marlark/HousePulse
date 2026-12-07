@@ -10,14 +10,13 @@ En gemensam ordning för idéerna nedan och optimeringarna (O-numren), uppdatera
 
 | Plats | Idé | Arbete | Varför här |
 |---|---|---|---|
-| 1 | 6. Batteriet står stilla | Litet–medel | Fångar ett batteri som slutat arbeta, vilket vilofallet i 1.2.2 inte gör. Se till att en planerad paus inte ger falsklarm. |
-| 2 | 12. Egna namn på noderna | Litet | Syns direkt för alla som använder widgeten. |
-| 3 | 1. Timmar utan nät | Litet | En enkel siffra med tydlig nytta. |
-| 4 | O9. Inställningen "Animationer av" | Litet | Hjälper gamla väggplattor. |
-| 5 | 2. Batteriets reservnivå | Medel | Nyttig för användare med batteri. |
-| 6 | 11. Batteriets kapacitet uppskattas automatiskt | Medel | Gör batterihälsan enklare, men värdet är osäkert. Bygg den med en tydlig markering att det är en uppskattning. |
+| 1 | 12. Egna namn på noderna | Litet | Syns direkt för alla som använder widgeten. |
+| 2 | 1. Timmar utan nät | Litet | En enkel siffra med tydlig nytta. |
+| 3 | O9. Inställningen "Animationer av" | Litet | Hjälper gamla väggplattor. |
+| 4 | 2. Batteriets reservnivå | Medel | Nyttig för användare med batteri. |
+| 5 | 11. Batteriets kapacitet uppskattas automatiskt | Medel | Gör batterihälsan enklare, men värdet är osäkert. Bygg den med en tydlig markering att det är en uppskattning. |
 
-Efter plats 6 följer resten i den ordning som tabellerna nedan har.
+Efter plats 5 följer resten i den ordning som tabellerna nedan har.
 
 ## Kvar att bygga
 
@@ -30,7 +29,6 @@ Numren följer prioriteten. Förslaget är från 2026-12-01. Ordningen bygger p�
 | 3. Kompakt widget | En rad med nät, sol och hem för små platser. | Medel | Visar inget nytt. |
 | 4. Fasström i en egen widget | En mätare per fas som visar hur nära huvudsäkringen du är. | Medel | Energy Flow-widgeten visar redan fasströmmen. |
 | 5. Rekord | Bästa soldag, högsta självförsörjning och längsta tid utan köp. | Medel | Rekorden måste sparas separat från daghistoriken. Mest för nöjes skull. |
-| 6. Batteriet står stilla | Varning när batteriet varken laddar eller laddar ur under en tid som du väljer. | Litet–medel | En planerad paus kan ge falsklarm. |
 | 7. Grundlast | Lägsta stabila förbrukning nattetid, med trend. | Medel–stort | Det är svårt att avgöra vilken nivå som är stabil. Batteri och billaddning på natten stör mätningen. |
 | 8. Dagens kurva | En egen widget med ett diagram över dagen: sol, förbrukning och nät över tid. | Medel–stort | Störst av idéerna, med ett eget diagram. Att trycka på en nod i Energy Flow visar redan de senaste 24 timmarna för en enhet. |
 | 9. Importera CSV | Läs in en exporterad historikfil igen, till exempel efter en ominstallation eller vid byte till en ny Homey. | Medel | Filen måste kontrolleras noga, och dagar som redan finns får inte skrivas över av misstag. Exporten har inte alla uppgifter som appen sparar. |
@@ -92,3 +90,7 @@ Byggt 2026-12-06 och släppt i 1.2.4:
 Byggt 2026-12-07 och släppt i 1.2.5:
 
 - **Färre skrivningar till lagringen (O11):** de sex nycklar som ändras vid nästan varje sparning skrivs högst en gång i timmen av 15-minuterssparningen, och alltid vid midnatt och när appen stoppas. Det ger cirka 290 skrivningar per dygn i stället för 720. De andra åtta nycklarna skrivs cirka 140 gånger per dygn och ändras inte.
+
+Byggt 2026-12-07, ännu inte släppt (prioritetslistan):
+
+- **Batteriet står stilla (6):** flödeskortet "Hembatteriet har stått stilla i [min]". Det körs inte när batteriet är på 10 % eller lägre och huset köper el, eller på 95 % eller mer och el går ut på nätet. En planerad paus kan ändå utlösa det.

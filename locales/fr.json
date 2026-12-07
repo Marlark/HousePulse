@@ -111,6 +111,7 @@
     "eventFlapping_available": "{count} changements depuis {time}, maintenant disponible",
     "eventFlapping_unavailable": "{count} changements depuis {time}, maintenant indisponible",
     "event_solar_stopped": "La production solaire de {name} s'est arrêtée en plein jour",
+    "event_battery_idle": "La batterie domestique ({name}) est restée à l'arrêt",
     "event_unknownName": "un appareil",
     "exportTitle": "Exporter l'historique",
     "exportText": "Tous les jours enregistrés (jusqu'à 62) sous forme de fichier CSV, pour un tableur. Les colonnes sont en anglais dans toutes les langues.",

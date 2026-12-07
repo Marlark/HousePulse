@@ -111,6 +111,7 @@
     "eventFlapping_available": "{count} changes since {time}, now available",
     "eventFlapping_unavailable": "{count} changes since {time}, now unavailable",
     "event_solar_stopped": "Solar production from {name} stopped in daylight",
+    "event_battery_idle": "The home battery ({name}) has stood still",
     "event_unknownName": "a device",
     "exportTitle": "Export history",
     "exportText": "All stored days (up to 62) as a CSV file, for a spreadsheet. The columns are in English in every language.",

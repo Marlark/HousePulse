@@ -111,6 +111,7 @@
     "eventFlapping_available": "Liczba zmian: {count} od {time}, teraz dostępne",
     "eventFlapping_unavailable": "Liczba zmian: {count} od {time}, teraz niedostępne",
     "event_solar_stopped": "Produkcja fotowoltaiki ({name}) zatrzymała się w dzień",
+    "event_battery_idle": "Bateria domowa ({name}) stała w bezruchu",
     "event_unknownName": "urządzenie",
     "exportTitle": "Eksport historii",
     "exportText": "Wszystkie zapisane dni (do 62) jako plik CSV do arkusza kalkulacyjnego. Kolumny są po angielsku we wszystkich językach.",

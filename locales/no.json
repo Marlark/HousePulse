@@ -111,6 +111,7 @@
     "eventFlapping_available": "{count} endringer siden {time}, nå tilgjengelig",
     "eventFlapping_unavailable": "{count} endringer siden {time}, nå utilgjengelig",
     "event_solar_stopped": "Solproduksjonen fra {name} stoppet i dagslys",
+    "event_battery_idle": "Hjemmebatteriet ({name}) har stått stille",
     "event_unknownName": "en enhet",
     "exportTitle": "Eksporter historikk",
     "exportText": "Alle lagrede dager (opptil 62) som en CSV-fil, for et regneark. Kolonnene er på engelsk i alle språk.",

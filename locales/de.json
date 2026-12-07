@@ -111,6 +111,7 @@
     "eventFlapping_available": "{count} Wechsel seit {time}, jetzt verfügbar",
     "eventFlapping_unavailable": "{count} Wechsel seit {time}, jetzt nicht verfügbar",
     "event_solar_stopped": "Solarproduktion von {name} stoppte bei Tageslicht",
+    "event_battery_idle": "Der Heimspeicher ({name}) stand still",
     "event_unknownName": "ein Gerät",
     "exportTitle": "Verlauf exportieren",
     "exportText": "Alle gespeicherten Tage (bis zu 62) als CSV-Datei, für eine Tabellenkalkulation. Die Spalten sind in allen Sprachen auf Englisch.",
