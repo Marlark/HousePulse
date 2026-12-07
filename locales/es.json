@@ -67,6 +67,7 @@
     "setupCheck_battery_missing": "Elige una batería de casa con un valor de potencia para tener flujos de batería, comercio de batería y la tarjeta de carga del coche desde la batería.",
     "setupCheck_capacity_ok": "La capacidad de la batería de casa está definida.",
     "setupCheck_capacity_missing": "Define la capacidad de la batería de casa en el widget Flujo de energía de HousePulse para tener ciclos completos. El rendimiento también puede necesitarla.",
+    "setupCapacityEstimate": "Estimado a partir de {count} cargas: unos {kwh} kWh. Solo es una sugerencia: las pérdidas de carga lo hacen unos pocos por ciento demasiado alto, y HousePulse nunca cambia la capacidad introducida.",
     "setupCheck_fuse_ok": "El tamaño del fusible principal está indicado.",
     "setupCheck_fuse_missing": "Indica el tamaño del fusible principal en el widget Flujo de energía de HousePulse para obtener la etiqueta de flujo con la corriente libre.",
     "setupCheck_voltage_ok": "Se lee la tensión de red.",

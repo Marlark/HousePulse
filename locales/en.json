@@ -67,6 +67,7 @@
     "setupCheck_battery_missing": "Choose a home battery with a power value to get battery flows, battery trade and the card for EV charging from the battery.",
     "setupCheck_capacity_ok": "The home battery capacity is set.",
     "setupCheck_capacity_missing": "Set the home battery capacity in the Energy Flow widget to get full cycles. The efficiency may also need it.",
+    "setupCapacityEstimate": "Estimated from {count} charges: about {kwh} kWh. A suggestion only: charging losses make it a few percent too high, and HousePulse never changes the capacity you entered.",
     "setupCheck_fuse_ok": "The main fuse size is set.",
     "setupCheck_fuse_missing": "Set the main fuse size in the Energy Flow widget to get the flow tag with the free current.",
     "setupCheck_voltage_ok": "Grid voltage is read.",

@@ -247,6 +247,8 @@ The Energy History widget shows the home battery's **round-trip efficiency** (di
 
 It needs at least 7 finished days in a row with data, counted from the day you install this version. Only days when HousePulse was running over the midnight that ended them count; after a night when it wasn't, the counting starts again. Less than 5 kWh charged, or a result below 40 % or above 105 %, gives no figure. Meters on the battery's direct-current side give a higher figure than what you lose measured at the wall.
 
+**Capacity estimate.** HousePulse also estimates the capacity from the battery's own charges and shows it as a suggestion in the settings page's checklist: *Estimated from 3 charges: about 10.2 kWh*. A charge counts when the level rises at least 30 percentage points without discharging on the way; it is measured from the first to the last change of the level, so the rounding to whole percent hardly matters. The suggestion is the median of the latest five, shown from two charges on. It needs one battery device with a *charged* kWh meter of its own. Charging losses make it a few percent too high, and HousePulse never changes the capacity you entered. Choosing another battery starts it over.
+
 ## Virtual home meter
 
 Add the device **HousePulse → Home consumption (calculated)** to get the home's consumption as a device: power now (W) and a kWh counter that only goes up. It has Insights and works in flows.

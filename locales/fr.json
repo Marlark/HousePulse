@@ -67,6 +67,7 @@
     "setupCheck_battery_missing": "Choisissez une batterie domestique avec une valeur de puissance pour les flux batterie, le commerce de batterie et la carte de recharge de la voiture depuis la batterie.",
     "setupCheck_capacity_ok": "La capacité de la batterie domestique est indiquée.",
     "setupCheck_capacity_missing": "Indiquez la capacité de la batterie domestique dans le widget HousePulse Flux énergétique pour obtenir des cycles complets. Le rendement peut aussi en avoir besoin.",
+    "setupCapacityEstimate": "Estimation à partir de {count} charges : environ {kwh} kWh. Ce n'est qu'une suggestion : les pertes de charge la rendent surestimée de quelques pour cent, et HousePulse ne modifie jamais la capacité saisie.",
     "setupCheck_fuse_ok": "La taille du disjoncteur principal est indiquée.",
     "setupCheck_fuse_missing": "Indiquez la taille du disjoncteur principal dans le widget HousePulse Flux énergétique pour obtenir le jeton de flux avec le courant disponible.",
     "setupCheck_voltage_ok": "La tension du réseau est lue.",

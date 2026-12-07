@@ -67,6 +67,7 @@
     "setupCheck_battery_missing": "Kies een thuisbatterij met een vermogenswaarde voor batterijstromen, batterijhandel en de kaart voor laden van de auto uit de batterij.",
     "setupCheck_capacity_ok": "De capaciteit van de thuisbatterij is ingesteld.",
     "setupCheck_capacity_missing": "Stel de capaciteit van de thuisbatterij in de widget HousePulse Energiestroom in voor volledige cycli. Ook het rendement kan die nodig hebben.",
+    "setupCapacityEstimate": "Geschat op basis van {count} laadbeurten: ongeveer {kwh} kWh. Alleen een suggestie: laadverliezen maken het een paar procent te hoog, en HousePulse wijzigt de ingevoerde capaciteit nooit.",
     "setupCheck_fuse_ok": "De grootte van de hoofdzekering is ingesteld.",
     "setupCheck_fuse_missing": "Stel de grootte van de hoofdzekering in de widget HousePulse Energiestroom in om de flow-tag met de vrije stroom te krijgen.",
     "setupCheck_voltage_ok": "Netspanning wordt gelezen.",

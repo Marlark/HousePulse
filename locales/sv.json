@@ -67,6 +67,7 @@
     "setupCheck_battery_missing": "Välj ett hembatteri med ett effektvärde för att få batteriflöden, batterihandel och kortet för laddning av bil från batteriet.",
     "setupCheck_capacity_ok": "Hembatteriets kapacitet är angiven.",
     "setupCheck_capacity_missing": "Ange hembatteriets kapacitet i widgeten HousePulse Energiflöde för att få hela cykler. Även verkningsgraden kan behöva den.",
+    "setupCapacityEstimate": "Uppskattat utifrån {count} laddningar: ungefär {kwh} kWh. Endast ett förslag: laddningsförluster gör värdet några procent för högt, och HousePulse ändrar aldrig kapaciteten du har angett.",
     "setupCheck_fuse_ok": "Huvudsäkringens storlek är angiven.",
     "setupCheck_fuse_missing": "Ange huvudsäkringens storlek i widgeten HousePulse Energiflöde för att få flödestaggen med ledig ström.",
     "setupCheck_voltage_ok": "Nätspänningen läses.",

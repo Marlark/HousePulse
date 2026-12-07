@@ -67,6 +67,7 @@
     "setupCheck_battery_missing": "Wybierz baterię domową z wartością mocy, aby mieć przepływy baterii, handel energią z baterii i kartę ładowania auta z baterii.",
     "setupCheck_capacity_ok": "Pojemność baterii domowej jest ustawiona.",
     "setupCheck_capacity_missing": "Ustaw pojemność baterii domowej w widżecie Przepływ energii HousePulse, aby mieć pełne cykle. Może być też potrzebna do sprawności.",
+    "setupCapacityEstimate": "Liczba ładowań: {count}. Szacunek: około {kwh} kWh. To tylko sugestia: straty przy ładowaniu zawyżają wynik o kilka procent, a HousePulse nigdy nie zmienia wpisanej pojemności.",
     "setupCheck_fuse_ok": "Rozmiar głównego bezpiecznika jest ustawiony.",
     "setupCheck_fuse_missing": "Ustaw rozmiar głównego bezpiecznika w widżecie Przepływ energii HousePulse, aby mieć znacznik przepływu z wolnym prądem.",
     "setupCheck_voltage_ok": "Napięcie sieci jest odczytywane.",

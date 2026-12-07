@@ -67,6 +67,7 @@
     "setupCheck_battery_missing": "Wähle einen Heimspeicher mit Leistungswert für Speicherflüsse, Speicherhandel und die Karte für das Laden des Autos aus dem Speicher.",
     "setupCheck_capacity_ok": "Die Kapazität des Heimspeichers ist gesetzt.",
     "setupCheck_capacity_missing": "Setze die Kapazität des Heimspeichers im Widget HousePulse Energiefluss, um volle Zyklen zu erhalten. Auch der Wirkungsgrad kann sie benötigen.",
+    "setupCapacityEstimate": "Geschätzt aus {count} Ladevorgängen: etwa {kwh} kWh. Nur ein Vorschlag: Ladeverluste machen den Wert einige Prozent zu hoch, und HousePulse ändert die eingegebene Kapazität nie.",
     "setupCheck_fuse_ok": "Die Größe der Hauptsicherung ist angegeben.",
     "setupCheck_fuse_missing": "Gib die Größe der Hauptsicherung im Widget HousePulse Energiefluss an, um das Flow-Tag mit dem freien Strom zu erhalten.",
     "setupCheck_voltage_ok": "Die Netzspannung wird gelesen.",

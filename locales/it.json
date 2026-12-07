@@ -67,6 +67,7 @@
     "setupCheck_battery_missing": "Scegli una batteria di casa con un valore di potenza per avere i flussi della batteria, lo scambio di batteria e la scheda della ricarica dell'auto dalla batteria.",
     "setupCheck_capacity_ok": "La capacità della batteria di casa è impostata.",
     "setupCheck_capacity_missing": "Imposta la capacità della batteria di casa nel widget Flusso energetico di HousePulse per avere cicli completi. Può servire anche per il rendimento.",
+    "setupCapacityEstimate": "Stimata da {count} ricariche: circa {kwh} kWh. Solo un suggerimento: le perdite di ricarica la rendono di qualche percento troppo alta, e HousePulse non modifica mai la capacità inserita.",
     "setupCheck_fuse_ok": "La dimensione del fusibile principale è impostata.",
     "setupCheck_fuse_missing": "Imposta la dimensione del fusibile principale nel widget HousePulse Flusso energetico per avere il token di flusso con la corrente libera.",
     "setupCheck_voltage_ok": "La tensione di rete è letta.",

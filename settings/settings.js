@@ -202,10 +202,12 @@
       return item;
     }
 
-    const checkRow = ({ id, ok }) => listItem(
+    const checkRow = ({ id, ok, estimate }) => listItem(
       `event check${ok ? '' : ' check--missing'}`,
       tr(`settings.setupCheck_${id}_${ok ? 'ok' : 'missing'}`),
-      [],
+      estimate ? [tr('settings.setupCapacityEstimate')
+        .replace('{kwh}', estimate.kwh.toLocaleString(undefined, { maximumFractionDigits: 1 }))
+        .replace('{count}', String(estimate.count))] : [],
     );
 
     const lastValue = (at, timeZone) => (at === null

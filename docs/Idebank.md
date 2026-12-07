@@ -8,11 +8,7 @@ Före nya idéer: samla in felrapporter och synpunkter om det som är [byggt och
 
 En gemensam ordning för idéerna nedan och optimeringarna (O-numren), uppdaterad 2026-12-06. Ordningen bygger på nytta för användarna, litet arbete och låg risk. Idéer som inte står här väntar tills någon ber om dem.
 
-| Plats | Idé | Arbete | Varför här |
-|---|---|---|---|
-| 1 | 11. Batteriets kapacitet uppskattas automatiskt | Medel | Gör batterihälsan enklare, men värdet är osäkert. Bygg den med en tydlig markering att det är en uppskattning. |
-
-Efter plats 1 följer resten i den ordning som tabellerna nedan har.
+Hela listan från 2026-12-06 byggdes 2026-12-07, se [Byggt och släppt som testversion](#byggt-och-släppt-som-testversion). Gör en ny lista när användarna har testat den. Tills dess gäller ordningen i tabellerna nedan.
 
 ## Kvar att bygga
 
@@ -27,7 +23,6 @@ Numren följer prioriteten. Förslaget är från 2026-12-01. Ordningen bygger p�
 | 8. Dagens kurva | En egen widget med ett diagram över dagen: sol, förbrukning och nät över tid. | Medel–stort | Störst av idéerna, med ett eget diagram. Att trycka på en nod i Energy Flow visar redan de senaste 24 timmarna för en enhet. |
 | 9. Importera CSV | Läs in en exporterad historikfil igen, till exempel efter en ominstallation eller vid byte till en ny Homey. | Medel | Filen måste kontrolleras noga, och dagar som redan finns får inte skrivas över av misstag. Exporten har inte alla uppgifter som appen sparar. |
 | 10. Behåll historiken vid byte av mätare | När du byter elmätare eller växelriktare frågar appen om effekttoppar och spänningsmaximum ska följa med, i stället för att börja om. | Medel | Det är svårt att veta om den nya enheten mäter på samma sätt som den gamla. Det är ovanligt, och ett fel ger felaktiga toppar. |
-| 11. Batteriets kapacitet uppskattas automatiskt | Räkna ut kapaciteten i kWh från hur mycket energi som behövs för att höja laddnivån, och föreslå värdet i stället för att användaren fyller i det. Det visar också batteriets åldrande. | Medel | Det är bara rätt för långa, jämna laddningar, och laddnivån avrundas ofta. Ett felaktigt värde ger felaktiga cykler i batterihälsan. |
 | 13. Fler extra förbrukare | Visa mer än en extra förbrukare i Energy Flow, till exempel värmepump, bastu och pool. | Medel | Widgeten har plats för en. Layouten blir trång på små platser, och varje förbrukare behöver egna värden för dagens kWh. |
 | 14. Annan produktion än sol | En nod för vindkraft eller mikro-kraftvärme, med egna kWh och med i självförsörjningen. Idag finns bara sol. | Medel | Sällsynt hos användarna. Självförsörjning och egenanvändning räknas idag bara på solen, och måste byggas om för en annan källa. |
 
@@ -90,3 +85,4 @@ Byggt 2026-12-07, ännu inte släppt (prioritetslistan):
 - **Animationer av (O9):** inställningen "Stäng av de rörliga prickarna" i Energy Flow-widgeten.
 - **Timmar utan nät (1):** "Utan nät" per dag i Energy History-widgeten: hur länge huset köpte högst 50 W. Räknas bara med sol eller batteri. Inte med i CSV-exporten än.
 - **Batteriets reservnivå (2):** lägsta laddnivån per dag, och tiden under en reservnivå som väljs i Energy Flow-widgeten. Båda visas i Energy History-widgeten.
+- **Batteriets kapacitet uppskattas (11):** från batteriets egna långa laddningar (minst 30 procentenheter), median av de fem senaste. Visas som förslag i kontrollistan på inställningssidan och i diagnostikrapporten. Skriver aldrig över kapaciteten som användaren angett.

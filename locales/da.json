@@ -67,6 +67,7 @@
     "setupCheck_battery_missing": "Vælg et husbatteri med en effektværdi for at få batteriflow, batteriehandel og kortet for opladning af bil fra batteriet.",
     "setupCheck_capacity_ok": "Husbatteriets kapacitet er angivet.",
     "setupCheck_capacity_missing": "Angiv husbatteriets kapacitet i widgetten HousePulse Energiflow for at få fulde cyklusser. Virkningsgraden kan også kræve den.",
+    "setupCapacityEstimate": "Estimeret ud fra {count} opladninger: ca. {kwh} kWh. Kun et forslag: ladetab gør tallet et par procent for højt, og HousePulse ændrer aldrig den kapacitet, du har angivet.",
     "setupCheck_fuse_ok": "Hovedsikringens størrelse er angivet.",
     "setupCheck_fuse_missing": "Angiv hovedsikringens størrelse i widgetten HousePulse Energiflow for at få flow-tagget med ledig strøm.",
     "setupCheck_voltage_ok": "Netspændingen læses.",
