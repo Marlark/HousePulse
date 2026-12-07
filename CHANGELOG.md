@@ -12,6 +12,10 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 - The history export (CSV) has three new columns at the end: `without_grid_min`, `battery_lowest_level_pct` and `battery_below_reserve_min`.
 
+### Changed
+
+- The flow card **The home battery has stood still** uses the reserve level set in the Energy Flow widget for "almost empty" (up to 2 % above it). Without a reserve level it stays at 10 %.
+
 ## [1.2.6] – 2026-12-07
 
 ### Added

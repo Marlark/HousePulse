@@ -140,6 +140,16 @@ test('almost full and the grid value unknown: no time counts', async () => {
   assert.strictEqual(fired().length, 0);
 });
 
+test('with a reserve level set, "almost empty" is that level instead of 10 %', async () => {
+  const { pass, fired, app } = await setUp({ minutes: 30, soc: 21 });
+  app.homeSetup.config.batteryReserve = 20;
+  await pass(60, { grid: 1000, sun: 0, bat: 0 });
+  assert.strictEqual(fired().length, 0, 'stopped just above its reserve while buying: a reason');
+  app.homeSetup.config.batteryReserve = 10;
+  await pass(40);
+  assert.strictEqual(fired().length, 1, 'with a lower reserve, 21 % is not almost empty');
+});
+
 test('every tag of the card is sent', async () => {
   const { pass, fired } = await setUp({ minutes: 5 });
   await pass(10, { grid: 1000, sun: 0, bat: 0 });
