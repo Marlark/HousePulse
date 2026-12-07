@@ -8,6 +8,8 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+## [1.2.6] – 2026-12-07
+
 ### Added
 
 - Flow card **The home battery has stood still for [min]**: for a battery that has stopped working. It doesn't run when the battery is almost empty while the house buys power, or almost full while power goes out to the grid. The event is also written to the event log.
@@ -177,7 +179,8 @@ First build, uploaded to the Homey developer portal for testing (not published i
 - Light and dark mode; English, Swedish, Norwegian, Danish, German and Dutch.
 - Tests (node:test and jsdom) and a GitHub Actions workflow running them and Homey's publish validation.
 
-[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.2.5...HEAD
+[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.2.6...HEAD
+[1.2.6]: https://github.com/Marlark/HousePulse/compare/v1.2.5...v1.2.6
 [1.2.5]: https://github.com/Marlark/HousePulse/compare/v1.2.4...v1.2.5
 [1.2.4]: https://github.com/Marlark/HousePulse/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/Marlark/HousePulse/compare/v1.2.2...v1.2.3
