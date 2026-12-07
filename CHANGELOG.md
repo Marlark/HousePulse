@@ -8,6 +8,8 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+## [1.2.5] – 2026-12-07
+
 ### Changed
 
 - HousePulse writes to Homey's storage about 290 times a day instead of about 720. Today's totals, the solar share, the history and the power peaks changed at almost every 15-minute save; they are now written at most once an hour, and always at midnight and when the app stops. A restart or an update loses nothing. A sudden power cut can lose up to an hour of today's counting, instead of up to 15 minutes.
@@ -166,7 +168,8 @@ First build, uploaded to the Homey developer portal for testing (not published i
 - Light and dark mode; English, Swedish, Norwegian, Danish, German and Dutch.
 - Tests (node:test and jsdom) and a GitHub Actions workflow running them and Homey's publish validation.
 
-[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.2.4...HEAD
+[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.2.5...HEAD
+[1.2.5]: https://github.com/Marlark/HousePulse/compare/v1.2.4...v1.2.5
 [1.2.4]: https://github.com/Marlark/HousePulse/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/Marlark/HousePulse/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/Marlark/HousePulse/compare/v1.2.1...v1.2.2

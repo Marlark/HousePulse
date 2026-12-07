@@ -94,5 +94,17 @@
     "es": "HousePulse ahora envía valores en directo al widget Energy Flow solo mientras hay uno abierto, así que trabaja mucho menos el resto del tiempo. Un widget muestra todo en cuanto se abre. El informe de diagnóstico también muestra con qué frecuencia se guarda cada valor.",
     "it": "HousePulse ora invia i valori in tempo reale al widget Energy Flow solo quando ce n'è uno aperto, quindi lavora molto meno il resto del tempo. Un widget mostra tutto appena si apre. Il rapporto di diagnostica mostra anche quanto spesso viene salvato ogni valore.",
     "pl": "HousePulse wysyła teraz wartości na żywo do widżetu Energy Flow tylko wtedy, gdy jest otwarty, więc przez resztę czasu wykonuje znacznie mniej pracy. Widżet pokazuje wszystko od razu po otwarciu. Raport diagnostyczny pokazuje też, jak często zapisywana jest każda wartość."
+  },
+  "1.2.5": {
+    "en": "HousePulse now writes to Homey's storage about 60 % less often. Today's figures are saved at most once an hour, and always at midnight and when the app stops, so a restart or an update loses nothing.",
+    "sv": "HousePulse skriver nu till Homeys lagring ungefär 60 % mer sällan. Dagens siffror sparas högst en gång i timmen, och alltid vid midnatt och när appen stoppas, så en omstart eller uppdatering tappar inget.",
+    "no": "HousePulse skriver nå til Homeys lagring omtrent 60 % sjeldnere. Dagens tall lagres høyst én gang i timen, og alltid ved midnatt og når appen stopper, så en omstart eller oppdatering mister ingenting.",
+    "da": "HousePulse skriver nu til Homeys lager omkring 60 % sjældnere. Dagens tal gemmes højst én gang i timen og altid ved midnat, og når appen stopper, så en genstart eller opdatering mister intet.",
+    "de": "HousePulse schreibt jetzt etwa 60 % seltener in Homeys Speicher. Die Werte des Tages werden höchstens einmal pro Stunde gespeichert und immer um Mitternacht und beim Beenden der App, sodass bei einem Neustart oder Update nichts verloren geht.",
+    "nl": "HousePulse schrijft nu ongeveer 60 % minder vaak naar de opslag van Homey. De cijfers van vandaag worden hooguit één keer per uur opgeslagen, en altijd om middernacht en wanneer de app stopt, dus bij een herstart of update gaat niets verloren.",
+    "fr": "HousePulse écrit désormais environ 60 % moins souvent dans le stockage de Homey. Les chiffres du jour sont enregistrés au plus une fois par heure, et toujours à minuit et à l'arrêt de l'app : un redémarrage ou une mise à jour ne fait rien perdre.",
+    "es": "HousePulse ahora escribe en el almacenamiento de Homey alrededor de un 60 % menos. Las cifras del día se guardan como máximo una vez por hora, y siempre a medianoche y cuando la app se detiene, así que un reinicio o una actualización no pierde nada.",
+    "it": "HousePulse ora scrive nella memoria di Homey circa il 60 % di volte in meno. I dati del giorno vengono salvati al massimo una volta all'ora, e sempre a mezzanotte e quando l'app si arresta, quindi un riavvio o un aggiornamento non perde nulla.",
+    "pl": "HousePulse zapisuje teraz do pamięci Homey około 60 % rzadziej. Dzisiejsze dane są zapisywane najwyżej raz na godzinę, a zawsze o północy i przy zatrzymaniu aplikacji, więc ponowne uruchomienie lub aktualizacja niczego nie traci."
   }
 }
