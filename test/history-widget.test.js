@@ -127,3 +127,15 @@ test('today\'s peaks with their times, and a mark on days with missing values', 
   w.$('#table-toggle').click();
   assert.match(w.$('#table').textContent, /Värden saknas.*1 h 20 min/s);
 });
+
+test('hours without the grid show as a time, and not at all when no day has them', async () => {
+  const history = new DayHistory();
+  history.record('2026-06-15', { bought: 1, sold: 3, solar: 9, offGridMinutes: 95 });
+  const result = () => ({ ...response(), days: history.list(30, '2026-06-15') });
+  const w = loadWidget({ result });
+  await wait(50);
+  assert.match(w.$('#readout').textContent, /Utan nät 1 h 35 min/);
+  const without = loadWidget({ result: () => response() });
+  await wait(50);
+  assert.doesNotMatch(without.$('#readout').textContent, /Utan nät/);
+});

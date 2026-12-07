@@ -11,6 +11,7 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 ### Added
 
 - Flow card **The home battery has stood still for [min]**: for a battery that has stopped working. It doesn't run when the battery is almost empty while the house buys power, or almost full while power goes out to the grid. The event is also written to the event log.
+- Energy History widget: the time **without the grid** each day: how long the home bought (almost) no power from the grid. Counted with a followed solar inverter or home battery, from this version on.
 - Energy Flow widget: your own names for the grid, solar, home, battery and EV nodes. Empty fields keep the standard names.
 - Energy Flow widget: the setting **Turn off the moving dots**, for older wall tablets.
 
