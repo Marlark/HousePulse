@@ -534,6 +534,12 @@ body {
   }
 }
 
+/* The widget setting "Turn off the moving dots" (O9). */
+.no-motion .conn.is-active .conn__dot {
+  animation: none;
+  opacity: 0;
+}
+
 /* Hint when the calculated consumption stays negative (likely a sign setting) */
 .sign-hint {
   margin: 0 12px 10px;

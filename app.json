@@ -2633,6 +2633,151 @@
           "value": ""
         },
         {
+          "id": "grid_name",
+          "type": "text",
+          "title": {
+            "en": "Name of the grid node (optional)",
+            "sv": "Namn på nätnoden (valfri)",
+            "no": "Navn på nettnoden (valgfri)",
+            "da": "Navn på netnoden (valgfri)",
+            "de": "Name des Netzknotens (optional)",
+            "nl": "Naam van het netknooppunt (optioneel)",
+            "fr": "Nom du nœud réseau (facultatif)",
+            "es": "Nombre del nodo de red (opcional)",
+            "it": "Nome del nodo di rete (facoltativo)",
+            "pl": "Nazwa węzła sieci (opcjonalna)"
+          },
+          "hint": {
+            "en": "Leave empty for the standard name. A long name is cut off.",
+            "sv": "Lämna tomt för standardnamnet. Ett långt namn kapas.",
+            "no": "La stå tomt for standardnavnet. Et langt navn blir kuttet av.",
+            "da": "Lad stå tomt for standardnavnet. Et langt navn bliver afskåret.",
+            "de": "Leer lassen für den Standardnamen. Ein langer Name wird abgeschnitten.",
+            "nl": "Laat leeg voor de standaardnaam. Een lange naam wordt afgekapt.",
+            "fr": "Laissez vide pour le nom par défaut. Un nom long est coupé.",
+            "es": "Déjalo vacío para el nombre estándar. Un nombre largo se corta.",
+            "it": "Lascia vuoto per il nome standard. Un nome lungo viene tagliato.",
+            "pl": "Zostaw puste, aby użyć standardowej nazwy. Długa nazwa zostanie ucięta."
+          },
+          "value": ""
+        },
+        {
+          "id": "solar_name",
+          "type": "text",
+          "title": {
+            "en": "Name of the solar node (optional)",
+            "sv": "Namn på solnoden (valfri)",
+            "no": "Navn på solcellenoden (valgfri)",
+            "da": "Navn på solcellenoden (valgfri)",
+            "de": "Name des Solarknotens (optional)",
+            "nl": "Naam van het zonknooppunt (optioneel)",
+            "fr": "Nom du nœud solaire (facultatif)",
+            "es": "Nombre del nodo solar (opcional)",
+            "it": "Nome del nodo solare (facoltativo)",
+            "pl": "Nazwa węzła fotowoltaiki (opcjonalna)"
+          },
+          "hint": {
+            "en": "Leave empty for the standard name. A long name is cut off.",
+            "sv": "Lämna tomt för standardnamnet. Ett långt namn kapas.",
+            "no": "La stå tomt for standardnavnet. Et langt navn blir kuttet av.",
+            "da": "Lad stå tomt for standardnavnet. Et langt navn bliver afskåret.",
+            "de": "Leer lassen für den Standardnamen. Ein langer Name wird abgeschnitten.",
+            "nl": "Laat leeg voor de standaardnaam. Een lange naam wordt afgekapt.",
+            "fr": "Laissez vide pour le nom par défaut. Un nom long est coupé.",
+            "es": "Déjalo vacío para el nombre estándar. Un nombre largo se corta.",
+            "it": "Lascia vuoto per il nome standard. Un nome lungo viene tagliato.",
+            "pl": "Zostaw puste, aby użyć standardowej nazwy. Długa nazwa zostanie ucięta."
+          },
+          "value": ""
+        },
+        {
+          "id": "home_name",
+          "type": "text",
+          "title": {
+            "en": "Name of the home node (optional)",
+            "sv": "Namn på hemnoden (valfri)",
+            "no": "Navn på husnoden (valgfri)",
+            "da": "Navn på husnoden (valgfri)",
+            "de": "Name des Hausknotens (optional)",
+            "nl": "Naam van het huisknooppunt (optioneel)",
+            "fr": "Nom du nœud domicile (facultatif)",
+            "es": "Nombre del nodo de casa (opcional)",
+            "it": "Nome del nodo casa (facoltativo)",
+            "pl": "Nazwa węzła domu (opcjonalna)"
+          },
+          "hint": {
+            "en": "Leave empty for the standard name. A long name is cut off.",
+            "sv": "Lämna tomt för standardnamnet. Ett långt namn kapas.",
+            "no": "La stå tomt for standardnavnet. Et langt navn blir kuttet av.",
+            "da": "Lad stå tomt for standardnavnet. Et langt navn bliver afskåret.",
+            "de": "Leer lassen für den Standardnamen. Ein langer Name wird abgeschnitten.",
+            "nl": "Laat leeg voor de standaardnaam. Een lange naam wordt afgekapt.",
+            "fr": "Laissez vide pour le nom par défaut. Un nom long est coupé.",
+            "es": "Déjalo vacío para el nombre estándar. Un nombre largo se corta.",
+            "it": "Lascia vuoto per il nome standard. Un nome lungo viene tagliato.",
+            "pl": "Zostaw puste, aby użyć standardowej nazwy. Długa nazwa zostanie ucięta."
+          },
+          "value": ""
+        },
+        {
+          "id": "battery_name",
+          "type": "text",
+          "title": {
+            "en": "Name of the battery node (optional)",
+            "sv": "Namn på batterinoden (valfri)",
+            "no": "Navn på batterinoden (valgfri)",
+            "da": "Navn på batterinoden (valgfri)",
+            "de": "Name des Speicherknotens (optional)",
+            "nl": "Naam van het batterijknooppunt (optioneel)",
+            "fr": "Nom du nœud batterie (facultatif)",
+            "es": "Nombre del nodo de batería (opcional)",
+            "it": "Nome del nodo batteria (facoltativo)",
+            "pl": "Nazwa węzła baterii (opcjonalna)"
+          },
+          "hint": {
+            "en": "Leave empty for the standard name. A long name is cut off.",
+            "sv": "Lämna tomt för standardnamnet. Ett långt namn kapas.",
+            "no": "La stå tomt for standardnavnet. Et langt navn blir kuttet av.",
+            "da": "Lad stå tomt for standardnavnet. Et langt navn bliver afskåret.",
+            "de": "Leer lassen für den Standardnamen. Ein langer Name wird abgeschnitten.",
+            "nl": "Laat leeg voor de standaardnaam. Een lange naam wordt afgekapt.",
+            "fr": "Laissez vide pour le nom par défaut. Un nom long est coupé.",
+            "es": "Déjalo vacío para el nombre estándar. Un nombre largo se corta.",
+            "it": "Lascia vuoto per il nome standard. Un nome lungo viene tagliato.",
+            "pl": "Zostaw puste, aby użyć standardowej nazwy. Długa nazwa zostanie ucięta."
+          },
+          "value": ""
+        },
+        {
+          "id": "ev_name",
+          "type": "text",
+          "title": {
+            "en": "Name of the EV node (optional)",
+            "sv": "Namn på elbilsnoden (valfri)",
+            "no": "Navn på elbilnoden (valgfri)",
+            "da": "Navn på elbilnoden (valgfri)",
+            "de": "Name des E-Auto-Knotens (optional)",
+            "nl": "Naam van het EV-knooppunt (optioneel)",
+            "fr": "Nom du nœud VE (facultatif)",
+            "es": "Nombre del nodo del VE (opcional)",
+            "it": "Nome del nodo EV (facoltativo)",
+            "pl": "Nazwa węzła EV (opcjonalna)"
+          },
+          "hint": {
+            "en": "Leave empty for the standard name. A long name is cut off.",
+            "sv": "Lämna tomt för standardnamnet. Ett långt namn kapas.",
+            "no": "La stå tomt for standardnavnet. Et langt navn blir kuttet av.",
+            "da": "Lad stå tomt for standardnavnet. Et langt navn bliver afskåret.",
+            "de": "Leer lassen für den Standardnamen. Ein langer Name wird abgeschnitten.",
+            "nl": "Laat leeg voor de standaardnaam. Een lange naam wordt afgekapt.",
+            "fr": "Laissez vide pour le nom par défaut. Un nom long est coupé.",
+            "es": "Déjalo vacío para el nombre estándar. Un nombre largo se corta.",
+            "it": "Lascia vuoto per il nome standard. Un nome lungo viene tagliato.",
+            "pl": "Zostaw puste, aby użyć standardowej nazwy. Długa nazwa zostanie ucięta."
+          },
+          "value": ""
+        },
+        {
           "id": "stale_minutes",
           "type": "dropdown",
           "title": {
@@ -2727,6 +2872,35 @@
             "pl": "Pokaż dzisiejsze sumy (kWh)"
           },
           "value": true
+        },
+        {
+          "id": "reduce_motion",
+          "type": "checkbox",
+          "title": {
+            "en": "Turn off the moving dots",
+            "sv": "Stäng av de rörliga prickarna",
+            "no": "Slå av de bevegelige prikkene",
+            "da": "Slå de bevægelige prikker fra",
+            "de": "Bewegte Punkte ausschalten",
+            "nl": "Bewegende stippen uitzetten",
+            "fr": "Désactiver les points animés",
+            "es": "Desactivar los puntos en movimiento",
+            "it": "Disattiva i punti in movimento",
+            "pl": "Wyłącz poruszające się kropki"
+          },
+          "hint": {
+            "en": "Saves work on older wall tablets. The lines still show where the power goes.",
+            "sv": "Sparar arbete på äldre väggplattor. Linjerna visar fortfarande vart effekten går.",
+            "no": "Sparer arbeid på eldre veggnettbrett. Linjene viser fortsatt hvor strømmen går.",
+            "da": "Sparer arbejde på ældre vægtablets. Linjerne viser stadig, hvor strømmen går.",
+            "de": "Spart Arbeit auf älteren Wand-Tablets. Die Linien zeigen weiterhin, wohin die Leistung fließt.",
+            "nl": "Bespaart werk op oudere wandtablets. De lijnen tonen nog steeds waar het vermogen naartoe gaat.",
+            "fr": "Économise des ressources sur les anciennes tablettes murales. Les lignes indiquent toujours où va la puissance.",
+            "es": "Ahorra trabajo en tabletas de pared antiguas. Las líneas siguen mostrando a dónde va la potencia.",
+            "it": "Riduce il carico sui vecchi tablet da parete. Le linee mostrano comunque dove va la potenza.",
+            "pl": "Oszczędza pracę starszych tabletów ściennych. Linie nadal pokazują, dokąd płynie moc."
+          },
+          "value": false
         }
       ],
       "api": {

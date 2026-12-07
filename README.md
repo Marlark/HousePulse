@@ -135,12 +135,14 @@ If the solar device reports production while the sun is down (from Homey's locat
 | Extra consumer | Optional. A big consumer shown as its own node, e.g. a heat pump, sauna or pool. Heating devices are listed first. |
 | Type of extra consumer | Heat pump (default), sauna, pool or other: sets the icon and the default name |
 | Name of the extra consumer | Optional. Empty = the type is used as the name. |
+| Names of the grid, solar, home, battery and EV nodes | Optional. Empty = the standard name in your language. A long name is cut off with "…". Also used as the title of the node's details. |
 | Grid voltage meter | Optional. A device that reports the grid voltage, e.g. a three-phase meter. Without it: the grid meter's voltage, otherwise the solar inverter's. |
 | Phase current meter | Optional. A device that reports current per phase. Without it: the grid voltage meter if it reports current, otherwise the grid meter. See [Phase current](#phase-current). |
 | Main fuse | Not set (default), 16–63 A. The widget warns when a phase reaches 90 % of it. |
 | Home battery capacity (kWh) | Optional, 0 = unknown. With several batteries, their total. Used by [battery health](#battery-health). |
 | Mark values as old after | 5, 10 (default) or 30 minutes, or never |
 | Show today's totals (kWh) | On by default |
+| Turn off the moving dots | Off by default. Saves work on older wall tablets; the lines still show where the power goes. The dots are also off when the device asks for reduced motion. |
 
 Every device picker starts with **— None —**, to remove a device from the widget (Homey can't empty a picker otherwise).
 

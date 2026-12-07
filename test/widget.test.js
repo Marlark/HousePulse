@@ -414,6 +414,32 @@ test('extra node: own name and icon from the settings', async () => {
   assert.strictEqual(w.status('extra'), 'Förbrukar');
 });
 
+test('nodes: own names from the settings; empty means the standard name', async () => {
+  const settings = {
+    grid_name: '  Elnätet ', solar_name: 'Taket', home_name: '   ', battery_name: 'Luna', ev_name: 'Kia',
+  };
+  const w = loadWidget({ settings, api: api(), language: 'sv' });
+  await wait(60);
+  assert.strictEqual(w.text('[data-node="grid"] [data-label]'), 'Elnätet', 'trimmed');
+  assert.strictEqual(w.text('[data-node="solar"] [data-label]'), 'Taket');
+  assert.strictEqual(w.text('[data-node="battery"] [data-label]'), 'Luna');
+  assert.strictEqual(w.text('[data-node="ev"] [data-label]'), 'Kia');
+  const standard = loadWidget({ api: api(), language: 'sv' });
+  await wait(60);
+  assert.strictEqual(w.text('[data-node="home"] [data-label]'), standard.text('[data-node="home"] [data-label]'), 'only spaces: the standard name');
+  assert.notStrictEqual(standard.text('[data-node="grid"] [data-label]'), 'Elnätet');
+});
+
+test('the moving dots can be turned off in the settings', async () => {
+  const on = loadWidget({ api: api() });
+  const off = loadWidget({ settings: { reduce_motion: true }, api: api() });
+  await wait(30);
+  assert.strictEqual(on.dom.window.document.documentElement.classList.contains('no-motion'), false);
+  assert.strictEqual(off.dom.window.document.documentElement.classList.contains('no-motion'), true);
+  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '../widgets/energy_flow_dash/public/css/style.css'), 'utf8');
+  assert.match(css, /\.no-motion \.conn\.is-active \.conn__dot \{\s*animation: none;/);
+});
+
 test('while the app waits for other apps at startup, the widget says so and asks again', async () => {
   let starting = true;
   const subscribe = (body) => (starting

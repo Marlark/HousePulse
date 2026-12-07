@@ -772,6 +772,8 @@
       };
       const staleMs = (toNumber(settings.stale_minutes) ?? 10) * 60 * 1000;
       const showToday = settings.show_today !== false;
+      // Moving dots cost work on old wall tablets: a setting turns them off, as "reduce motion" does.
+      document.documentElement.classList.toggle('no-motion', settings.reduce_motion === true);
       const mainFuse = toNumber(settings.main_fuse) || 0; // 0 = not set
 
       /* ---------------- State ---------------- */
@@ -854,6 +856,16 @@
         conns: {},
         todayItems: {},
       };
+      // The extra node (optional big consumer): name and icon from its settings.
+      const EXTRA_TYPES = ['heatpump', 'sauna', 'pool', 'other'];
+      const extraType = EXTRA_TYPES.includes(settings.extra_type) ? settings.extra_type : 'heatpump';
+      const extraLabel = (typeof settings.extra_name === 'string' && settings.extra_name.trim()) || t[`extra_${extraType}`];
+      // A node's own name from the settings (grid_name, solar_name …), else the translated one.
+      const nodeName = (role) => {
+        if (role === 'extra') return extraLabel;
+        const own = settings[`${role}_name`];
+        return (typeof own === 'string' && own.trim()) || t[role];
+      };
       for (const node of document.querySelectorAll('[data-node]')) {
         const role = node.dataset.node;
         els.nodes[role] = {
@@ -863,16 +875,12 @@
           status: node.querySelector('[data-status]'),
           badge: node.querySelector('[data-badge]'),
         };
-        els.nodes[role].label.textContent = t[role];
+        els.nodes[role].label.textContent = nodeName(role);
       }
       els.nodes.battery.share = els.nodes.battery.root.querySelector('[data-share]');
       for (const conn of document.querySelectorAll('[data-conn]')) {
         els.conns[conn.dataset.conn] = conn;
       }
-      // The extra node (optional big consumer): name and icon from its settings.
-      const EXTRA_TYPES = ['heatpump', 'sauna', 'pool', 'other'];
-      const extraType = EXTRA_TYPES.includes(settings.extra_type) ? settings.extra_type : 'heatpump';
-      const extraLabel = (typeof settings.extra_name === 'string' && settings.extra_name.trim()) || t[`extra_${extraType}`];
       els.nodes.extra.label.textContent = extraLabel;
       for (const icon of els.nodes.extra.root.querySelectorAll('[data-extra-icon]')) {
         // An attribute, not the .hidden property: <svg> elements don't have that property.
@@ -1651,7 +1659,7 @@
 
         const role = detailRole;
         panel.style.setProperty('--accent', `var(--ef-${role})`);
-        setText($('details-title'), role === 'extra' ? extraLabel : t[role]);
+        setText($('details-title'), nodeName(role));
         // The extra consumer has no label on its line: its solar part right now is shown here.
         const solarNow = role === 'extra' ? solarPartNow(powers, powers.extra) : null;
         const today = [detailTodayText(role), solarNow === null ? '' : t.solarNow.replace('{power}', formatPower(solarNow))]

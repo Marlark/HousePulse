@@ -10,13 +10,11 @@ En gemensam ordning för idéerna nedan och optimeringarna (O-numren), uppdatera
 
 | Plats | Idé | Arbete | Varför här |
 |---|---|---|---|
-| 1 | 12. Egna namn på noderna | Litet | Syns direkt för alla som använder widgeten. |
-| 2 | 1. Timmar utan nät | Litet | En enkel siffra med tydlig nytta. |
-| 3 | O9. Inställningen "Animationer av" | Litet | Hjälper gamla väggplattor. |
-| 4 | 2. Batteriets reservnivå | Medel | Nyttig för användare med batteri. |
-| 5 | 11. Batteriets kapacitet uppskattas automatiskt | Medel | Gör batterihälsan enklare, men värdet är osäkert. Bygg den med en tydlig markering att det är en uppskattning. |
+| 1 | 1. Timmar utan nät | Litet | En enkel siffra med tydlig nytta. |
+| 2 | 2. Batteriets reservnivå | Medel | Nyttig för användare med batteri. |
+| 3 | 11. Batteriets kapacitet uppskattas automatiskt | Medel | Gör batterihälsan enklare, men värdet är osäkert. Bygg den med en tydlig markering att det är en uppskattning. |
 
-Efter plats 5 följer resten i den ordning som tabellerna nedan har.
+Efter plats 3 följer resten i den ordning som tabellerna nedan har.
 
 ## Kvar att bygga
 
@@ -34,13 +32,12 @@ Numren följer prioriteten. Förslaget är från 2026-12-01. Ordningen bygger p�
 | 9. Importera CSV | Läs in en exporterad historikfil igen, till exempel efter en ominstallation eller vid byte till en ny Homey. | Medel | Filen måste kontrolleras noga, och dagar som redan finns får inte skrivas över av misstag. Exporten har inte alla uppgifter som appen sparar. |
 | 10. Behåll historiken vid byte av mätare | När du byter elmätare eller växelriktare frågar appen om effekttoppar och spänningsmaximum ska följa med, i stället för att börja om. | Medel | Det är svårt att veta om den nya enheten mäter på samma sätt som den gamla. Det är ovanligt, och ett fel ger felaktiga toppar. |
 | 11. Batteriets kapacitet uppskattas automatiskt | Räkna ut kapaciteten i kWh från hur mycket energi som behövs för att höja laddnivån, och föreslå värdet i stället för att användaren fyller i det. Det visar också batteriets åldrande. | Medel | Det är bara rätt för långa, jämna laddningar, och laddnivån avrundas ofta. Ett felaktigt värde ger felaktiga cykler i batterihälsan. |
-| 12. Egna namn på noderna | Döp om Nät, Sol, Hem, Batteri och Elbil i Energy Flow. Idag kan bara den extra förbrukaren döpas om. | Litet | Namnen måste översättas och få plats i alla språk. |
 | 13. Fler extra förbrukare | Visa mer än en extra förbrukare i Energy Flow, till exempel värmepump, bastu och pool. | Medel | Widgeten har plats för en. Layouten blir trång på små platser, och varje förbrukare behöver egna värden för dagens kWh. |
 | 14. Annan produktion än sol | En nod för vindkraft eller mikro-kraftvärme, med egna kWh och med i självförsörjningen. Idag finns bara sol. | Medel | Sällsynt hos användarna. Självförsörjning och egenanvändning räknas idag bara på solen, och måste byggas om för en annan källa. |
 
 ## Optimeringar
 
-Idéer för att göra appen snabbare och lättare. Appen är redan väl optimerad på flera sätt: realtidsvärden skickas högst en gång per sekund, sparningen skriver bara det som har ändrats, widgetarna skriver bara till sidan när något har ändrats, och enhetslistan sparas i 30 sekunder. En användares rapport visade 26 MB minne efter 383 minuters drift. Vinsterna här är därför små, och mätningen (O1) är gjord och visas i diagnostikrapporten, så mät först. Numren O2–O11 är en egen lista (O1, O6, O10 och O11 är byggda) och hör inte ihop med numren ovan. Förslaget är från 2026-12-03.
+Idéer för att göra appen snabbare och lättare. Appen är redan väl optimerad på flera sätt: realtidsvärden skickas högst en gång per sekund, sparningen skriver bara det som har ändrats, widgetarna skriver bara till sidan när något har ändrats, och enhetslistan sparas i 30 sekunder. En användares rapport visade 26 MB minne efter 383 minuters drift. Vinsterna här är därför små, och mätningen (O1) är gjord och visas i diagnostikrapporten, så mät först. Numren O2–O11 är en egen lista (O1, O6, O9, O10 och O11 är byggda) och hör inte ihop med numren ovan. Förslaget är från 2026-12-03.
 
 | Idé | Beskrivning | Arbete | Notering |
 |---|---|---|---|
@@ -50,7 +47,6 @@ Idéer för att göra appen snabbare och lättare. Appen är redan väl optimera
 | O5. Dela upp språken i separata filer | Energy Flow-widgeten bär alla 10 språken inbyggda, ungefär 45 kB text, och använder bara ett. Varje språk kan ligga i en egen fil som läses in vid behov. | Medel | Går snabbare att starta på väggplattor. Översättningstestet måste också läsa de nya filerna. |
 | O7. Lätt förnyelse i stället för full prenumeration | Energy Flow förnyar sin prenumeration var 60:e sekund. Varje gång konfigurerar appen om rollerna, kontrollerar mätarna och bygger om hela svaret. När inget är ändrat räcker en lätt signal som visar att widgeten lever. | Litet–medel | Den fulla förnyelsen rättar missade händelser och klockskillnader, så den behövs ändå då och då, till exempel var femte minut. |
 | O8. Samla hemuppdateringen | Varje värde från varje följd enhet kör åtta kontroller: effekttoppar, laddning, dagens toppar, solstopp och flödeskort. Kontrollerna körs högst en gång per sekund i stället. | Litet–medel | Effekttopparna räknas på tid och måste testas noga så att de inte blir fel. Mät först med diagnostikrapportens belastningssiffror. |
-| O9. Inställningen "Animationer av" | Prickarna på linjerna rör sig hela tiden, och det kostar på gamla väggplattor. En inställning i widgeten stänger av dem. Idag stängs animationen bara av om enheten ber om minskad rörelse. | Litet | Texten måste översättas till alla 10 språk. |
 
 **Mätning 2026-12-06** (en användare, 11 timmar, dashboarden sällan öppen):
 - Cirka 8 500 realtidsmeddelanden per dygn. Mer än 98 % skickades när ingen widget lyssnade. Därför byggdes O6.
@@ -94,3 +90,5 @@ Byggt 2026-12-07 och släppt i 1.2.5:
 Byggt 2026-12-07, ännu inte släppt (prioritetslistan):
 
 - **Batteriet står stilla (6):** flödeskortet "Hembatteriet har stått stilla i [min]". Det körs inte när batteriet är på 10 % eller lägre och huset köper el, eller på 95 % eller mer och el går ut på nätet. En planerad paus kan ändå utlösa det.
+- **Egna namn på noderna (12):** fem textfält i Energy Flow-widgetens inställningar. Tomt fält ger standardnamnet.
+- **Animationer av (O9):** inställningen "Stäng av de rörliga prickarna" i Energy Flow-widgeten.
