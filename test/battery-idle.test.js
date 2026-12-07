@@ -18,7 +18,7 @@ afterEach(() => mock.timers.reset());
 
 const device = (id, capabilities) => new FakeDevice({ id, name: id, capabilities });
 
-async function setUp({ minutes = 30, soc = 40 } = {}) {
+async function setUp({ minutes = 30, soc = 40, battery = ['bat'] } = {}) {
   mock.timers.enable({ apis: ['Date'], now: NOON });
   const devices = [
     device('grid', { measure_power: 0 }),
@@ -27,9 +27,9 @@ async function setUp({ minutes = 30, soc = 40 } = {}) {
   ];
   const world = await createApp({ devices, homeMeters: [] });
   const split = {
-    grid: ['grid'], solar: ['sun'], battery: ['bat'], ev: [], invert: {},
+    grid: ['grid'], solar: ['sun'], battery, ev: [], invert: {},
   };
-  await world.app.subscribeWidget({ instanceId: 'w1', sourceIds: ['grid', 'sun', 'bat'], split });
+  await world.app.subscribeWidget({ instanceId: 'w1', sourceIds: ['grid', 'sun', ...battery], split });
   await flush();
   world.homey.flow.getTriggerCard('battery_idle').args = [{ minutes }];
   await world.app.refreshFlowArgs('battery_idle');
@@ -122,6 +122,22 @@ test('two batteries, one charging and one discharging, are not standing still', 
   app.watchedSource = (id) => ({ watcher: { available: true, deviceId: id }, source: { power: 'measure_power' } });
   app.ledger.getPower = (id) => ({ value: sources.get(id), ts: Date.now() });
   assert.strictEqual(app.batteryActivity(), 3000);
+});
+
+test('a "level only" battery source (no power) does not stop the card', async () => {
+  const world = await setUp({ minutes: 10, battery: ['bat', 'bat|measure_battery'] });
+  assert.ok(world.app.watchedSource('bat|measure_battery'), 'the level-only source is followed');
+  await world.pass(15, { grid: 1000, sun: 0, bat: 0 });
+  assert.strictEqual(world.fired().length, 1);
+});
+
+test('almost full and the grid value unknown: no time counts', async () => {
+  const { pass, fired, devices } = await setUp({ minutes: 20, soc: 97 });
+  await pass(2, { grid: 1000, sun: 0, bat: 0 });
+  devices.grid.setAvailable(false);
+  await flush();
+  await pass(60, { grid: undefined });
+  assert.strictEqual(fired().length, 0);
 });
 
 test('every tag of the card is sent', async () => {
