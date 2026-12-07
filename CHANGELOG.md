@@ -8,6 +8,10 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+### Added
+
+- The history export (CSV) has three new columns at the end: `without_grid_min`, `battery_lowest_level_pct` and `battery_below_reserve_min`.
+
 ## [1.2.6] – 2026-12-07
 
 ### Added

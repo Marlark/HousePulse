@@ -117,3 +117,17 @@ test('a reserve level outside 1–99 % is ignored', async () => {
   const { app } = await setUp({ extra: { batteryReserve: 150 } });
   assert.strictEqual(app.homeSetup.config.batteryReserve, undefined);
 });
+
+test('the CSV export has the new day figures as the last columns', () => {
+  const { historyCsv, HEADER } = require('../lib/HistoryCsv');
+  assert.deepStrictEqual(HEADER.slice(-4), ['values_missing_min', 'without_grid_min', 'battery_lowest_level_pct', 'battery_below_reserve_min']);
+  const rows = [
+    { date: '2026-06-14', offGridMinutes: 300, batteryMinSoc: 8 }, // counts alone: no row
+    {
+      date: '2026-06-15', bought: 2, offGridMinutes: 95, batteryMinSoc: 12.5, batteryLowMinutes: 40,
+    },
+  ];
+  const lines = historyCsv(rows, '2026-06-15').csv.split('\r\n');
+  assert.strictEqual(lines.length, 3);
+  assert.match(lines[1], /,95,12\.5,40$/);
+});
