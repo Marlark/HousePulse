@@ -10,10 +10,9 @@ En gemensam ordning för idéerna nedan och optimeringarna (O-numren), uppdatera
 
 | Plats | Idé | Arbete | Varför här |
 |---|---|---|---|
-| 1 | 2. Batteriets reservnivå | Medel | Nyttig för användare med batteri. |
-| 2 | 11. Batteriets kapacitet uppskattas automatiskt | Medel | Gör batterihälsan enklare, men värdet är osäkert. Bygg den med en tydlig markering att det är en uppskattning. |
+| 1 | 11. Batteriets kapacitet uppskattas automatiskt | Medel | Gör batterihälsan enklare, men värdet är osäkert. Bygg den med en tydlig markering att det är en uppskattning. |
 
-Efter plats 2 följer resten i den ordning som tabellerna nedan har.
+Efter plats 1 följer resten i den ordning som tabellerna nedan har.
 
 ## Kvar att bygga
 
@@ -21,7 +20,6 @@ Numren följer prioriteten. Förslaget är från 2026-12-01. Ordningen bygger p�
 
 | Idé | Beskrivning | Arbete | Varför den väntar |
 |---|---|---|---|
-| 2. Batteriets reservnivå | Hur lågt batteriet har varit varje dag, och hur länge det låg under en nivå som du väljer. | Medel | Nyttig för färre användare. |
 | 3. Kompakt widget | En rad med nät, sol och hem för små platser. | Medel | Visar inget nytt. |
 | 4. Fasström i en egen widget | En mätare per fas som visar hur nära huvudsäkringen du är. | Medel | Energy Flow-widgeten visar redan fasströmmen. |
 | 5. Rekord | Bästa soldag, högsta självförsörjning och längsta tid utan köp. | Medel | Rekorden måste sparas separat från daghistoriken. Mest för nöjes skull. |
@@ -91,3 +89,4 @@ Byggt 2026-12-07, ännu inte släppt (prioritetslistan):
 - **Egna namn på noderna (12):** fem textfält i Energy Flow-widgetens inställningar. Tomt fält ger standardnamnet.
 - **Animationer av (O9):** inställningen "Stäng av de rörliga prickarna" i Energy Flow-widgeten.
 - **Timmar utan nät (1):** "Utan nät" per dag i Energy History-widgeten: hur länge huset köpte högst 50 W. Räknas bara med sol eller batteri. Inte med i CSV-exporten än.
+- **Batteriets reservnivå (2):** lägsta laddnivån per dag, och tiden under en reservnivå som väljs i Energy Flow-widgeten. Båda visas i Energy History-widgeten.

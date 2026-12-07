@@ -35,7 +35,9 @@ async function setUp({ solar = true, battery = true, extra = {} } = {}) {
     last = { ...last, ...powers };
     for (let m = 0; m < count; m++) {
       for (const [id, value] of Object.entries(last)) {
-        if (id === 'soc') world.devices.bat.report('measure_battery', value, new Date());
+        if (id === 'soc') {
+          if (value !== undefined) world.devices.bat.report('measure_battery', value, new Date());
+        }
         else if (value !== undefined) world.devices[id].report('measure_power', value, new Date());
       }
       mock.timers.tick(MIN);
@@ -82,4 +84,36 @@ test('without a grid value, the minutes count as neither', async () => {
   await pass(60, { grid: undefined });
   const minutes = today().offGridMinutes;
   assert.ok(minutes >= 9 && minutes <= 11, `about 10 min, got ${minutes}`);
+});
+
+test('the battery\'s lowest level and the time below the reserve level', async () => {
+  const { pass, today, app } = await setUp({ extra: { batteryReserve: 20 } });
+  assert.strictEqual(app.homeSetup.config.batteryReserve, 20);
+  await pass(10, { grid: 500, sun: 0, bat: -1000, soc: 30 });
+  await pass(40, { soc: 15 });
+  await pass(20, { bat: 1000, soc: 25 });
+  const row = today();
+  assert.strictEqual(row.batteryMinSoc, 15);
+  assert.ok(row.batteryLowMinutes >= 39 && row.batteryLowMinutes <= 41, `about 40 min, got ${row.batteryLowMinutes}`);
+});
+
+test('without a reserve level only the lowest level is kept', async () => {
+  const { pass, today } = await setUp();
+  await pass(5, { grid: 500, sun: 0, bat: 0, soc: 42 });
+  assert.strictEqual(today().batteryMinSoc, 42);
+  assert.strictEqual(today().batteryLowMinutes, null, 'no reserve level chosen');
+});
+
+test('a level that is not reported again still counts below the reserve', async () => {
+  const { pass, today } = await setUp({ extra: { batteryReserve: 50 } });
+  await pass(1, { grid: 500, sun: 0, bat: 0, soc: 40 });
+  // From here only the power is reported: many batteries write their level only when it changes.
+  await pass(30, { soc: undefined });
+  const minutes = today().batteryLowMinutes;
+  assert.ok(minutes >= 30 && minutes <= 31, `the held level counts, got ${minutes}`);
+});
+
+test('a reserve level outside 1–99 % is ignored', async () => {
+  const { app } = await setUp({ extra: { batteryReserve: 150 } });
+  assert.strictEqual(app.homeSetup.config.batteryReserve, undefined);
 });

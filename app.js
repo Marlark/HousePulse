@@ -237,6 +237,7 @@ class HousePulseApp extends Homey.App {
         voltageDevice: meter(split.voltageDevice),
         currentDevice: meter(split.currentDevice),
         batteryCapacity: split.batteryCapacity,
+        batteryReserve: split.batteryReserve,
         mainFuse: split.mainFuse,
       }, instanceId, now);
       this.updateFreeCurrent(now); // a lower fuse or another meter counts at once

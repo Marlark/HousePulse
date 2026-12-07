@@ -139,3 +139,11 @@ test('hours without the grid show as a time, and not at all when no day has them
   await wait(50);
   assert.doesNotMatch(without.$('#readout').textContent, /Utan nät/);
 });
+
+test('the battery\'s lowest level and its time below the reserve level', async () => {
+  const history = new DayHistory();
+  history.record('2026-06-15', { bought: 1, batteryCharged: 4, batteryMinSoc: 12, batteryLowMinutes: 50 });
+  const w = loadWidget({ result: () => ({ ...response(), days: history.list(30, '2026-06-15') }) });
+  await wait(50);
+  assert.match(w.$('#readout').textContent, /Lägsta batterinivå 12\s?%.*Batteri under reserv 50 min/);
+});

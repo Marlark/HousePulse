@@ -304,6 +304,37 @@
       "max": 500
     },
     {
+      "id": "battery_reserve",
+      "type": "number",
+      "title": {
+        "en": "Home battery reserve level in % (optional)",
+        "sv": "Hembatteriets reservnivå i % (valfri)",
+        "no": "Hjemmebatteriets reservenivå i % (valgfri)",
+        "da": "Hjemmebatteriets reserveniveau i % (valgfri)",
+        "de": "Reserveladestand des Heimspeichers in % (optional)",
+        "nl": "Reserveniveau thuisbatterij in % (optioneel)",
+        "fr": "Niveau de réserve de la batterie domestique en % (facultatif)",
+        "es": "Nivel de reserva de la batería de casa en % (opcional)",
+        "it": "Livello di riserva della batteria di casa in % (facoltativo)",
+        "pl": "Poziom rezerwy baterii domowej w % (opcjonalny)"
+      },
+      "hint": {
+        "en": "The Energy History widget shows how long each day the home battery was below this level. 0 = not set. The lowest level of each day is shown either way.",
+        "sv": "Widgeten Energihistorik visar hur länge varje dag hembatteriet låg under denna nivå. 0 = inte angiven. Dagens lägsta nivå visas ändå.",
+        "no": "Widgeten Energihistorikk viser hvor lenge hver dag hjemmebatteriet lå under dette nivået. 0 = ikke satt. Dagens laveste nivå vises uansett.",
+        "da": "Widgetten Energihistorik viser, hvor længe hjemmebatteriet hver dag lå under dette niveau. 0 = ikke angivet. Dagens laveste niveau vises alligevel.",
+        "de": "Das Widget Energieverlauf zeigt, wie lange der Heimspeicher an jedem Tag unter diesem Stand lag. 0 = nicht festgelegt. Der niedrigste Stand jedes Tages wird in jedem Fall angezeigt.",
+        "nl": "De widget Energiegeschiedenis toont hoe lang de thuisbatterij per dag onder dit niveau lag. 0 = niet ingesteld. Het laagste niveau van elke dag wordt hoe dan ook getoond.",
+        "fr": "Le widget Historique énergétique indique combien de temps chaque jour la batterie domestique est restée sous ce niveau. 0 = non défini. Le niveau le plus bas de chaque jour s'affiche dans tous les cas.",
+        "es": "El widget Historial de energía muestra cuánto tiempo cada día la batería de casa estuvo por debajo de este nivel. 0 = no indicado. El nivel más bajo de cada día se muestra en cualquier caso.",
+        "it": "Il widget Storico energia mostra per quanto tempo ogni giorno la batteria di casa è rimasta sotto questo livello. 0 = non impostato. Il livello più basso di ogni giorno viene comunque mostrato.",
+        "pl": "Widżet Historia energii pokazuje, jak długo każdego dnia bateria domowa była poniżej tego poziomu. 0 = nie ustawiono. Najniższy poziom każdego dnia i tak jest pokazywany."
+      },
+      "value": 0,
+      "min": 0,
+      "max": 99
+    },
+    {
       "id": "voltage_device",
       "type": "autocomplete",
       "title": {

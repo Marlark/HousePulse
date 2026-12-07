@@ -1790,6 +1790,7 @@
               voltageDevice: (settings.voltage_device && settings.voltage_device.id) || '',
               currentDevice: (settings.current_device && settings.current_device.id) || '',
               batteryCapacity: toNumber(settings.battery_capacity) || 0,
+              batteryReserve: toNumber(settings.battery_reserve) || 0,
               mainFuse,
             },
           }), API_TIMEOUT_MS);
