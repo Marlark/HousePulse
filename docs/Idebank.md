@@ -13,12 +13,11 @@ En gemensam ordning för idéerna nedan och optimeringarna (O-numren), uppdatera
 | 1 | 6. Batteriet står stilla | Litet–medel | Fångar ett batteri som slutat arbeta, vilket vilofallet i 1.2.2 inte gör. Se till att en planerad paus inte ger falsklarm. |
 | 2 | 12. Egna namn på noderna | Litet | Syns direkt för alla som använder widgeten. |
 | 3 | 1. Timmar utan nät | Litet | En enkel siffra med tydlig nytta. |
-| 4 | O11. Färre skrivningar till lagringen | Litet–medel | Appen skriver cirka 640 gånger per dygn. Vänta på en rapport med skrivningar per nyckel, och minska sedan de nycklar som skrivs oftast. |
-| 5 | O9. Inställningen "Animationer av" | Litet | Hjälper gamla väggplattor. |
-| 6 | 2. Batteriets reservnivå | Medel | Nyttig för användare med batteri. |
-| 7 | 11. Batteriets kapacitet uppskattas automatiskt | Medel | Gör batterihälsan enklare, men värdet är osäkert. Bygg den med en tydlig markering att det är en uppskattning. |
+| 4 | O9. Inställningen "Animationer av" | Litet | Hjälper gamla väggplattor. |
+| 5 | 2. Batteriets reservnivå | Medel | Nyttig för användare med batteri. |
+| 6 | 11. Batteriets kapacitet uppskattas automatiskt | Medel | Gör batterihälsan enklare, men värdet är osäkert. Bygg den med en tydlig markering att det är en uppskattning. |
 
-Efter plats 7 följer resten i den ordning som tabellerna nedan har.
+Efter plats 6 följer resten i den ordning som tabellerna nedan har.
 
 ## Kvar att bygga
 
@@ -43,7 +42,7 @@ Numren följer prioriteten. Förslaget är från 2026-12-01. Ordningen bygger p�
 
 ## Optimeringar
 
-Idéer för att göra appen snabbare och lättare. Appen är redan väl optimerad på flera sätt: realtidsvärden skickas högst en gång per sekund, sparningen skriver bara det som har ändrats, widgetarna skriver bara till sidan när något har ändrats, och enhetslistan sparas i 30 sekunder. En användares rapport visade 26 MB minne efter 383 minuters drift. Vinsterna här är därför små, och mätningen (O1) är gjord och visas i diagnostikrapporten, så mät först. Numren O2–O11 är en egen lista (O1, O6 och O10 är byggda) och hör inte ihop med numren ovan. Förslaget är från 2026-12-03.
+Idéer för att göra appen snabbare och lättare. Appen är redan väl optimerad på flera sätt: realtidsvärden skickas högst en gång per sekund, sparningen skriver bara det som har ändrats, widgetarna skriver bara till sidan när något har ändrats, och enhetslistan sparas i 30 sekunder. En användares rapport visade 26 MB minne efter 383 minuters drift. Vinsterna här är därför små, och mätningen (O1) är gjord och visas i diagnostikrapporten, så mät först. Numren O2–O11 är en egen lista (O1, O6, O10 och O11 är byggda) och hör inte ihop med numren ovan. Förslaget är från 2026-12-03.
 
 | Idé | Beskrivning | Arbete | Notering |
 |---|---|---|---|
@@ -54,13 +53,16 @@ Idéer för att göra appen snabbare och lättare. Appen är redan väl optimera
 | O7. Lätt förnyelse i stället för full prenumeration | Energy Flow förnyar sin prenumeration var 60:e sekund. Varje gång konfigurerar appen om rollerna, kontrollerar mätarna och bygger om hela svaret. När inget är ändrat räcker en lätt signal som visar att widgeten lever. | Litet–medel | Den fulla förnyelsen rättar missade händelser och klockskillnader, så den behövs ändå då och då, till exempel var femte minut. |
 | O8. Samla hemuppdateringen | Varje värde från varje följd enhet kör åtta kontroller: effekttoppar, laddning, dagens toppar, solstopp och flödeskort. Kontrollerna körs högst en gång per sekund i stället. | Litet–medel | Effekttopparna räknas på tid och måste testas noga så att de inte blir fel. Mät först med diagnostikrapportens belastningssiffror. |
 | O9. Inställningen "Animationer av" | Prickarna på linjerna rör sig hela tiden, och det kostar på gamla väggplattor. En inställning i widgeten stänger av dem. Idag stängs animationen bara av om enheten ber om minskad rörelse. | Litet | Texten måste översättas till alla 10 språk. |
-| O11. Färre skrivningar till lagringen | Varje sparning var 15:e minut skriver ungefär 7 nycklar, cirka 640 skrivningar per dygn. Nycklar som ändras ofta men inte är viktiga kan sparas mer sällan, eller slås ihop till en. | Litet–medel | Rapporten visar skrivningar per nyckel sedan 2026-12-06. Det är inte känt om Homey skriver varje nyckel till flashminnet direkt.
 
 **Mätning 2026-12-06** (en användare, 11 timmar, dashboarden sällan öppen):
 - Cirka 8 500 realtidsmeddelanden per dygn. Mer än 98 % skickades när ingen widget lyssnade. Därför byggdes O6.
 - Cirka 640 skrivningar till lagringen per dygn, inte 100 som CHANGELOG för 1.1.0 säger. Den siffran räknade sparningar, inte nycklar. Se O11.
 - Cirka 20 anrop från widgetarna per dygn. O2, O3, O4 och O7 ger därför lite för den här användaren. De kan ge mer med en väggplatta som alltid visar widgetarna.
 - Minnet låg kvar på 22 MB efter 11 timmar, och starten tog 0,3 sekunder.
+
+**Mätning 2026-12-07** (samma användare, 1.2.4, 9,5 timmar):
+- Cirka 840 realtidsmeddelanden per dygn i stället för 8 500. Cirka 6 700 hoppades över när ingen widget lyssnade. O6 fungerar.
+- Cirka 720 skrivningar per dygn. Sex nycklar skrevs vid nästan varje sparning, cirka 96 gånger per dygn var: ledger, solarSplit, dayHistory, daySnapshots, dayGaps och powerPeaks. Därför byggdes O11.
 
 ## Byggt och släppt som testversion
 
@@ -82,7 +84,11 @@ Byggt 2026-12-06 och släppt i 1.2.3:
 - **Händelseloggen:** en enhet som växlar visar antal ändringar, sedan när och om den är tillgänglig nu.
 - **Release-skript (15):** `npm run release -- 1.2.3` och ett test av versionerna och butikstexten.
 
-Byggt 2026-12-06, ännu inte släppt:
+Byggt 2026-12-06 och släppt i 1.2.4:
 
 - **Skicka bara när någon lyssnar (O6):** inga realtidsmeddelanden när ingen Energy Flow-widget har hört av sig på 5 minuter.
 - **Skrivningar per nyckel:** diagnostikrapporten visar hur ofta varje nyckel skrivs till lagringen, som underlag för O11.
+
+Byggt 2026-12-07, ännu inte släppt:
+
+- **Färre skrivningar till lagringen (O11):** de sex nycklar som ändras vid nästan varje sparning skrivs högst en gång i timmen av 15-minuterssparningen, och alltid vid midnatt och när appen stoppas. Det ger cirka 290 skrivningar per dygn i stället för 720. De andra åtta nycklarna skrivs cirka 140 gånger per dygn och ändras inte.

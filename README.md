@@ -315,7 +315,7 @@ Today's kWh are counted by the app, per device and direction, and reset at midni
 | Widget refresh | Every minute the widget checks in with the app and gets a fresh snapshot. Paused while the dashboard is not visible (screen off, another app), together with the flow animation; caught up at once when shown again |
 | Old values | Re-evaluated every 30 seconds (while visible) |
 | Device list for pickers and suggestions | Cached for 30 seconds |
-| Saved state | Every 15 minutes, right after midnight and when the app stops, and only when something changed (fewer writes to Homey's flash storage). The 24-hour curves: at most once an hour and when the app stops |
+| Saved state | Every 15 minutes, right after midnight and when the app stops, and only when something changed (fewer writes to Homey's flash storage). Today's totals, the solar share, the history, the power peaks and the 24-hour curves change all the time, so the 15-minute save writes them at most once an hour. A restart or an update loses nothing; a sudden power cut can lose up to an hour of today's counting |
 
 The app only listens to the capabilities it needs from the devices your widgets show. A device you remove from a widget is released right away (today's total is kept until the end of the day, in case you add it back); devices no widget has asked for in 7 days are released as well. The [followed devices](#which-devices-the-history-and-the-flow-cards-follow) are the exception: the flow cards and the history need them.
 

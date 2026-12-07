@@ -8,6 +8,10 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+### Changed
+
+- HousePulse writes to Homey's storage about 290 times a day instead of about 720. Today's totals, the solar share, the history and the power peaks changed at almost every 15-minute save; they are now written at most once an hour, and always at midnight and when the app stops. A restart or an update loses nothing. A sudden power cut can lose up to an hour of today's counting, instead of up to 15 minutes.
+
 ## [1.2.4] – 2026-12-06
 
 ### Changed

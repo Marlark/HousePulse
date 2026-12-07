@@ -21,7 +21,7 @@ const DayGaps = require('./lib/DayGaps');
 const DaySnapshots = require('./lib/DaySnapshots');
 const {
   MAX_SOURCES_PER_INSTANCE, MAX_SOURCE_ID_LENGTH, INSTANCE_TTL_MS, SOURCE_RETENTION_MS,
-  TICK_INTERVAL_MS, SAVE_INTERVAL_MS, MAX_RECENT_ERRORS, HOUR_MS, EVENT_LOG_SETTING, DEBUG_ENABLED,
+  TICK_INTERVAL_MS, SAVE_INTERVAL_MS, HOURLY_SAVE_KEYS, HOURLY_SAVE_MS, MAX_RECENT_ERRORS, HOUR_MS, EVENT_LOG_SETTING, DEBUG_ENABLED,
   DEBUG_STATUS_INTERVAL_MS, NONE_ID, HOME_SETUP_SETTING, PEAKS_SETTING, VOLTAGE_SETTING, HISTORY_SETTING,
   CHARGE_SETTING, POWER_HISTORY_SETTING, CURRENT_SETTING, CHARGE_LOG_SETTING, PERIOD_TOTALS_SETTING,
   DAY_PEAKS_SETTING, DAY_GAPS_SETTING, DAY_SNAPSHOTS_SETTING,
@@ -132,7 +132,7 @@ class HousePulseApp extends Homey.App {
     this.registerFlowCards();
     this.createFreeCurrentToken();
     this.tickTimer = this.homey.setInterval(() => this.onTick(), TICK_INTERVAL_MS);
-    this.saveTimer = this.homey.setInterval(() => this.saveState(), SAVE_INTERVAL_MS);
+    this.saveTimer = this.homey.setInterval(() => this.saveState({ scheduled: true }), SAVE_INTERVAL_MS);
 
     if (DEBUG_ENABLED) {
       this.debugStats = {
@@ -366,8 +366,10 @@ class HousePulseApp extends Homey.App {
   /**
    * Persist today's totals and the tracked sources, but only what actually changed since the
    * last save: every write ends up in Homey's flash storage.
+   * `scheduled`: the 15-minute timer. It writes the keys in HOURLY_SAVE_KEYS at most once an hour.
+   * Other saves (a new day, a stop) write every change at once.
    */
-  saveState({ stopping = false } = {}) {
+  saveState({ stopping = false, scheduled = false } = {}) {
     try {
       // Drop ledger entries of released sources once their day is over.
       const today = this.ledger.today();
@@ -387,12 +389,18 @@ class HousePulseApp extends Homey.App {
         [EVENT_LOG_SETTING]: this.eventLog.toJSON(),
         ...this.homeState(),
       };
+      const now = Date.now();
+      if (!this.hourlySavedAt) this.hourlySavedAt = new Map(); // key -> when it was last written
       for (const [key, value] of Object.entries(state)) {
         const json = JSON.stringify(value);
         if (json === this.savedJson[key]) continue;
         if (key === POWER_HISTORY_SETTING && !stopping) {
-          if (Date.now() - (this.powerHistorySavedAt || 0) < HOUR_MS) continue;
-          this.powerHistorySavedAt = Date.now();
+          if (now - (this.powerHistorySavedAt || 0) < HOUR_MS) continue;
+          this.powerHistorySavedAt = now;
+        }
+        if (HOURLY_SAVE_KEYS.has(key)) {
+          if (scheduled && now - (this.hourlySavedAt.get(key) || 0) < HOURLY_SAVE_MS) continue;
+          this.hourlySavedAt.set(key, now);
         }
         this.homey.settings.set(key, value);
         this.savedJson[key] = json;

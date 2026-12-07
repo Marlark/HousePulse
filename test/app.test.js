@@ -333,6 +333,39 @@ test('state is only written to storage when it changed', async () => {
   assert.deepStrictEqual(settingsWrites.slice(afterFirst), ['ledger'], 'only the part that changed');
 });
 
+test('the 15-minute save writes today\'s totals at most once an hour; other saves write at once', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-11-22T10:00:00Z') });
+  const MIN = 60 * 1000;
+  const { app, devices, settingsWrites } = await createApp({ devices: [gridMeter()] });
+  await app.subscribeWidget({ instanceId: 'w1', sourceIds: ['grid'] });
+  const ledgerWrites = () => settingsWrites.filter((key) => key === 'ledger').length;
+
+  devices.grid.report('meter_power', 1001);
+  app.saveState({ scheduled: true });
+  const first = ledgerWrites();
+  assert.ok(first >= 1, 'the first change is written');
+
+  for (let i = 1; i <= 3; i++) {
+    t.mock.timers.tick(15 * MIN);
+    devices.grid.report('meter_power', 1001 + i);
+    app.saveState({ scheduled: true });
+  }
+  assert.strictEqual(ledgerWrites(), first, '15, 30 and 45 minutes later: waits');
+
+  t.mock.timers.tick(15 * MIN - 30 * 1000); // the timer may fire a moment early
+  devices.grid.report('meter_power', 1005);
+  app.saveState({ scheduled: true });
+  assert.strictEqual(ledgerWrites(), first + 1, 'an hour later: written');
+
+  devices.grid.report('meter_power', 1006);
+  app.saveState();
+  assert.strictEqual(ledgerWrites(), first + 2, 'a save that is not the timer (new day, stop) writes at once');
+
+  const { HOURLY_SAVE_KEYS } = require('../lib/app/constants');
+  const saved = Object.keys({ ledger: 1, solarSplit: 1, ...app.homeState() });
+  for (const key of HOURLY_SAVE_KEYS) assert.ok(saved.includes(key), `${key} is a key that saveState writes`);
+});
+
 test('the device list is cached for the pickers and suggestions', async () => {
   const { app, autocomplete, apiCalls } = await createApp({ devices: [gridMeter(), car()] });
   await autocomplete.grid_device('');
