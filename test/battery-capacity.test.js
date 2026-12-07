@@ -123,6 +123,39 @@ test('the app follows the battery\'s charges and saves the estimate; the capacit
   assert.strictEqual(app.getSetup().checklist.find((item) => item.id === 'capacity').estimate, undefined, 'not from one charge');
   app.batteryCapacity.estimates.push(10.1);
   assert.deepStrictEqual(app.getSetup().checklist.find((item) => item.id === 'capacity').estimate, app.batteryCapacity.suggestion(), 'from two charges');
+  const kept = app.batteryCapacity.suggestion();
+  app.homeSetup.config.battery = [];
+  app.tickBatteryCapacity();
+  assert.deepStrictEqual(app.batteryCapacity.suggestion(), kept, 'no battery followed for a while: the estimates stay');
+  app.homeSetup.config.battery = ['bat'];
   const { followed } = await app.buildDiagnostics({ anonymize: true });
   assert.deepStrictEqual(followed.batteryCapacityEstimate, app.batteryCapacity.suggestion());
+});
+
+test('a kWh meter that reports only every half hour still gives the right capacity', () => {
+  const estimator = new BatteryCapacity();
+  const capacity = 15;
+  const powerKw = 3; // 3 kW for 15 kWh: 20 % an hour
+  let meter = 1000;
+  let estimate = null;
+  for (let m = 0; m <= 400 && estimate === null; m++) {
+    const charging = m < 240; // four hours: 10 % → 90 %
+    const exact = 10.4 + (Math.min(m, 240) * powerKw * 100) / (60 * capacity);
+    if (m % 30 === 0) meter = 1000 + (Math.min(m, 240) * powerKw) / 60; // the meter reports now
+    estimate = estimator.update({ soc: Math.floor(exact), charged: meter }, m * MIN);
+    if (!charging && estimate === null && m > 330) break;
+  }
+  assert.ok(estimate !== null, 'the charge counted');
+  assert.ok(Math.abs(estimate - capacity) <= 0.5, `about 15 kWh, got ${estimate}`);
+});
+
+test('one step down is rounding; a real drop in the level ends the charge', () => {
+  const estimator = new BatteryCapacity();
+  const { t } = charge(estimator, { from: 20, to: 70 });
+  assert.notStrictEqual(estimator.charge, null, 'still charging');
+  const kwh = estimator.last.kwh;
+  estimator.update({ soc: 68, charged: kwh }, t); // one step down: rounding
+  assert.notStrictEqual(estimator.charge, null);
+  const estimate = estimator.update({ soc: 66, charged: kwh }, t + MIN);
+  assert.ok(estimate !== null, 'a real drop ends it, and it counted');
 });
