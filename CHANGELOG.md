@@ -8,6 +8,8 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+## [1.2.10] – 2026-12-11
+
 ### Changed
 
 - The History and Battery Flows widgets do not draw again at the minute refresh when the answer is the same as before. This saves work on wall tablets, and the dashes in the Battery Flows drawing no longer restart every minute.
@@ -227,7 +229,8 @@ First build, uploaded to the Homey developer portal for testing (not published i
 - Light and dark mode; English, Swedish, Norwegian, Danish, German and Dutch.
 - Tests (node:test and jsdom) and a GitHub Actions workflow running them and Homey's publish validation.
 
-[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.2.9...HEAD
+[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.2.10...HEAD
+[1.2.10]: https://github.com/Marlark/HousePulse/compare/v1.2.9...v1.2.10
 [1.2.9]: https://github.com/Marlark/HousePulse/compare/v1.2.8...v1.2.9
 [1.2.8]: https://github.com/Marlark/HousePulse/compare/v1.2.7...v1.2.8
 [1.2.7]: https://github.com/Marlark/HousePulse/compare/v1.2.6...v1.2.7
