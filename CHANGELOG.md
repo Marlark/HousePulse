@@ -8,6 +8,13 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+## [1.2.8] – 2026-12-11
+
+### Fixed
+
+- Energy Flow widget, the 24-hour curve of a node: a device that only reports when its value changes (for example a charger resting at 0 W) left a gap in the curve once its last report was 30 minutes old. The curve now stays on the last value as long as the device is available. It is empty only when the device is unavailable, or the app was not running.
+- Energy Flow widget, the 24-hour curve: a small margin at both ends, so the line is not cut in half at the edges.
+
 ## [1.2.7] – 2026-12-07
 
 ### Added
@@ -189,7 +196,8 @@ First build, uploaded to the Homey developer portal for testing (not published i
 - Light and dark mode; English, Swedish, Norwegian, Danish, German and Dutch.
 - Tests (node:test and jsdom) and a GitHub Actions workflow running them and Homey's publish validation.
 
-[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.2.7...HEAD
+[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.2.8...HEAD
+[1.2.8]: https://github.com/Marlark/HousePulse/compare/v1.2.7...v1.2.8
 [1.2.7]: https://github.com/Marlark/HousePulse/compare/v1.2.6...v1.2.7
 [1.2.6]: https://github.com/Marlark/HousePulse/compare/v1.2.5...v1.2.6
 [1.2.5]: https://github.com/Marlark/HousePulse/compare/v1.2.4...v1.2.5

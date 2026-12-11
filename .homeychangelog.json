@@ -130,5 +130,17 @@
     "es": "La exportación del historial (CSV) incluye ahora el tiempo sin red, el nivel más bajo de la batería y el tiempo por debajo del nivel de reserva. La tarjeta de flujo para una batería parada usa el nivel de reserva del widget Flujo de energía como límite de «casi vacía».",
     "it": "L'esportazione dello storico (CSV) contiene ora il tempo senza rete, il livello più basso della batteria e il tempo sotto il livello di riserva. La scheda flusso per una batteria rimasta ferma usa il livello di riserva del widget Flusso energetico come limite per \"quasi scarica\".",
     "pl": "Eksport historii (CSV) zawiera teraz czas bez sieci, najniższy poziom baterii i czas poniżej poziomu rezerwy. Karta przepływu dla baterii stojącej bezczynnie używa poziomu rezerwy z widżetu Przepływ energii jako granicy „prawie pusta”."
+  },
+  "1.2.8": {
+    "en": "The 24-hour curve in the Energy Flow widget no longer has gaps for a device that only reports when its value changes, such as a charger resting at 0 W. The line also has a small margin at both ends, so it is not cut at the edges.",
+    "sv": "24-timmarskurvan i widgeten Energiflöde får inte längre luckor för en enhet som bara rapporterar när värdet ändras, till exempel en laddbox som vilar på 0 W. Linjen har också en liten marginal i båda ändar, så att den inte klipps vid kanterna.",
+    "no": "24-timerskurven i widgeten Energiflyt får ikke lenger hull for en enhet som bare rapporterer når verdien endres, for eksempel en elbillader som hviler på 0 W. Linjen har også en liten margin i begge ender, slik at den ikke kuttes i kantene.",
+    "da": "24-timerskurven i widgetten Energiflow får ikke længere huller for en enhed, der kun rapporterer, når værdien ændres, for eksempel en elbillader, der hviler på 0 W. Linjen har også en lille margin i begge ender, så den ikke klippes ved kanterne.",
+    "de": "Die 24-Stunden-Kurve im Widget Energiefluss hat keine Lücken mehr für ein Gerät, das nur bei Wertänderungen meldet, etwa eine Wallbox, die bei 0 W ruht. Die Linie hat außerdem einen kleinen Rand an beiden Enden und wird an den Kanten nicht mehr abgeschnitten.",
+    "nl": "De 24-uurscurve in de widget Energiestroom heeft geen gaten meer voor een apparaat dat alleen meldt wanneer de waarde verandert, zoals een laadpaal die op 0 W rust. De lijn heeft ook een kleine marge aan beide kanten, zodat hij aan de randen niet wordt afgesneden.",
+    "fr": "La courbe sur 24 heures du widget Flux énergétique n'a plus de trous pour un appareil qui ne signale que lorsque sa valeur change, comme une borne de recharge au repos à 0 W. La ligne a aussi une petite marge aux deux extrémités et n'est plus coupée sur les bords.",
+    "es": "La curva de 24 horas del widget Flujo de energía ya no tiene huecos para un dispositivo que solo informa cuando cambia su valor, como un cargador en reposo a 0 W. La línea también tiene un pequeño margen en ambos extremos y ya no se corta en los bordes.",
+    "it": "La curva di 24 ore del widget Flusso energetico non ha più vuoti per un dispositivo che segnala solo quando il valore cambia, come una wallbox a riposo a 0 W. La linea ha anche un piccolo margine alle due estremità e non viene più tagliata ai bordi.",
+    "pl": "Krzywa z 24 godzin w widżecie Przepływ energii nie ma już przerw dla urządzenia, które zgłasza tylko zmiany wartości, na przykład ładowarki w spoczynku przy 0 W. Linia ma też mały margines na obu końcach i nie jest już ucinana na brzegach."
   }
 }
