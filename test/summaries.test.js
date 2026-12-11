@@ -341,6 +341,20 @@ test('details API: curves and the kWh meters read, saved with the app\'s state',
   await assert.rejects(api.details({ homey, body: {} }));
 });
 
+test('details curve: a device that reports only changes stays on its last value, with no gap', async () => {
+  const { app, devices } = await setUp();
+  devices.car.report('measure_power', 700, new Date());
+  mock.timers.tick(MIN);
+  app.onTick();
+  devices.car.report('measure_power', 0, new Date()); // the charger stops, and then says nothing
+  for (let m = 0; m < 3 * 60; m++) {
+    mock.timers.tick(MIN);
+    app.onTick();
+  }
+  const curve = app.getDetails({ sourceIds: ['car'] }).sources[0].curve;
+  assert.deepStrictEqual(curve.slice(-10), Array(10).fill(0), 'three hours of silence are 0 W, not a gap');
+});
+
 test('role and home curves: signs, the extra consumer, and unknown instead of a wrong figure', () => {
   assert.deepStrictEqual(FlowLogic.roleCurve('grid', [[100, null], [-40, null]], { grid: true }), [-60, null]);
   assert.deepStrictEqual(FlowLogic.roleCurve('solar', [[-100, 5]]), [100, 5]);

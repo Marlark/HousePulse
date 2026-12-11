@@ -1592,7 +1592,10 @@
         const top = 12;
         const bottom = 14;
         const height = CHART_HEIGHT + top + bottom;
-        const x = (i) => (i / (curve.length - 1)) * width;
+        // A margin at both ends: the line is 2 px thick and the svg clips what is outside its box,
+        // so a curve that starts exactly at x = 0 would be cut in half there.
+        const pad = 4;
+        const x = (i) => pad + (i / (curve.length - 1)) * (width - 2 * pad);
         const y = (v) => top + ((max - v) / span) * CHART_HEIGHT;
 
         let line = '';
@@ -1634,7 +1637,9 @@
         const start = details.end - curve.length * details.bucketMs;
         const show = (event) => {
           const box = svg.getBoundingClientRect();
-          const fraction = box.width ? (event.clientX - box.left) / box.width : 0;
+          // From the pointer to the chart's own units (the svg is scaled to its box), then to a quarter hour.
+          const px = box.width ? ((event.clientX - box.left) / box.width) * width : 0;
+          const fraction = (px - pad) / (width - 2 * pad);
           const i = Math.max(0, Math.min(curve.length - 1, Math.round(fraction * (curve.length - 1))));
           cursor.setAttribute('x1', x(i));
           cursor.setAttribute('x2', x(i));
