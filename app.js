@@ -319,8 +319,22 @@ class HousePulseApp extends Homey.App {
   /* Sources and device watchers                                         */
   /* ------------------------------------------------------------------ */
 
+  /**
+   * Run one step of a tick. A step that throws is logged and the others still run: otherwise one
+   * bug would skip the midnight save and the cleanups below it, every minute, for as long as it lasts.
+   */
+  tickStep(label, fn) {
+    try {
+      const result = fn();
+      if (result && typeof result.catch === 'function') result.catch((err) => this.error(`Tick step "${label}" failed:`, err.message));
+    } catch (err) {
+      this.error(`Tick step "${label}" failed:`, err.message);
+    }
+  }
+
   onTick() {
     const now = Date.now();
+    const step = (label, fn) => this.tickStep(label, fn);
 
     // A new day: save yesterday's end and today's fresh start right away.
     const date = this.ledger.today(now);
@@ -328,42 +342,48 @@ class HousePulseApp extends Homey.App {
     const newDay = endedDate !== undefined && endedDate !== date;
     this.lastTickDate = date;
 
-    this.pinHomeSetup(now);
+    step('home setup', () => this.pinHomeSetup(now));
     // Midnight reset + integrate held power for sources without kWh meters.
-    this.ledger.tick(now);
-    this.updateSplit(now);
-    this.tickHome(now);
-    this.recordPowers(now);
-    this.emitSplits(now);
-    this.checkHealth(now).catch((err) => this.error('Health check failed:', err.message));
+    step('ledger', () => this.ledger.tick(now));
+    step('split', () => this.updateSplit(now));
+    step('home', () => this.tickHome(now));
+    step('power history', () => this.recordPowers(now));
+    step('split events', () => this.emitSplits(now));
+    step('health', () => this.checkHealth(now));
     if (newDay) {
       if (!this.isStarting) {
-        this.history.close(endedDate);
-        this.sendDaySummary(endedDate);
+        step('close day', () => this.history.close(endedDate));
+        step('day summary', () => this.sendDaySummary(endedDate));
         // The ended day was added to its month by this tick (see recordHistory).
-        if (endedDate.slice(0, 7) !== date.slice(0, 7)) this.sendMonthSummary(endedDate.slice(0, 7));
+        if (endedDate.slice(0, 7) !== date.slice(0, 7)) step('month summary', () => this.sendMonthSummary(endedDate.slice(0, 7)));
       }
-      this.saveState();
+      step('save', () => this.saveState());
     }
-    for (const watcher of this.watchers.values()) {
-      for (const [sourceId, source] of watcher.sources) {
-        if (source.power) this.emitToday(watcher, sourceId);
+    step('today values', () => {
+      for (const watcher of this.watchers.values()) {
+        for (const [sourceId, source] of watcher.sources) {
+          if (source.power) this.emitToday(watcher, sourceId);
+        }
       }
-    }
+    });
 
-    for (const [instanceId, entry] of [...this.widgetInstances.entries()]) {
-      if (now - entry.lastSeen > INSTANCE_TTL_MS) {
-        this.widgetInstances.delete(instanceId);
-        this.debug(`Widget instance ${instanceId} went away (no subscribe for ${INSTANCE_TTL_MS / 60000} min)`);
+    step('widget instances', () => {
+      for (const [instanceId, entry] of [...this.widgetInstances.entries()]) {
+        if (now - entry.lastSeen > INSTANCE_TTL_MS) {
+          this.widgetInstances.delete(instanceId);
+          this.debug(`Widget instance ${instanceId} went away (no subscribe for ${INSTANCE_TTL_MS / 60000} min)`);
+        }
       }
-    }
+    });
 
-    for (const [sourceId, ts] of Object.entries(this.tracked)) {
-      if (now - ts > SOURCE_RETENTION_MS) {
-        this.debug(`Forgetting ${sourceId}: no widget has shown it for ${SOURCE_RETENTION_MS / 86400000} days`);
-        this.forgetSource(sourceId).catch((err) => this.error('Error forgetting source:', err.message));
+    step('old sources', () => {
+      for (const [sourceId, ts] of Object.entries(this.tracked)) {
+        if (now - ts > SOURCE_RETENTION_MS) {
+          this.debug(`Forgetting ${sourceId}: no widget has shown it for ${SOURCE_RETENTION_MS / 86400000} days`);
+          this.forgetSource(sourceId).catch((err) => this.error('Error forgetting source:', err.message));
+        }
       }
-    }
+    });
   }
 
   /**

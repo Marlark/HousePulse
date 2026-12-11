@@ -328,3 +328,41 @@ test('event log: a change without a device name does not erase the name an earli
   other.add('device_available', { deviceId: 'd', device: undefined }, at(15));
   assert.strictEqual(other.list()[0].type, 'device_flapping');
 });
+
+/* ---------------- Errors of the health check ---------------- */
+
+test('a failed health check is not a missing device, unless the API says it is gone', async () => {
+  const { app } = await createApp({ devices: [dongle()], apps: running() });
+  await app.subscribeWidget({ instanceId: 'w1', sourceIds: ['dongle|measure_power.solar'] });
+  const api = await app.getApi();
+  const getDevice = api.devices.getDevice;
+
+  api.devices.getDevice = async () => { throw new Error('socket hang up'); };
+  await app.checkHealth(Date.now() + 6 * MIN);
+  assert.ok(app.watchers.has('dongle'), 'a timeout leaves the device watched');
+  assert.ok(!types(app).includes('device_missing'));
+
+  api.devices.getDevice = async () => { throw Object.assign(new Error('Device is gone'), { statusCode: 404 }); };
+  await app.checkHealth(Date.now() + 12 * MIN);
+  assert.ok(!app.watchers.has('dongle'), 'a 404 means it was removed');
+  assert.ok(types(app).includes('device_missing'));
+  api.devices.getDevice = getDevice;
+});
+
+test('a tick step that throws does not stop the others, and a throwing value handler does not escape', async () => {
+  const { app, devices } = await createApp({ devices: [dongle()], apps: running() });
+  await app.subscribeWidget({ instanceId: 'w1', sourceIds: ['dongle|measure_power.solar'] });
+  const errors = [];
+  app.error = (...args) => errors.push(args.join(' '));
+
+  let ticked = 0;
+  app.ledger.tick = () => { throw new Error('boom'); };
+  app.updateSplit = () => { ticked++; };
+  assert.doesNotThrow(() => app.onTick());
+  assert.strictEqual(ticked, 1, 'the next step still ran');
+  assert.ok(errors.some((line) => line.includes('ledger') && line.includes('boom')));
+
+  app.recordPower = () => { throw new Error('bang'); };
+  assert.doesNotThrow(() => devices.dongle.report('measure_power.solar', 100, new Date()));
+  assert.ok(errors.some((line) => line.includes('bang')));
+});
