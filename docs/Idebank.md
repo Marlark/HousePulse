@@ -6,9 +6,35 @@ Före nya idéer: samla in felrapporter och synpunkter om det som är [byggt och
 
 ## Prioritetslista
 
-En gemensam ordning för idéerna nedan och optimeringarna (O-numren), uppdaterad 2026-12-06. Ordningen bygger på nytta för användarna, litet arbete och låg risk. Idéer som inte står här väntar tills någon ber om dem.
+En gemensam ordning för idéerna nedan och optimeringarna (O-numren), uppdaterad 2026-12-11. Ordningen bygger på nytta för användarna, litet arbete och låg risk. Idéer som inte står här väntar tills någon ber om dem.
 
-Hela listan från 2026-12-06 byggdes 2026-12-07, se [Byggt och släppt som testversion](#byggt-och-släppt-som-testversion). Gör en ny lista när användarna har testat den. Tills dess gäller ordningen i tabellerna nedan.
+Listan från 2026-12-06 är byggd, se [Byggt och släppt som testversion](#byggt-och-släppt-som-testversion). Den här listan är ny och bygger på en genomgång av koden 2026-12-11, inte på önskemål från användare: ingen användare har ännu bett om något av det som står här. Gör om listan när tråden på Homey Community har gett synpunkter. Numren är samma som i tabellerna nedan.
+
+**Först, innan något nytt byggs:** samla in felrapporter om 1.2.10. Den versionen rättar flera fel i hur kWh räknas, och det är det som är viktigast att få bekräftat på riktiga hem.
+
+| Plats | Idé | Varför här | Arbete |
+|---|---|---|---|
+| 1 | **O7. Lätt förnyelse i stället för full prenumeration** | Det är det största återkommande arbetet för en väggplatta som alltid visar Energy Flow: varje minut konfigurerar appen om rollerna, kontrollerar mätarna och bygger om hela svaret. Den fulla förnyelsen behövs ändå var femte minut. Det är inte mätt: användaren i mätningarna nedan hade bara cirka 20 anrop per dygn. | Litet–medel |
+| 2 | **O2. Spara historiksvaret en kort stund** | Tar bort det dubbla arbetet när flera dashboards är öppna. Widgetarna ritar redan inte om när svaret är lika (1.2.10), så vinsten är nu på appens sida. Svaret får inte bli så gammalt att siffrorna ser fel ut. | Litet–medel |
+| 3 | **O3. Skicka bara de dagar widgeten visar** | Mycket litet arbete och ingen risk. Vinsten per anrop är liten, men den kan göras tillsammans med O2 i samma ändring. | Litet |
+| 4 | **9. Importera CSV** | Den enda idén som skyddar användarens data: efter en ominstallation eller vid byte till en ny Homey försvinner historiken i dag. Kräver noggrann kontroll av filen och får inte skriva över dagar som redan finns. Exporten saknar vissa uppgifter, så importen återställer inte allt. | Medel |
+| 5 | **13. Fler extra förbrukare** | Min gissning är att många hem har flera egna förbrukare: värmepump, bastu och pool finns ofta tillsammans. Det är inte bekräftat av någon användare. Layouten är trång på små platser, så den bör provas på smala kolumner. Varje förbrukare behöver egna värden för dagens kWh. | Medel |
+| 6 | **8. Dagens kurva** | Ger en översikt över dagen som inget annat i appen ger. Störst av idéerna, och 24-timmarsdiagrammet i detaljpanelen täcker en del av behovet. Bygg efter att 9 och 13 har visat vad användarna ber om. | Medel–stort |
+| 7 | **O8. Samla hemuppdateringen** | Mät först med diagnostikrapportens belastningssiffror. Effekttopparna räknas på tid och måste testas noga. Datumformateraren är redan gjord en gång per tidszon (1.2.10), så vinsten kan vara mindre än den var. | Litet–medel |
+| 8 | **5. Rekord** | Billigt att visa men mest för nöjes skull. Rekorden måste sparas separat från daghistoriken. | Medel |
+| 9 | **O4. Skicka en signal i stället för att fråga** | Mer kod än O2 för ungefär samma vinst. Gör O2 först, och bygg den här bara om O2 inte räcker. | Medel |
+| 10 | **O5. Dela upp språken i separata filer** | Snabbare start på väggplattor, men medför ett nytt steg i översättningstestet. | Medel |
+| 11 | **4. Fasström i en egen widget** | Energy Flow visar redan fasströmmen. | Medel |
+| 12 | **3. Kompakt widget** | Visar inget nytt. Bygg bara om någon ber om en mindre widget. | Medel |
+| 13 | **7. Grundlast** | Svår att räkna rätt: batteri och billaddning på natten stör mätningen. | Medel–stort |
+| 14 | **10. Behåll historiken vid byte av mätare** | Ovanligt, och ett fel ger felaktiga toppar. | Medel |
+| 15 | **14. Annan produktion än sol** | Sällsynt, och självförsörjningen måste byggas om för en annan källa. | Medel |
+
+**Hur ordningen är satt**
+- Plats 1–3 är optimeringar med litet arbete och låg risk. De ger mest för hem med en väggplatta som alltid visar widgetarna. För hem där dashboarden sällan är öppen (se mätningarna nedan) ger de lite.
+- Plats 4–6 är de funktioner som ger användaren mest: data som inte går förlorad, fler förbrukare och en dagsöversikt.
+- Plats 7–15 väntar tills någon ber om dem eller tills mätningar visar ett behov.
+- Optimeringarna O1, O6, O9, O10 och O11 är byggda och står inte med.
 
 ## Kvar att bygga
 
