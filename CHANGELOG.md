@@ -8,6 +8,12 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+### Changed
+
+- Energy Flow widget: every minute the widget now only tells the app that it is still there. The full renewal (roles, meters and the whole snapshot) runs every 5 minutes, when the widget is shown again, and whenever the app does not know the widget (for example after a restart). Live values still arrive as events. This is much less work for a wall tablet that always shows the widget.
+- Energy History and Battery Flows widgets: an answer is kept for 30 seconds, so several dashboards share the work. It is dropped at once when the app records new figures. The widgets also no longer make the app record the history again when it did so less than 30 seconds ago.
+- Energy History widget asks only for the days it shows (7 or 30) instead of all 30. If that does not work on a Homey, it asks for all of them as before.
+
 ## [1.2.10] – 2026-12-11
 
 ### Changed

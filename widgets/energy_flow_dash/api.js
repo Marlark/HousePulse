@@ -10,11 +10,17 @@
 module.exports = {
 
   // POST /subscribe  { instanceId, sourceIds, split } → { sources, split, voltage, current, debug, serverTime }
+  //                   { instanceId, light: true } → { light: true | false, serverTime }: "still here" without
+  //                   the snapshot; false means the app does not know the instance (subscribe in full)
   // split: { grid, solar, ev, battery: [sourceId], invert: { grid, battery } } for "charged from solar",
   //        voltageDevice, currentDevice, batteryCapacity, mainFuse (see lib/HomeSetup.js)
   async subscribe({ homey, body }) {
-    const { instanceId, sourceIds, split } = body || {};
-    return homey.app.subscribeWidget({ instanceId, sourceIds, split });
+    const {
+      instanceId, sourceIds, split, light,
+    } = body || {};
+    return homey.app.subscribeWidget({
+      instanceId, sourceIds, split, light: light === true,
+    });
   },
 
   // POST /details  { sourceIds } → { bucketMs, end, sources: [{ id, curve, meters }], serverTime }

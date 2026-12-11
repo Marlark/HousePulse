@@ -518,3 +518,17 @@ test('midnight: the split counts only the part of an interval that falls in the 
   split.update(power, 10.5 * MIN); // 30 s before midnight, 30 s after
   near(split.get(key, 10.5 * MIN).evKwh, 6 * 30 / 3600, 0.0001, 'only the half minute after midnight');
 });
+
+test('light renewal: keeps a known widget alive without a snapshot, and tells an unknown one to subscribe in full', async () => {
+  const { app, pass } = await setUp(); // subscribes the widget "w1"
+  mock.timers.tick(10 * MIN);
+  const before = app.widgetInstances.get('w1').lastSeen;
+  const answer = await app.subscribeWidget({ instanceId: 'w1', light: true });
+  assert.strictEqual(answer.light, true);
+  assert.strictEqual(answer.sources, undefined, 'no snapshot');
+  assert.ok('periods' in answer && 'yesterday' in answer, 'the month totals and the comparison with yesterday come along');
+  assert.ok(app.widgetInstances.get('w1').lastSeen > before, 'the widget counts as seen now');
+  assert.deepStrictEqual(Object.keys(await app.subscribeWidget({ instanceId: 'never-seen', light: true })).sort(), ['light', 'serverTime']);
+  assert.strictEqual((await app.subscribeWidget({ instanceId: 'never-seen', light: true })).light, false);
+  await pass(1);
+});

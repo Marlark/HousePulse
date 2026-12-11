@@ -296,6 +296,29 @@ test('the history API returns the last 30 days', async () => {
   assert.strictEqual((await api.getHistory({ homey })).days.length, 30);
 });
 
+test('the history API gives only the days asked for, and anything else gets all of them', async () => {
+  const { homey } = await setUp();
+  const api = require('../widgets/energy_history/api');
+  assert.strictEqual((await api.getHistory({ homey, query: { days: '7' } })).days.length, 7);
+  assert.strictEqual((await api.getHistory({ homey, query: { days: '30' } })).days.length, 30);
+  for (const query of [{ days: 'x' }, { days: '0' }, { days: '999' }, { days: '-3' }, {}, undefined]) {
+    assert.strictEqual((await api.getHistory({ homey, query })).days.length, 30, JSON.stringify(query));
+  }
+});
+
+test('history and battery answers are kept for a short while, and dropped when new figures are recorded', async () => {
+  const { app, pass } = await setUp();
+  const t0 = Date.now();
+  const first = app.getHistory(t0, { days: 7 });
+  assert.strictEqual(app.getHistory(t0 + 10 * 1000, { days: 7 }), first, 'the same answer within 30 seconds');
+  assert.notStrictEqual(app.getHistory(t0 + 10 * 1000, { days: 30 }), first, 'another number of days is another answer');
+  const flow = app.getBatteryFlow(t0);
+  assert.strictEqual(app.getBatteryFlow(t0 + 5 * 1000), flow);
+  assert.notStrictEqual(app.getBatteryFlow(t0 + 31 * 1000), flow, 'older than 30 seconds: built again');
+  await pass(1); // a tick records the history: the kept answers are out of date
+  assert.notStrictEqual(app.getHistory(Date.now(), { days: 7 }), first);
+});
+
 /* ---------------- Lost contact, changed meters, a separate voltage meter ---------------- */
 
 test('a meter that lost contact adds nothing to the peaks and runs no flow', async () => {

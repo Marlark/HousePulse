@@ -658,11 +658,21 @@
       let retryTimer = null;
       let loading = false;
       let lastAnswer = ''; // the last answer without its clock, to skip a redraw when nothing changed
+      let useDaysQuery = true; // ask only for the days this widget shows (see the app's getHistory)
       async function load() {
         if (loading) return;
         loading = true;
         try {
-          const result = await withTimeout(Homey.api('GET', '/history'), API_TIMEOUT_MS);
+          let result;
+          try {
+            result = await withTimeout(Homey.api('GET', useDaysQuery ? `/history?days=${dayCount}` : '/history'), API_TIMEOUT_MS);
+          } catch (err) {
+            // If asking for just these days does not work on this Homey, ask for all of them. A
+            // timeout says nothing about the query (a slow app): then it is tried again next time.
+            if (!useDaysQuery || /timed out/i.test(String(err && err.message))) throw err;
+            result = await withTimeout(Homey.api('GET', '/history'), API_TIMEOUT_MS);
+            useDaysQuery = false; // only now: the plain call worked, so it was the query
+          }
           const { serverTime, ...content } = result;
           const answer = JSON.stringify(content);
           if (answer === lastAnswer && data && !data.starting) return; // the minute refresh found nothing new

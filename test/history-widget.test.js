@@ -12,7 +12,9 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const open = [];
 afterEach(() => { for (const dom of open.splice(0)) dom.window.close(); });
 
-function loadWidget({ result, settings = {}, language = 'sv' }) {
+function loadWidget({
+  result, settings = {}, language = 'sv', failQuery = false, onCall = () => {},
+}) {
   const html = fs.readFileSync(path.join(PUBLIC, 'index.html'), 'utf8').replace(/<link rel="stylesheet"[^>]*>/, '');
   const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://homey.local/widget/' });
   open.push(dom);
@@ -25,6 +27,8 @@ function loadWidget({ result, settings = {}, language = 'sv' }) {
     i18n: { getLanguage: () => language },
     api: async (method, apiPath) => {
       calls.push(apiPath);
+      onCall(apiPath);
+      if (failQuery && apiPath.includes('?')) throw new Error(failQuery === 'timeout' ? 'Timed out after 60 ms' : '404');
       return result();
     },
   });
@@ -58,7 +62,7 @@ function response({ configured = true, filled = true } = {}) {
 test('bars per day, today\'s figures, and another day when tapped', async () => {
   const w = loadWidget({ result: () => response() });
   await wait(50);
-  assert.deepStrictEqual(w.calls, ['/history']);
+  assert.deepStrictEqual(w.calls, ['/history?days=7'], 'only the days it shows are asked for');
   assert.strictEqual(w.all('[data-chart="energy"] .bar').length, 6);
   assert.strictEqual(w.all('[data-chart="share"] .bar').length, 2);
   assert.strictEqual(w.all('[data-chart="share"] .legend__item').length, 1, 'no car series without a car');
@@ -179,4 +183,25 @@ test('a day can be picked with the keyboard, and the focus stays on it', async (
   hits[5].dispatchEvent(new w.doc.defaultView.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
   assert.match(w.$('#readout').textContent, /Köpt 4,5 kWh/, 'Enter picks the day');
   assert.strictEqual(w.doc.activeElement.getAttribute('data-date'), '2026-06-14', 'and the focus is on that day again');
+});
+
+test('if asking for the days does not work, the widget asks for all of them as before', async () => {
+  const paths = [];
+  const w = loadWidget({
+    result: () => response(),
+    failQuery: true,
+    onCall: (apiPath) => paths.push(apiPath),
+  });
+  await wait(80);
+  assert.deepStrictEqual(paths, ['/history?days=7', '/history'], 'first the query, then without it');
+  assert.ok(w.all('[data-chart="energy"] .bar').length > 0, 'and it shows the days');
+});
+
+test('a timeout does not turn the days query off: it is tried again next time', async () => {
+  const paths = [];
+  const w = loadWidget({ result: () => response(), failQuery: 'timeout', onCall: (apiPath) => paths.push(apiPath) });
+  await wait(60);
+  w.doc.dispatchEvent(new w.doc.defaultView.Event('visibilitychange')); // load again
+  await wait(60);
+  assert.deepStrictEqual(paths, ['/history?days=7', '/history?days=7'], 'the query again, not the plain call');
 });

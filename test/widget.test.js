@@ -18,7 +18,9 @@ afterEach(() => { for (const w of openWidgets.splice(0)) w.close(); });
  * Load the real widget (index.html + flow-logic.js) in jsdom with a fake Homey.
  * Timeouts are shortened in this test copy only, so tests run in milliseconds.
  */
-function loadWidget({ settings = {}, api, language = 'en' } = {}) {
+function loadWidget({
+  settings = {}, api, language = 'en', fastRenewal = false,
+} = {}) {
   let html = fs.readFileSync(path.join(PUBLIC, 'index.html'), 'utf8');
   const logic = fs.readFileSync(path.join(PUBLIC, 'js', 'flow-logic.js'), 'utf8');
   const shorten = [
@@ -28,6 +30,7 @@ function loadWidget({ settings = {}, api, language = 'en' } = {}) {
     ['const STARTING_RETRY_MS = 5 * 1000;', 'const STARTING_RETRY_MS = 40;'],
     ['const SIGN_HINT_AFTER_MS = 3 * 60 * 1000;', 'const SIGN_HINT_AFTER_MS = 0;'],
   ];
+  if (fastRenewal) shorten.push(['const RESUBSCRIBE_INTERVAL_MS = 60 * 1000;', 'const RESUBSCRIBE_INTERVAL_MS = 30;']);
   for (const [from, to] of shorten) {
     assert.ok(html.includes(from), `widget changed, update the test: ${from}`);
     html = html.replace(from, () => to);
@@ -756,4 +759,32 @@ test('clock times follow the time zone the app sends, not the device\'s', async 
   w.dom.window.document.querySelector('[data-node="grid"]').click();
   await wait(40);
   assert.match(w.text('#details-reads'), /\(02:00( AM)?\)/, 'the time is in the zone the app sent');
+});
+
+/* ---------------- Light renewal ---------------- */
+
+test('the every-minute call is a light "still here", and the full subscribe stays at one', async () => {
+  const live = api();
+  const w = loadWidget({
+    fastRenewal: true,
+    api: (apiPath, body) => (body && body.light ? Promise.resolve({ light: true, serverTime: now() }) : live(apiPath, body)),
+  });
+  await wait(150);
+  const lights = w.homey.calls.filter((c) => c.path === '/subscribe' && c.body && c.body.light);
+  assert.ok(lights.length >= 2, 'it renewed lightly more than once');
+  assert.strictEqual(JSON.stringify(lights[0].body), JSON.stringify({ instanceId: 'test-widget', light: true }), 'and without sources or settings');
+  assert.strictEqual(w.homey.calls.filter((c) => c.path === '/subscribe' && !(c.body && c.body.light)).length, 1, 'one full subscribe');
+});
+
+test('an app that does not know the widget makes it subscribe in full again', async () => {
+  const live = api();
+  const w = loadWidget({
+    fastRenewal: true,
+    api: (apiPath, body) => (body && body.light ? Promise.resolve({ light: false, serverTime: now() }) : live(apiPath, body)),
+  });
+  await wait(150);
+  const full = w.homey.calls.filter((c) => c.path === '/subscribe' && !(c.body && c.body.light)).length;
+  const lights = w.homey.calls.filter((c) => c.path === '/subscribe' && c.body && c.body.light).length;
+  assert.ok(lights >= 1, 'it tried the light renewal first');
+  assert.ok(full >= 2, 'the app said it does not know it: ' + full + ' full subscribes');
 });

@@ -209,10 +209,15 @@ class HousePulseApp extends Homey.App {
    * Called from the widget's api.js. Registers which sources a widget instance shows,
    * makes sure they are listened to, and returns a snapshot of current values.
    */
-  async subscribeWidget({ instanceId, sourceIds, split }) {
+  async subscribeWidget({
+    instanceId, sourceIds, split, light = false,
+  }) {
     if (typeof instanceId !== 'string' || instanceId.length === 0 || instanceId.length > 128) {
       throw new Error('Invalid widget instance id');
     }
+    // A light renewal says only "this widget is still here". The full one (below) is needed now
+    // and then: it corrects missed events and clock differences, and sends the whole snapshot.
+    if (light === true) return this.renewWidget(instanceId);
     if (!Array.isArray(sourceIds)) {
       throw new Error('sourceIds must be an array');
     }
@@ -245,7 +250,10 @@ class HousePulseApp extends Homey.App {
       }, instanceId, now);
       this.updateFreeCurrent(now); // a lower fuse or another meter counts at once
     }
-    this.widgetInstances.set(instanceId, { sourceIds: wanted, lastSeen: now, splitKey });
+    // `split`: the roles as sent, for the figures a light renewal brings along (see renewWidget).
+    this.widgetInstances.set(instanceId, {
+      sourceIds: wanted, lastSeen: now, splitKey, split: split && typeof split === 'object' ? split : null,
+    });
     // Hour precision is plenty for the 7-day retention, and avoids a storage write every minute.
     const trackedAt = Math.floor(now / HOUR_MS) * HOUR_MS;
     for (const sourceId of wanted) this.tracked[sourceId] = trackedAt;
@@ -307,6 +315,29 @@ class HousePulseApp extends Homey.App {
       debug: DEBUG_ENABLED,
       timeZone: this.homey.clock.getTimezone(), // the widgets show clock times in Homey's zone
       serverTime: Date.now(),
+    };
+  }
+
+  /**
+   * The light renewal of a widget that has subscribed in full before: keep its instance and its
+   * sources alive, without configuring the roles, checking the meters or building a snapshot.
+   * An instance the app does not know (the app restarted) is told to subscribe in full.
+   */
+  renewWidget(instanceId, now = Date.now()) {
+    const known = this.widgetInstances.get(instanceId);
+    if (!known || this.isStarting) return { light: false, serverTime: now };
+    this.metrics.count('renewCalls');
+    if (!this.hasListeners(now)) this.resetRealtimeBaselines();
+    known.lastSeen = now;
+    const trackedAt = Math.floor(now / HOUR_MS) * HOUR_MS;
+    for (const sourceId of known.sourceIds) this.tracked[sourceId] = trackedAt;
+    // Not carried by events, and compared with today's totals that are: the month and year totals
+    // and yesterday at this time. Both are cheap to make.
+    return {
+      light: true,
+      periods: this.periodsFor(known.split, now),
+      yesterday: this.yesterdayFor(known.split, now),
+      serverTime: now,
     };
   }
 

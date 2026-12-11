@@ -251,6 +251,8 @@
     const FUSE_WARNING_SHARE = 0.9;
     const SIGN_HINT_AFTER_MS = 3 * 60 * 1000;
     const RESUBSCRIBE_INTERVAL_MS = 60 * 1000;
+    // Between the full subscribes the widget only says it is still here (see renew()).
+    const FULL_SUBSCRIBE_INTERVAL_MS = 5 * 60 * 1000;
     const STALE_CHECK_INTERVAL_MS = 30 * 1000;
     // Calls to the app can hang while it (or Homey) is starting: never wait on them forever.
     const API_TIMEOUT_MS = 10 * 1000;
@@ -1811,6 +1813,29 @@
       // answer of an older one must not overwrite what a newer one has already shown.
       let subscribeCount = 0;
       let lastApplied = 0; // the newest subscribe whose answer has been used
+      let lastFullSubscribe = 0;
+
+      /**
+       * The every-minute call. Most of the time a light "still here" is enough: the live values come
+       * as events. A full subscribe runs every few minutes (it corrects missed events and clock
+       * differences) and whenever the light one fails or the app does not know this widget.
+       */
+      async function renew() {
+        // Half a minute of margin: the timer is not exact, and five minutes should mean five.
+        if (!hasLoaded || waitingFor || Date.now() - lastFullSubscribe >= FULL_SUBSCRIBE_INTERVAL_MS - RESUBSCRIBE_INTERVAL_MS / 2) return subscribe();
+        try {
+          const answer = await withTimeout(Homey.api('POST', '/subscribe', { instanceId, light: true }), API_TIMEOUT_MS);
+          if (!answer || answer.light !== true) return subscribe();
+          // What events do not carry, kept up to date for the comparison with today's totals.
+          periods = answer.periods || null;
+          yesterday = answer.yesterday || null;
+          render();
+        } catch (err) {
+          return subscribe();
+        }
+        if (detailRole) loadDetails(); // the 24-hour curve is refreshed with it, as before
+        return undefined;
+      }
 
       async function subscribe() {
         if (sources.size === 0) return;
@@ -1851,6 +1876,7 @@
             return;
           }
           waitingFor = null;
+          lastFullSubscribe = sentAt; // counted from when it was asked, not from when it answered
           if (result && typeof result.timeZone === 'string') timeZone = result.timeZone;
           applySnapshot(result && result.sources);
           split = (result && result.split) || null;
@@ -1914,7 +1940,7 @@
       let staleTimer = null;
       function startBackground() {
         if (subscribeTimer) return;
-        subscribeTimer = setInterval(subscribe, RESUBSCRIBE_INTERVAL_MS);
+        subscribeTimer = setInterval(renew, RESUBSCRIBE_INTERVAL_MS);
         staleTimer = setInterval(render, STALE_CHECK_INTERVAL_MS);
       }
       function stopBackground() {
