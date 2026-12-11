@@ -8,6 +8,8 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+## [1.2.9] – 2026-12-11
+
 ### Changed
 
 - Less work for the app: the date formatter is made once per time zone instead of for every power report, and the arguments of the flow cards are read again every 30 minutes instead of every minute (a flow that changes is still noticed at once).
@@ -214,7 +216,8 @@ First build, uploaded to the Homey developer portal for testing (not published i
 - Light and dark mode; English, Swedish, Norwegian, Danish, German and Dutch.
 - Tests (node:test and jsdom) and a GitHub Actions workflow running them and Homey's publish validation.
 
-[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.2.8...HEAD
+[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.2.9...HEAD
+[1.2.9]: https://github.com/Marlark/HousePulse/compare/v1.2.8...v1.2.9
 [1.2.8]: https://github.com/Marlark/HousePulse/compare/v1.2.7...v1.2.8
 [1.2.7]: https://github.com/Marlark/HousePulse/compare/v1.2.6...v1.2.7
 [1.2.6]: https://github.com/Marlark/HousePulse/compare/v1.2.5...v1.2.6
