@@ -8,9 +8,9 @@
   --ef-text: var(--homey-text-color, #1c1c1e);
   --ef-text-muted: var(--homey-text-color-light, #6e6e73);
   --ef-surface: var(--homey-background-color, #ffffff);
-  /* Derived from the text colour, so they follow Homey's light/dark theme automatically */
-  --ef-track: color-mix(in srgb, var(--ef-text) 10%, transparent);
-  --ef-face: color-mix(in srgb, var(--ef-text) 4%, transparent);
+  /* Neutral greys for older WebViews without color-mix(); the next block replaces them */
+  --ef-track: rgba(128, 128, 128, 0.2);
+  --ef-face: rgba(128, 128, 128, 0.08);
   --ef-font: var(--homey-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
 
   --ef-grid: #3b82f6;
@@ -24,6 +24,14 @@
 
   --ef-node: 68px;
   --ef-ring: 4px;
+}
+
+@supports (color: color-mix(in srgb, red 10%, transparent)) {
+  :root {
+    /* Derived from the text colour, so they follow Homey's light/dark theme automatically */
+    --ef-track: color-mix(in srgb, var(--ef-text) 10%, transparent);
+    --ef-face: color-mix(in srgb, var(--ef-text) 4%, transparent);
+  }
 }
 
 /* Fallback when Homey variables are absent (e.g. opening index.html directly in a browser) */
@@ -154,6 +162,7 @@ body {
 
 .node.is-active .node__ring {
   background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(128, 128, 128, 0.2);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent);
 }
 
@@ -360,7 +369,10 @@ body {
 
 .today__item--solar { --dot-color: var(--ef-solar); }
 .today__item--grid { --dot-color: var(--ef-grid); }
-.today__item--export { --dot-color: color-mix(in srgb, var(--ef-grid) 45%, transparent); }
+.today__item--export { --dot-color: #a3c2f9; }
+@supports (color: color-mix(in srgb, red 10%, transparent)) {
+  .today__item--export { --dot-color: color-mix(in srgb, var(--ef-grid) 45%, transparent); }
+}
 .today__item--ev { --dot-color: var(--ef-ev); }
 .today__item--battery { --dot-color: var(--ef-battery); }
 .today__item--self { --dot-color: var(--ef-battery); }
@@ -495,6 +507,7 @@ body {
   gap: 3px;
   padding: 1px 6px;
   border-radius: 999px;
+  border: 1px solid rgba(245, 165, 36, 0.6);
   border: 1px solid color-mix(in srgb, var(--ef-solar) 60%, transparent);
   background: var(--ef-surface);
   font-size: 10px;
@@ -519,6 +532,7 @@ body {
 }
 
 .conn.is-active .conn__line {
+  background: rgba(128, 128, 128, 0.3);
   background: color-mix(in srgb, var(--dot-color) 35%, transparent);
 }
 
@@ -580,6 +594,7 @@ body {
   line-height: 1.35;
   text-align: center;
   color: var(--ef-text);
+  background: rgba(217, 119, 6, 0.14);
   background: color-mix(in srgb, var(--ef-warn) 14%, transparent);
 }
 
@@ -679,6 +694,7 @@ body {
 }
 
 .details__area {
+  fill: rgba(128, 128, 128, 0.14);
   fill: color-mix(in srgb, var(--accent) 14%, transparent);
   stroke: none;
 }

@@ -6,7 +6,7 @@
 :root {
   --bf-text: var(--homey-text-color, #1c1c1e);
   --bf-text-muted: var(--homey-text-color-light, #6e6e73);
-  --bf-line: color-mix(in srgb, var(--bf-text) 12%, transparent);
+  --bf-line: rgba(128, 128, 128, 0.22); /* older WebViews; replaced below where color-mix() works */
   --bf-font: var(--homey-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
 
   /* The history widget's colours, checked for colour-blind separation on both surfaces */
@@ -26,6 +26,12 @@
   }
 }
 .homey-dark-mode { --bf-solar: #c98200; }
+
+@supports (color: color-mix(in srgb, red 10%, transparent)) {
+  :root {
+    --bf-line: color-mix(in srgb, var(--bf-text) 12%, transparent);
+  }
+}
 
 *,
 *::before,

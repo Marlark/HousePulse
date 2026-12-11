@@ -6,7 +6,7 @@
 :root {
   --eh-text: var(--homey-text-color, #1c1c1e);
   --eh-text-muted: var(--homey-text-color-light, #6e6e73);
-  --eh-line: color-mix(in srgb, var(--eh-text) 10%, transparent);
+  --eh-line: rgba(128, 128, 128, 0.2); /* older WebViews; replaced below where color-mix() works */
   --eh-font: var(--homey-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
 
   /* Chart colours, checked for colour-blind separation on light and dark surfaces */
@@ -26,6 +26,12 @@
   }
 }
 .homey-dark-mode { --eh-solar: #c98200; }
+
+@supports (color: color-mix(in srgb, red 10%, transparent)) {
+  :root {
+    --eh-line: color-mix(in srgb, var(--eh-text) 10%, transparent);
+  }
+}
 
 *,
 *::before,
