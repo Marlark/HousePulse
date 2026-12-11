@@ -1,0 +1,30 @@
+'use strict';
+
+// The da texts of the Energy Flow widget. Loaded on demand by index.html (see loadLanguage).
+STRINGS.da = {
+  searchingTitle: 'Leder efter energienheder…',
+  waitingTitle: 'Venter på apps…',
+  waitingText: 'HousePulse starter, når disse apps kører: {apps}.',
+  searchingText: 'Det kan tage et øjeblik, mens Homey starter.',
+  grid: 'Net', solar: 'Solceller', ev: 'Elbillader', battery: 'Hjemmebatteri', home: 'Hjem',
+  import: 'Køber', export: 'Sælger', producing: 'Producerer', charging: 'Lader',
+  discharging: 'Afladning', idle: 'Hviler', consumption: 'Forbrug', estimated: 'Beregnet',
+  consuming: 'Bruger', extra_heatpump: 'Varmepumpe', extra_sauna: 'Sauna', extra_pool: 'Pool', extra_other: 'Forbruger',
+  notSet: 'Ikke valgt', offline: 'Offline', missing: 'Enheden findes ikke', lastSeen: 'Senest {time}',
+  today: 'I dag', todaySolar: 'Sol', todayImport: 'Købt', todayExport: 'Solgt', todayEv: 'Bil', todayBattery: 'Batteri opladet', todayBatterySold: 'Batteri solgt', todayBatteryHome: 'Batteri til huset', todayBatteryEv: 'Batteri til bilen', fromSolar: 'sol',
+  selfSufficiency: 'Selvforsyning', selfConsumption: 'Egetforbrug sol', now: 'nu', todayShort: 'i dag',
+  configureTitle: 'Ingen enheder valgt',
+  configureText: 'Konfigurer i indstillingerne: rediger widgetten og vælg enheder for Net, Solceller, Elbillader, Bil og Hjemmebatteri.',
+  errorTitle: 'Kunne ikke indlæse enheder',
+  errorText: 'Prøver igen om lidt…',
+  autoNote: 'Enheder, du ikke har valgt, vælges automatisk. Rediger widgetten for at ændre dem.',
+  signHint: 'Forbruget bliver negativt. Tjek fortegnsindstillingerne for net og batteri i widgettens indstillinger.',
+  signHintGrid: 'Forbruget bliver negativt. Prøv "Vend fortegn for net" i widgettens indstillinger.',
+  signHintBattery: 'Forbruget bliver negativt. Prøv "Vend fortegn for batteri" i widgettens indstillinger.',
+  solarNightHint: 'Solenheden rapporterer produktion, når solen er nede, så værdien medregner sandsynligvis batteriet. Vælg inverterens solcelleindgang (for eksempel "Solar Input Power") som solenhed.',
+  todayDischarged: 'Afladet', detailsClose: 'Luk detaljer', last24h: 'Seneste 24 timer', loadingDetails: 'Henter…', detailsError: 'Kunne ikke hente detaljerne.', noCurve: 'Ingen kurve endnu. Den fyldes op i løbet af 24 timer.', noDevice: 'Ingen enhed valgt.', reads: 'Værdier, der læses', chargeLevel: 'Ladeniveau', kwhMeters: 'kWh fra {caps}', kwhCalculated: 'kWh beregnes ud fra effekten', calculatedHome: 'Beregnet: net + sol − batteriopladning − elbillader.', belowGrid: 'Under linjen: solgt.', belowBattery: 'Under linjen: afladning.',
+  todayCurrent: 'Fasestrøm', currentMax: 'højest {amps} A', fuseHint: '{phase} trækker {amps} A, tæt på hovedsikringen på {fuse} A.',
+  evSolarOf: 'af {total}', solarNow: 'Sol lige nu: {power}',
+  yesterdaySame: 'I går på samme tid: {value}', arrowsNote: '↑↓ sammenlignet med i går på samme tid', thisMonth: 'Denne måned', thisYear: 'I år', countedSince: 'siden {date}',
+  todayVoltage: 'Højeste spænding', voltageHint: 'Netspændingen er {volts} V. Solcelleinvertere kan koble fra ved cirka 253 V.',
+};

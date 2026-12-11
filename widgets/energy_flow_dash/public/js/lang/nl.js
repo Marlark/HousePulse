@@ -1,0 +1,30 @@
+'use strict';
+
+// The nl texts of the Energy Flow widget. Loaded on demand by index.html (see loadLanguage).
+STRINGS.nl = {
+  searchingTitle: 'Zoeken naar energieapparaten…',
+  waitingTitle: 'Wachten op apps…',
+  waitingText: 'HousePulse start zodra deze apps draaien: {apps}.',
+  searchingText: 'Dit kan even duren terwijl Homey opstart.',
+  grid: 'Net', solar: 'Zonnepanelen', ev: 'Laadpaal', battery: 'Thuisbatterij', home: 'Huis',
+  import: 'Afname', export: 'Teruglevering', producing: 'Produceert', charging: 'Laadt',
+  discharging: 'Ontlaadt', idle: 'Rust', consumption: 'Verbruik', estimated: 'Berekend',
+  consuming: 'Verbruikt', extra_heatpump: 'Warmtepomp', extra_sauna: 'Sauna', extra_pool: 'Zwembad', extra_other: 'Verbruiker',
+  notSet: 'Niet gekozen', offline: 'Offline', missing: 'Apparaat niet gevonden', lastSeen: 'Laatst {time}',
+  today: 'Vandaag', todaySolar: 'Zon', todayImport: 'Afgenomen', todayExport: 'Teruggeleverd', todayEv: 'Auto', todayBattery: 'Batterij geladen', todayBatterySold: 'Uit batterij teruggeleverd', todayBatteryHome: 'Batterij naar huis', todayBatteryEv: 'Batterij naar auto', fromSolar: 'zon',
+  selfSufficiency: 'Zelfvoorziening', selfConsumption: 'Eigen verbruik zon', now: 'nu', todayShort: 'vandaag',
+  configureTitle: 'Geen apparaten gekozen',
+  configureText: 'Configureer in de instellingen: bewerk de widget en kies apparaten voor Net, Zonnepanelen, Laadpaal, Auto en Thuisbatterij.',
+  errorTitle: 'Apparaten konden niet worden geladen',
+  errorText: 'Zo meteen opnieuw…',
+  autoNote: 'Apparaten die je niet hebt gekozen, worden automatisch gekozen. Bewerk de widget om ze te wijzigen.',
+  signHint: 'Het verbruik wordt negatief. Controleer de teken-instellingen voor net en batterij in de widget-instellingen.',
+  signHintGrid: 'Het verbruik wordt negatief. Probeer "Teken net omkeren" in de widget-instellingen.',
+  signHintBattery: 'Het verbruik wordt negatief. Probeer "Teken batterij omkeren" in de widget-instellingen.',
+  solarNightHint: 'Het zonne-apparaat meldt opwek terwijl de zon onder is, dus de waarde bevat waarschijnlijk de batterij. Kies de PV-ingang van de omvormer (bijvoorbeeld "Solar Input Power") als zonne-apparaat.',
+  todayDischarged: 'Ontladen', detailsClose: 'Details sluiten', last24h: 'Laatste 24 uur', loadingDetails: 'Laden…', detailsError: 'Kon de details niet laden.', noCurve: 'Nog geen grafiek. Die vult zich in 24 uur.', noDevice: 'Geen apparaat gekozen.', reads: 'Gelezen waarden', chargeLevel: 'Laadniveau', kwhMeters: 'kWh uit {caps}', kwhCalculated: 'kWh berekend uit het vermogen', calculatedHome: 'Berekend: net + zon − batterij laden − laadpaal.', belowGrid: 'Onder de lijn: teruggeleverd.', belowBattery: 'Onder de lijn: ontladen.',
+  todayCurrent: 'Fasestroom', currentMax: 'max. {amps} A', fuseHint: '{phase} staat op {amps} A, dicht bij de hoofdzekering van {fuse} A.',
+  evSolarOf: 'van {total}', solarNow: 'Zon nu: {power}',
+  yesterdaySame: 'Gisteren op dit tijdstip: {value}', arrowsNote: '↑↓ vergeleken met gisteren op dit tijdstip', thisMonth: 'Deze maand', thisYear: 'Dit jaar', countedSince: 'sinds {date}',
+  todayVoltage: 'Hoogste spanning', voltageHint: 'De netspanning is {volts} V. Omvormers kunnen rond 253 V uitschakelen.',
+};

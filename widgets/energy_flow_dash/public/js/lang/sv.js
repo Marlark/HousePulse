@@ -1,0 +1,30 @@
+'use strict';
+
+// The sv texts of the Energy Flow widget. Loaded on demand by index.html (see loadLanguage).
+STRINGS.sv = {
+  searchingTitle: 'Letar efter energienheter…',
+  waitingTitle: 'Väntar på appar…',
+  waitingText: 'HousePulse startar när de här apparna körs: {apps}.',
+  searchingText: 'Det kan ta en stund medan Homey startar.',
+  grid: 'Nät', solar: 'Solceller', ev: 'Laddbox', battery: 'Hembatteri', home: 'Hem',
+  import: 'Köper', export: 'Säljer', producing: 'Producerar', charging: 'Laddar',
+  discharging: 'Urladdning', idle: 'Vila', consumption: 'Förbrukning', estimated: 'Beräknad',
+  consuming: 'Förbrukar', extra_heatpump: 'Värmepump', extra_sauna: 'Bastu', extra_pool: 'Pool', extra_other: 'Förbrukare',
+  notSet: 'Ej vald', offline: 'Offline', missing: 'Enheten saknas', lastSeen: 'Senast {time}',
+  today: 'Idag', todaySolar: 'Sol', todayImport: 'Köpt', todayExport: 'Sålt', todayEv: 'Bil', todayBattery: 'Batteri laddat', todayBatterySold: 'Batteri sålt', todayBatteryHome: 'Batteri till huset', todayBatteryEv: 'Batteri till bilen', fromSolar: 'sol',
+  selfSufficiency: 'Självförsörjning', selfConsumption: 'Egenanvändning sol', now: 'nu', todayShort: 'idag',
+  configureTitle: 'Inga enheter valda',
+  configureText: 'Konfigurera i inställningarna: redigera widgeten och välj enheter för Nät, Solceller, Laddbox, Bil och Hembatteri.',
+  errorTitle: 'Kunde inte ladda enheter',
+  errorText: 'Försöker igen strax…',
+  autoNote: 'Enheter du inte valt väljs automatiskt. Redigera widgeten för att ändra.',
+  signHint: 'Förbrukningen blir negativ. Kontrollera teckeninställningarna för nät och batteri i widgetens inställningar.',
+  signHintGrid: 'Förbrukningen blir negativ. Prova "Invertera tecken för nät" i widgetens inställningar.',
+  signHintBattery: 'Förbrukningen blir negativ. Prova "Invertera tecken för batteri" i widgetens inställningar.',
+  solarNightHint: 'Solenheten rapporterar produktion när solen är nere, så värdet räknar troligen med batteriet. Välj växelriktarens solcellsingång (till exempel "Solar Input Power") som solenhet.',
+  todayDischarged: 'Urladdat', detailsClose: 'Stäng detaljer', last24h: 'Senaste 24 timmarna', loadingDetails: 'Hämtar…', detailsError: 'Kunde inte hämta detaljerna.', noCurve: 'Ingen kurva ännu. Den fylls på under 24 timmar.', noDevice: 'Ingen enhet vald.', reads: 'Värden som läses', chargeLevel: 'Laddnivå', kwhMeters: 'kWh från {caps}', kwhCalculated: 'kWh beräknas från effekten', calculatedHome: 'Beräknat: nät + sol − batteriladdning − laddbox.', belowGrid: 'Under linjen: sålt.', belowBattery: 'Under linjen: urladdning.',
+  todayCurrent: 'Fasström', currentMax: 'högst {amps} A', fuseHint: '{phase} drar {amps} A, nära huvudsäkringen på {fuse} A.',
+  evSolarOf: 'av {total}', solarNow: 'Sol just nu: {power}',
+  yesterdaySame: 'Igår vid samma tid: {value}', arrowsNote: '↑↓ jämfört med igår vid samma tid', thisMonth: 'Denna månad', thisYear: 'I år', countedSince: 'sedan {date}',
+  todayVoltage: 'Högsta spänning', voltageHint: 'Nätspänningen är {volts} V. Solcellsväxelriktare kan slå ifrån vid ungefär 253 V.',
+};

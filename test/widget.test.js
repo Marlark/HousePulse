@@ -4,7 +4,7 @@ const { test, afterEach } = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
-const { JSDOM } = require('jsdom');
+const { JSDOM, requestInterceptor } = require('jsdom');
 
 const PUBLIC = path.join(__dirname, '..', 'widgets', 'energy_flow_dash', 'public');
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -14,12 +14,22 @@ const never = () => new Promise(() => {});
 const openWidgets = [];
 afterEach(() => { for (const w of openWidgets.splice(0)) w.close(); });
 
+/** Serves the files the page loads on demand (the language files) from the widget folder, as Homey does. */
+const widgetFiles = requestInterceptor((request) => {
+  const prefix = 'https://homey.local/widget/';
+  const file = request.url.startsWith(prefix) ? path.join(PUBLIC, request.url.slice(prefix.length)) : null;
+  if (!file || !fs.existsSync(file)) return new Response('not found', { status: 404 });
+  return new Response(fs.readFileSync(file), { headers: { 'Content-Type': 'application/javascript' } });
+});
+
+const noFiles = requestInterceptor(() => new Response('not found', { status: 404 }));
+
 /**
  * Load the real widget (index.html + flow-logic.js) in jsdom with a fake Homey.
  * Timeouts are shortened in this test copy only, so tests run in milliseconds.
  */
 function loadWidget({
-  settings = {}, api, language = 'en', fastRenewal = false,
+  settings = {}, api, language = 'en', fastRenewal = false, hideLanguageFiles = false,
 } = {}) {
   let html = fs.readFileSync(path.join(PUBLIC, 'index.html'), 'utf8');
   const logic = fs.readFileSync(path.join(PUBLIC, 'js', 'flow-logic.js'), 'utf8');
@@ -37,7 +47,9 @@ function loadWidget({
   }
   html = html.replace(/<link rel="stylesheet"[^>]*>/, '');
 
-  const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://homey.local/widget/' });
+  const dom = new JSDOM(html, {
+    runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://homey.local/widget/', resources: { interceptors: [hideLanguageFiles ? noFiles : widgetFiles] },
+  });
   const handlers = {};
   const homey = {
     calls: [],
@@ -104,6 +116,24 @@ function api({ suggest = async () => SUGGESTION, subscribe = subscribeWith() } =
 }
 
 /* ---------------- Startup ---------------- */
+
+test('loads only the language in use: English none, Swedish one', async () => {
+  const english = loadWidget({ api: () => never(), language: 'en' });
+  const swedish = loadWidget({ api: () => never(), language: 'sv' });
+  await wait(30);
+  const loaded = (w) => JSON.parse(w.dom.window.eval('JSON.stringify(Object.keys(STRINGS))'));
+  assert.deepStrictEqual(loaded(english), ['en']);
+  assert.deepStrictEqual(loaded(swedish), ['en', 'sv']);
+  assert.strictEqual(swedish.text('#message-title'), 'Letar efter energienheter…');
+});
+
+test('a language whose file does not load falls back to English', async () => {
+  // The language code is known, but its file does not load: the page must still start.
+  const missing = loadWidget({ api: () => never(), language: 'it', hideLanguageFiles: true });
+  await wait(40);
+  assert.strictEqual(missing.text('#message-title'), 'Looking for energy devices…');
+  assert.strictEqual(missing.homey.readyCalls, 1);
+});
 
 test('tells Homey it is ready immediately, even when the app never answers', async () => {
   const w = loadWidget({ api: () => never() });

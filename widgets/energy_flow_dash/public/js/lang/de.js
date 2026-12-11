@@ -1,0 +1,30 @@
+'use strict';
+
+// The de texts of the Energy Flow widget. Loaded on demand by index.html (see loadLanguage).
+STRINGS.de = {
+  searchingTitle: 'Suche nach Energiegeräten…',
+  waitingTitle: 'Warte auf Apps…',
+  waitingText: 'HousePulse startet, sobald diese Apps laufen: {apps}.',
+  searchingText: 'Das kann einen Moment dauern, während Homey startet.',
+  grid: 'Netz', solar: 'Solar', ev: 'Wallbox', battery: 'Heimspeicher', home: 'Haus',
+  import: 'Bezug', export: 'Einspeisung', producing: 'Erzeugt', charging: 'Lädt',
+  discharging: 'Entlädt', idle: 'Ruhe', consumption: 'Verbrauch', estimated: 'Berechnet',
+  consuming: 'Verbraucht', extra_heatpump: 'Wärmepumpe', extra_sauna: 'Sauna', extra_pool: 'Pool', extra_other: 'Verbraucher',
+  notSet: 'Nicht gewählt', offline: 'Offline', missing: 'Gerät nicht gefunden', lastSeen: 'Zuletzt {time}',
+  today: 'Heute', todaySolar: 'Solar', todayImport: 'Bezogen', todayExport: 'Eingespeist', todayEv: 'Auto', todayBattery: 'Batterie geladen', todayBatterySold: 'Aus Batterie eingespeist', todayBatteryHome: 'Batterie ans Haus', todayBatteryEv: 'Batterie ans Auto', fromSolar: 'Solar',
+  selfSufficiency: 'Autarkie', selfConsumption: 'Solar-Eigenverbrauch', now: 'jetzt', todayShort: 'heute',
+  configureTitle: 'Keine Geräte ausgewählt',
+  configureText: 'Bitte in den Einstellungen konfigurieren: Widget bearbeiten und Geräte für Netz, Solar, Wallbox, Auto und Heimspeicher wählen.',
+  errorTitle: 'Geräte konnten nicht geladen werden',
+  errorText: 'Neuer Versuch in Kürze…',
+  autoNote: 'Nicht ausgewählte Geräte werden automatisch gewählt. Bearbeite das Widget, um sie zu ändern.',
+  signHint: 'Der Verbrauch wird negativ. Prüfe die Vorzeichen-Einstellungen für Netz und Speicher in den Widget-Einstellungen.',
+  signHintGrid: 'Der Verbrauch wird negativ. Probiere "Vorzeichen Netz umkehren" in den Widget-Einstellungen.',
+  signHintBattery: 'Der Verbrauch wird negativ. Probiere "Vorzeichen Speicher umkehren" in den Widget-Einstellungen.',
+  solarNightHint: 'Das Solargerät meldet Erzeugung, obwohl die Sonne untergegangen ist – der Wert enthält wahrscheinlich den Speicher. Wähle den PV-Eingang des Wechselrichters (zum Beispiel "Solar Input Power") als Solargerät.',
+  todayDischarged: 'Entladen', detailsClose: 'Details schließen', last24h: 'Letzte 24 Stunden', loadingDetails: 'Wird geladen…', detailsError: 'Details konnten nicht geladen werden.', noCurve: 'Noch keine Kurve. Sie füllt sich über 24 Stunden.', noDevice: 'Kein Gerät gewählt.', reads: 'Gelesene Werte', chargeLevel: 'Ladestand', kwhMeters: 'kWh aus {caps}', kwhCalculated: 'kWh aus der Leistung berechnet', calculatedHome: 'Berechnet: Netz + Solar − Speicherladung − Wallbox.', belowGrid: 'Unter der Linie: eingespeist.', belowBattery: 'Unter der Linie: Entladung.',
+  todayCurrent: 'Phasenstrom', currentMax: 'max. {amps} A', fuseHint: '{phase} liegt bei {amps} A, nahe an der {fuse}-A-Hauptsicherung.',
+  evSolarOf: 'von {total}', solarNow: 'Solar jetzt: {power}',
+  yesterdaySame: 'Gestern um diese Zeit: {value}', arrowsNote: '↑↓ im Vergleich zu gestern um diese Zeit', thisMonth: 'Dieser Monat', thisYear: 'Dieses Jahr', countedSince: 'seit {date}',
+  todayVoltage: 'Max. Spannung', voltageHint: 'Die Netzspannung beträgt {volts} V. Solar-Wechselrichter können sich bei etwa 253 V abschalten.',
+};

@@ -51,6 +51,11 @@ function widgetStrings(file) {
   const html = read(file).replace(/<link rel="stylesheet"[^>]*>/, '').replace(/<script src="([^"]*)"><\/script>/g,
     (all, src) => (src.startsWith('/') ? '' : `<script>${read(path.posix.join(path.posix.dirname(file), src))}</script>`));
   const dom = new JSDOM(html, { runScripts: 'dangerously', url: 'https://homey.local/widget/' });
+  // Some widgets keep the other languages in js/lang/<code>.js and load only the one in use.
+  const langDir = path.posix.join(path.posix.dirname(file), 'js', 'lang');
+  if (fs.existsSync(path.join(ROOT, langDir))) {
+    for (const name of fs.readdirSync(path.join(ROOT, langDir)).sort()) dom.window.eval(read(`${langDir}/${name}`));
+  }
   const strings = JSON.parse(dom.window.eval('JSON.stringify(STRINGS)'));
   dom.window.close();
   return strings;
