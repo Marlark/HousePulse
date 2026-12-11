@@ -139,3 +139,55 @@ test('meter: a stored reading from before midnight and jitter after it keep the 
   ledger.onMeter('grid', 'meter_power', 101.5, T('2026-11-09T00:30:10+01:00'));
   close(ledger.get('grid').inKwh, 1810 / 3610, 'the part of 23:30–00:30:10 after midnight');
 });
+
+test('power: clearing the held power stops the counting, and the next report starts it again', () => {
+  const ledger = new EnergyLedger({ getTimezone });
+  ledger.configure('bat', { in: null, out: null });
+  const t0 = T('2026-11-10T10:00:00+01:00');
+  ledger.onPower('bat', -4000, t0);
+  ledger.tick(t0 + 5 * 60e3);
+  close(ledger.get('bat').outKwh, 4 * 5 / 60, 'five minutes at 4 kW');
+  ledger.clearPower('bat', t0 + 6 * 60e3);
+  const counted = ledger.get('bat').outKwh;
+  close(counted, 4 * 6 / 60, 'what was held is counted up to the clearing');
+  for (let m = 7; m <= 120; m++) ledger.tick(t0 + m * 60e3); // two hours with nothing reported
+  close(ledger.get('bat').outKwh, counted, 'nothing is added while the power is unknown');
+  assert.strictEqual(ledger.getPower('bat'), null);
+  ledger.onPower('bat', -1000, t0 + 121 * 60e3);
+  for (let m = 122; m <= 181; m++) ledger.tick(t0 + m * 60e3);
+  close(ledger.get('bat').outKwh, counted + 1, 'and an hour at 1 kW counts again');
+});
+
+test('power: a stored value keeps the time it was measured', () => {
+  const ledger = new EnergyLedger({ getTimezone });
+  ledger.configure('inv', { in: null, out: null });
+  const now = T('2026-11-10T12:00:00+01:00');
+  ledger.onPower('inv', 2500, now, now - 3 * 3600e3);
+  assert.deepStrictEqual(ledger.getPower('inv'), { value: 2500, ts: now - 3 * 3600e3 });
+  ledger.onPower('inv', 2400, now + 60e3, now + 3600e3); // a time in the future is not believed
+  assert.strictEqual(ledger.getPower('inv').ts, now + 60e3);
+});
+
+test('released sources: the entry is dropped on a later day, kept when the source comes back', () => {
+  const ledger = new EnergyLedger({ getTimezone });
+  const tracked = new Set(['a', 'b']);
+  const isTracked = (id) => tracked.has(id);
+  ledger.configure('a', { in: null, out: null });
+  ledger.configure('b', { in: null, out: null });
+  const day1 = T('2026-11-10T10:00:00+01:00');
+  tracked.delete('a');
+  tracked.delete('b');
+  ledger.pruneReleased(isTracked, day1);
+  ledger.tick(day1 + 12 * 3600e3); // the minute tick moves every entry's date on
+  ledger.pruneReleased(isTracked, day1 + 12 * 3600e3);
+  assert.ok(ledger.get('a') && ledger.get('b'), 'kept for the rest of the day');
+  tracked.add('b'); // added again the same day
+  ledger.pruneReleased(isTracked, day1 + 13 * 3600e3);
+  const day2 = T('2026-11-11T10:00:00+01:00');
+  ledger.tick(day2);
+  ledger.pruneReleased(isTracked, day2);
+  assert.strictEqual(ledger.get('a'), null, 'dropped on the next day, even though tick() moved its date');
+  assert.ok(ledger.get('b'), 'a source that is tracked again stays');
+  const restored = new EnergyLedger({ getTimezone, data: JSON.parse(JSON.stringify(ledger)) });
+  assert.ok(restored.get('b'));
+});

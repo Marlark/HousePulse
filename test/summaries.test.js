@@ -455,3 +455,51 @@ test('the meter device keeps its kWh across restarts, writes now and then and sh
   await meter.onUninit();
   near(store.kwh, 42.5, 0.002);
 });
+
+test('totals: an unavailable device and a released source stop adding up their last power', async () => {
+  const { app, devices } = await setUp();
+  devices.bat.report('measure_power', -4000, new Date());
+  mock.timers.tick(MIN);
+  app.onTick();
+  const before = app.ledger.get('bat').outKwh;
+  assert.ok(before > 0.05, 'counted while it works');
+  devices.bat.setAvailable(false);
+  for (let m = 0; m < 120; m++) {
+    mock.timers.tick(MIN);
+    app.onTick();
+  }
+  near(app.ledger.get('bat').outKwh, before, 0.001, 'nothing is added after the change');
+  assert.strictEqual(app.ledger.getPower('bat'), null);
+
+  devices.car.report('measure_power', 3000, new Date());
+  mock.timers.tick(MIN);
+  app.onTick();
+  await app.forgetSource('car', { keepToday: true }); // removed from its widget, today's total is kept
+  const kept = app.ledger.get('car').inKwh;
+  assert.ok(kept > 0.04);
+  for (let m = 0; m < 60; m++) {
+    mock.timers.tick(MIN);
+    app.onTick();
+  }
+  near(app.ledger.get('car').inKwh, kept, 0.001, 'a released source does not go on counting');
+});
+
+test('totals: a device that comes back without a new report goes on from the value it holds', async () => {
+  const { app, devices } = await setUp();
+  devices.car.report('measure_power', 3000, new Date());
+  mock.timers.tick(MIN);
+  app.onTick();
+  devices.car.setAvailable(false);
+  for (let m = 0; m < 30; m++) {
+    mock.timers.tick(MIN);
+    app.onTick();
+  }
+  const away = app.ledger.get('car').inKwh;
+  devices.car.setAvailable(true); // the same 3 kW, so the device says nothing more
+  assert.strictEqual(app.ledger.getPower('car').value, 3000, 'the value it holds is taken back');
+  for (let m = 0; m < 60; m++) {
+    mock.timers.tick(MIN);
+    app.onTick();
+  }
+  near(app.ledger.get('car').inKwh, away + 3, 0.06, 'the hour after it came back counts; the time away does not');
+});

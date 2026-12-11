@@ -375,10 +375,7 @@ class HousePulseApp extends Homey.App {
   saveState({ stopping = false, scheduled = false } = {}) {
     try {
       // Drop ledger entries of released sources once their day is over.
-      const today = this.ledger.today();
-      for (const [sourceId, entry] of [...this.ledger.entries]) {
-        if (!(sourceId in this.tracked) && entry.date !== today) this.ledger.remove(sourceId);
-      }
+      this.ledger.pruneReleased((sourceId) => sourceId in this.tracked);
 
       this.split.prune();
       for (const key of [...this.lastEmittedSplit.keys()]) {
