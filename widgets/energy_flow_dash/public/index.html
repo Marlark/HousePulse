@@ -1350,14 +1350,20 @@
             continue;
           }
           d.missing = false;
+          // An answer that was on its way while a newer value arrived must not put the old one back:
+          // a charger that has just stopped would show its old power until the next report.
+          const keepLive = d.hasPower && d.powerTs !== null && Boolean(snap.power)
+            && typeof snap.power.ts === 'number' && snap.power.ts < d.powerTs;
           d.available = snap.available !== false;
           d.name = snap.name || d.name;
           d.powerCap = snap.power ? snap.power.capability : null;
           d.socCap = snap.soc ? snap.soc.capability : null;
           d.hasPower = Boolean(d.powerCap);
           d.hasSoc = Boolean(d.socCap);
-          d.power = d.hasPower ? toNumber(snap.power.value) : null;
-          d.powerTs = d.hasPower ? (snap.power.ts ?? null) : null;
+          if (!keepLive) {
+            d.power = d.hasPower ? toNumber(snap.power.value) : null;
+            d.powerTs = d.hasPower ? (snap.power.ts ?? null) : null;
+          }
           d.soc = d.hasSoc ? toNumber(snap.soc.value) : null;
           d.today = snap.today || null;
         }
@@ -1783,8 +1789,13 @@
       let waitingFor = null;
       let startingTimer = null;
 
+      // Several things start a subscribe (the 60 s timer, the page becoming visible, retries): the
+      // answer of an older one must not overwrite what a newer one has already shown.
+      let subscribeCount = 0;
+
       async function subscribe() {
         if (sources.size === 0) return;
+        const mine = ++subscribeCount;
         try {
           const sentAt = Date.now();
           const result = await withTimeout(Homey.api('POST', '/subscribe', {
@@ -1800,6 +1811,7 @@
             },
           }), API_TIMEOUT_MS);
           const receivedAt = Date.now();
+          if (mine !== subscribeCount) return; // a newer subscribe is on its way or has answered
           if (result && typeof result.serverTime === 'number') {
             clockOffset = Math.round(result.serverTime - (sentAt + receivedAt) / 2);
           }

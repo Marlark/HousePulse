@@ -653,3 +653,55 @@ test('arrows compare today with yesterday at the same time, only for clear diffe
   assert.strictEqual(w.isHidden('arrows-note'), false);
   assert.strictEqual(none.isHidden('arrows-note'), true);
 });
+
+/* ---------------- Old answers ---------------- */
+
+test('an answer older than the live value on screen does not put the old power back', async () => {
+  let calls = 0;
+  const w = loadWidget({
+    api: api({
+      subscribe: (body) => {
+        calls++;
+        const result = subscribeWith()(body);
+        // The second answer was made before the charger stopped, and arrives after it.
+        if (calls > 1) result.sources = result.sources.map((s) => (s.id === 'zappi' ? { ...s, power: { ...s.power, value: 7000, ts: now() - 5000 } } : s));
+        return result;
+      },
+    }),
+  });
+  await wait(50);
+  assert.strictEqual(w.value('ev'), '2.30 kW');
+  w.emit('energy_update', { deviceId: 'zappi', capability: 'measure_power', value: 0, ts: now() });
+  await wait(40);
+  assert.strictEqual(w.value('ev'), '0 W');
+  w.dom.window.document.dispatchEvent(new w.dom.window.Event('visibilitychange'));
+  await wait(40);
+  assert.ok(calls >= 2, 'a second subscribe ran');
+  assert.strictEqual(w.value('ev'), '0 W', 'still the newer value');
+});
+
+test('the answer of an older subscribe is dropped when a newer one has started', async () => {
+  let calls = 0;
+  const w = loadWidget({
+    api: api({
+      subscribe: (body) => {
+        calls++;
+        const result = subscribeWith()(body);
+        if (calls === 2) { // slow and old: answers after the third
+          const slow = new Promise((resolve) => setTimeout(() => resolve({
+            ...result, sources: result.sources.map((s) => (s.id === 'solar' ? { ...s, power: { ...s.power, value: 100 } } : s)),
+          }), 30));
+          return slow;
+        }
+        return result;
+      },
+    }),
+  });
+  await wait(50);
+  const doc = w.dom.window.document;
+  doc.dispatchEvent(new w.dom.window.Event('visibilitychange')); // call 2: slow
+  doc.dispatchEvent(new w.dom.window.Event('visibilitychange')); // call 3: quick, 4.1 kW
+  await wait(50);
+  assert.ok(calls >= 3);
+  assert.strictEqual(w.value('solar'), '4.10 kW', 'the old, slow answer (100 W) was not applied');
+});

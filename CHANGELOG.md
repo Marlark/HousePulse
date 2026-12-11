@@ -12,6 +12,13 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 - Today's kWh, the month and year totals and the history: a source that has no kWh meter of its own (only a power value) went on adding up its last power after it was removed from a widget, and while its device was unavailable or missing. It could add many kWh that never happened. The held power is now forgotten at those moments, and counting starts again with the next report. A released source's entry is also dropped the day after, as intended.
 - Energy Flow widget: the battery level badge (and the extra consumer's) was cut off at the right edge, for example "100 %" on a narrow column. It now sits on the left of the ring. Items in the "Today" row, such as the phase current or self-sufficiency in a long translation, ran past both edges on narrow columns. They now wrap inside the widget.
+- The health check no longer treats every error as a missing device. A timeout or a dropped connection leaves the device watched and is tried again at the next check. Only an answer that says the device does not exist (status 404) marks it as missing.
+- A device that is missing for days no longer fills the list of recent errors in the diagnostics report: only the first failure is an error.
+- When HousePulse resets its connection to Homey, the old connection is closed. Before, a repeated reset left sockets open.
+- One error in a step of the minute tick, or in handling a value from a device, no longer stops the steps after it (the midnight save, the day summary, the clean-up).
+- Energy Flow widget: an answer that was on its way while a newer value arrived no longer puts the old power back. A charger that had just stopped could show its old power for up to a minute.
+- Energy Flow widget: names and status lines wrap onto a second line instead of being cut at once (for example "Borne de recharge" in French, "z fotowoltaiki" in Polish).
+- Energy History widget: the middle figure on the kWh axis was wrong when the top was 5 (it showed 3 instead of 2.5) or 0.5.
 - After a restart or a reconnect, a power value read from storage is no longer treated as if it had just arrived. It keeps the time it was measured, so the age rules apply to it. A value from an unavailable device is not taken at all. When a device comes back without a new report, the value it holds is taken back, so a charger or heat pump that only reports changes is counted again at once.
 
 ## [1.2.8] – 2026-12-11

@@ -200,24 +200,37 @@ body {
   letter-spacing: -0.01em;
 }
 
+/*
+ * Names and statuses wrap onto a second line instead of being cut at once: a long translation
+ * ("Borne de recharge", "z fotowoltaiki") or your own name does not fit a narrow column on one line.
+ * Past two lines the ellipsis shows.
+ */
 .node__label {
   margin-top: 5px;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.2;
-  white-space: nowrap;
+  text-align: center;
   overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   max-width: 100%;
 }
 
 .node__status {
   font-size: 11px;
   line-height: 1.2;
+  text-align: center;
   color: var(--ef-text-muted);
-  white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   max-width: 100%;
 }
 

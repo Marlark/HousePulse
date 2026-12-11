@@ -407,7 +407,10 @@
           const y = top + plotH * (1 - fraction);
           parts.push(svgEl('line', { class: 'grid-line', x1: left, x2: width, y1: y, y2: y }));
           const label = svgEl('text', { class: 'axis', x: left - 4, y: y + 3, 'text-anchor': 'end' });
-          label.textContent = spec.max ? `${fraction * 100} %` : number(max * fraction, max < 2 ? 1 : 0);
+          // Only the decimals the figure needs: half of 5 is 2.5, half of 0.5 is 0.25 (not 3 and 0.3).
+          const tick = Math.round(max * fraction * 1000) / 1000;
+          const digits = Number.isInteger(tick) ? 0 : (Number.isInteger(Math.round(tick * 10 * 1000) / 1000) ? 1 : 2);
+          label.textContent = spec.max ? `${fraction * 100} %` : number(tick, digits);
           parts.push(label);
         }
 
