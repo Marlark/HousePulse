@@ -8,6 +8,12 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+### Fixed
+
+- Today's kWh, the month and year totals and the history: a source that has no kWh meter of its own (only a power value) went on adding up its last power after it was removed from a widget, and while its device was unavailable or missing. It could add many kWh that never happened. The held power is now forgotten at those moments, and counting starts again with the next report. A released source's entry is also dropped the day after, as intended.
+- Energy Flow widget: the battery level badge (and the extra consumer's) was cut off at the right edge, for example "100 %" on a narrow column. It now sits on the left of the ring. Items in the "Today" row, such as the phase current or self-sufficiency in a long translation, ran past both edges on narrow columns. They now wrap inside the widget.
+- After a restart or a reconnect, a power value read from storage is no longer treated as if it had just arrived. It keeps the time it was measured, so the age rules apply to it. A value from an unavailable device is not taken at all. When a device comes back without a new report, the value it holds is taken back, so a charger or heat pump that only reports changes is counted again at once.
+
 ## [1.2.8] – 2026-12-11
 
 ### Fixed

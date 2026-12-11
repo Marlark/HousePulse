@@ -237,6 +237,16 @@ body {
   box-shadow: 0 0 0 2px var(--ef-surface);
 }
 
+/*
+ * The right-hand column (battery, extra consumer) ends at the widget's edge, and the page clips
+ * what goes past it: a wide badge such as "100 %" was cut off. Mirror it to the ring's left side.
+ */
+.node--battery .node__badge,
+.node--extra .node__badge {
+  left: auto;
+  right: calc(50% + var(--ef-node) / 2 - 18px);
+}
+
 .node.is-unset,
 .node.is-missing,
 .node.is-offline {
@@ -273,7 +283,7 @@ body {
 .today {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: safe center;
   align-items: center;
   gap: 4px 12px;
   margin: 0 8px;
@@ -307,14 +317,22 @@ body {
   color: var(--ef-text);
 }
 
+/*
+ * An item wider than the line (a long translation on a narrow column) wraps inside itself, and
+ * stays inside the widget: with nowrap it ran past both edges and the page clipped it.
+ */
 .today__item {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
-  white-space: nowrap;
+  justify-content: center;
+  gap: 0 4px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .today__item b {
+  white-space: nowrap;
   font-weight: 600;
   color: var(--ef-text);
   font-variant-numeric: tabular-nums;
