@@ -503,3 +503,18 @@ test('totals: a device that comes back without a new report goes on from the val
   }
   near(app.ledger.get('car').inKwh, away + 3, 0.06, 'the hour after it came back counts; the time away does not');
 });
+
+test('midnight: the split counts only the part of an interval that falls in the new day', () => {
+  const MID = 10 * MIN;
+  const split = new SolarSplit({
+    today: (now) => (now < MID ? 'day1' : 'day2'),
+    startOfDay: (now) => (now < MID ? 0 : MID),
+  });
+  const key = split.configure({
+    grid: ['g'], solar: ['s'], battery: [], ev: ['e'],
+  }, 0);
+  const power = (id) => ({ value: { g: 6000, s: 0, e: 6000 }[id], ts: 0 });
+  split.update(power, 9.5 * MIN);
+  split.update(power, 10.5 * MIN); // 30 s before midnight, 30 s after
+  near(split.get(key, 10.5 * MIN).evKwh, 6 * 30 / 3600, 0.0001, 'only the half minute after midnight');
+});

@@ -85,6 +85,7 @@ class HousePulseApp extends Homey.App {
     // How much of today's EV and battery charging came from solar, per widget role setup.
     this.split = new SolarSplit({
       today: (now) => this.ledger.today(now),
+      startOfDay: (now) => this.ledger.startOfDay(now),
       isNight: (now) => this.isNight(now),
       data: this.homey.settings.get('solarSplit'),
     });

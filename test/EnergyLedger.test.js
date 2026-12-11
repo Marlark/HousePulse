@@ -191,3 +191,16 @@ test('released sources: the entry is dropped on a later day, kept when the sourc
   const restored = new EnergyLedger({ getTimezone, data: JSON.parse(JSON.stringify(ledger)) });
   assert.ok(restored.get('b'));
 });
+
+test('midnight: power held across it counts only from midnight in the new day', () => {
+  const ledger = new EnergyLedger({ getTimezone });
+  ledger.configure('ev', { in: null, out: null });
+  const t0 = T('2026-11-10T23:59:00+01:00');
+  ledger.onPower('ev', 6000, t0);
+  ledger.tick(t0 + 30e3); // 23:59:30
+  close(ledger.get('ev').inKwh, 6 * 30 / 3600, 'before midnight: all of it');
+  ledger.tick(t0 + 90e3); // 00:00:30
+  close(ledger.get('ev').inKwh, 6 * 30 / 3600, 'the new day only has the half minute after midnight');
+  ledger.tick(t0 + 150e3);
+  close(ledger.get('ev').inKwh, 6 * 90 / 3600);
+});

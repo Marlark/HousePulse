@@ -8,6 +8,10 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+### Changed
+
+- Less work for the app: the date formatter is made once per time zone instead of for every power report, and the arguments of the flow cards are read again every 30 minutes instead of every minute (a flow that changes is still noticed at once).
+
 ### Fixed
 
 - Today's kWh, the month and year totals and the history: a source that has no kWh meter of its own (only a power value) went on adding up its last power after it was removed from a widget, and while its device was unavailable or missing. It could add many kWh that never happened. The held power is now forgotten at those moments, and counting starts again with the next report. A released source's entry is also dropped the day after, as intended.
@@ -19,6 +23,7 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 - Energy Flow widget: an answer that was on its way while a newer value arrived no longer puts the old power back. A charger that had just stopped could show its old power for up to a minute.
 - Energy Flow widget: names and status lines wrap onto a second line instead of being cut at once (for example "Borne de recharge" in French, "z fotowoltaiki" in Polish).
 - Energy History widget: the middle figure on the kWh axis was wrong when the top was 5 (it showed 3 instead of 2.5) or 0.5.
+- Energy counted across midnight: up to a minute of energy from before midnight was added to the new day (an EV charging at 11 kW moved about 0.18 kWh every night). Only the part after midnight now counts in the new day.
 - After a restart or a reconnect, a power value read from storage is no longer treated as if it had just arrived. It keeps the time it was measured, so the age rules apply to it. A value from an unavailable device is not taken at all. When a device comes back without a new report, the value it holds is taken back, so a charger or heat pump that only reports changes is counted again at once.
 
 ## [1.2.8] – 2026-12-11
