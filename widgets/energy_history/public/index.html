@@ -14,12 +14,12 @@
   <div id="content" hidden>
     <section class="chart" data-chart="energy">
       <div class="legend" data-legend></div>
-      <svg class="chart__svg" data-svg role="img"></svg>
+      <svg class="chart__svg" data-svg role="group"></svg>
     </section>
 
     <section class="chart" data-chart="share">
       <div class="legend" data-legend></div>
-      <svg class="chart__svg" data-svg role="img"></svg>
+      <svg class="chart__svg" data-svg role="group"></svg>
     </section>
 
     <!-- Figures of the tapped day (today until one is tapped) -->
@@ -450,7 +450,19 @@
           const title = svgEl('title', {});
           title.textContent = `${dateText(day.date, { day: 'numeric', month: 'short' })}: ${series.map((key) => `${t[key]} ${format(key, day[key])}`).join(', ')}${isMarked(day) ? `. ${t.gapsText.replace('{time}', durationText(day.gapMinutes))}` : ''}`;
           hit.append(title);
+          // A day can be picked with the keyboard too: each column is a button with its own text.
+          hit.setAttribute('tabindex', '0');
+          hit.setAttribute('role', 'button');
+          hit.setAttribute('aria-label', title.textContent);
           hit.addEventListener('click', () => select(day.date));
+          hit.addEventListener('keydown', (event) => {
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+            event.preventDefault();
+            select(day.date);
+            // The chart is drawn again: put the focus back on the same day.
+            const again = svg.querySelector(`.hit[data-date="${day.date}"]`);
+            if (again) again.focus();
+          });
           parts.push(hit);
         });
         svg.replaceChildren(...parts);
@@ -645,11 +657,16 @@
 
       let retryTimer = null;
       let loading = false;
+      let lastAnswer = ''; // the last answer without its clock, to skip a redraw when nothing changed
       async function load() {
         if (loading) return;
         loading = true;
         try {
           const result = await withTimeout(Homey.api('GET', '/history'), API_TIMEOUT_MS);
+          const { serverTime, ...content } = result;
+          const answer = JSON.stringify(content);
+          if (answer === lastAnswer && data && !data.starting) return; // the minute refresh found nothing new
+          lastAnswer = answer;
           // The app sends the longest period; this widget shows the days chosen in its settings.
           if (result.days) result.days = result.days.slice(-dayCount);
           data = result;

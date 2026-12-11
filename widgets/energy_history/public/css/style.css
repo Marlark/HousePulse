@@ -111,6 +111,8 @@ body {
 .axis { fill: var(--eh-text-muted); font-size: 9px; }
 .day-selected { fill: var(--eh-line); }
 .hit { fill: transparent; cursor: pointer; }
+.hit:focus { outline: none; }
+.hit:focus-visible { stroke: var(--eh-text-muted); stroke-width: 1.5; }
 
 .readout {
   display: flex;

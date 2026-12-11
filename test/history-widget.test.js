@@ -147,3 +147,36 @@ test('the battery\'s lowest level and its time below the reserve level', async (
   await wait(50);
   assert.match(w.$('#readout').textContent, /Lägsta batterinivå 12\s?%.*Batteri under reserv 50 min/);
 });
+
+test('the minute refresh does not draw again when nothing changed, and does when it did', async () => {
+  let answer = response();
+  const w = loadWidget({ result: () => ({ ...answer, serverTime: Date.now() }) });
+  await wait(50);
+  const bar = w.$('[data-chart="energy"] .bar');
+  bar.setAttribute('data-marker', 'kept');
+
+  w.doc.dispatchEvent(new w.doc.defaultView.Event('visibilitychange')); // asks again, same figures
+  await wait(50);
+  assert.strictEqual(w.calls.length, 2, 'it did ask');
+  assert.strictEqual(w.$('[data-chart="energy"] .bar').getAttribute('data-marker'), 'kept', 'but the drawing was left alone');
+
+  const changed = response();
+  changed.days[changed.days.length - 1].bought = 7;
+  answer = changed;
+  w.doc.dispatchEvent(new w.doc.defaultView.Event('visibilitychange'));
+  await wait(50);
+  assert.strictEqual(w.$('[data-chart="energy"] .bar').getAttribute('data-marker'), null, 'new figures are drawn');
+});
+
+test('a day can be picked with the keyboard, and the focus stays on it', async () => {
+  const w = loadWidget({ result: () => response() });
+  await wait(50);
+  const hits = w.all('[data-chart="energy"] .hit');
+  assert.strictEqual(hits[0].getAttribute('tabindex'), '0');
+  assert.strictEqual(hits[0].getAttribute('role'), 'button');
+  assert.ok(hits[0].getAttribute('aria-label').length > 5, 'it says what the day holds');
+
+  hits[5].dispatchEvent(new w.doc.defaultView.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  assert.match(w.$('#readout').textContent, /Köpt 4,5 kWh/, 'Enter picks the day');
+  assert.strictEqual(w.doc.activeElement.getAttribute('data-date'), '2026-06-14', 'and the focus is on that day again');
+});

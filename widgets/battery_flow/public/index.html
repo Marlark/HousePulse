@@ -542,8 +542,10 @@
         if (shown && totals.incomplete) note.push(t.incomplete.replace('{days}', totals.incomplete));
         if (shown) note.push(t.note);
         $('note').textContent = note.join(' ');
-        renderLive();
-        if (!shown) return;
+        if (!shown) {
+          renderLive();
+          return;
+        }
         renderDrawing(totals);
         renderLive();
         renderTotal('charged', t.charged, kwh(totals.charged));
@@ -554,6 +556,7 @@
 
       let retryTimer = null;
       let loading = false;
+      let lastAnswer = ''; // the last answer without its clock: an unchanged one is not drawn again
       /** Ask again soon (the app is starting, or the first answer failed), while visible. */
       function retrySoon() {
         if (retryTimer) return;
@@ -567,7 +570,13 @@
         loading = true;
         try {
           const first = !data || data.starting;
-          data = await withTimeout(Homey.api('GET', '/flow'), API_TIMEOUT_MS);
+          const result = await withTimeout(Homey.api('GET', '/flow'), API_TIMEOUT_MS);
+          const { serverTime, ...content } = result;
+          const answer = JSON.stringify(content);
+          const unchanged = answer === lastAnswer && !first && !data.starting;
+          lastAnswer = answer;
+          data = result;
+          if (unchanged) return; // drawing again would restart the dash animations for nothing
           render();
           if (first) loadLive();
           if (data.starting) retrySoon();
