@@ -1792,6 +1792,7 @@
       // Several things start a subscribe (the 60 s timer, the page becoming visible, retries): the
       // answer of an older one must not overwrite what a newer one has already shown.
       let subscribeCount = 0;
+      let lastApplied = 0; // the newest subscribe whose answer has been used
 
       async function subscribe() {
         if (sources.size === 0) return;
@@ -1811,7 +1812,10 @@
             },
           }), API_TIMEOUT_MS);
           const receivedAt = Date.now();
-          if (mine !== subscribeCount) return; // a newer subscribe is on its way or has answered
+          // An older answer is dropped only once a newer one has been used. If the newer one fails,
+          // the older one still fills the widget (power values are guarded by their time anyway).
+          if (mine < lastApplied) return;
+          lastApplied = mine;
           if (result && typeof result.serverTime === 'number') {
             clockOffset = Math.round(result.serverTime - (sentAt + receivedAt) / 2);
           }

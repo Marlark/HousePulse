@@ -366,3 +366,17 @@ test('a tick step that throws does not stop the others, and a throwing value han
   assert.doesNotThrow(() => devices.dongle.report('measure_power.solar', 100, new Date()));
   assert.ok(errors.some((line) => line.includes('bang')));
 });
+
+test('a device whose health check keeps failing with an unknown error is taken as gone after three checks', async () => {
+  const { app } = await createApp({ devices: [dongle()], apps: running() });
+  await app.subscribeWidget({ instanceId: 'w1', sourceIds: ['dongle|measure_power.solar'] });
+  const api = await app.getApi();
+  api.devices.getDevice = async () => { throw new Error('device_unreachable'); };
+
+  await app.checkHealth(Date.now() + 6 * MIN);
+  await app.checkHealth(Date.now() + 12 * MIN);
+  assert.ok(app.watchers.has('dongle'), 'two failures in a row are still tolerated');
+  await app.checkHealth(Date.now() + 18 * MIN);
+  assert.ok(!app.watchers.has('dongle'), 'the third one is taken as gone');
+  assert.ok(types(app).includes('device_missing'));
+});
