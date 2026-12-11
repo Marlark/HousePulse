@@ -705,3 +705,55 @@ test('the answer of an older subscribe is dropped when a newer one has started',
   assert.ok(calls >= 3);
   assert.strictEqual(w.value('solar'), '4.10 kW', 'the old, slow answer (100 W) was not applied');
 });
+
+test('the details close with Escape, and focus goes back to the node from the close button', async () => {
+  const live = api();
+  const w = loadWidget({
+    api: (apiPath, body) => (apiPath === '/details'
+      ? Promise.resolve({
+        bucketMs: 900000, end: now(), serverTime: now(), sources: [],
+      })
+      : live(apiPath, body)),
+  });
+  await wait(50);
+  const doc = w.dom.window.document;
+  const grid = doc.querySelector('[data-node="grid"]');
+  grid.click();
+  await wait(40);
+  assert.strictEqual(grid.getAttribute('aria-expanded'), 'true');
+  doc.dispatchEvent(new w.dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  assert.strictEqual(grid.getAttribute('aria-expanded'), 'false', 'Escape closes it');
+
+  grid.click();
+  await wait(40);
+  const close = doc.getElementById('details-close');
+  close.focus();
+  assert.strictEqual(doc.activeElement, close);
+  close.click();
+  assert.strictEqual(grid.getAttribute('aria-expanded'), 'false');
+  assert.strictEqual(doc.activeElement, grid, 'focus is not lost when the panel is hidden');
+});
+
+test('clock times follow the time zone the app sends, not the device\'s', async () => {
+  const measuredAt = Date.UTC(2026, 5, 15, 12, 0); // 12:00 UTC is 02:00 the next day in Kiribati (UTC+14)
+  const live = api({
+    subscribe: (body) => {
+      const result = subscribeWith()(body);
+      result.timeZone = 'Pacific/Kiritimati';
+      result.sources = result.sources.map((s) => (s.id === 'grid' ? { ...s, power: { ...s.power, ts: measuredAt } } : s));
+      return result;
+    },
+  });
+  const w = loadWidget({
+    language: 'en',
+    api: (apiPath, body) => (apiPath === '/details'
+      ? Promise.resolve({
+        bucketMs: 900000, end: now(), serverTime: now(), sources: [],
+      })
+      : live(apiPath, body)),
+  });
+  await wait(50);
+  w.dom.window.document.querySelector('[data-node="grid"]').click();
+  await wait(40);
+  assert.match(w.text('#details-reads'), /\(02:00( AM)?\)/, 'the time is in the zone the app sent');
+});

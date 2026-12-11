@@ -761,8 +761,15 @@
         return approximate ? `≈ ${text}` : text;
       }
 
+      // Homey's time zone, so a phone in another zone shows the same clock times as the History widget.
+      let timeZone;
       function formatTime(ts) {
-        return new Date(ts).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' });
+        const options = { hour: '2-digit', minute: '2-digit' };
+        try {
+          return new Date(ts).toLocaleTimeString(lang, { ...options, timeZone });
+        } catch (err) {
+          return new Date(ts).toLocaleTimeString(lang, options); // a zone this browser does not know
+        }
       }
 
       const settings = (await Promise.resolve(Homey.getSettings())) || {};
@@ -1751,7 +1758,18 @@
         });
       }
       $('details-close').setAttribute('aria-label', t.detailsClose);
-      $('details-close').addEventListener('click', () => toggleDetails(detailRole));
+      /** Close the details. Focus inside the panel would be lost when it is hidden: it goes back to the node. */
+      function closeDetails() {
+        if (!detailRole) return;
+        const node = els.nodes[detailRole].root;
+        const hadFocus = $('details').contains(document.activeElement);
+        toggleDetails(detailRole);
+        if (hadFocus) node.focus();
+      }
+      $('details-close').addEventListener('click', closeDetails);
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeDetails();
+      });
 
       /* ---------------- Auto height ---------------- */
 
@@ -1833,6 +1851,7 @@
             return;
           }
           waitingFor = null;
+          if (result && typeof result.timeZone === 'string') timeZone = result.timeZone;
           applySnapshot(result && result.sources);
           split = (result && result.split) || null;
           voltage = (result && result.voltage) || null;

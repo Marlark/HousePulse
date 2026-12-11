@@ -305,6 +305,7 @@ class HousePulseApp extends Homey.App {
       periods: this.periodsFor(split, now),
       yesterday: this.yesterdayFor(split, now),
       debug: DEBUG_ENABLED,
+      timeZone: this.homey.clock.getTimezone(), // the widgets show clock times in Homey's zone
       serverTime: Date.now(),
     };
   }

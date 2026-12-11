@@ -10,6 +10,8 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ### Fixed
 
+- Energy Flow widget: clock times ("last seen", the time of a reading, the chart readout) use Homey's time zone, like the History widget. A phone in another zone showed different times for the same moment.
+- Energy Flow widget: Escape closes the details of a node, and when the close button is used by keyboard the focus goes back to the node instead of being lost.
 - The three widgets: on older wall tablets (a WebView before Chrome 111 or Safari 16.2) the rings, lines, chart grid and soft fills were invisible, because they use `color-mix()`. They now have a plain grey fallback, and newer browsers look the same as before.
 
 ## [1.2.9] – 2026-12-11
