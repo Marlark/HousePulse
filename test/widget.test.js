@@ -4,6 +4,7 @@ const { test, afterEach } = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
+const LANGUAGES = require('./helpers/languages');
 const { JSDOM, requestInterceptor } = require('jsdom');
 
 const PUBLIC = path.join(__dirname, '..', 'widgets', 'energy_flow_dash', 'public');
@@ -22,6 +23,7 @@ const widgetFiles = requestInterceptor((request) => {
   return new Response(fs.readFileSync(file), { headers: { 'Content-Type': 'application/javascript' } });
 });
 
+const hangingFiles = requestInterceptor(() => new Promise(() => {}));
 const noFiles = requestInterceptor(() => new Response('not found', { status: 404 }));
 
 /**
@@ -29,7 +31,7 @@ const noFiles = requestInterceptor(() => new Response('not found', { status: 404
  * Timeouts are shortened in this test copy only, so tests run in milliseconds.
  */
 function loadWidget({
-  settings = {}, api, language = 'en', fastRenewal = false, hideLanguageFiles = false,
+  settings = {}, api, language = 'en', fastRenewal = false, languageWaitMs = null, languageFiles = 'serve',
 } = {}) {
   let html = fs.readFileSync(path.join(PUBLIC, 'index.html'), 'utf8');
   const logic = fs.readFileSync(path.join(PUBLIC, 'js', 'flow-logic.js'), 'utf8');
@@ -40,6 +42,7 @@ function loadWidget({
     ['const STARTING_RETRY_MS = 5 * 1000;', 'const STARTING_RETRY_MS = 40;'],
     ['const SIGN_HINT_AFTER_MS = 3 * 60 * 1000;', 'const SIGN_HINT_AFTER_MS = 0;'],
   ];
+  if (languageWaitMs !== null) shorten.push(['const LANGUAGE_WAIT_MS = 3 * 1000;', `const LANGUAGE_WAIT_MS = ${languageWaitMs};`]);
   if (fastRenewal) shorten.push(['const RESUBSCRIBE_INTERVAL_MS = 60 * 1000;', 'const RESUBSCRIBE_INTERVAL_MS = 30;']);
   for (const [from, to] of shorten) {
     assert.ok(html.includes(from), `widget changed, update the test: ${from}`);
@@ -48,7 +51,7 @@ function loadWidget({
   html = html.replace(/<link rel="stylesheet"[^>]*>/, '');
 
   const dom = new JSDOM(html, {
-    runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://homey.local/widget/', resources: { interceptors: [hideLanguageFiles ? noFiles : widgetFiles] },
+    runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://homey.local/widget/', resources: { interceptors: [{ serve: widgetFiles, missing: noFiles, hang: hangingFiles }[languageFiles]] },
   });
   const handlers = {};
   const homey = {
@@ -127,9 +130,31 @@ test('loads only the language in use: English none, Swedish one', async () => {
   assert.strictEqual(swedish.text('#message-title'), 'Letar efter energienheter…');
 });
 
+test('a language file that never answers does not hold the start: ready and English texts', async () => {
+  const w = loadWidget({
+    api: () => never(), language: 'sv', languageFiles: 'hang', languageWaitMs: 50,
+  });
+  await wait(150);
+  assert.strictEqual(w.homey.readyCalls, 1);
+  assert.strictEqual(w.text('#message-title'), 'Looking for energy devices…');
+});
+
+test('every language has a file that sets its own texts', async () => {
+  for (const code of LANGUAGES.filter((c) => c !== 'en')) {
+    const w = loadWidget({ api: () => never(), language: code });
+    await wait(30);
+    const title = JSON.parse(w.dom.window.eval(`JSON.stringify(STRINGS.${code} && STRINGS.${code}.searchingTitle)`));
+    assert.ok(title && title !== 'Looking for energy devices…', `${code} has its own texts`);
+    assert.strictEqual(w.text('#message-title'), title);
+    w.close();
+  }
+  const page = fs.readFileSync(path.join(PUBLIC, 'index.html'), 'utf8');
+  assert.ok(page.includes(`const LANGUAGES = ${JSON.stringify(LANGUAGES).replace(/"/g, "'").replace(/,/g, ', ')};`), 'the page lists the app languages');
+});
+
 test('a language whose file does not load falls back to English', async () => {
   // The language code is known, but its file does not load: the page must still start.
-  const missing = loadWidget({ api: () => never(), language: 'it', hideLanguageFiles: true });
+  const missing = loadWidget({ api: () => never(), language: 'it', languageFiles: 'missing' });
   await wait(40);
   assert.strictEqual(missing.text('#message-title'), 'Looking for energy devices…');
   assert.strictEqual(missing.homey.readyCalls, 1);

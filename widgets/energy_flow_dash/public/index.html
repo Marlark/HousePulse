@@ -314,13 +314,18 @@
       return LANGUAGES.includes(lang) ? lang : 'en';
     }
 
-    // Adds the texts of one language to STRINGS. Resolves to the language that can be used: English
-    // when the file is missing or does not load.
+    // How long the start waits for a language file before it goes on in English.
+    const LANGUAGE_WAIT_MS = 3 * 1000;
+
+    // Adds the texts of one language to STRINGS. Resolves to the language whose texts can be used:
+    // English when the file is missing, does not load, or is too slow (Homey shows a spinner until
+    // ready() is called, so the start never waits on it for long).
     function loadLanguage(lang) {
       if (STRINGS[lang]) return Promise.resolve(lang);
       return new Promise((resolve) => {
         const script = document.createElement('script');
-        const done = () => { script.remove(); resolve(STRINGS[lang] ? lang : 'en'); };
+        const done = () => { clearTimeout(timer); script.remove(); resolve(STRINGS[lang] ? lang : 'en'); };
+        const timer = setTimeout(done, LANGUAGE_WAIT_MS);
         script.onload = done;
         script.onerror = done;
         script.src = `js/lang/${lang}.js`;
@@ -338,8 +343,9 @@
       const toggleClass = (el, cls, on) => { if (el.classList.contains(cls) !== on) el.classList.toggle(cls, on); };
       const setStyle = (el, prop, value) => { if (el.style.getPropertyValue(prop) !== value) el.style.setProperty(prop, value); };
 
-      const lang = await loadLanguage(pickLanguage(Homey));
-      const t = STRINGS[lang];
+      // Numbers and times follow the language Homey uses, also when its texts fall back to English.
+      const lang = pickLanguage(Homey);
+      const t = STRINGS[await loadLanguage(lang)];
       const fmt1 = new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
       const fmt2 = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       const fmt0 = new Intl.NumberFormat(lang, { maximumFractionDigits: 0 });
