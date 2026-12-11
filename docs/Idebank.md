@@ -14,27 +14,23 @@ Listan från 2026-12-06 är byggd, se [Byggt och släppt som testversion](#byggt
 
 | Plats | Idé | Varför här | Arbete |
 |---|---|---|---|
-| 1 | **O7. Lätt förnyelse i stället för full prenumeration** | Det är det största återkommande arbetet för en väggplatta som alltid visar Energy Flow: varje minut konfigurerar appen om rollerna, kontrollerar mätarna och bygger om hela svaret. Den fulla förnyelsen behövs ändå var femte minut. Det är inte mätt: användaren i mätningarna nedan hade bara cirka 20 anrop per dygn. | Litet–medel |
-| 2 | **O2. Spara historiksvaret en kort stund** | Tar bort det dubbla arbetet när flera dashboards är öppna. Widgetarna ritar redan inte om när svaret är lika (1.2.10), så vinsten är nu på appens sida. Svaret får inte bli så gammalt att siffrorna ser fel ut. | Litet–medel |
-| 3 | **O3. Skicka bara de dagar widgeten visar** | Mycket litet arbete och ingen risk. Vinsten per anrop är liten, men den kan göras tillsammans med O2 i samma ändring. | Litet |
-| 4 | **9. Importera CSV** | Den enda idén som skyddar användarens data: efter en ominstallation eller vid byte till en ny Homey försvinner historiken i dag. Kräver noggrann kontroll av filen och får inte skriva över dagar som redan finns. Exporten saknar vissa uppgifter, så importen återställer inte allt. | Medel |
-| 5 | **13. Fler extra förbrukare** | Min gissning är att många hem har flera egna förbrukare: värmepump, bastu och pool finns ofta tillsammans. Det är inte bekräftat av någon användare. Layouten är trång på små platser, så den bör provas på smala kolumner. Varje förbrukare behöver egna värden för dagens kWh. | Medel |
-| 6 | **8. Dagens kurva** | Ger en översikt över dagen som inget annat i appen ger. Störst av idéerna, och 24-timmarsdiagrammet i detaljpanelen täcker en del av behovet. Bygg efter att 9 och 13 har visat vad användarna ber om. | Medel–stort |
-| 7 | **O8. Samla hemuppdateringen** | Mät först med diagnostikrapportens belastningssiffror. Effekttopparna räknas på tid och måste testas noga. Datumformateraren är redan gjord en gång per tidszon (1.2.10), så vinsten kan vara mindre än den var. | Litet–medel |
-| 8 | **5. Rekord** | Billigt att visa men mest för nöjes skull. Rekorden måste sparas separat från daghistoriken. | Medel |
-| 9 | **O4. Skicka en signal i stället för att fråga** | Mer kod än O2 för ungefär samma vinst. Gör O2 först, och bygg den här bara om O2 inte räcker. | Medel |
-| 10 | **O5. Dela upp språken i separata filer** | Snabbare start på väggplattor, men medför ett nytt steg i översättningstestet. | Medel |
-| 11 | **4. Fasström i en egen widget** | Energy Flow visar redan fasströmmen. | Medel |
-| 12 | **3. Kompakt widget** | Visar inget nytt. Bygg bara om någon ber om en mindre widget. | Medel |
-| 13 | **7. Grundlast** | Svår att räkna rätt: batteri och billaddning på natten stör mätningen. | Medel–stort |
-| 14 | **10. Behåll historiken vid byte av mätare** | Ovanligt, och ett fel ger felaktiga toppar. | Medel |
-| 15 | **14. Annan produktion än sol** | Sällsynt, och självförsörjningen måste byggas om för en annan källa. | Medel |
+| 1 | **9. Importera CSV** | Den enda idén som skyddar användarens data: efter en ominstallation eller vid byte till en ny Homey försvinner historiken i dag. Kräver noggrann kontroll av filen och får inte skriva över dagar som redan finns. Exporten saknar vissa uppgifter, så importen återställer inte allt. | Medel |
+| 2 | **13. Fler extra förbrukare** | Min gissning är att många hem har flera egna förbrukare: värmepump, bastu och pool finns ofta tillsammans. Det är inte bekräftat av någon användare. Layouten är trång på små platser, så den bör provas på smala kolumner. Varje förbrukare behöver egna värden för dagens kWh. | Medel |
+| 3 | **8. Dagens kurva** | Ger en översikt över dagen som inget annat i appen ger. Störst av idéerna, och 24-timmarsdiagrammet i detaljpanelen täcker en del av behovet. Bygg efter att 9 och 13 har visat vad användarna ber om. | Medel–stort |
+| 4 | **O8. Samla hemuppdateringen** | Mät först med diagnostikrapportens belastningssiffror. Effekttopparna räknas på tid och måste testas noga. Datumformateraren är redan gjord en gång per tidszon (1.2.10), så vinsten kan vara mindre än den var. | Litet–medel |
+| 5 | **5. Rekord** | Billigt att visa men mest för nöjes skull. Rekorden måste sparas separat från daghistoriken. | Medel |
+| 6 | **O4. Skicka en signal i stället för att fråga** | Mer kod än O2 för ungefär samma vinst. O2 är byggd: bygg den här bara om den inte räcker. | Medel |
+| 7 | **O5. Dela upp språken i separata filer** | Snabbare start på väggplattor, men medför ett nytt steg i översättningstestet. | Medel |
+| 8 | **4. Fasström i en egen widget** | Energy Flow visar redan fasströmmen. | Medel |
+| 9 | **3. Kompakt widget** | Visar inget nytt. Bygg bara om någon ber om en mindre widget. | Medel |
+| 10 | **7. Grundlast** | Svår att räkna rätt: batteri och billaddning på natten stör mätningen. | Medel–stort |
+| 11 | **10. Behåll historiken vid byte av mätare** | Ovanligt, och ett fel ger felaktiga toppar. | Medel |
+| 12 | **14. Annan produktion än sol** | Sällsynt, och självförsörjningen måste byggas om för en annan källa. | Medel |
 
 **Hur ordningen är satt**
-- Plats 1–3 är optimeringar med litet arbete och låg risk. De ger mest för hem med en väggplatta som alltid visar widgetarna. För hem där dashboarden sällan är öppen (se mätningarna nedan) ger de lite.
-- Plats 4–6 är de funktioner som ger användaren mest: data som inte går förlorad, fler förbrukare och en dagsöversikt.
-- Plats 7–15 väntar tills någon ber om dem eller tills mätningar visar ett behov.
-- Optimeringarna O1, O6, O9, O10 och O11 är byggda och står inte med.
+- Plats 1–3 är de funktioner som ger användaren mest: data som inte går förlorad, fler förbrukare och en dagsöversikt.
+- Plats 4–12 väntar tills någon ber om dem eller tills mätningar visar ett behov.
+- Optimeringarna O1, O2, O3, O6, O7, O9, O10 och O11 är byggda och står inte med. O2, O3 och O7 byggdes 2026-12-11 och är inte mätta på riktiga hem än, se [Byggt och släppt som testversion](#byggt-och-släppt-som-testversion).
 
 ## Kvar att bygga
 
@@ -54,15 +50,12 @@ Numren följer prioriteten. Förslaget är från 2026-12-01. Ordningen bygger p�
 
 ## Optimeringar
 
-Idéer för att göra appen snabbare och lättare. Appen är redan väl optimerad på flera sätt: realtidsvärden skickas högst en gång per sekund, sparningen skriver bara det som har ändrats, widgetarna skriver bara till sidan när något har ändrats, och enhetslistan sparas i 30 sekunder. En användares rapport visade 26 MB minne efter 383 minuters drift. Vinsterna här är därför små, och mätningen (O1) är gjord och visas i diagnostikrapporten, så mät först. Numren O2–O11 är en egen lista (O1, O6, O9, O10 och O11 är byggda) och hör inte ihop med numren ovan. Förslaget är från 2026-12-03.
+Idéer för att göra appen snabbare och lättare. Appen är redan väl optimerad på flera sätt: realtidsvärden skickas högst en gång per sekund, sparningen skriver bara det som har ändrats, widgetarna skriver bara till sidan när något har ändrats, och enhetslistan sparas i 30 sekunder. En användares rapport visade 26 MB minne efter 383 minuters drift. Vinsterna här är därför små, och mätningen (O1) är gjord och visas i diagnostikrapporten, så mät först. Numren O2–O11 är en egen lista (O1, O2, O3, O6, O7, O9, O10 och O11 är byggda) och hör inte ihop med numren ovan. Förslaget är från 2026-12-03.
 
 | Idé | Beskrivning | Arbete | Notering |
 |---|---|---|---|
-| O2. Spara historiksvaret en kort stund | Historik- och batteri-widgetarna uppdateras var 60:e sekund. Varje gång räknar appen om dagens siffror, sparar dem och går igenom 62 dagar. Ett svar som sparas i 30–60 sekunder tar bort det dubbla arbetet. | Litet–medel | Mest värt när flera dashboards eller väggplattor är öppna. Svaret får inte bli så gammalt att siffrorna ser fel ut. |
-| O3. Skicka bara de dagar widgeten visar | Appen skickar alltid 62 dagar, och widgeten klipper bort resten. Widgeten kan be om 7 eller 30 dagar. | Litet | Liten vinst per anrop. |
-| O4. Skicka en signal i stället för att fråga | Historik- och batteri-widgetarna hämtar data varje minut, även när inget har ändrats. Appen kan skicka en signal när siffrorna ändras. | Medel | Mer kod än O2 för ungefär samma vinst. Gör O2 först. |
+| O4. Skicka en signal i stället för att fråga | Historik- och batteri-widgetarna hämtar data varje minut, även när inget har ändrats. Appen kan skicka en signal när siffrorna ändras. | Medel | Mer kod än O2 för ungefär samma vinst. O2 är byggd: bygg den här bara om den inte räcker. |
 | O5. Dela upp språken i separata filer | Energy Flow-widgeten bär alla 10 språken inbyggda, ungefär 45 kB text, och använder bara ett. Varje språk kan ligga i en egen fil som läses in vid behov. | Medel | Går snabbare att starta på väggplattor. Översättningstestet måste också läsa de nya filerna. |
-| O7. Lätt förnyelse i stället för full prenumeration | Energy Flow förnyar sin prenumeration var 60:e sekund. Varje gång konfigurerar appen om rollerna, kontrollerar mätarna och bygger om hela svaret. När inget är ändrat räcker en lätt signal som visar att widgeten lever. | Litet–medel | Den fulla förnyelsen rättar missade händelser och klockskillnader, så den behövs ändå då och då, till exempel var femte minut. |
 | O8. Samla hemuppdateringen | Varje värde från varje följd enhet kör åtta kontroller: effekttoppar, laddning, dagens toppar, solstopp och flödeskort. Kontrollerna körs högst en gång per sekund i stället. | Litet–medel | Effekttopparna räknas på tid och måste testas noga så att de inte blir fel. Mät först med diagnostikrapportens belastningssiffror. |
 
 **Mätning 2026-12-06** (en användare, 11 timmar, dashboarden sällan öppen):
@@ -117,3 +110,9 @@ Byggt 2026-12-07 och släppt i 1.2.7:
 
 - **CSV-exporten** har tre nya kolumner sist: tid utan nät, batteriets lägsta nivå och tid under reservnivån.
 - **Batteriet står stilla** använder reservnivån från Energy Flow-widgeten som gräns för "nästan tomt" (upp till 2 procentenheter över), och 10 % utan reservnivå.
+
+Byggt 2026-12-11, efter 1.2.10 (ännu inte släppt):
+
+- **Lätt förnyelse (O7):** Energy Flow säger varje minut bara "jag är kvar". Månads- och årssummorna och jämförelsen med igår följer med i svaret. Hela förnyelsen körs var femte minut, när widgeten visas igen och när appen inte känner widgeten, till exempel efter en omstart.
+- **Svaret sparas en kort stund (O2):** Historik- och batteri-widgetarna får samma svar i 30 sekunder, och det slängs vid varje ny sparning av siffrorna. Appen sparar inte historiken igen om det gjordes för mindre än 30 sekunder sedan.
+- **Bara de dagar widgeten visar (O3):** Historikwidgeten ber om 7 eller 30 dagar. Fungerar inte frågan på en Homey ber den om alla som förut. Batteri-widgeten ber fortfarande om 30, eftersom den kan växla mellan 7 och 30 dagar.
