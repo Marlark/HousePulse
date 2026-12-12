@@ -1121,7 +1121,7 @@
         const meter = curveOf('home');
         const extra = curveOf('extra');
         return meter && extra
-          ? meter.map((v, i) => (v === null || extra[i] === null ? null : FlowLogic.homeRest(v, extra[i])))
+          ? meter.map((v, i) => FlowLogic.homeRest(v, extra[i]))
           : meter;
       }
 

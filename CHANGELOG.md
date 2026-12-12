@@ -14,6 +14,7 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ### Fixed
 
+- Energy Flow widget: the 24-hour curve of Home is no longer empty while the extra consumer (for example a heat pump) has no value. Like the Home node itself, it then shows the whole consumption of the house.
 - The 24-hour curve of a node no longer has a gap after HousePulse starts again, for devices that only report when a value changes (solar at night, a resting charger, a battery). Their value has held since their last report, and the curve now shows that. Devices that report all the time still show a gap for the time HousePulse was not running.
 
 ### Changed

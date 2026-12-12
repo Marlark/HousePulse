@@ -349,7 +349,8 @@
   /**
    * The Home node's calculated curve from the role curves. A role that is null is not set up; a
    * point where a set-up role has no value is unknown rather than counted as 0. With an extra
-   * consumer, the curve is the rest of the house, like the Home node.
+   * consumer, the curve is the rest of the house, like the Home node: where the extra consumer
+   * has no value, nothing is taken off and the point shows the whole consumption.
    */
   function homeCurve({
     grid, solar = null, ev = null, battery = null, extra = null,
@@ -357,7 +358,7 @@
     if (!grid) return null;
     return grid.map((_, i) => {
       const at = (curve) => (curve ? curve[i] : 0);
-      if ([grid, solar, ev, battery, extra].some((curve) => at(curve) === null)) return null;
+      if ([grid, solar, ev, battery].some((curve) => at(curve) === null)) return null;
       const total = Math.max(0, calcHome({
         grid: at(grid), solar: at(solar), ev: at(ev), battery: at(battery),
       }));
