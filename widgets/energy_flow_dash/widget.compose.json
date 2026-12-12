@@ -898,6 +898,21 @@
           }
         },
         {
+          "id": "90",
+          "title": {
+            "en": "90 minutes",
+            "sv": "90 minuter",
+            "no": "90 minutter",
+            "da": "90 minutter",
+            "de": "90 Minuten",
+            "nl": "90 minuten",
+            "fr": "90 minutes",
+            "es": "90 minutos",
+            "it": "90 minuti",
+            "pl": "90 minut"
+          }
+        },
+        {
           "id": "0",
           "title": {
             "en": "Never",

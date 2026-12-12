@@ -8,6 +8,10 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+### Added
+
+- Energy Flow widget: **Mark values as old after** has a new choice, 90 minutes, for devices that report only now and then (a heat pump that reports every 20 to 60 minutes).
+
 ### Fixed
 
 - The 24-hour curve of a node no longer has a gap after HousePulse starts again, for devices that only report when a value changes (solar at night, a resting charger, a battery). Their value has held since their last report, and the curve now shows that. Devices that report all the time still show a gap for the time HousePulse was not running.
