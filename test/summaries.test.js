@@ -341,6 +341,27 @@ test('details API: curves and the kWh meters read, saved with the app\'s state',
   await assert.rejects(api.details({ homey, body: {} }));
 });
 
+test('power history: a value held since its last report fills the empty quarter hours, and only those', () => {
+  const history = new PowerHistory();
+  history.update('a', 800, 5 * HOUR);
+  history.update('a', 800, 5 * HOUR + 5 * MIN); // counted before: stays
+  history.fillSince('a', 0, 3 * HOUR + 10 * MIN, 5 * HOUR + 5 * MIN);
+  const curve = history.curve('a', 5 * HOUR + 5 * MIN);
+  assert.deepStrictEqual(curve.slice(-9, -1), Array(8).fill(0), 'from the report until the quarter hour counted before');
+  assert.strictEqual(curve.at(-1), 800, 'the quarter hour already counted keeps its own figure');
+  assert.strictEqual(curve.at(-10), null, 'nothing before the report');
+  history.fillSince('b', 5, -48 * HOUR, 0);
+  assert.strictEqual(history.curve('b', 0).filter((v) => v === 5).length, PowerHistory.BUCKETS - 1, 'at most 24 hours, the quarter hour just starting has nothing yet');
+});
+
+test('after a restart a silent device shows its held value for the time since it reported', async () => {
+  const { app } = await setUp();
+  const curve = app.getDetails({ sourceIds: ['car'] }).sources[0].curve;
+  // The test devices last reported an hour ago: the value counts from then, not as a gap.
+  assert.deepStrictEqual(curve.slice(-5, -1), [0, 0, 0, 0], JSON.stringify(curve.slice(-6)));
+  assert.strictEqual(curve.at(-6), null, 'and not before it reported');
+});
+
 test('details curve: a device that reports only changes stays on its last value, with no gap', async () => {
   const { app, devices } = await setUp();
   devices.car.report('measure_power', 700, new Date());

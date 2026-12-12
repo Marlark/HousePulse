@@ -8,6 +8,10 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+### Fixed
+
+- The 24-hour curve of a node no longer has a gap after HousePulse starts again, for devices that only report when a value changes (solar at night, a resting charger, a battery). Their value has held since their last report, and the curve now shows that. Devices that report all the time still show a gap for the time HousePulse was not running.
+
 ### Changed
 
 - Energy Flow widget: every minute the widget now only tells the app that it is still there. The full renewal (roles, meters and the whole snapshot) runs every 5 minutes, when the widget is shown again, and whenever the app does not know the widget (for example after a restart). Live values still arrive as events. This is much less work for a wall tablet that always shows the widget.
