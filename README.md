@@ -141,7 +141,7 @@ If the solar device reports production while the sun is down (from Homey's locat
 | Main fuse | Not set (default), 16–63 A. The widget warns when a phase reaches 90 % of it. |
 | Home battery capacity (kWh) | Optional, 0 = unknown. With several batteries, their total. Used by [battery health](#battery-health). |
 | Home battery reserve level (%) | Optional, 0 = not set. The Energy History widget then shows how long each day the battery was below it. |
-| Mark values as old after | 5, 10 (default) or 30 minutes, or never |
+| Mark values as old after | 5, 10 (default), 30 or 90 minutes, or never |
 | Show today's totals (kWh) | On by default |
 | Turn off the moving dots | Off by default. Saves work on older wall tablets; the lines still show where the power goes. The dots are also off when the device asks for reduced motion. |
 
