@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- homey-widget-full: no Homey padding; the widget has its own spacing (and auto height measures it) -->
+<body class="homey-widget-full">
+<main id="root">
+
+  <p id="message" class="message" hidden></p>
+
+  <div id="content" hidden>
+    <div id="phases"></div>
+    <p id="warning" class="warning" hidden></p>
+    <p id="note" class="note"></p>
+  </div>
+
+</main>
+
+  <script>
+    'use strict';
+
+    const REFRESH_MS = 10 * 1000;
+    const API_TIMEOUT_MS = 10 * 1000;
+    const STARTING_RETRY_MS = 5 * 1000;
+
+    // Languages follow Homey's language codes (see test/helpers/languages.js).
+    const STRINGS = {
+      en: {
+        loading: 'Loading…',
+        starting: 'HousePulse is starting…',
+        error: 'Could not load the figures. Retrying shortly…',
+        notConfigured: 'Add the Energy Flow widget and choose a grid meter. This widget follows its devices.',
+        noCurrent: 'No phase currents yet. Choose a meter that reports current per phase in the Energy Flow widget.',
+        title: 'Phase current',
+        phase: 'Phase {n}',
+        maxToday: 'max {value} today',
+        warning: '{phase} reached {value} at {time}, close to the {fuse} main fuse.',
+        redLine: 'Red line: {share} of the main fuse ({value}).',
+        noFuse: 'Set the main fuse in the Energy Flow widget to see how close you are.',
+      },
+      sv: {
+        loading: 'Hämtar…',
+        starting: 'HousePulse startar…',
+        error: 'Kunde inte hämta värdena. Försöker igen strax…',
+        notConfigured: 'Lägg till widgeten Energiflöde och välj en elmätare. Den här widgeten följer dess enheter.',
+        noCurrent: 'Inga fasströmmar ännu. Välj en mätare som rapporterar ström per fas i widgeten Energiflöde.',
+        title: 'Fasström',
+        phase: 'Fas {n}',
+        maxToday: 'max {value} idag',
+        warning: '{phase} nådde {value} kl. {time}, nära huvudsäkringen på {fuse}.',
+        redLine: 'Röd linje: {share} av huvudsäkringen ({value}).',
+        noFuse: 'Ange huvudsäkringen i widgeten Energiflöde för att se hur nära du är.',
+      },
+      no: {
+        loading: 'Henter…',
+        starting: 'HousePulse starter…',
+        error: 'Kunne ikke hente verdiene. Prøver igjen snart…',
+        notConfigured: 'Legg til widgeten Energiflyt og velg en strømmåler. Denne widgeten følger enhetene der.',
+        noCurrent: 'Ingen fasestrømmer ennå. Velg en måler som rapporterer strøm per fase i widgeten Energiflyt.',
+        title: 'Fasestrøm',
+        phase: 'Fase {n}',
+        maxToday: 'maks {value} i dag',
+        warning: '{phase} nådde {value} kl. {time}, nær hovedsikringen på {fuse}.',
+        redLine: 'Rød linje: {share} av hovedsikringen ({value}).',
+        noFuse: 'Angi hovedsikringen i widgeten Energiflyt for å se hvor nær du er.',
+      },
+      da: {
+        loading: 'Henter…',
+        starting: 'HousePulse starter…',
+        error: 'Kunne ikke hente værdierne. Prøver igen om lidt…',
+        notConfigured: 'Tilføj widgetten Energiflow og vælg en elmåler. Denne widget følger dens enheder.',
+        noCurrent: 'Ingen fasestrømme endnu. Vælg en måler, der rapporterer strøm pr. fase, i widgetten Energiflow.',
+        title: 'Fasestrøm',
+        phase: 'Fase {n}',
+        maxToday: 'maks. {value} i dag',
+        warning: '{phase} nåede {value} kl. {time}, tæt på hovedsikringen på {fuse}.',
+        redLine: 'Rød linje: {share} af hovedsikringen ({value}).',
+        noFuse: 'Angiv hovedsikringen i widgetten Energiflow for at se, hvor tæt du er.',
+      },
+      de: {
+        loading: 'Wird geladen…',
+        starting: 'HousePulse startet…',
+        error: 'Werte konnten nicht geladen werden. Neuer Versuch in Kürze…',
+        notConfigured: 'Füge das Widget Energiefluss hinzu und wähle einen Stromzähler. Dieses Widget folgt dessen Geräten.',
+        noCurrent: 'Noch keine Phasenströme. Wähle im Widget Energiefluss einen Zähler, der den Strom je Phase meldet.',
+        title: 'Phasenstrom',
+        phase: 'Phase {n}',
+        maxToday: 'max. {value} heute',
+        warning: '{phase} erreichte {value} um {time}, nahe an der Hauptsicherung mit {fuse}.',
+        redLine: 'Rote Linie: {share} der Hauptsicherung ({value}).',
+        noFuse: 'Gib im Widget Energiefluss die Hauptsicherung an, um zu sehen, wie nah du bist.',
+      },
+      nl: {
+        loading: 'Laden…',
+        starting: 'HousePulse start…',
+        error: 'Kon de waarden niet laden. Zo meteen opnieuw…',
+        notConfigured: 'Voeg de widget Energiestroom toe en kies een energiemeter. Deze widget volgt die apparaten.',
+        noCurrent: 'Nog geen fasestromen. Kies in de widget Energiestroom een meter die de stroom per fase meldt.',
+        title: 'Fasestroom',
+        phase: 'Fase {n}',
+        maxToday: 'max {value} vandaag',
+        warning: '{phase} bereikte {value} om {time}, dicht bij de hoofdzekering van {fuse}.',
+        redLine: 'Rode lijn: {share} van de hoofdzekering ({value}).',
+        noFuse: 'Stel in de widget Energiestroom de hoofdzekering in om te zien hoe dicht je erbij bent.',
+      },
+      fr: {
+        loading: 'Chargement…',
+        starting: 'HousePulse démarre…',
+        error: 'Impossible de charger les valeurs. Nouvel essai bientôt…',
+        notConfigured: 'Ajoutez le widget Flux énergétique et choisissez un compteur de réseau. Ce widget suit ses appareils.',
+        noCurrent: 'Pas encore de courant par phase. Choisissez dans le widget Flux énergétique un compteur qui indique le courant de chaque phase.',
+        title: 'Courant par phase',
+        phase: 'Phase {n}',
+        maxToday: 'max {value} aujourd\'hui',
+        warning: '{phase} a atteint {value} à {time}, près du fusible principal de {fuse}.',
+        redLine: 'Ligne rouge : {share} du fusible principal ({value}).',
+        noFuse: 'Indiquez le fusible principal dans le widget Flux énergétique pour voir la marge.',
+      },
+      es: {
+        loading: 'Cargando…',
+        starting: 'HousePulse se está iniciando…',
+        error: 'No se pudieron cargar los valores. Se reintentará en breve…',
+        notConfigured: 'Añade el widget Flujo de energía y elige un contador de red. Este widget sigue sus dispositivos.',
+        noCurrent: 'Aún no hay corrientes por fase. Elige en el widget Flujo de energía un contador que informe la corriente de cada fase.',
+        title: 'Corriente por fase',
+        phase: 'Fase {n}',
+        maxToday: 'máx. {value} hoy',
+        warning: '{phase} llegó a {value} a las {time}, cerca del fusible principal de {fuse}.',
+        redLine: 'Línea roja: {share} del fusible principal ({value}).',
+        noFuse: 'Indica el fusible principal en el widget Flujo de energía para ver lo cerca que estás.',
+      },
+      it: {
+        loading: 'Caricamento…',
+        starting: 'HousePulse si sta avviando…',
+        error: 'Impossibile caricare i valori. Nuovo tentativo a breve…',
+        notConfigured: 'Aggiungi il widget Flusso energetico e scegli un contatore di rete. Questo widget segue i suoi dispositivi.',
+        noCurrent: 'Ancora nessuna corrente di fase. Nel widget Flusso energetico scegli un contatore che indichi la corrente di ogni fase.',
+        title: 'Corrente per fase',
+        phase: 'Fase {n}',
+        maxToday: 'max {value} oggi',
+        warning: '{phase} ha raggiunto {value} alle {time}, vicino al fusibile principale da {fuse}.',
+        redLine: 'Linea rossa: {share} del fusibile principale ({value}).',
+        noFuse: 'Imposta il fusibile principale nel widget Flusso energetico per vedere quanto sei vicino.',
+      },
+      pl: {
+        loading: 'Ładowanie…',
+        starting: 'HousePulse się uruchamia…',
+        error: 'Nie udało się pobrać wartości. Ponowna próba za chwilę…',
+        notConfigured: 'Dodaj widżet Przepływ energii i wybierz licznik sieciowy. Ten widżet korzysta z jego urządzeń.',
+        noCurrent: 'Brak jeszcze prądów fazowych. W widżecie Przepływ energii wybierz licznik podający prąd na każdej fazie.',
+        title: 'Prąd fazowy',
+        phase: 'Faza {n}',
+        maxToday: 'maks. {value} dzisiaj',
+        warning: '{phase}: {value} o {time}, blisko bezpiecznika głównego {fuse}.',
+        redLine: 'Czerwona linia: {share} bezpiecznika głównego ({value}).',
+        noFuse: 'Ustaw bezpiecznik główny w widżecie Przepływ energii, aby widzieć zapas.',
+      },
+    };
+
+    const withTimeout = (promise, ms) => new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(`Timed out after ${ms} ms`)), ms);
+      promise.then(
+        (value) => { clearTimeout(timer); resolve(value); },
+        (err) => { clearTimeout(timer); reject(err); },
+      );
+    });
+
+    function onHomeyReady(Homey) {
+      const lang = String(Homey.i18n && Homey.i18n.getLanguage ? Homey.i18n.getLanguage() : 'en').slice(0, 2);
+      const t = STRINGS[lang] || STRINGS.en;
+      const $ = (id) => document.getElementById(id);
+      const el = (tag, className, text) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      };
+      const number = (value, digits) => {
+        try {
+          return new Intl.NumberFormat(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+        } catch (err) {
+          return value.toFixed(digits);
+        }
+      };
+      let data = null;
+      let reportedHeight = 0;
+
+      function showMessage(text) {
+        $('message').textContent = text;
+        $('message').hidden = false;
+        $('content').hidden = true;
+      }
+
+      function measureHeight() {
+        const style = window.getComputedStyle(document.body);
+        const padding = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
+        return Math.ceil($('root').getBoundingClientRect().height + padding);
+      }
+      function updateHeight() {
+        const height = measureHeight();
+        if (height <= 0 || Math.abs(height - reportedHeight) < 2) return;
+        reportedHeight = height;
+        if (typeof Homey.setHeight === 'function') Homey.setHeight(height);
+      }
+
+      const WARN_SHARE = 0.9;
+      const amps = (value) => `${number(value, 1)} A`;
+      const phaseLabel = (name) => {
+        const match = /^L(\d)$/.exec(name);
+        return match ? t.phase.replace('{n}', match[1]) : name || t.title;
+      };
+      const clock = (ts) => {
+        try {
+          return new Intl.DateTimeFormat(lang, { timeZone: data.timeZone, hour: '2-digit', minute: '2-digit' }).format(new Date(ts));
+        } catch (err) {
+          return new Date(ts).toLocaleTimeString().slice(0, 5);
+        }
+      };
+
+      function render() {
+        if (!data.configured || !data.phases.length) {
+          showMessage(data.configured ? t.noCurrent : t.notConfigured);
+          return;
+        }
+        $('message').hidden = true;
+        $('content').hidden = false;
+        const { fuse } = data;
+        // The whole bar is the main fuse; without one, a scale the highest value fits in.
+        const full = fuse || Math.max(25, ...data.phases.map((p) => Math.max(p.amps || 0, p.max || 0)));
+        const width = (value) => `${Math.min(100, (value / full) * 100).toFixed(1)}%`;
+        $('phases').replaceChildren(...data.phases.map((p) => {
+          const row = el('div', 'phase');
+          const head = el('div', 'phase__head');
+          const values = el('span', 'phase__values');
+          values.append(el('b', null, p.amps === null ? '—' : amps(p.amps)));
+          if (p.max !== null) values.append(document.createTextNode(` · ${t.maxToday.replace('{value}', amps(p.max))}`));
+          head.append(el('span', null, phaseLabel(p.phase)), values);
+          const bar = el('div', 'phase__bar');
+          const fill = el('div', 'phase__fill');
+          fill.style.width = width(p.amps || 0);
+          if (fuse && p.amps >= fuse * WARN_SHARE) fill.classList.add('is-high');
+          bar.append(fill);
+          if (fuse) {
+            const line = el('div', 'phase__limit');
+            line.style.left = width(fuse * WARN_SHARE);
+            bar.append(line);
+          }
+          row.append(head, bar);
+          return row;
+        }));
+
+        const top = data.phases.filter((p) => p.max !== null).sort((a, b) => b.max - a.max)[0];
+        const warn = Boolean(fuse && top && top.max >= fuse * WARN_SHARE);
+        $('warning').hidden = !warn;
+        if (warn) {
+          $('warning').textContent = t.warning.replace('{phase}', phaseLabel(top.phase)).replace('{value}', amps(top.max))
+            .replace('{time}', clock(top.maxAt)).replace('{fuse}', `${number(fuse, 0)} A`);
+        }
+        $('note').textContent = fuse
+          ? t.redLine.replace('{share}', `${number(WARN_SHARE * 100, 0)} %`).replace('{value}', amps(fuse * WARN_SHARE))
+          : t.noFuse;
+      }
+
+      let retryTimer = null;
+      let loading = false;
+      async function load() {
+        if (loading) return;
+        loading = true;
+        try {
+          data = await withTimeout(Homey.api('GET', '/phases'), API_TIMEOUT_MS);
+          if (data.starting) {
+            showMessage(t.starting);
+            if (!retryTimer) retryTimer = setTimeout(() => { retryTimer = null; load(); }, STARTING_RETRY_MS);
+          } else {
+            render();
+          }
+        } catch (err) {
+          console.error('HousePulse: could not load the figures', err);
+          if (!data || data.starting) showMessage(t.error);
+        } finally {
+          loading = false;
+        }
+        updateHeight();
+      }
+
+      // Tell Homey the widget is ready before talking to the app, which may still be starting.
+      showMessage(t.loading);
+      reportedHeight = measureHeight();
+      Homey.ready({ height: reportedHeight || undefined });
+      load();
+
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(() => requestAnimationFrame(updateHeight)).observe($('root'));
+      }
+
+      // Paused while the dashboard is not visible; caught up when it is shown again.
+      let timer = null;
+      const start = () => { if (!timer) timer = setInterval(load, REFRESH_MS); };
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          clearInterval(timer);
+          timer = null;
+          return;
+        }
+        start();
+        load();
+      });
+      if (document.visibilityState !== 'hidden') start();
+    }
+  </script>
+</body>
+</html>

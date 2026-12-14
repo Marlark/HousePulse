@@ -1,0 +1,151 @@
+'use strict';
+
+/** The phase current widget: what the app answers and what the page shows. */
+
+const { test, mock, afterEach } = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+const { JSDOM } = require('jsdom');
+const PhaseCurrent = require('../lib/PhaseCurrent');
+const { FakeDevice, createApp, flush } = require('./helpers/fakeHomey');
+
+delete process.env.DEBUG;
+
+const ROOT = path.join(__dirname, '..', 'widgets');
+const MIN = 60 * 1000;
+// Noon in Stockholm.
+const NOON = Date.parse('2026-06-15T10:00:00Z');
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const open = [];
+afterEach(() => {
+  mock.timers.reset();
+  for (const dom of open.splice(0)) dom.window.close();
+});
+
+function loadWidget(widget, result, { language = 'en', settings = {} } = {}) {
+  const html = fs.readFileSync(path.join(ROOT, widget, 'public', 'index.html'), 'utf8')
+    .replace(/<link rel="stylesheet"[^>]*>/, '');
+  const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://homey.local/widget/' });
+  open.push(dom);
+  const calls = [];
+  dom.window.console.error = () => {};
+  dom.window.onHomeyReady({
+    getSettings: () => settings,
+    ready() {},
+    setHeight() {},
+    i18n: { getLanguage: () => language },
+    api: async (method, apiPath) => {
+      calls.push(apiPath);
+      return result();
+    },
+  });
+  const doc = dom.window.document;
+  return {
+    calls, $: (selector) => doc.querySelector(selector), all: (selector) => [...doc.querySelectorAll(selector)],
+  };
+}
+
+async function setUp({ mainFuse = 20, now = NOON } = {}) {
+  mock.timers.enable({ apis: ['Date'], now });
+  const grid = new FakeDevice({
+    id: 'grid',
+    name: 'grid',
+    capabilities: {
+      measure_power: 0, 'measure_current.phase1': 0, 'measure_current.phase2': 0, 'measure_current.phase3': 0,
+    },
+  });
+  const world = await createApp({ devices: [grid], homeMeters: [] });
+  await world.app.subscribeWidget({
+    instanceId: 'w1',
+    sourceIds: ['grid'],
+    split: {
+      grid: ['grid'], solar: [], battery: [], ev: [], invert: {}, mainFuse,
+    },
+  });
+  await flush();
+  const report = async (values) => {
+    for (const [capability, value] of Object.entries(values)) world.devices.grid.report(capability, value, new Date());
+    mock.timers.tick(MIN);
+    world.app.onTick();
+    await flush();
+  };
+  return { ...world, report };
+}
+
+/* ---------------- Phase current ---------------- */
+
+test('highest per phase: kept per day, an older stored value still loads, and a reset clears it', () => {
+  const today = (ts) => new Date(ts).toISOString().slice(0, 10);
+  const current = new PhaseCurrent({ today, data: { date: '2026-06-15', amps: 9, phase: 'L1', at: NOON } });
+  assert.deepStrictEqual(current.dayPeaks(NOON), {}, 'nothing per phase was stored before');
+  current.add('g|a', 'measure_current.phase1', 4, NOON);
+  current.add('g|b', 'measure_current.phase2', 12, NOON + MIN);
+  current.add('g|b', 'measure_current.phase2', 3, NOON + 2 * MIN);
+  assert.deepStrictEqual(current.dayPeaks(NOON + 2 * MIN), {
+    L1: { amps: 4, at: NOON }, L2: { amps: 12, at: NOON + MIN },
+  });
+  assert.strictEqual(current.get(NOON + 2 * MIN).max, 12, 'the one highest value is as before');
+  const restored = new PhaseCurrent({ today, data: JSON.parse(JSON.stringify(current.toJSON())) });
+  assert.strictEqual(restored.dayPeaks(NOON).L2.amps, 12);
+  assert.deepStrictEqual(restored.dayPeaks(NOON + 24 * 60 * MIN), {}, 'a new day starts over');
+  current.reset();
+  assert.deepStrictEqual(current.dayPeaks(NOON), {});
+});
+
+test('phase view: live values, today\'s highest and the main fuse of the followed meter', async () => {
+  const { app, report } = await setUp();
+  await report({ 'measure_current.phase1': 2, 'measure_current.phase2': 19, 'measure_current.phase3': 1 });
+  await report({ 'measure_current.phase2': 3 });
+  const view = app.getPhaseView();
+  assert.strictEqual(view.configured, true);
+  assert.strictEqual(view.fuse, 20);
+  assert.deepStrictEqual(view.phases.map((p) => [p.phase, p.amps, p.max]), [['L1', 2, 2], ['L2', 3, 19], ['L3', 1, 1]]);
+});
+
+test('phase widget: a bar per phase, the limit line, and a warning close to the fuse', async () => {
+  const w = loadWidget('phase_current', () => ({
+    starting: false,
+    configured: true,
+    fuse: 20,
+    timeZone: 'Europe/Stockholm',
+    phases: [
+      {
+        phase: 'L1', amps: 2.6, max: 9.8, maxAt: NOON,
+      },
+      {
+        phase: 'L3', amps: null, max: 18.6, maxAt: NOON,
+      },
+    ],
+  }));
+  await wait(20);
+  assert.deepStrictEqual(w.calls, ['/phases']);
+  assert.strictEqual(w.all('.phase').length, 2);
+  assert.match(w.$('.phase').textContent, /Phase 1.*2\.6 A.*max 9\.8 A today/);
+  assert.strictEqual(w.$('.phase__limit').style.left, '90%');
+  assert.match(w.$('#warning').textContent, /Phase 3 reached 18\.6 A at 12:00( PM)?, close to the 20 A main fuse/);
+  assert.match(w.$('#note').textContent, /90 %.*18\.0 A/);
+});
+
+test('phase widget: says what to do without a setup, without currents and without a fuse', async () => {
+  const none = loadWidget('phase_current', () => ({
+    starting: false, configured: false, fuse: null, phases: [],
+  }));
+  const empty = loadWidget('phase_current', () => ({
+    starting: false, configured: true, fuse: null, phases: [],
+  }));
+  const noFuse = loadWidget('phase_current', () => ({
+    starting: false,
+    configured: true,
+    fuse: null,
+    phases: [{
+      phase: 'L1', amps: 5, max: 30, maxAt: NOON,
+    }],
+  }), { language: 'sv' });
+  await wait(20);
+  assert.match(none.$('#message').textContent, /Add the Energy Flow widget/);
+  assert.match(empty.$('#message').textContent, /No phase currents yet/);
+  assert.strictEqual(noFuse.$('#warning').hidden, true);
+  assert.strictEqual(noFuse.$('.phase__limit'), null);
+  assert.match(noFuse.$('#note').textContent, /Ange huvudsäkringen/);
+});

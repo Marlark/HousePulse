@@ -162,6 +162,33 @@ function batteryFlowSvg(theme) {
     + '</svg>';
 }
 
+/** The phase current widget: a bar per phase with the fuse's limit line. */
+function phaseSvg(theme) {
+  const bars = [[220, 620], [480, 380], [740, 160]].map(([y, w]) => `<rect x="72" y="${y}" width="880" height="96" rx="48" fill="${theme.faint}"/>`
+    + `<rect x="72" y="${y}" width="${w}" height="96" rx="48" fill="#3b82f6"/>`
+    + `<rect x="838" y="${y - 14}" width="16" height="124" rx="8" fill="#e5484d"/>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">${bars}</svg>`;
+}
+
+/** The compact widget: grid, solar and home in one row. */
+function compactSvg(theme) {
+  const circles = [[190, '#3b82f6'], [512, ORANGE], [834, '#64748b']].map(([x, color]) => `<circle cx="${x}" cy="452" r="112" fill="none" stroke="${color}" stroke-width="44"/>`
+    + `<rect x="${x - 100}" y="640" width="200" height="40" rx="20" fill="${theme.neutral}"/>`
+    + `<rect x="${x - 70}" y="710" width="140" height="28" rx="14" fill="${theme.faint}"/>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">${circles}</svg>`;
+}
+
+/** The base load widget: a night by night line falling slowly, with its trend. */
+function baseLoadSvg(theme) {
+  const lines = [330, 560, 790].map((y) => `<line x1="72" y1="${y}" x2="952" y2="${y}" stroke="${theme.faint}" stroke-width="6" stroke-linecap="round"/>`).join('');
+  const nights = '72,390 160,430 248,470 336,520 424,450 512,500 600,570 688,540 776,620 864,690 952,650';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">`
+    + `<rect x="72" y="150" width="240" height="70" rx="20" fill="${theme.neutral}"/><rect x="360" y="150" width="240" height="70" rx="20" fill="${theme.faint}"/>`
+    + lines
+    + `<polyline points="${nights}" fill="none" stroke="${theme.neutral}" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>`
+    + `<line x1="72" y1="410" x2="952" y2="670" stroke="${ORANGE}" stroke-width="22" stroke-linecap="round"/></svg>`;
+}
+
 function findBrowser() {
   const candidates = [
     process.env.CHROME_PATH,
@@ -195,8 +222,13 @@ function inspectPng(file) {
 
 const browser = findBrowser();
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'housepulse-preview-'));
-const DRAWINGS = { energy_flow_dash: svg, energy_history: historySvg, battery_flow: batteryFlowSvg };
+const DRAWINGS = {
+  energy_flow_dash: svg, energy_history: historySvg, battery_flow: batteryFlowSvg, phase_current: phaseSvg,
+};
+// Widget folders can be given as arguments to draw only those.
+const only = process.argv.slice(2);
 for (const [widget, draw] of Object.entries(DRAWINGS)) {
+  if (only.length && !only.includes(widget)) continue;
   for (const [name, theme] of Object.entries(THEMES)) {
     const page = path.join(work, `${widget}-${name}.svg`);
     const target = path.join(WIDGETS, widget, `preview-${name}.png`);

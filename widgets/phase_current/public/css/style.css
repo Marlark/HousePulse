@@ -1,0 +1,125 @@
+/*
+ * HousePulse – Phase Current widget
+ * Uses Homey's injected widget CSS variables where available, with fallbacks.
+ */
+
+:root {
+  --hp-text: var(--homey-text-color, #1c1c1e);
+  --hp-text-muted: var(--homey-text-color-light, #6e6e73);
+  --hp-line: rgba(128, 128, 128, 0.2); /* older WebViews; replaced below where color-mix() works */
+  --hp-font: var(--homey-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+}
+
+/* Fallback when Homey variables are absent (e.g. opening index.html directly in a browser) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hp-text: var(--homey-text-color, #f2f2f7);
+    --hp-text-muted: var(--homey-text-color-light, #a1a1aa);
+  }
+}
+
+@supports (color: color-mix(in srgb, red 10%, transparent)) {
+  :root {
+    --hp-line: color-mix(in srgb, var(--hp-text) 10%, transparent);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--hp-font);
+  color: var(--hp-text);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#root {
+  padding: 10px 12px 12px;
+}
+
+.message {
+  margin: 0;
+  padding: 16px 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--hp-text-muted);
+}
+
+.note {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--hp-text-muted);
+}
+
+.phase + .phase {
+  margin-top: 10px;
+}
+
+.phase__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 8px;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.phase__values {
+  color: var(--hp-text-muted);
+}
+
+.phase__values b {
+  color: var(--hp-text);
+}
+
+.phase__bar {
+  position: relative;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--hp-line);
+}
+
+.phase__fill {
+  height: 100%;
+  border-radius: 7px;
+  background: #3b82f6;
+  transition: width 0.4s;
+}
+
+.phase__fill.is-high {
+  background: #e0592a;
+}
+
+.phase__limit {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  width: 2px;
+  background: #e5484d;
+}
+
+.warning {
+  margin: 12px 0 0;
+  padding: 8px 10px;
+  border: 1px solid #d18700;
+  border-radius: 8px;
+  background: rgba(209, 135, 0, 0.14);
+  font-size: 12px;
+  line-height: 1.4;
+}

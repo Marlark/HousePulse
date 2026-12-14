@@ -39,6 +39,7 @@ const PARTS = [
   require('./lib/app/reports'),
   require('./lib/app/details'),
   require('./lib/app/homeMeter'),
+  require('./lib/app/widgetData'),
   require('./lib/app/setup'),
   require('./lib/app/watchdog'),
   require('./lib/app/diagnostics'),
@@ -57,6 +58,7 @@ const PARTS = [
  *   insights.js    power peaks, grid voltage, phase currents and the daily history
  *   reports.js     the daily summary and charging session flow cards
  *   details.js     the last 24 hours of power, for the widget's node details
+ *   widgetData.js  what the phase current, compact and base load widgets show
  *   homeMeter.js   the virtual devices: home meter and today's figures (drivers/)
  *   watchdog.js    self-repair, silent devices, event log
  *   setup.js       the settings page's overview of the followed devices, and its checklist

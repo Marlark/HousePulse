@@ -1,0 +1,23 @@
+{
+  "name": {
+    "en": "Phase Current",
+    "sv": "Fasström",
+    "no": "Fasestrøm",
+    "da": "Fasestrøm",
+    "de": "Phasenstrom",
+    "nl": "Fasestroom",
+    "fr": "Courant par phase",
+    "es": "Corriente por fase",
+    "it": "Corrente per fase",
+    "pl": "Prąd fazowy"
+  },
+  "height": 220,
+  "transparent": false,
+  "settings": [],
+  "api": {
+    "getPhases": {
+      "method": "GET",
+      "path": "/phases"
+    }
+  }
+}
