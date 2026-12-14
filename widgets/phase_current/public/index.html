@@ -280,6 +280,7 @@
         } catch (err) {
           console.error('HousePulse: could not load the figures', err);
           if (!data || data.starting) showMessage(t.error);
+          if (!retryTimer) retryTimer = setTimeout(() => { retryTimer = null; load(); }, STARTING_RETRY_MS);
         } finally {
           loading = false;
         }

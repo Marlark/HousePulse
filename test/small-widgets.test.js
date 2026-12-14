@@ -8,6 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { JSDOM } = require('jsdom');
 const BaseLoad = require('../lib/BaseLoad');
+const HomeSetup = require('../lib/HomeSetup');
 const PhaseCurrent = require('../lib/PhaseCurrent');
 const { FakeDevice, createApp, flush } = require('./helpers/fakeHomey');
 
@@ -261,4 +262,65 @@ test('base load widget: last night against the week before, a trend, and an empt
   assert.ok(w.$('.nights') && w.$('.trend'));
   assert.match(w.$('#yearly').textContent, /2\.6 MWh a year.*291 W/);
   assert.match(empty.$('#message').textContent, /No night counted yet/);
+});
+
+test('the small widgets keep the followed devices, without taking over from an Energy Flow widget', () => {
+  const DAY = 24 * 60 * MIN;
+  const raw = {
+    grid: ['grid'], solar: [], battery: [], ev: [], invert: {},
+  };
+  const setup = new HomeSetup();
+  setup.offer(raw, 'w1', NOON);
+  setup.use(NOON + 80 * DAY);
+  setup.expire(NOON + 100 * DAY);
+  assert.ok(setup.config, 'used 20 days ago');
+  const restored = new HomeSetup({ data: JSON.parse(JSON.stringify(setup.toJSON())), now: NOON + 100 * DAY });
+  restored.expire(NOON + 100 * DAY);
+  assert.ok(restored.config);
+  // Another widget with another grid meter still takes over after a quiet day.
+  setup.offer({ ...raw, grid: ['other'] }, 'w2', NOON + 100 * DAY);
+  assert.deepStrictEqual(setup.config.grid, ['other']);
+  restored.expire(NOON + 200 * DAY);
+  assert.strictEqual(restored.config, null);
+});
+
+test('base load: other devices measuring the home start the night over', async () => {
+  const { app } = await setUpHome();
+  app.baseLoad.add(300, { date: '2026-06-15', hour: 1, minute: 0 });
+  await app.subscribeWidget({
+    instanceId: 'w1',
+    sourceIds: ['grid', 'sun'],
+    split: {
+      grid: ['grid'], solar: ['sun'], battery: [], ev: [], invert: {},
+    },
+  });
+  await flush();
+  assert.strictEqual(app.baseLoad.toJSON(), null);
+});
+
+test('a widget whose call fails tries again soon', async () => {
+  const html = fs.readFileSync(path.join(ROOT, 'base_load', 'public', 'index.html'), 'utf8');
+  assert.match(html, /showMessage\(t\.error\);\s+if \(!retryTimer\) retryTimer = setTimeout/);
+  let calls = 0;
+  const quick = html.replace('const STARTING_RETRY_MS = 5 * 1000;', 'const STARTING_RETRY_MS = 5;')
+    .replace(/<link rel="stylesheet"[^>]*>/, '');
+  const dom = new JSDOM(quick, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://homey.local/widget/' });
+  open.push(dom);
+  dom.window.console.error = () => {};
+  dom.window.onHomeyReady({
+    getSettings: () => ({}),
+    ready() {},
+    setHeight() {},
+    i18n: { getLanguage: () => 'en' },
+    api: async () => {
+      calls++;
+      if (calls === 1) throw new Error('not yet');
+      return {
+        starting: false, configured: true, today: '2026-06-15', nights: [],
+      };
+    },
+  });
+  await wait(60);
+  assert.strictEqual(calls, 2);
+  assert.match(dom.window.document.querySelector('#message').textContent, /No night counted yet/);
 });
