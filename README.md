@@ -17,6 +17,7 @@ See how electricity flows through your home, live on your Homey dashboard: grid,
 - [Widget settings](#widget-settings)
 - [The Energy History widget](#the-energy-history-widget)
 - [The Battery Flows widget](#the-battery-flows-widget)
+- [Small widgets](#small-widgets)
 - [Flow cards](#flow-cards)
 - [Power peaks](#power-peaks)
 - [Grid voltage](#grid-voltage)
@@ -183,6 +184,34 @@ A drawing of the home battery: on the left where its energy **came from** (solar
 - The **difference** (charged − discharged) is what stayed in the battery or was lost on the way. A negative difference means the battery gave out energy it already held.
 - 7 and 30 days only count days that have both sides, including today, and say how many when that is fewer. Where the energy went is counted from the day you installed the version that counts it; on that first day the home and EV parts are only partly counted.
 - Without an EV charger the EV part is left out, as are parts under 0.05 kWh.
+
+## Small widgets
+
+Three widgets for one thing each. They have no device settings: they show the devices the app follows for the Energy Flow widget (see [which devices](#which-devices-the-history-and-the-flow-cards-follow)), so set that one up first.
+
+### Phase Current
+
+One bar per phase with the current now and today's highest. With a **main fuse** set in the Energy Flow widget, the whole bar is the fuse, a red line marks 90 % of it, and a warning names the phase that came that close today. It reads the same meter as [Phase current](#phase-current). The highest value per phase counts from the day you installed this version.
+
+### Compact Energy
+
+Grid, solar and home in one row, for a small space.
+
+| Setting | Notes |
+|---|---|
+| Size | Small (values only), medium (with labels, the default) or large (with today's bought, sold and solar kWh) |
+
+The figures follow the [virtual home meter](#virtual-home-meter)'s rule: a followed device without a recent value shows as *—* rather than as a wrong figure. Without solar there is no solar value.
+
+### Base Load
+
+What the house still uses in the quietest part of the night, with a line night by night and its trend.
+
+- Between **01:00 and 05:00** the home's calculated consumption is read once a minute. The night's figure is the **lowest quarter-hour average**. The EV charger and the home battery are not included.
+- Anything that runs all night without a pause, such as heating, is part of the figure.
+- A night counts only when at least two hours of it could be worked out: every followed device needs a value. The figure appears after 05:00.
+- Up to 62 nights are kept. Counting starts when you install this version; there is no figure for earlier nights.
+- *Change* compares the latest night with the average of the seven days before it.
 
 ## Flow cards
 
@@ -429,6 +458,7 @@ The app uses Homey Compose: edit `.homeycompose/` and `widgets/<widget>/widget.c
 | Node details: 24 hours of power | `lib/app/details.js`, `lib/PowerHistory.js` |
 | Virtual home meter | `drivers/home_meter/`, `lib/app/homeMeter.js`, `lib/MeterCount.js`, images from `tools/make-driver-images.js` |
 | Today's figures as a device | `drivers/day_figures/`, `.homeycompose/capabilities/`, `lib/DayValues.js` |
+| Phase Current, Compact Energy and Base Load widgets | `widgets/phase_current/`, `widgets/compact_flow/`, `widgets/base_load/`, `lib/app/widgetData.js`, `lib/BaseLoad.js` |
 | Phase current, solar stopped, battery health | `lib/PhaseCurrent.js`, `lib/SolarDropout.js`, `lib/BatteryHealth.js` |
 | App life cycle (start, tick, save), logging, the widget's subscribe call | `app.js` |
 | Device listeners, sources, live values, availability | `lib/app/watchers.js` |
@@ -474,7 +504,7 @@ All texts exist in English, Swedish, Norwegian, Danish, German, Dutch, French, S
 |---|---|
 | Widget | `STRINGS` in `widgets/energy_flow_dash/public/index.html` |
 | Widget names, settings, hints and flow cards | `widgets/<widget>/widget.compose.json`, `.homeycompose/flow/` |
-| Energy History and Battery Flows widget texts | `STRINGS` in `widgets/<widget>/public/index.html` |
+| Texts of the other widgets | `STRINGS` in `widgets/<widget>/public/index.html` |
 | Message of a flow condition without data | `NO_DATA` in `lib/app/constants.js` |
 | Device pickers (*— None —*, *State of charge only*) | `LABELS` in `lib/app/constants.js` |
 | Settings page | `locales/*.json` |

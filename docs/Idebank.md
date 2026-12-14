@@ -20,15 +20,12 @@ Listan från 2026-12-06 är byggd, se [Byggt och släppt som testversion](#byggt
 | 4 | **O8. Samla hemuppdateringen** | Mät först med diagnostikrapportens belastningssiffror. Effekttopparna räknas på tid och måste testas noga. Datumformateraren är redan gjord en gång per tidszon (1.2.10), så vinsten kan vara mindre än den var. | Litet–medel |
 | 5 | **5. Rekord** | Billigt att visa men mest för nöjes skull. Rekorden måste sparas separat från daghistoriken. | Medel |
 | 6 | **O4. Skicka en signal i stället för att fråga** | Mer kod än O2 för ungefär samma vinst. O2 är byggd: bygg den här bara om den inte räcker. | Medel |
-| 7 | **4. Fasström i en egen widget** | Energy Flow visar redan fasströmmen. | Medel |
-| 8 | **3. Kompakt widget** | Visar inget nytt. Bygg bara om någon ber om en mindre widget. | Medel |
-| 9 | **7. Grundlast** | Svår att räkna rätt: batteri och billaddning på natten stör mätningen. | Medel–stort |
-| 10 | **10. Behåll historiken vid byte av mätare** | Ovanligt, och ett fel ger felaktiga toppar. | Medel |
-| 11 | **14. Annan produktion än sol** | Sällsynt, och självförsörjningen måste byggas om för en annan källa. | Medel |
+| 7 | **10. Behåll historiken vid byte av mätare** | Ovanligt, och ett fel ger felaktiga toppar. | Medel |
+| 8 | **14. Annan produktion än sol** | Sällsynt, och självförsörjningen måste byggas om för en annan källa. | Medel |
 
 **Hur ordningen är satt**
 - Plats 1–3 är de funktioner som ger användaren mest: data som inte går förlorad, fler förbrukare och en dagsöversikt.
-- Plats 4–11 väntar tills någon ber om dem eller tills mätningar visar ett behov.
+- Plats 4–8 väntar tills någon ber om dem eller tills mätningar visar ett behov.
 - Optimeringarna O1, O2, O3, O6, O7, O9, O10 och O11 är byggda och står inte med. O2, O3 och O7 byggdes 2026-12-11 och är inte mätta på riktiga hem än, se [Byggt och släppt som testversion](#byggt-och-släppt-som-testversion).
 
 ## Kvar att bygga
@@ -37,10 +34,7 @@ Numren följer prioriteten. Förslaget är från 2026-12-01. Ordningen bygger p�
 
 | Idé | Beskrivning | Arbete | Varför den väntar |
 |---|---|---|---|
-| 3. Kompakt widget | En rad med nät, sol och hem för små platser. | Medel | Visar inget nytt. |
-| 4. Fasström i en egen widget | En mätare per fas som visar hur nära huvudsäkringen du är. | Medel | Energy Flow-widgeten visar redan fasströmmen. |
 | 5. Rekord | Bästa soldag, högsta självförsörjning och längsta tid utan köp. | Medel | Rekorden måste sparas separat från daghistoriken. Mest för nöjes skull. |
-| 7. Grundlast | Lägsta stabila förbrukning nattetid, med trend. | Medel–stort | Det är svårt att avgöra vilken nivå som är stabil. Batteri och billaddning på natten stör mätningen. |
 | 8. Dagens kurva | En egen widget med ett diagram över dagen: sol, förbrukning och nät över tid. | Medel–stort | Störst av idéerna, med ett eget diagram. Att trycka på en nod i Energy Flow visar redan de senaste 24 timmarna för en enhet. |
 | 9. Importera CSV | Läs in en exporterad historikfil igen, till exempel efter en ominstallation eller vid byte till en ny Homey. | Medel | Filen måste kontrolleras noga, och dagar som redan finns får inte skrivas över av misstag. Exporten har inte alla uppgifter som appen sparar. |
 | 10. Behåll historiken vid byte av mätare | När du byter elmätare eller växelriktare frågar appen om effekttoppar och spänningsmaximum ska följa med, i stället för att börja om. | Medel | Det är svårt att veta om den nya enheten mäter på samma sätt som den gamla. Det är ovanligt, och ett fel ger felaktiga toppar. |
@@ -115,3 +109,4 @@ Byggt 2026-12-11, efter 1.2.10 (ännu inte släppt):
 - **Svaret sparas en kort stund (O2):** Historik- och batteri-widgetarna får samma svar i 30 sekunder, och det slängs vid varje ny sparning av siffrorna. Appen sparar inte historiken igen om det gjordes för mindre än 30 sekunder sedan.
 - **Bara de dagar widgeten visar (O3):** Historikwidgeten ber om 7 eller 30 dagar. Fungerar inte frågan på en Homey ber den om alla som förut. Batteri-widgeten ber fortfarande om 30, eftersom den kan växla mellan 7 och 30 dagar.
 - **Bara det språk som används (O5):** Energy Flow-widgeten läser nu bara texterna för det språk som används. Engelska ligger kvar i sidan som reserv, de andra nio ligger i egna filer (cirka 30 kB som inte längre läses vid varje start). Saknas en språkfil visas engelska.
+- **Tre små widgetar** (tidigare 3, 4 och 7): Fasström (en stapel per fas med dagens högsta och varning nära huvudsäkringen), Energi i korthet (nät, sol och hem i tre storlekar) och Grundlast (nattens lägsta kvart, jämförd med veckan innan). De följer samma enheter som Energiflöde. Kvar från skisserna: att trycka på en fas för dess 24-timmarskurva.

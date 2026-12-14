@@ -10,6 +10,9 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ### Added
 
+- New widget **Phase Current**: a bar per phase with the current now, today's highest, and a warning close to the main fuse.
+- New widget **Compact Energy**: grid, solar and home in one row, in three sizes.
+- New widget **Base Load**: the lowest quarter-hour of the home's use each night, with the change from the week before and a trend. Counting starts with this version.
 - Energy Flow widget: **Mark values as old after** has a new choice, 90 minutes, for devices that report only now and then (a heat pump that reports every 20 to 60 minutes).
 
 ### Fixed
