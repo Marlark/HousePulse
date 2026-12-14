@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- homey-widget-full: no Homey padding; the widget has its own spacing (and auto height measures it) -->
+<body class="homey-widget-full">
+<main id="root">
+
+  <p id="message" class="message" hidden></p>
+
+  <div id="content" hidden>
+    <div id="nodes" class="nodes"></div>
+    <div id="today" class="today" hidden></div>
+  </div>
+
+</main>
+
+  <script>
+    'use strict';
+
+    const REFRESH_MS = 10 * 1000;
+    const API_TIMEOUT_MS = 10 * 1000;
+    const STARTING_RETRY_MS = 5 * 1000;
+
+    // Languages follow Homey's language codes (see test/helpers/languages.js).
+    const STRINGS = {
+      en: {
+        loading: 'Loading…',
+        starting: 'HousePulse is starting…',
+        error: 'Could not load the figures. Retrying shortly…',
+        notConfigured: 'Add the Energy Flow widget and choose a grid meter. This widget follows its devices.',
+        grid: 'Grid',
+        solar: 'Solar',
+        home: 'Home',
+        buying: 'buying',
+        selling: 'selling',
+        idle: 'idle',
+        bought: 'Bought',
+        sold: 'Sold',
+        solarToday: 'Solar',
+      },
+      sv: {
+        loading: 'Hämtar…',
+        starting: 'HousePulse startar…',
+        error: 'Kunde inte hämta värdena. Försöker igen strax…',
+        notConfigured: 'Lägg till widgeten Energiflöde och välj en elmätare. Den här widgeten följer dess enheter.',
+        grid: 'Nät',
+        solar: 'Sol',
+        home: 'Hem',
+        buying: 'köper',
+        selling: 'säljer',
+        idle: 'vilar',
+        bought: 'Köpt',
+        sold: 'Sålt',
+        solarToday: 'Sol',
+      },
+      no: {
+        loading: 'Henter…',
+        starting: 'HousePulse starter…',
+        error: 'Kunne ikke hente verdiene. Prøver igjen snart…',
+        notConfigured: 'Legg til widgeten Energiflyt og velg en strømmåler. Denne widgeten følger enhetene der.',
+        grid: 'Nett',
+        solar: 'Sol',
+        home: 'Hjem',
+        buying: 'kjøper',
+        selling: 'selger',
+        idle: 'hviler',
+        bought: 'Kjøpt',
+        sold: 'Solgt',
+        solarToday: 'Sol',
+      },
+      da: {
+        loading: 'Henter…',
+        starting: 'HousePulse starter…',
+        error: 'Kunne ikke hente værdierne. Prøver igen om lidt…',
+        notConfigured: 'Tilføj widgetten Energiflow og vælg en elmåler. Denne widget følger dens enheder.',
+        grid: 'Net',
+        solar: 'Sol',
+        home: 'Hjem',
+        buying: 'køber',
+        selling: 'sælger',
+        idle: 'hviler',
+        bought: 'Købt',
+        sold: 'Solgt',
+        solarToday: 'Sol',
+      },
+      de: {
+        loading: 'Wird geladen…',
+        starting: 'HousePulse startet…',
+        error: 'Werte konnten nicht geladen werden. Neuer Versuch in Kürze…',
+        notConfigured: 'Füge das Widget Energiefluss hinzu und wähle einen Stromzähler. Dieses Widget folgt dessen Geräten.',
+        grid: 'Netz',
+        solar: 'Solar',
+        home: 'Zuhause',
+        buying: 'Bezug',
+        selling: 'Einspeisung',
+        idle: 'Ruhe',
+        bought: 'Bezogen',
+        sold: 'Eingespeist',
+        solarToday: 'Solar',
+      },
+      nl: {
+        loading: 'Laden…',
+        starting: 'HousePulse start…',
+        error: 'Kon de waarden niet laden. Zo meteen opnieuw…',
+        notConfigured: 'Voeg de widget Energiestroom toe en kies een energiemeter. Deze widget volgt die apparaten.',
+        grid: 'Net',
+        solar: 'Zon',
+        home: 'Huis',
+        buying: 'afname',
+        selling: 'teruglevering',
+        idle: 'rust',
+        bought: 'Afgenomen',
+        sold: 'Teruggeleverd',
+        solarToday: 'Zon',
+      },
+      fr: {
+        loading: 'Chargement…',
+        starting: 'HousePulse démarre…',
+        error: 'Impossible de charger les valeurs. Nouvel essai bientôt…',
+        notConfigured: 'Ajoutez le widget Flux énergétique et choisissez un compteur de réseau. Ce widget suit ses appareils.',
+        grid: 'Réseau',
+        solar: 'Solaire',
+        home: 'Maison',
+        buying: 'achat',
+        selling: 'vente',
+        idle: 'veille',
+        bought: 'Acheté',
+        sold: 'Vendu',
+        solarToday: 'Solaire',
+      },
+      es: {
+        loading: 'Cargando…',
+        starting: 'HousePulse se está iniciando…',
+        error: 'No se pudieron cargar los valores. Se reintentará en breve…',
+        notConfigured: 'Añade el widget Flujo de energía y elige un contador de red. Este widget sigue sus dispositivos.',
+        grid: 'Red',
+        solar: 'Solar',
+        home: 'Casa',
+        buying: 'comprando',
+        selling: 'vendiendo',
+        idle: 'en reposo',
+        bought: 'Comprado',
+        sold: 'Vendido',
+        solarToday: 'Solar',
+      },
+      it: {
+        loading: 'Caricamento…',
+        starting: 'HousePulse si sta avviando…',
+        error: 'Impossibile caricare i valori. Nuovo tentativo a breve…',
+        notConfigured: 'Aggiungi il widget Flusso energetico e scegli un contatore di rete. Questo widget segue i suoi dispositivi.',
+        grid: 'Rete',
+        solar: 'Solare',
+        home: 'Casa',
+        buying: 'prelievo',
+        selling: 'immissione',
+        idle: 'a riposo',
+        bought: 'Acquistato',
+        sold: 'Venduto',
+        solarToday: 'Solare',
+      },
+      pl: {
+        loading: 'Ładowanie…',
+        starting: 'HousePulse się uruchamia…',
+        error: 'Nie udało się pobrać wartości. Ponowna próba za chwilę…',
+        notConfigured: 'Dodaj widżet Przepływ energii i wybierz licznik sieciowy. Ten widżet korzysta z jego urządzeń.',
+        grid: 'Sieć',
+        solar: 'Słońce',
+        home: 'Dom',
+        buying: 'pobór',
+        selling: 'oddawanie',
+        idle: 'spoczynek',
+        bought: 'Pobrano',
+        sold: 'Oddano',
+        solarToday: 'Słońce',
+      },
+    };
+
+    const withTimeout = (promise, ms) => new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(`Timed out after ${ms} ms`)), ms);
+      promise.then(
+        (value) => { clearTimeout(timer); resolve(value); },
+        (err) => { clearTimeout(timer); reject(err); },
+      );
+    });
+
+    function onHomeyReady(Homey) {
+      const lang = String(Homey.i18n && Homey.i18n.getLanguage ? Homey.i18n.getLanguage() : 'en').slice(0, 2);
+      const t = STRINGS[lang] || STRINGS.en;
+      const $ = (id) => document.getElementById(id);
+      const el = (tag, className, text) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      };
+      const number = (value, digits) => {
+        try {
+          return new Intl.NumberFormat(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+        } catch (err) {
+          return value.toFixed(digits);
+        }
+      };
+      let data = null;
+      let reportedHeight = 0;
+
+      function showMessage(text) {
+        $('message').textContent = text;
+        $('message').hidden = false;
+        $('content').hidden = true;
+      }
+
+      function measureHeight() {
+        const style = window.getComputedStyle(document.body);
+        const padding = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
+        return Math.ceil($('root').getBoundingClientRect().height + padding);
+      }
+      function updateHeight() {
+        const height = measureHeight();
+        if (height <= 0 || Math.abs(height - reportedHeight) < 2) return;
+        reportedHeight = height;
+        if (typeof Homey.setHeight === 'function') Homey.setHeight(height);
+      }
+
+      const IDLE_W = 10; // as in the Energy Flow widget
+      const settings = (Homey.getSettings && Homey.getSettings()) || {};
+      const size = ['small', 'medium', 'large'].includes(settings.size) ? settings.size : 'medium';
+      $('nodes').classList.add(`nodes--${size}`);
+
+      const power = (watts) => {
+        if (watts === null || watts === undefined) return '—';
+        const value = Math.abs(watts);
+        return value < 1000 ? `${number(value, 0)} W` : `${number(value / 1000, 2)} kW`;
+      };
+      const state = (watts) => {
+        if (watts === null || watts === undefined) return '';
+        if (Math.abs(watts) < IDLE_W) return t.idle;
+        return watts > 0 ? t.buying : t.selling;
+      };
+
+      function node(role, watts, note) {
+        const item = el('div', `node node--${role}`);
+        const text = el('div', 'node__text');
+        text.append(el('b', 'node__value', power(watts)));
+        const label = note ? `${t[role]} · ${note}` : t[role];
+        if (size !== 'small') text.append(el('span', 'node__label', label));
+        item.append(el('span', 'node__ring'), text);
+        item.title = label;
+        item.setAttribute('aria-label', `${label} ${power(watts)}`);
+        return item;
+      }
+
+      function render() {
+        if (!data.configured) {
+          showMessage(t.notConfigured);
+          return;
+        }
+        $('message').hidden = true;
+        $('content').hidden = false;
+        const solarNote = data.solar !== null && data.solar < IDLE_W ? t.idle : '';
+        $('nodes').replaceChildren(
+          node('grid', data.grid, state(data.grid)),
+          ...(data.hasSolar ? [node('solar', data.solar, solarNote)] : []),
+          node('home', data.home, ''),
+        );
+        const items = size === 'large' ? [['bought', data.today.bought], ['sold', data.today.sold],
+          ...(data.hasSolar ? [['solarToday', data.today.solar]] : [])].filter(([, kwh]) => kwh !== null) : [];
+        $('today').hidden = !items.length;
+        $('today').replaceChildren(...items.map(([key, kwh]) => {
+          const item = el('span', null, `${t[key]} `);
+          item.append(el('b', null, `${number(kwh, 1)} kWh`));
+          return item;
+        }));
+      }
+
+      let retryTimer = null;
+      let loading = false;
+      async function load() {
+        if (loading) return;
+        loading = true;
+        try {
+          data = await withTimeout(Homey.api('GET', '/compact'), API_TIMEOUT_MS);
+          if (data.starting) {
+            showMessage(t.starting);
+            if (!retryTimer) retryTimer = setTimeout(() => { retryTimer = null; load(); }, STARTING_RETRY_MS);
+          } else {
+            render();
+          }
+        } catch (err) {
+          console.error('HousePulse: could not load the figures', err);
+          if (!data || data.starting) showMessage(t.error);
+        } finally {
+          loading = false;
+        }
+        updateHeight();
+      }
+
+      // Tell Homey the widget is ready before talking to the app, which may still be starting.
+      showMessage(t.loading);
+      reportedHeight = measureHeight();
+      Homey.ready({ height: reportedHeight || undefined });
+      load();
+
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(() => requestAnimationFrame(updateHeight)).observe($('root'));
+      }
+
+      // Paused while the dashboard is not visible; caught up when it is shown again.
+      let timer = null;
+      const start = () => { if (!timer) timer = setInterval(load, REFRESH_MS); };
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          clearInterval(timer);
+          timer = null;
+          return;
+        }
+        start();
+        load();
+      });
+      if (document.visibilityState !== 'hidden') start();
+    }
+  </script>
+</body>
+</html>

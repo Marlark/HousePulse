@@ -1,0 +1,88 @@
+{
+  "name": {
+    "en": "Compact Energy",
+    "sv": "Energi i korthet",
+    "no": "Energi i korte trekk",
+    "da": "Energi kort fortalt",
+    "de": "Energie kompakt",
+    "nl": "Energie compact",
+    "fr": "Énergie en bref",
+    "es": "Energía compacta",
+    "it": "Energia in breve",
+    "pl": "Energia w skrócie"
+  },
+  "height": 90,
+  "transparent": false,
+  "settings": [
+    {
+      "id": "size",
+      "type": "dropdown",
+      "title": {
+        "en": "Size",
+        "sv": "Storlek",
+        "no": "Størrelse",
+        "da": "Størrelse",
+        "de": "Größe",
+        "nl": "Grootte",
+        "fr": "Taille",
+        "es": "Tamaño",
+        "it": "Dimensione",
+        "pl": "Rozmiar"
+      },
+      "value": "medium",
+      "values": [
+        {
+          "id": "small",
+          "title": {
+            "en": "Small: values only",
+            "sv": "Liten: bara värden",
+            "no": "Liten: bare verdier",
+            "da": "Lille: kun værdier",
+            "de": "Klein: nur Werte",
+            "nl": "Klein: alleen waarden",
+            "fr": "Petit : valeurs seules",
+            "es": "Pequeño: solo valores",
+            "it": "Piccolo: solo valori",
+            "pl": "Mały: tylko wartości"
+          }
+        },
+        {
+          "id": "medium",
+          "title": {
+            "en": "Medium: with labels",
+            "sv": "Mellan: med etiketter",
+            "no": "Middels: med etiketter",
+            "da": "Mellem: med etiketter",
+            "de": "Mittel: mit Beschriftungen",
+            "nl": "Middel: met labels",
+            "fr": "Moyen : avec libellés",
+            "es": "Mediano: con etiquetas",
+            "it": "Medio: con etichette",
+            "pl": "Średni: z opisami"
+          }
+        },
+        {
+          "id": "large",
+          "title": {
+            "en": "Large: with today's kWh",
+            "sv": "Stor: med dagens kWh",
+            "no": "Stor: med dagens kWh",
+            "da": "Stor: med dagens kWh",
+            "de": "Groß: mit den kWh von heute",
+            "nl": "Groot: met de kWh van vandaag",
+            "fr": "Grand : avec les kWh du jour",
+            "es": "Grande: con los kWh de hoy",
+            "it": "Grande: con i kWh di oggi",
+            "pl": "Duży: z dzisiejszymi kWh"
+          }
+        }
+      ]
+    }
+  ],
+  "api": {
+    "getCompact": {
+      "method": "GET",
+      "path": "/compact"
+    }
+  }
+}

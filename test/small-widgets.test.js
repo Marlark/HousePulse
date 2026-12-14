@@ -1,6 +1,6 @@
 'use strict';
 
-/** The phase current widget: what the app answers and what the page shows. */
+/** The phase current, compact and base load widgets: what the app answers and what the pages show. */
 
 const { test, mock, afterEach } = require('node:test');
 const assert = require('node:assert');
@@ -148,4 +148,65 @@ test('phase widget: says what to do without a setup, without currents and withou
   assert.strictEqual(noFuse.$('#warning').hidden, true);
   assert.strictEqual(noFuse.$('.phase__limit'), null);
   assert.match(noFuse.$('#note').textContent, /Ange huvudsäkringen/);
+});
+
+/* ---------------- Compact widget ---------------- */
+
+async function setUpHome() {
+  mock.timers.enable({ apis: ['Date'], now: NOON });
+  const devices = ['grid', 'sun', 'bat'].map((id) => new FakeDevice({ id, name: id, capabilities: { measure_power: 0 } }));
+  const world = await createApp({ devices, homeMeters: [] });
+  await world.app.subscribeWidget({
+    instanceId: 'w1',
+    sourceIds: ['grid', 'sun', 'bat'],
+    split: {
+      grid: ['grid'], solar: ['sun'], battery: ['bat'], ev: [], invert: {},
+    },
+  });
+  await flush();
+  return world;
+}
+
+test('compact view: grid, solar, home and today, and unknown rather than a wrong home figure', async () => {
+  const { app, devices } = await setUpHome();
+  devices.grid.report('measure_power', -500, new Date());
+  devices.sun.report('measure_power', 3000, new Date());
+  devices.bat.report('measure_power', 1000, new Date());
+  mock.timers.tick(MIN);
+  app.onTick();
+  const view = app.getCompactView();
+  assert.deepStrictEqual([view.grid, view.solar, view.home], [-500, 3000, 1500]);
+  assert.ok(view.today.sold >= 0 && view.today.bought >= 0);
+
+  devices.bat.setAvailable(false);
+  await flush();
+  assert.strictEqual(app.getCompactView().home, null);
+});
+
+const compact = (extra = {}) => ({
+  starting: false,
+  configured: true,
+  hasSolar: true,
+  grid: -1150,
+  solar: 0,
+  home: 640,
+  today: { bought: 39.1, sold: 2.2, solar: 0 },
+  ...extra,
+});
+
+test('compact widget: three sizes, the grid\'s direction, and no solar node without solar', async () => {
+  const small = loadWidget('compact_flow', () => compact(), { settings: { size: 'small' } });
+  const medium = loadWidget('compact_flow', () => compact({ hasSolar: false, solar: null }));
+  const large = loadWidget('compact_flow', () => compact(), { settings: { size: 'large' } });
+  const none = loadWidget('compact_flow', () => ({ starting: false, configured: false }));
+  await wait(20);
+  assert.deepStrictEqual(small.calls, ['/compact']);
+  assert.strictEqual(small.all('.node').length, 3);
+  assert.strictEqual(small.$('.node__label'), null);
+  assert.strictEqual(small.$('#today').hidden, true);
+  assert.strictEqual(medium.all('.node').length, 2);
+  assert.match(medium.$('.node--grid').textContent, /1\.15 kW.*Grid · selling/);
+  assert.strictEqual(medium.$('#today').hidden, true);
+  assert.match(large.$('#today').textContent, /Bought 39\.1 kWh.*Sold 2\.2 kWh.*Solar 0\.0 kWh/);
+  assert.match(none.$('#message').textContent, /Add the Energy Flow widget/);
 });
