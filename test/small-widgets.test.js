@@ -7,6 +7,7 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 const { JSDOM } = require('jsdom');
+const BaseLoad = require('../lib/BaseLoad');
 const PhaseCurrent = require('../lib/PhaseCurrent');
 const { FakeDevice, createApp, flush } = require('./helpers/fakeHomey');
 
@@ -209,4 +210,55 @@ test('compact widget: three sizes, the grid\'s direction, and no solar node with
   assert.strictEqual(medium.$('#today').hidden, true);
   assert.match(large.$('#today').textContent, /Bought 39\.1 kWh.*Sold 2\.2 kWh.*Solar 0\.0 kWh/);
   assert.match(none.$('#message').textContent, /Add the Energy Flow widget/);
+});
+
+/* ---------------- Base load ---------------- */
+
+test('night figure: the lowest quarter-hour average, only after the night, and kept over a restart', () => {
+  const night = new BaseLoad();
+  const at = (hour, minute) => ({ date: '2026-06-15', hour, minute });
+  night.add(50, at(0, 30)); // before the night
+  for (let m = 0; m < 120; m++) night.add(m >= 30 && m < 45 ? 200 : 900, at(1 + Math.floor(m / 60), m % 60));
+  night.add(0, at(3, 0)); // one reading alone is no quarter hour
+  assert.strictEqual(night.figure(at(3, 30)), null, 'the night is not over');
+  assert.strictEqual(night.figure(at(5, 0)), 200);
+  assert.strictEqual(new BaseLoad({ data: JSON.parse(JSON.stringify(night.toJSON())) }).figure(at(5, 0)), 200);
+  assert.strictEqual(night.figure({ date: '2026-06-16', hour: 6 }), null);
+
+  const short = new BaseLoad();
+  for (let m = 0; m < 60; m++) short.add(300, at(1, m));
+  assert.strictEqual(short.figure(at(5, 0)), null, 'one hour is too little of the night');
+});
+
+test('base load: counted from the home\'s consumption over a night into the day\'s row', async () => {
+  const { app, devices } = await setUpHome();
+  // To 00:00 in Stockholm on the 16th, then minute by minute to 05:10.
+  mock.timers.tick(Date.parse('2026-06-15T22:00:00Z') - Date.now());
+  for (let m = 1; m <= 310; m++) {
+    devices.grid.report('measure_power', m > 150 && m <= 180 ? 300 : 800, new Date());
+    devices.sun.report('measure_power', 0, new Date());
+    devices.bat.report('measure_power', 0, new Date());
+    mock.timers.tick(MIN);
+    app.onTick();
+  }
+  await flush();
+  const view = app.getBaseLoadView();
+  assert.deepStrictEqual(view.nights, [{ date: '2026-06-16', watts: 300 }]);
+  assert.strictEqual(view.today, '2026-06-16');
+});
+
+test('base load widget: last night against the week before, a trend, and an empty state', async () => {
+  const nights = Array.from({ length: 10 }, (_, i) => ({ date: `2026-06-${String(6 + i).padStart(2, '0')}`, watts: i === 9 ? 240 : 300 }));
+  const w = loadWidget('base_load', () => ({
+    starting: false, configured: true, today: '2026-06-15', nights,
+  }));
+  const empty = loadWidget('base_load', () => ({
+    starting: false, configured: true, today: '2026-06-15', nights: [],
+  }));
+  await wait(20);
+  assert.deepStrictEqual(w.calls, ['/baseload']);
+  assert.match(w.$('#figures').textContent, /Last night240 W.*Week before300 W.*Change−20 %/);
+  assert.ok(w.$('.nights') && w.$('.trend'));
+  assert.match(w.$('#yearly').textContent, /2\.6 MWh a year.*291 W/);
+  assert.match(empty.$('#message').textContent, /No night counted yet/);
 });

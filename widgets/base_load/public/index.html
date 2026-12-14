@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- homey-widget-full: no Homey padding; the widget has its own spacing (and auto height measures it) -->
+<body class="homey-widget-full">
+<main id="root">
+
+  <p id="message" class="message" hidden></p>
+
+  <div id="content" hidden>
+    <div id="figures" class="figures"></div>
+    <svg id="chart" class="chart" role="img"></svg>
+    <div id="legend" class="legend"></div>
+    <p id="note" class="note"></p>
+    <p id="yearly" class="note"></p>
+  </div>
+
+</main>
+
+  <script>
+    'use strict';
+
+    const REFRESH_MS = 10 * 60 * 1000;
+    const API_TIMEOUT_MS = 10 * 1000;
+    const STARTING_RETRY_MS = 5 * 1000;
+
+    // Languages follow Homey's language codes (see test/helpers/languages.js).
+    const STRINGS = {
+      en: {
+        loading: 'Loading…',
+        starting: 'HousePulse is starting…',
+        error: 'Could not load the figures. Retrying shortly…',
+        notConfigured: 'Add the Energy Flow widget and choose a grid meter. This widget follows its devices.',
+        empty: 'No night counted yet. The first figure appears after 05:00, when the home\'s consumption could be worked out for at least two hours of the night.',
+        lastNight: 'Last night',
+        weekBefore: 'Week before',
+        change: 'Change',
+        nightByNight: 'Night by night',
+        trend: 'Trend',
+        method: 'The lowest quarter-hour average between 01:00 and 05:00. The EV charger and the home battery are not included.',
+        yearly: '≈ {value} a year if the house always used this much ({watts}).',
+      },
+      sv: {
+        loading: 'Hämtar…',
+        starting: 'HousePulse startar…',
+        error: 'Kunde inte hämta värdena. Försöker igen strax…',
+        notConfigured: 'Lägg till widgeten Energiflöde och välj en elmätare. Den här widgeten följer dess enheter.',
+        empty: 'Ingen natt räknad ännu. Första värdet visas efter kl. 05, när husets förbrukning har kunnat räknas ut under minst två timmar av natten.',
+        lastNight: 'I natt',
+        weekBefore: 'Veckan innan',
+        change: 'Skillnad',
+        nightByNight: 'Natt för natt',
+        trend: 'Trend',
+        method: 'Lägsta kvartsmedelvärdet mellan kl. 01 och 05. Laddboxen och hembatteriet är inte med.',
+        yearly: '≈ {value} per år om huset alltid drog så här mycket ({watts}).',
+      },
+      no: {
+        loading: 'Henter…',
+        starting: 'HousePulse starter…',
+        error: 'Kunne ikke hente verdiene. Prøver igjen snart…',
+        notConfigured: 'Legg til widgeten Energiflyt og velg en strømmåler. Denne widgeten følger enhetene der.',
+        empty: 'Ingen natt er talt ennå. Den første verdien vises etter kl. 05, når husets forbruk har kunnet regnes ut i minst to timer av natten.',
+        lastNight: 'I natt',
+        weekBefore: 'Uken før',
+        change: 'Endring',
+        nightByNight: 'Natt for natt',
+        trend: 'Trend',
+        method: 'Laveste kvartersgjennomsnitt mellom kl. 01 og 05. Elbilladeren og husbatteriet er ikke med.',
+        yearly: '≈ {value} i året om huset alltid brukte så mye ({watts}).',
+      },
+      da: {
+        loading: 'Henter…',
+        starting: 'HousePulse starter…',
+        error: 'Kunne ikke hente værdierne. Prøver igen om lidt…',
+        notConfigured: 'Tilføj widgetten Energiflow og vælg en elmåler. Denne widget følger dens enheder.',
+        empty: 'Ingen nat er talt endnu. Den første værdi vises efter kl. 05, når husets forbrug har kunnet beregnes i mindst to timer af natten.',
+        lastNight: 'I nat',
+        weekBefore: 'Ugen før',
+        change: 'Ændring',
+        nightByNight: 'Nat for nat',
+        trend: 'Tendens',
+        method: 'Laveste kvartersgennemsnit mellem kl. 01 og 05. Ladeboksen og husbatteriet er ikke med.',
+        yearly: '≈ {value} om året, hvis huset altid brugte så meget ({watts}).',
+      },
+      de: {
+        loading: 'Wird geladen…',
+        starting: 'HousePulse startet…',
+        error: 'Werte konnten nicht geladen werden. Neuer Versuch in Kürze…',
+        notConfigured: 'Füge das Widget Energiefluss hinzu und wähle einen Stromzähler. Dieses Widget folgt dessen Geräten.',
+        empty: 'Noch keine Nacht gezählt. Der erste Wert erscheint nach 05:00, wenn der Hausverbrauch mindestens zwei Stunden der Nacht berechnet werden konnte.',
+        lastNight: 'Letzte Nacht',
+        weekBefore: 'Woche davor',
+        change: 'Änderung',
+        nightByNight: 'Nacht für Nacht',
+        trend: 'Trend',
+        method: 'Der niedrigste Viertelstundenmittelwert zwischen 01:00 und 05:00. Wallbox und Hausspeicher sind nicht enthalten.',
+        yearly: '≈ {value} im Jahr, wenn das Haus immer so viel verbrauchte ({watts}).',
+      },
+      nl: {
+        loading: 'Laden…',
+        starting: 'HousePulse start…',
+        error: 'Kon de waarden niet laden. Zo meteen opnieuw…',
+        notConfigured: 'Voeg de widget Energiestroom toe en kies een energiemeter. Deze widget volgt die apparaten.',
+        empty: 'Nog geen nacht geteld. De eerste waarde verschijnt na 05:00, als het verbruik van het huis minstens twee uur van de nacht kon worden berekend.',
+        lastNight: 'Vannacht',
+        weekBefore: 'Week ervoor',
+        change: 'Verschil',
+        nightByNight: 'Nacht per nacht',
+        trend: 'Trend',
+        method: 'Het laagste kwartiergemiddelde tussen 01:00 en 05:00. De laadpaal en de thuisbatterij tellen niet mee.',
+        yearly: '≈ {value} per jaar als het huis altijd zoveel verbruikte ({watts}).',
+      },
+      fr: {
+        loading: 'Chargement…',
+        starting: 'HousePulse démarre…',
+        error: 'Impossible de charger les valeurs. Nouvel essai bientôt…',
+        notConfigured: 'Ajoutez le widget Flux énergétique et choisissez un compteur de réseau. Ce widget suit ses appareils.',
+        empty: 'Aucune nuit comptée. La première valeur apparaît après 05:00, quand la consommation de la maison a pu être calculée pendant au moins deux heures de la nuit.',
+        lastNight: 'Cette nuit',
+        weekBefore: 'Semaine d\'avant',
+        change: 'Écart',
+        nightByNight: 'Nuit par nuit',
+        trend: 'Tendance',
+        method: 'La plus faible moyenne sur un quart d\'heure entre 01:00 et 05:00. La borne de recharge et la batterie domestique ne sont pas comprises.',
+        yearly: '≈ {value} par an si la maison consommait toujours autant ({watts}).',
+      },
+      es: {
+        loading: 'Cargando…',
+        starting: 'HousePulse se está iniciando…',
+        error: 'No se pudieron cargar los valores. Se reintentará en breve…',
+        notConfigured: 'Añade el widget Flujo de energía y elige un contador de red. Este widget sigue sus dispositivos.',
+        empty: 'Aún no se ha contado ninguna noche. El primer valor aparece después de las 05:00, cuando el consumo de la casa se ha podido calcular durante al menos dos horas de la noche.',
+        lastNight: 'Anoche',
+        weekBefore: 'Semana anterior',
+        change: 'Cambio',
+        nightByNight: 'Noche a noche',
+        trend: 'Tendencia',
+        method: 'La media de cuarto de hora más baja entre las 01:00 y las 05:00. No incluye el cargador del coche ni la batería doméstica.',
+        yearly: '≈ {value} al año si la casa consumiera siempre así ({watts}).',
+      },
+      it: {
+        loading: 'Caricamento…',
+        starting: 'HousePulse si sta avviando…',
+        error: 'Impossibile caricare i valori. Nuovo tentativo a breve…',
+        notConfigured: 'Aggiungi il widget Flusso energetico e scegli un contatore di rete. Questo widget segue i suoi dispositivi.',
+        empty: 'Nessuna notte ancora contata. Il primo valore appare dopo le 05:00, quando è stato possibile calcolare il consumo della casa per almeno due ore della notte.',
+        lastNight: 'Stanotte',
+        weekBefore: 'Settimana prima',
+        change: 'Variazione',
+        nightByNight: 'Notte per notte',
+        trend: 'Tendenza',
+        method: 'La media di un quarto d\'ora più bassa tra le 01:00 e le 05:00. Colonnina e batteria di casa non sono incluse.',
+        yearly: '≈ {value} all\'anno se la casa consumasse sempre così ({watts}).',
+      },
+      pl: {
+        loading: 'Ładowanie…',
+        starting: 'HousePulse się uruchamia…',
+        error: 'Nie udało się pobrać wartości. Ponowna próba za chwilę…',
+        notConfigured: 'Dodaj widżet Przepływ energii i wybierz licznik sieciowy. Ten widżet korzysta z jego urządzeń.',
+        empty: 'Nie policzono jeszcze żadnej nocy. Pierwsza wartość pojawi się po 05:00, gdy zużycie domu uda się obliczyć przez co najmniej dwie godziny nocy.',
+        lastNight: 'Ostatnia noc',
+        weekBefore: 'Tydzień wcześniej',
+        change: 'Zmiana',
+        nightByNight: 'Noc po nocy',
+        trend: 'Trend',
+        method: 'Najniższa średnia kwadransowa między 01:00 a 05:00. Bez ładowarki samochodu i magazynu energii.',
+        yearly: '≈ {value} rocznie, gdyby dom zawsze pobierał tyle ({watts}).',
+      },
+    };
+
+    const withTimeout = (promise, ms) => new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(`Timed out after ${ms} ms`)), ms);
+      promise.then(
+        (value) => { clearTimeout(timer); resolve(value); },
+        (err) => { clearTimeout(timer); reject(err); },
+      );
+    });
+
+    function onHomeyReady(Homey) {
+      const lang = String(Homey.i18n && Homey.i18n.getLanguage ? Homey.i18n.getLanguage() : 'en').slice(0, 2);
+      const t = STRINGS[lang] || STRINGS.en;
+      const $ = (id) => document.getElementById(id);
+      const el = (tag, className, text) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      };
+      const number = (value, digits) => {
+        try {
+          return new Intl.NumberFormat(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+        } catch (err) {
+          return value.toFixed(digits);
+        }
+      };
+      let data = null;
+      let reportedHeight = 0;
+
+      function showMessage(text) {
+        $('message').textContent = text;
+        $('message').hidden = false;
+        $('content').hidden = true;
+      }
+
+      function measureHeight() {
+        const style = window.getComputedStyle(document.body);
+        const padding = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
+        return Math.ceil($('root').getBoundingClientRect().height + padding);
+      }
+      function updateHeight() {
+        const height = measureHeight();
+        if (height <= 0 || Math.abs(height - reportedHeight) < 2) return;
+        reportedHeight = height;
+        if (typeof Homey.setHeight === 'function') Homey.setHeight(height);
+      }
+
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const CHART_HEIGHT = 80;
+      const watts = (value) => `${number(value, 0)} W`;
+      const DAY_MS = 24 * 60 * 60 * 1000;
+      const daysBetween = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / DAY_MS);
+      const mean = (list) => list.reduce((a, b) => a + b, 0) / list.length;
+      const shortDate = (date) => {
+        try {
+          return new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
+        } catch (err) {
+          return date.slice(5);
+        }
+      };
+      const svg = (tag, attributes) => {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+        return node;
+      };
+
+      function figure(label, text, className) {
+        const item = el('div', 'figure');
+        item.append(el('span', 'figure__label', label), el('b', `figure__value${className ? ` ${className}` : ''}`, text));
+        return item;
+      }
+
+      /** Each night at its date, so a missing night leaves its room, and a least-squares line. */
+      function drawChart(nights) {
+        const chart = $('chart');
+        const width = $('root').clientWidth - 24 || 280;
+        const xs = nights.map((n) => daysBetween(nights[0].date, n.date));
+        const top = Math.max(...nights.map((n) => n.watts)) * 1.15 || 1;
+        const x = (day) => 2 + (day / (xs[xs.length - 1] || 1)) * (width - 4);
+        const y = (value) => CHART_HEIGHT - 2 - (Math.max(0, value) / top) * (CHART_HEIGHT - 4);
+        chart.setAttribute('viewBox', `0 0 ${width} ${CHART_HEIGHT}`);
+        chart.setAttribute('aria-label', t.nightByNight);
+        const parts = [0, 0.5, 1].map((share) => svg('line', {
+          class: 'grid-line', x1: 0, x2: width, y1: 1 + share * (CHART_HEIGHT - 2), y2: 1 + share * (CHART_HEIGHT - 2),
+        }));
+        parts.push(svg('polyline', { class: 'nights', points: nights.map((n, i) => `${x(xs[i]).toFixed(1)},${y(n.watts).toFixed(1)}`).join(' ') }));
+        const trend = nights.length >= 3;
+        if (trend) {
+          const meanX = mean(xs);
+          const meanY = mean(nights.map((n) => n.watts));
+          const spread = xs.reduce((a, v) => a + (v - meanX) ** 2, 0);
+          const slope = spread ? xs.reduce((a, v, i) => a + (v - meanX) * (nights[i].watts - meanY), 0) / spread : 0;
+          const at = (day) => meanY + slope * (day - meanX);
+          parts.push(svg('line', {
+            class: 'trend', x1: x(0), y1: y(at(0)), x2: x(xs[xs.length - 1]), y2: y(at(xs[xs.length - 1])),
+          }));
+        }
+        chart.replaceChildren(...parts);
+        $('legend').replaceChildren(el('span', 'legend__nights', t.nightByNight), ...(trend ? [el('span', 'legend__trend', t.trend)] : []));
+      }
+
+      function render() {
+        const { nights } = data;
+        if (!nights.length) {
+          showMessage(data.configured ? t.empty : t.notConfigured);
+          return;
+        }
+        $('message').hidden = true;
+        $('content').hidden = false;
+        const latest = nights[nights.length - 1];
+        // The seven nights before the latest one, by date.
+        const before = nights.filter((n) => {
+          const ago = daysBetween(n.date, latest.date);
+          return ago >= 1 && ago <= 7;
+        }).map((n) => n.watts);
+        const items = [figure(latest.date === data.today ? t.lastNight : shortDate(latest.date), watts(latest.watts))];
+        if (before.length) {
+          const earlier = mean(before);
+          items.push(figure(t.weekBefore, watts(earlier)));
+          if (earlier > 0) {
+            const change = Math.round(((latest.watts - earlier) / earlier) * 100);
+            const sign = change > 0 ? '+' : change < 0 ? '−' : '';
+            items.push(figure(t.change, `${sign}${number(Math.abs(change), 0)} %`, change < 0 ? 'is-lower' : change > 0 ? 'is-higher' : ''));
+          }
+        }
+        $('figures').replaceChildren(...items);
+        const chartShown = nights.length >= 2;
+        $('chart').style.display = chartShown ? '' : 'none';
+        $('legend').hidden = !chartShown;
+        if (chartShown) drawChart(nights);
+        $('note').textContent = t.method;
+        const typical = mean(nights.slice(-7).map((n) => n.watts));
+        const kwh = (typical * 8760) / 1000;
+        $('yearly').textContent = t.yearly
+          .replace('{value}', kwh >= 1000 ? `${number(kwh / 1000, 1)} MWh` : `${number(kwh, 0)} kWh`)
+          .replace('{watts}', watts(typical));
+      }
+
+      let retryTimer = null;
+      let loading = false;
+      async function load() {
+        if (loading) return;
+        loading = true;
+        try {
+          data = await withTimeout(Homey.api('GET', '/baseload'), API_TIMEOUT_MS);
+          if (data.starting) {
+            showMessage(t.starting);
+            if (!retryTimer) retryTimer = setTimeout(() => { retryTimer = null; load(); }, STARTING_RETRY_MS);
+          } else {
+            render();
+          }
+        } catch (err) {
+          console.error('HousePulse: could not load the figures', err);
+          if (!data || data.starting) showMessage(t.error);
+        } finally {
+          loading = false;
+        }
+        updateHeight();
+      }
+
+      // Tell Homey the widget is ready before talking to the app, which may still be starting.
+      showMessage(t.loading);
+      reportedHeight = measureHeight();
+      Homey.ready({ height: reportedHeight || undefined });
+      load();
+
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(() => requestAnimationFrame(updateHeight)).observe($('root'));
+      }
+
+      // Paused while the dashboard is not visible; caught up when it is shown again.
+      let timer = null;
+      const start = () => { if (!timer) timer = setInterval(load, REFRESH_MS); };
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          clearInterval(timer);
+          timer = null;
+          return;
+        }
+        start();
+        load();
+      });
+      if (document.visibilityState !== 'hidden') start();
+    }
+  </script>
+</body>
+</html>

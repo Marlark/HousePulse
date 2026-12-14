@@ -225,6 +225,7 @@ const work = fs.mkdtempSync(path.join(os.tmpdir(), 'housepulse-preview-'));
 const DRAWINGS = {
   energy_flow_dash: svg, energy_history: historySvg, battery_flow: batteryFlowSvg, phase_current: phaseSvg,
   compact_flow: compactSvg,
+  base_load: baseLoadSvg,
 };
 // Widget folders can be given as arguments to draw only those.
 const only = process.argv.slice(2);

@@ -1,0 +1,23 @@
+{
+  "name": {
+    "en": "Base Load",
+    "sv": "Grundlast",
+    "no": "Grunnlast",
+    "da": "Grundlast",
+    "de": "Grundlast",
+    "nl": "Basisverbruik",
+    "fr": "Consommation de base",
+    "es": "Consumo base",
+    "it": "Carico di base",
+    "pl": "Obciążenie bazowe"
+  },
+  "height": 240,
+  "transparent": false,
+  "settings": [],
+  "api": {
+    "getBaseLoad": {
+      "method": "GET",
+      "path": "/baseload"
+    }
+  }
+}
