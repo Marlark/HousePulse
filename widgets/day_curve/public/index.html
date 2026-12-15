@@ -24,7 +24,9 @@
   <script>
     'use strict';
 
-    const REFRESH_MS = 60 * 1000;
+    // The curve gets a new point every quarter hour: ask every few minutes, and again when one ends.
+    const REFRESH_MS = 5 * 60 * 1000;
+    const NEW_POINT_DELAY_MS = 5 * 1000;
     const API_TIMEOUT_MS = 10 * 1000;
     const STARTING_RETRY_MS = 5 * 1000;
 
@@ -409,6 +411,15 @@
 
       let retryTimer = null;
       let loading = false;
+      let boundaryTimer = null;
+      /** A new point comes when the quarter hour ends: ask again then (by the server's clock). */
+      function scheduleBoundary() {
+        clearTimeout(boundaryTimer);
+        boundaryTimer = null;
+        if (!data || !Number.isFinite(data.nextSlotAt) || !Number.isFinite(data.serverTime)) return;
+        const delay = data.nextSlotAt - data.serverTime + NEW_POINT_DELAY_MS;
+        if (delay > 0 && delay <= 20 * 60 * 1000) boundaryTimer = setTimeout(() => { boundaryTimer = null; load(); }, delay);
+      }
       async function load() {
         if (loading) return;
         loading = true;
@@ -419,6 +430,7 @@
             if (!retryTimer) retryTimer = setTimeout(() => { retryTimer = null; load(); }, STARTING_RETRY_MS);
           } else {
             render();
+            scheduleBoundary();
           }
         } catch (err) {
           console.error('HousePulse: could not load the figures', err);

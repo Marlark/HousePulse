@@ -481,6 +481,7 @@ test('day curve: counted each minute from grid, solar and home, shown with the q
   assert.strictEqual(view.hasSolar, true);
   assert.strictEqual(view.date, '2026-06-16');
   assert.strictEqual(view.slotMinutes, 15);
+  assert.strictEqual(view.nextSlotAt, Date.parse('2026-06-16T09:00:00Z'), 'the quarter hour ends at 11:00');
   assert.strictEqual(view.nowSlot, 43, '10:59 is in the 44th quarter hour');
   const slot = 4 * 10 + 2; // 10:30
   assert.deepStrictEqual([view.curves.grid[slot], view.curves.solar[slot], view.curves.home[slot]], [-500, 3000, 1500]);
@@ -552,4 +553,15 @@ test('day curve widget: legend, a tap shows the quarter hour, a gap stays a gap,
   await wait(20);
   assert.doesNotMatch(noSun.$('#legend').textContent, /Solar/);
   assert.doesNotMatch(noSun.$('#totals').textContent, /Solar/);
+});
+
+test('minute readings: one device without a value stops the home figure, not grid and solar', async () => {
+  const { app, devices } = await setUpHome();
+  devices.grid.report('measure_power', 400, new Date());
+  devices.sun.report('measure_power', 1000, new Date());
+  devices.bat.report('measure_power', 0, new Date());
+  assert.deepStrictEqual(app.minuteReadings(), { grid: 400, solar: 1000, home: 1400 });
+  devices.bat.setAvailable(false);
+  await flush();
+  assert.deepStrictEqual(app.minuteReadings(), { grid: 400, solar: 1000, home: null });
 });
