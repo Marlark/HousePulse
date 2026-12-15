@@ -215,6 +215,16 @@ What the house still uses in the quietest part of the night, with a line night b
 - Up to 62 nights are kept. Counting starts when you install this version; there is no figure for earlier nights.
 - *Change* compares the latest night with the average of the seven days before it.
 
+### Day Curve
+
+How the day goes: solar, home and grid in one chart, from 00:00 to 24:00.
+
+- One point per **quarter hour**, the average of the readings. A quarter hour with fewer than three readings stays empty, and the line has a gap there.
+- **Grid** below the zero line means the home sells. **Home** is the use without the EV charger and the battery, the same as in Compact Energy.
+- A dotted line marks the quarter hour going on. Tap or drag on the chart for the values of one quarter hour; tap the same place again to close it.
+- Under the chart: today's bought, sold and solar kWh.
+- The widget follows the same devices as the Energy Flow widget. The curve is saved at most once an hour and starts when you install this version. It starts over at midnight and when other devices are followed.
+
 ## Flow cards
 
 | Card | Type | What it does |
@@ -471,7 +481,7 @@ The app uses Homey Compose: edit `.homeycompose/` and `widgets/<widget>/widget.c
 | Node details: 24 hours of power | `lib/app/details.js`, `lib/PowerHistory.js` |
 | Virtual home meter | `drivers/home_meter/`, `lib/app/homeMeter.js`, `lib/MeterCount.js`, images from `tools/make-driver-images.js` |
 | Today's figures as a device | `drivers/day_figures/`, `.homeycompose/capabilities/`, `lib/DayValues.js` |
-| Phase Current, Compact Energy and Base Load widgets | `widgets/phase_current/`, `widgets/compact_flow/`, `widgets/base_load/`, `lib/app/widgetData.js`, `lib/BaseLoad.js` |
+| Phase Current, Compact Energy, Base Load and Day Curve widgets | `widgets/phase_current/`, `widgets/compact_flow/`, `widgets/base_load/`, `widgets/day_curve/`, `lib/app/widgetData.js`, `lib/BaseLoad.js`, `lib/DayCurve.js` |
 | Phase current, solar stopped, battery health | `lib/PhaseCurrent.js`, `lib/SolarDropout.js`, `lib/BatteryHealth.js` |
 | App life cycle (start, tick, save), logging, the widget's subscribe call | `app.js` |
 | Device listeners, sources, live values, availability | `lib/app/watchers.js` |

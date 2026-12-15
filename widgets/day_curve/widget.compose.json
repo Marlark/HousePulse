@@ -1,0 +1,23 @@
+{
+  "name": {
+    "en": "Day Curve",
+    "sv": "Dagens kurva",
+    "no": "Dagens kurve",
+    "da": "Dagens kurve",
+    "de": "Tageskurve",
+    "nl": "Dagverloop",
+    "fr": "Courbe du jour",
+    "es": "Curva del día",
+    "it": "Curva del giorno",
+    "pl": "Krzywa dnia"
+  },
+  "height": 260,
+  "transparent": false,
+  "settings": [],
+  "api": {
+    "getDayCurve": {
+      "method": "GET",
+      "path": "/daycurve"
+    }
+  }
+}

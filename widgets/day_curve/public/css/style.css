@@ -1,0 +1,167 @@
+/*
+ * HousePulse – Day Curve widget
+ * Uses Homey's injected widget CSS variables where available, with fallbacks.
+ */
+
+:root {
+  --hp-text: var(--homey-text-color, #1c1c1e);
+  --hp-text-muted: var(--homey-text-color-light, #6e6e73);
+  --hp-line: rgba(128, 128, 128, 0.2); /* older WebViews; replaced below where color-mix() works */
+  --hp-font: var(--homey-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+}
+
+/* Fallback when Homey variables are absent (e.g. opening index.html directly in a browser) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hp-text: var(--homey-text-color, #f2f2f7);
+    --hp-text-muted: var(--homey-text-color-light, #a1a1aa);
+  }
+}
+
+@supports (color: color-mix(in srgb, red 10%, transparent)) {
+  :root {
+    --hp-line: color-mix(in srgb, var(--hp-text) 10%, transparent);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--hp-font);
+  color: var(--hp-text);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#root {
+  padding: 10px 12px 12px;
+}
+
+.message {
+  margin: 0;
+  padding: 16px 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--hp-text-muted);
+}
+
+.note {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--hp-text-muted);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin-bottom: 4px;
+  font-size: 11px;
+  color: var(--hp-text-muted);
+}
+
+.legend span::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 50%;
+  vertical-align: baseline;
+  background: var(--swatch);
+}
+
+.legend__solar { --swatch: #f5a524; }
+.legend__home { --swatch: #64748b; }
+.legend__grid { --swatch: #3b82f6; }
+
+.chart {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.grid-line {
+  stroke: var(--hp-line);
+  stroke-width: 1;
+}
+
+.zero-line {
+  stroke: var(--hp-text-muted);
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+.axis {
+  font-size: 9px;
+  fill: var(--hp-text-muted);
+}
+
+.line {
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.line--solar { stroke: #f5a524; }
+.line--home { stroke: #64748b; }
+.line--grid { stroke: #3b82f6; }
+
+.area--solar {
+  fill: rgba(245, 165, 36, 0.2);
+  stroke: none;
+}
+
+.now-line {
+  stroke: var(--hp-text-muted);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.cursor-line {
+  stroke: var(--hp-text);
+  stroke-width: 1;
+}
+
+.readout {
+  min-height: 2.8em;
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--hp-text-muted);
+}
+
+.readout b {
+  color: var(--hp-text);
+}
+
+.totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--hp-text-muted);
+}
+
+.totals b {
+  color: var(--hp-text);
+}

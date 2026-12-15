@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- homey-widget-full: no Homey padding; the widget has its own spacing (and auto height measures it) -->
+<body class="homey-widget-full">
+<main id="root">
+
+  <p id="message" class="message" hidden></p>
+
+  <div id="content" hidden>
+    <div id="legend" class="legend"></div>
+    <svg id="chart" class="chart" role="img"></svg>
+    <p id="readout" class="readout" aria-live="polite"></p>
+    <div id="totals" class="totals"></div>
+    <p id="note" class="note"></p>
+  </div>
+
+</main>
+
+  <script>
+    'use strict';
+
+    const REFRESH_MS = 60 * 1000;
+    const API_TIMEOUT_MS = 10 * 1000;
+    const STARTING_RETRY_MS = 5 * 1000;
+
+    // Languages follow Homey's language codes (see test/helpers/languages.js).
+    const STRINGS = {
+      en: {
+        loading: 'Loading…',
+        starting: 'HousePulse is starting…',
+        error: 'Could not load the figures. Retrying shortly…',
+        notConfigured: 'Add the Energy Flow widget and choose a grid meter. This widget follows its devices.',
+        empty: 'No curve yet today. It fills in as HousePulse measures, one point every quarter hour.',
+        grid: 'Grid', solar: 'Solar', home: 'Home',
+        buying: 'buying', selling: 'selling',
+        bought: 'Bought', sold: 'Sold', solarToday: 'Solar', today: 'Today',
+        hint: 'Tap the chart for the values at a time.',
+        method: 'Average per quarter hour. Home is the use without the EV charger. Grid below 0 means the home sells.',
+      },
+      sv: {
+        loading: 'Hämtar…',
+        starting: 'HousePulse startar…',
+        error: 'Kunde inte hämta värdena. Försöker igen strax…',
+        notConfigured: 'Lägg till widgeten Energiflöde och välj en elmätare. Den här widgeten följer dess enheter.',
+        empty: 'Ingen kurva ännu idag. Den fylls på när HousePulse mäter, en punkt var kvart.',
+        grid: 'Nät', solar: 'Sol', home: 'Hem',
+        buying: 'köper', selling: 'säljer',
+        bought: 'Köpt', sold: 'Sålt', solarToday: 'Sol', today: 'Idag',
+        hint: 'Tryck på diagrammet för värdena vid en tid.',
+        method: 'Medelvärde per kvart. Hem är förbrukningen utan laddboxen. Nät under 0 betyder att huset säljer.',
+      },
+      no: {
+        loading: 'Henter…',
+        starting: 'HousePulse starter…',
+        error: 'Kunne ikke hente verdiene. Prøver igjen snart…',
+        notConfigured: 'Legg til widgeten Energiflyt og velg en strømmåler. Denne widgeten følger enhetene der.',
+        empty: 'Ingen kurve ennå i dag. Den fylles opp når HousePulse måler, ett punkt hvert kvarter.',
+        grid: 'Nett', solar: 'Sol', home: 'Hjem',
+        buying: 'kjøper', selling: 'selger',
+        bought: 'Kjøpt', sold: 'Solgt', solarToday: 'Sol', today: 'I dag',
+        hint: 'Trykk på diagrammet for verdiene på et tidspunkt.',
+        method: 'Gjennomsnitt per kvarter. Hjem er forbruket uten billaderen. Nett under 0 betyr at huset selger.',
+      },
+      da: {
+        loading: 'Henter…',
+        starting: 'HousePulse starter…',
+        error: 'Kunne ikke hente værdierne. Prøver igen om lidt…',
+        notConfigured: 'Tilføj widgetten Energiflow og vælg en elmåler. Denne widget følger dens enheder.',
+        empty: 'Ingen kurve endnu i dag. Den udfyldes, når HousePulse måler, ét punkt hvert kvarter.',
+        grid: 'Net', solar: 'Sol', home: 'Hjem',
+        buying: 'køber', selling: 'sælger',
+        bought: 'Købt', sold: 'Solgt', solarToday: 'Sol', today: 'I dag',
+        hint: 'Tryk på diagrammet for værdierne på et tidspunkt.',
+        method: 'Gennemsnit pr. kvarter. Hjem er forbruget uden ladeboksen. Net under 0 betyder, at huset sælger.',
+      },
+      de: {
+        loading: 'Wird geladen…',
+        starting: 'HousePulse startet…',
+        error: 'Werte konnten nicht geladen werden. Neuer Versuch in Kürze…',
+        notConfigured: 'Füge das Widget Energiefluss hinzu und wähle einen Stromzähler. Dieses Widget folgt dessen Geräten.',
+        empty: 'Heute noch keine Kurve. Sie füllt sich, sobald HousePulse misst, ein Punkt je Viertelstunde.',
+        grid: 'Netz', solar: 'Solar', home: 'Zuhause',
+        buying: 'Bezug', selling: 'Einspeisung',
+        bought: 'Bezogen', sold: 'Eingespeist', solarToday: 'Solar', today: 'Heute',
+        hint: 'Tippe auf das Diagramm für die Werte zu einer Uhrzeit.',
+        method: 'Mittelwert je Viertelstunde. Zuhause ist der Verbrauch ohne die Wallbox. Netz unter 0 bedeutet, dass das Haus einspeist.',
+      },
+      nl: {
+        loading: 'Laden…',
+        starting: 'HousePulse start…',
+        error: 'Kon de waarden niet laden. Zo meteen opnieuw…',
+        notConfigured: 'Voeg de widget Energiestroom toe en kies een energiemeter. Deze widget volgt die apparaten.',
+        empty: 'Vandaag nog geen curve. Ze vult zich zodra HousePulse meet, één punt per kwartier.',
+        grid: 'Net', solar: 'Zon', home: 'Huis',
+        buying: 'afname', selling: 'teruglevering',
+        bought: 'Afgenomen', sold: 'Teruggeleverd', solarToday: 'Zon', today: 'Vandaag',
+        hint: 'Tik op de grafiek voor de waarden op een tijdstip.',
+        method: 'Gemiddelde per kwartier. Huis is het verbruik zonder de laadpaal. Net onder 0 betekent dat het huis teruglevert.',
+      },
+      fr: {
+        loading: 'Chargement…',
+        starting: 'HousePulse démarre…',
+        error: 'Impossible de charger les valeurs. Nouvel essai bientôt…',
+        notConfigured: 'Ajoutez le widget Flux énergétique et choisissez un compteur de réseau. Ce widget suit ses appareils.',
+        empty: "Pas encore de courbe aujourd'hui. Elle se remplit au fil des mesures de HousePulse, un point tous les quarts d'heure.",
+        grid: 'Réseau', solar: 'Solaire', home: 'Maison',
+        buying: 'achat', selling: 'vente',
+        bought: 'Acheté', sold: 'Vendu', solarToday: 'Solaire', today: "Aujourd'hui",
+        hint: 'Touchez le graphique pour les valeurs à une heure donnée.',
+        method: "Moyenne par quart d'heure. Maison est la consommation sans la borne de recharge. Réseau sous 0 signifie que la maison vend.",
+      },
+      es: {
+        loading: 'Cargando…',
+        starting: 'HousePulse se está iniciando…',
+        error: 'No se pudieron cargar los valores. Se reintentará en breve…',
+        notConfigured: 'Añade el widget Flujo de energía y elige un contador de red. Este widget sigue sus dispositivos.',
+        empty: 'Aún no hay curva hoy. Se rellena a medida que HousePulse mide, un punto cada cuarto de hora.',
+        grid: 'Red', solar: 'Solar', home: 'Casa',
+        buying: 'comprando', selling: 'vendiendo',
+        bought: 'Comprado', sold: 'Vendido', solarToday: 'Solar', today: 'Hoy',
+        hint: 'Toca el gráfico para ver los valores a una hora.',
+        method: 'Media por cuarto de hora. Casa es el consumo sin el cargador del coche. Red por debajo de 0 significa que la casa vende.',
+      },
+      it: {
+        loading: 'Caricamento…',
+        starting: 'HousePulse si sta avviando…',
+        error: 'Impossibile caricare i valori. Nuovo tentativo a breve…',
+        notConfigured: 'Aggiungi il widget Flusso energetico e scegli un contatore di rete. Questo widget segue i suoi dispositivi.',
+        empty: "Oggi ancora nessuna curva. Si riempie man mano che HousePulse misura, un punto ogni quarto d'ora.",
+        grid: 'Rete', solar: 'Solare', home: 'Casa',
+        buying: 'prelievo', selling: 'immissione',
+        bought: 'Acquistato', sold: 'Venduto', solarToday: 'Solare', today: 'Oggi',
+        hint: 'Tocca il grafico per i valori a un orario.',
+        method: "Media per quarto d'ora. Casa è il consumo senza la colonnina di ricarica. Rete sotto 0 significa che la casa immette.",
+      },
+      pl: {
+        loading: 'Ładowanie…',
+        starting: 'HousePulse się uruchamia…',
+        error: 'Nie udało się pobrać wartości. Ponowna próba za chwilę…',
+        notConfigured: 'Dodaj widżet Przepływ energii i wybierz licznik sieciowy. Ten widżet korzysta z jego urządzeń.',
+        empty: 'Dzisiaj jeszcze nie ma krzywej. Wypełnia się w miarę pomiarów HousePulse, jeden punkt co kwadrans.',
+        grid: 'Sieć', solar: 'Słońce', home: 'Dom',
+        buying: 'pobór', selling: 'oddawanie',
+        bought: 'Pobrano', sold: 'Oddano', solarToday: 'Słońce', today: 'Dzisiaj',
+        hint: 'Dotknij wykresu, aby zobaczyć wartości o danej godzinie.',
+        method: 'Średnia z kwadransa. Dom to zużycie bez ładowarki samochodu. Sieć poniżej 0 oznacza, że dom oddaje energię.',
+      },
+    };
+
+    const withTimeout = (promise, ms) => new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(`Timed out after ${ms} ms`)), ms);
+      promise.then(
+        (value) => { clearTimeout(timer); resolve(value); },
+        (err) => { clearTimeout(timer); reject(err); },
+      );
+    });
+
+    function onHomeyReady(Homey) {
+      const lang = String(Homey.i18n && Homey.i18n.getLanguage ? Homey.i18n.getLanguage() : 'en').slice(0, 2);
+      const t = STRINGS[lang] || STRINGS.en;
+      const $ = (id) => document.getElementById(id);
+      const el = (tag, className, text) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      };
+      const number = (value, digits) => {
+        try {
+          return new Intl.NumberFormat(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+        } catch (err) {
+          return value.toFixed(digits);
+        }
+      };
+      let data = null;
+      let reportedHeight = 0;
+      let cursor = null; // the quarter hour the user tapped
+      let drawnWidth = 0;
+
+      function showMessage(text) {
+        $('message').textContent = text;
+        $('message').hidden = false;
+        $('content').hidden = true;
+      }
+
+      function measureHeight() {
+        const style = window.getComputedStyle(document.body);
+        const padding = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
+        return Math.ceil($('root').getBoundingClientRect().height + padding);
+      }
+      function updateHeight() {
+        const height = measureHeight();
+        if (height <= 0 || Math.abs(height - reportedHeight) < 2) return;
+        reportedHeight = height;
+        if (typeof Homey.setHeight === 'function') Homey.setHeight(height);
+      }
+
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const HEIGHT = 130;
+      const PAD = {
+        left: 24, right: 4, top: 6, bottom: 16,
+      };
+      const svg = (tag, attributes) => {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+        return node;
+      };
+      const power = (watts) => (Math.abs(watts) < 1000
+        ? `${number(Math.abs(watts), 0)} W`
+        : `${number(Math.abs(watts) / 1000, 1)} kW`);
+      const kwh = (value) => `${number(value, value >= 100 ? 0 : 1)} kWh`;
+      const pad2 = (n) => String(n).padStart(2, '0');
+      const clock = (slot) => {
+        const minutes = slot * data.slotMinutes;
+        return `${pad2(Math.floor(minutes / 60) % 24)}:${pad2(minutes % 60)}`;
+      };
+      const SERIES = [['solar', 'line--solar'], ['home', 'line--home'], ['grid', 'line--grid']];
+      const slotCount = () => 24 * (60 / data.slotMinutes);
+      const chartWidth = () => {
+        const width = Math.round($('root').clientWidth - 24);
+        return width > 100 ? width : 300;
+      };
+
+      /** A scale whose ticks are whole steps in kW and that has room for everything. */
+      function scaleOf(curves) {
+        const all = SERIES.flatMap(([key]) => (curves[key] || []).filter((v) => v !== null)).map((w) => w / 1000);
+        const high = Math.max(0.5, ...all);
+        const low = Math.min(0, ...all);
+        const step = [0.5, 1, 2, 3, 5, 10, 20, 50].find((s) => (high - low) / s <= 4) || 100;
+        const top = Math.ceil(high / step) * step;
+        const bottom = Math.floor(low / step) * step;
+        const ticks = [];
+        for (let v = bottom; v <= top + 1e-9; v += step) ticks.push(v);
+        return { top, bottom, ticks };
+      }
+
+      /** Runs of known values as separate lines, so a gap stays a gap. */
+      function runs(values) {
+        const found = [];
+        let run = [];
+        values.forEach((value, slot) => {
+          if (value === null) {
+            if (run.length) found.push(run);
+            run = [];
+          } else {
+            run.push([slot, value]);
+          }
+        });
+        if (run.length) found.push(run);
+        return found;
+      }
+
+      function drawChart() {
+        const chart = $('chart');
+        const width = chartWidth();
+        drawnWidth = width;
+        const { curves } = data;
+        const slots = slotCount();
+        const { top, bottom, ticks } = scaleOf(curves);
+        const plotHeight = HEIGHT - PAD.top - PAD.bottom;
+        const x = (slot) => PAD.left + ((slot + 0.5) / slots) * (width - PAD.left - PAD.right);
+        const yKw = (kw) => PAD.top + ((top - kw) / (top - bottom)) * plotHeight;
+        const y = (watts) => yKw(watts / 1000);
+        chart.setAttribute('viewBox', `0 0 ${width} ${HEIGHT}`);
+        chart.setAttribute('width', width);
+        chart.setAttribute('height', HEIGHT);
+        const parts = [];
+        for (const tick of ticks) {
+          const yy = yKw(tick);
+          parts.push(svg('line', {
+            class: tick === 0 ? 'zero-line' : 'grid-line', x1: PAD.left, x2: width - PAD.right, y1: yy, y2: yy,
+          }));
+          const label = svg('text', {
+            class: 'axis', x: PAD.left - 4, y: yy + 3, 'text-anchor': 'end',
+          });
+          label.textContent = number(tick, Number.isInteger(tick) ? 0 : 1);
+          parts.push(label);
+        }
+        for (const hour of [0, 6, 12, 18, 24]) {
+          let anchor = 'middle';
+          if (hour === 0) anchor = 'start';
+          if (hour === 24) anchor = 'end';
+          const label = svg('text', {
+            class: 'axis',
+            x: PAD.left + (hour / 24) * (width - PAD.left - PAD.right),
+            y: HEIGHT - 3,
+            'text-anchor': anchor,
+          });
+          label.textContent = pad2(hour);
+          parts.push(label);
+        }
+        const zero = y(0);
+        const point = ([slot, value]) => `${x(slot).toFixed(1)} ${y(value).toFixed(1)}`;
+        if (curves.solar) {
+          for (const run of runs(curves.solar)) {
+            const first = x(run[0][0]).toFixed(1);
+            const last = x(run[run.length - 1][0]).toFixed(1);
+            parts.push(svg('path', {
+              class: 'area--solar',
+              d: `M${first} ${zero.toFixed(1)}L${run.map(point).join('L')}L${last} ${zero.toFixed(1)}Z`,
+            }));
+          }
+        }
+        for (const [key, className] of SERIES) {
+          if (!curves[key]) continue;
+          for (const run of runs(curves[key])) {
+            // A single point has no line: a tiny one is drawn so that it shows (round caps).
+            const points = run.length === 1 ? [run[0], [run[0][0] + 0.01, run[0][1]]] : run;
+            parts.push(svg('path', { class: `line ${className}`, d: `M${points.map(point).join('L')}` }));
+          }
+        }
+        parts.push(svg('line', {
+          class: 'now-line', x1: x(data.nowSlot), x2: x(data.nowSlot), y1: PAD.top, y2: HEIGHT - PAD.bottom,
+        }));
+        if (cursor !== null) {
+          parts.push(svg('line', {
+            class: 'cursor-line', x1: x(cursor), x2: x(cursor), y1: PAD.top, y2: HEIGHT - PAD.bottom,
+          }));
+        }
+        chart.replaceChildren(...parts);
+        chart.setAttribute('aria-label', `${t.solar}, ${t.home}, ${t.grid}`);
+      }
+
+      function renderReadout() {
+        const readout = $('readout');
+        if (cursor === null) {
+          readout.textContent = t.hint;
+          return;
+        }
+        const { curves } = data;
+        const bits = [el('b', null, `${clock(cursor)}–${clock(cursor + 1)}`)];
+        for (const [key] of SERIES) {
+          if (!curves[key]) continue;
+          const watts = curves[key][cursor];
+          let text = `${t[key]} ${watts === null ? '—' : power(watts)}`;
+          if (key === 'grid' && watts !== null && Math.abs(watts) >= 10) {
+            text += ` (${watts > 0 ? t.buying : t.selling})`;
+          }
+          bits.push(document.createTextNode(` · ${text}`));
+        }
+        readout.replaceChildren(...bits);
+      }
+
+      function render() {
+        const { curves } = data;
+        if (!curves || !SERIES.some(([key]) => curves[key])) {
+          showMessage(data.configured ? t.empty : t.notConfigured);
+          return;
+        }
+        $('message').hidden = true;
+        $('content').hidden = false;
+        $('legend').replaceChildren(...SERIES.filter(([key]) => curves[key]).map(([key]) => el('span', `legend__${key}`, t[key])));
+        drawChart();
+        renderReadout();
+        const today = data.today || {};
+        const items = [['bought', today.bought, t.bought], ['sold', today.sold, t.sold], ['solar', today.solar, t.solarToday]]
+          .filter(([key, value]) => Number.isFinite(value) && (key !== 'solar' || data.hasSolar));
+        $('totals').replaceChildren(...(items.length ? [el('span', null, t.today)] : []), ...items.map(([, value, label]) => {
+          const item = el('span', null, `${label} `);
+          item.append(el('b', null, kwh(value)));
+          return item;
+        }));
+        $('note').textContent = t.method;
+      }
+
+      /** The quarter hour under the finger or the mouse. */
+      function slotAt(event) {
+        const rect = $('chart').getBoundingClientRect();
+        if (!rect.width) return null;
+        const inner = ((event.clientX - rect.left) / rect.width) * drawnWidth;
+        const slot = Math.round(((inner - PAD.left) / (drawnWidth - PAD.left - PAD.right)) * slotCount() - 0.5);
+        return Math.max(0, Math.min(slotCount() - 1, slot));
+      }
+      function show(slot) {
+        cursor = slot;
+        drawChart();
+        renderReadout();
+      }
+      // A press and a drag show the values at once; a tap on the place that is shown already closes it.
+      // The click that ends a press must not undo what the press did, so it uses the state from before.
+      let before = null;
+      let dragged = false;
+      $('chart').addEventListener('pointerdown', (event) => {
+        before = cursor;
+        dragged = false;
+        if (data && data.curves) {
+          const slot = slotAt(event);
+          if (slot !== null) show(slot);
+        }
+      });
+      $('chart').addEventListener('pointermove', (event) => {
+        if (!event.buttons || !data || !data.curves) return;
+        const slot = slotAt(event);
+        if (slot === null || slot === cursor) return;
+        dragged = true;
+        show(slot);
+      });
+      $('chart').addEventListener('click', (event) => {
+        if (!data || !data.curves || dragged) return;
+        const slot = slotAt(event);
+        if (slot === null) return;
+        show(before === slot ? null : slot);
+      });
+
+      let retryTimer = null;
+      let loading = false;
+      async function load() {
+        if (loading) return;
+        loading = true;
+        try {
+          data = await withTimeout(Homey.api('GET', '/daycurve'), API_TIMEOUT_MS);
+          if (data.starting) {
+            showMessage(t.starting);
+            if (!retryTimer) retryTimer = setTimeout(() => { retryTimer = null; load(); }, STARTING_RETRY_MS);
+          } else {
+            render();
+          }
+        } catch (err) {
+          console.error('HousePulse: could not load the figures', err);
+          if (!data || data.starting) showMessage(t.error);
+          if (!retryTimer) retryTimer = setTimeout(() => { retryTimer = null; load(); }, STARTING_RETRY_MS);
+        } finally {
+          loading = false;
+        }
+        updateHeight();
+      }
+
+      // Tell Homey the widget is ready before talking to the app, which may still be starting.
+      showMessage(t.loading);
+      reportedHeight = measureHeight();
+      Homey.ready({ height: reportedHeight || undefined });
+      load();
+
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(() => requestAnimationFrame(() => {
+          // A new column width needs a new chart; the height follows from it.
+          if (data && data.curves && !$('content').hidden && chartWidth() !== drawnWidth) drawChart();
+          updateHeight();
+        })).observe($('root'));
+      }
+
+      // Paused while the dashboard is not visible; caught up when it is shown again.
+      let timer = null;
+      const start = () => { if (!timer) timer = setInterval(load, REFRESH_MS); };
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          clearInterval(timer);
+          timer = null;
+          return;
+        }
+        start();
+        load();
+      });
+      if (document.visibilityState !== 'hidden') start();
+    }
+  </script>
+</body>
+</html>

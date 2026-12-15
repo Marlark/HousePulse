@@ -8,6 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { JSDOM } = require('jsdom');
 const BaseLoad = require('../lib/BaseLoad');
+const DayCurve = require('../lib/DayCurve');
 const HomeSetup = require('../lib/HomeSetup');
 const PhaseCurrent = require('../lib/PhaseCurrent');
 const { FakeDevice, createApp, flush } = require('./helpers/fakeHomey');
@@ -435,4 +436,120 @@ test('phase view: meters with the same phase name give the highest, like the cur
     homey: { clock: { getTimezone: () => 'Europe/Stockholm' } },
   }, NOON);
   assert.strictEqual(view.phases.find((p) => p.phase === 'L1').amps, 12);
+});
+
+/* ---------------- Day curve ---------------- */
+
+test('day curve: quarter-hour averages, too few readings stay empty, a new day starts over, and a restart keeps it', () => {
+  const curve = new DayCurve();
+  const at = (hour, minute) => ({ date: '2026-06-15', hour, minute });
+  assert.deepStrictEqual(curve.curves('2026-06-15'), { grid: null, solar: null, home: null });
+  for (let m = 0; m < 15; m++) curve.add({ grid: m < 10 ? 100 : 300, solar: null, home: 500 }, at(1, m));
+  curve.add({ grid: 5000, solar: null, home: 5000 }, at(1, 15)); // one reading alone is no quarter hour
+  const day = curve.curves('2026-06-15');
+  assert.strictEqual(day.grid[4], 167);
+  assert.strictEqual(day.grid[5], null);
+  assert.strictEqual(day.home[4], 500);
+  assert.strictEqual(day.solar, null, 'a figure that was never known has no curve');
+  assert.strictEqual(day.grid.length, DayCurve.SLOTS);
+  assert.strictEqual(curve.curves('2026-06-16').grid, null, 'another day has none');
+
+  const restored = new DayCurve({ data: JSON.parse(JSON.stringify(curve.toJSON())) });
+  assert.deepStrictEqual(restored.curves('2026-06-15'), day);
+  assert.strictEqual(new DayCurve({ data: { date: 'x', series: { grid: [[999, 1, 1], 'bad'] } } }).curves('x').grid, null);
+
+  curve.add({ grid: 1, solar: 1, home: 1 }, { date: '2026-06-16', hour: 0, minute: 0 });
+  assert.strictEqual(curve.curves('2026-06-15').grid, null, 'the new day replaced the old');
+  curve.reset();
+  assert.strictEqual(curve.toJSON(), null);
+});
+
+test('day curve: counted each minute from grid, solar and home, shown with the quarter hour going on', async () => {
+  const { app, devices } = await setUpHome();
+  // To 10:00 in Stockholm on the 16th (08:00 UTC), then an hour.
+  mock.timers.tick(Date.parse('2026-06-16T07:59:00Z') - Date.now());
+  for (let m = 0; m < 60; m++) {
+    devices.grid.report('measure_power', -500, new Date());
+    devices.sun.report('measure_power', 3000, new Date());
+    devices.bat.report('measure_power', 1000, new Date());
+    mock.timers.tick(MIN);
+    app.onTick();
+  }
+  await flush();
+  const view = app.getDayCurveView();
+  assert.strictEqual(view.starting, false);
+  assert.strictEqual(view.hasSolar, true);
+  assert.strictEqual(view.date, '2026-06-16');
+  assert.strictEqual(view.slotMinutes, 15);
+  assert.strictEqual(view.nowSlot, 43, '10:59 is in the 44th quarter hour');
+  const slot = 4 * 10 + 2; // 10:30
+  assert.deepStrictEqual([view.curves.grid[slot], view.curves.solar[slot], view.curves.home[slot]], [-500, 3000, 1500]);
+  assert.strictEqual(view.curves.grid[0], null);
+  assert.ok(view.today && 'bought' in view.today);
+  assert.ok(app.homeState().dayCurve, 'saved with the rest');
+});
+
+test('day curve: not counted while the app starts, and started over when other devices are followed', async () => {
+  const { app } = await setUpHome();
+  const ready = app.startup.state;
+  app.startup.state = 'starting';
+  app.tickDayCurve(Date.now());
+  assert.strictEqual(app.dayCurve.toJSON(), null);
+  assert.deepStrictEqual(app.getDayCurveView(), { starting: true, serverTime: Date.now() });
+  app.startup.state = ready;
+
+  app.dayCurve.add({ grid: 1, solar: 1, home: 1 }, { date: '2026-06-15', hour: 1, minute: 0 });
+  await app.subscribeWidget({
+    instanceId: 'w1',
+    sourceIds: ['grid', 'sun'],
+    split: {
+      grid: ['grid'], solar: ['sun'], battery: [], ev: [], invert: {},
+    },
+  });
+  await flush();
+  assert.strictEqual(app.dayCurve.toJSON(), null);
+});
+
+test('day curve widget: legend, a tap shows the quarter hour, a gap stays a gap, and an empty state', async () => {
+  const slots = DayCurve.SLOTS;
+  const filled = (value) => Array.from({ length: slots }, (_, i) => (i >= 40 && i < 50 && i !== 45 ? value : null));
+  const view = (curves, extra = {}) => () => ({
+    starting: false, configured: true, hasSolar: true, date: '2026-06-15', slotMinutes: 15, nowSlot: 50, curves, today: { bought: 8.1, sold: 2.2, solar: 12.3 }, ...extra,
+  });
+  const w = loadWidget('day_curve', view({ grid: filled(-500), solar: filled(3000), home: filled(1500) }));
+  const empty = loadWidget('day_curve', view({ grid: null, solar: null, home: null }));
+  const none = loadWidget('day_curve', () => ({ starting: false, configured: false }));
+  await wait(20);
+  assert.deepStrictEqual(w.calls, ['/daycurve']);
+  assert.match(w.$('#legend').textContent, /Solar.*Home.*Grid/);
+  assert.strictEqual(w.all('.line--grid').length, 2, 'a hole in the middle makes two lines');
+  assert.ok(w.$('.now-line'));
+  assert.match(w.$('#readout').textContent, /Tap the chart/);
+  assert.match(w.$('#totals').textContent, /Today.*Bought 8\.1 kWh.*Sold 2\.2 kWh.*Solar 12\.3 kWh/);
+  assert.match(empty.$('#message').textContent, /No curve yet today/);
+  assert.match(none.$('#message').textContent, /Energy Flow widget/);
+  assert.strictEqual(w.$('#legend').textContent.includes('Solar'), true);
+
+  // Taps: a tap shows the quarter hour, the same tap again closes it, and a drag is not undone by its click.
+  const rect = { left: 0, width: 300, top: 0, height: 130, right: 300, bottom: 130 };
+  w.$('#chart').getBoundingClientRect = () => rect;
+  const win = w.$('#chart').ownerDocument.defaultView;
+  const fire = (type, x, extra = {}) => w.$('#chart').dispatchEvent(new win.MouseEvent(type, { clientX: x, bubbles: true, ...extra }));
+  const x42 = 24 + (42.5 / 96) * (300 - 28);
+  fire('pointerdown', x42);
+  fire('click', x42);
+  assert.match(w.$('#readout').textContent, /10:30–10:45.*Solar 3\.0 kW.*Home 1\.5 kW.*Grid 500 W \(selling\)/);
+  fire('pointerdown', x42);
+  fire('click', x42);
+  assert.match(w.$('#readout').textContent, /Tap the chart/, 'the same place again closes it');
+  fire('pointerdown', x42);
+  fire('pointermove', x42 + 12, { buttons: 1 });
+  fire('click', x42 + 12);
+  assert.match(w.$('#readout').textContent, /11:30–11:45/, 'a drag keeps the values');
+  assert.doesNotMatch(w.$('#readout').textContent, /Tap the chart/);
+
+  const noSun = loadWidget('day_curve', view({ grid: filled(-500), solar: null, home: filled(1500) }, { hasSolar: false }));
+  await wait(20);
+  assert.doesNotMatch(noSun.$('#legend').textContent, /Solar/);
+  assert.doesNotMatch(noSun.$('#totals').textContent, /Solar/);
 });

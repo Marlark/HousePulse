@@ -12,6 +12,7 @@ const PhaseCurrent = require('./lib/PhaseCurrent');
 const SolarDropout = require('./lib/SolarDropout');
 const BatteryCapacity = require('./lib/BatteryCapacity');
 const BaseLoad = require('./lib/BaseLoad');
+const DayCurve = require('./lib/DayCurve');
 const DayHistory = require('./lib/DayHistory');
 const ThresholdWatch = require('./lib/ThresholdWatch');
 const ChargeSession = require('./lib/ChargeSession');
@@ -26,7 +27,7 @@ const {
   TICK_INTERVAL_MS, SAVE_INTERVAL_MS, HOURLY_SAVE_KEYS, HOURLY_SAVE_MS, MAX_RECENT_ERRORS, HOUR_MS, EVENT_LOG_SETTING, DEBUG_ENABLED,
   DEBUG_STATUS_INTERVAL_MS, NONE_ID, HOME_SETUP_SETTING, PEAKS_SETTING, VOLTAGE_SETTING, HISTORY_SETTING,
   CHARGE_SETTING, POWER_HISTORY_SETTING, CURRENT_SETTING, CHARGE_LOG_SETTING, PERIOD_TOTALS_SETTING,
-  DAY_PEAKS_SETTING, DAY_GAPS_SETTING, DAY_SNAPSHOTS_SETTING, CAPACITY_SETTING, BASE_LOAD_SETTING, PHASE_HISTORY_SETTING,
+  DAY_PEAKS_SETTING, DAY_GAPS_SETTING, DAY_SNAPSHOTS_SETTING, CAPACITY_SETTING, BASE_LOAD_SETTING, PHASE_HISTORY_SETTING, DAY_CURVE_SETTING,
 } = require('./lib/app/constants');
 
 // The app's methods, one module per responsibility (see the header of each file).
@@ -114,6 +115,7 @@ class HousePulseApp extends Homey.App {
     this.daySnapshots = new DaySnapshots({ data: this.homey.settings.get(DAY_SNAPSHOTS_SETTING) });
     this.batteryCapacity = new BatteryCapacity({ data: this.homey.settings.get(CAPACITY_SETTING) });
     this.baseLoad = new BaseLoad({ data: this.homey.settings.get(BASE_LOAD_SETTING) });
+    this.dayCurve = new DayCurve({ data: this.homey.settings.get(DAY_CURVE_SETTING) });
     this.flowArgs = new Map(); // trigger card id -> the arguments the user's flows use
     this.voltageKeys = new Set(); // "<deviceId>|<capability>" currently read as grid voltage
     this.currentKeys = new Set(); // the same for the phase currents

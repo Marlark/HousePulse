@@ -189,6 +189,21 @@ function baseLoadSvg(theme) {
     + `<line x1="72" y1="410" x2="952" y2="670" stroke="${ORANGE}" stroke-width="22" stroke-linecap="round"/></svg>`;
 }
 
+/** The day curve widget: solar area, home line and grid line over one day. */
+function curveSvg(theme) {
+  const lines = [250, 460, 670].map((y) => `<line x1="72" y1="${y}" x2="952" y2="${y}" stroke="${theme.faint}" stroke-width="6" stroke-linecap="round"/>`).join('');
+  const solar = '72,670 250,670 330,560 430,380 512,300 600,360 700,520 780,640 860,670';
+  const home = '72,600 200,620 300,560 420,580 520,500 640,540 760,420 860,480 952,540';
+  const grid = '72,560 200,580 300,610 420,690 520,720 640,640 760,480 860,440 952,500';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">`
+    + `<rect x="72" y="110" width="150" height="40" rx="20" fill="${theme.neutral}"/><rect x="250" y="110" width="150" height="40" rx="20" fill="${theme.faint}"/>`
+    + lines
+    + `<polygon points="${solar}" fill="${ORANGE}" fill-opacity="0.22"/>`
+    + `<polyline points="${solar}" fill="none" stroke="${ORANGE}" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>`
+    + `<polyline points="${home}" fill="none" stroke="#64748b" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>`
+    + `<polyline points="${grid}" fill="none" stroke="#3b82f6" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
+
 function findBrowser() {
   const candidates = [
     process.env.CHROME_PATH,
@@ -226,6 +241,7 @@ const DRAWINGS = {
   energy_flow_dash: svg, energy_history: historySvg, battery_flow: batteryFlowSvg, phase_current: phaseSvg,
   compact_flow: compactSvg,
   base_load: baseLoadSvg,
+  day_curve: curveSvg,
 };
 // Widget folders can be given as arguments to draw only those.
 const only = process.argv.slice(2);
