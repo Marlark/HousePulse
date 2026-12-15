@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- homey-widget-full: no Homey padding; the widget has its own spacing (and auto height measures it) -->
+<body class="homey-widget-full">
+<main id="root">
+
+  <p id="message" class="message" hidden></p>
+
+  <div id="content" hidden>
+    <ul id="records" class="records"></ul>
+    <p id="note" class="note"></p>
+  </div>
+
+</main>
+
+  <script>
+    'use strict';
+
+    // The records change at most once a day.
+    const REFRESH_MS = 30 * 60 * 1000;
+    const API_TIMEOUT_MS = 10 * 1000;
+    const STARTING_RETRY_MS = 5 * 1000;
+
+    // Languages follow Homey's language codes (see test/helpers/languages.js). English is here, because
+    // it is the fallback. The others sit in js/lang/<code>.js, and only the one in use is loaded.
+    const LANGUAGES = ['en', 'sv', 'no', 'da', 'de', 'nl', 'fr', 'es', 'it', 'pl'];
+    const STRINGS = {
+      en: {
+        loading: 'Loading…',
+        starting: 'HousePulse is starting…',
+        error: 'Could not load the figures. Retrying shortly…',
+        notConfigured: 'Add the Energy Flow widget and choose a grid meter. This widget follows its devices.',
+        empty: 'No record yet. A day counts when HousePulse has followed it from start to end. The first one comes after midnight.',
+        solar: 'Most solar in a day',
+        self: 'Highest self-sufficiency',
+        noBuy: 'Longest without buying',
+        note: 'Counted from {date}. Only whole days count, and days with an hour or more of missing values do not. Days before this version are counted as far as they are stored (62 days).',
+        hours: 'h',
+        minutes: 'min',
+      },
+    };
+
+    // How long the start waits for a language file before it goes on in English.
+    const LANGUAGE_WAIT_MS = 3 * 1000;
+
+    // Adds the texts of one language to STRINGS. Resolves to the language whose texts can be used:
+    // English when the language is unknown, or its file is missing, does not load or is too slow.
+    function loadLanguage(lang) {
+      if (STRINGS[lang]) return Promise.resolve(lang);
+      if (!LANGUAGES.includes(lang)) return Promise.resolve('en');
+      return new Promise((resolve) => {
+        const script = document.createElement('script');
+        const done = () => { clearTimeout(timer); script.remove(); resolve(STRINGS[lang] ? lang : 'en'); };
+        const timer = setTimeout(done, LANGUAGE_WAIT_MS);
+        script.onload = done;
+        script.onerror = done;
+        script.src = `js/lang/${lang}.js`;
+        document.head.appendChild(script);
+      });
+    }
+
+    const withTimeout = (promise, ms) => new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(`Timed out after ${ms} ms`)), ms);
+      promise.then(
+        (value) => { clearTimeout(timer); resolve(value); },
+        (err) => { clearTimeout(timer); reject(err); },
+      );
+    });
+
+    async function onHomeyReady(Homey) {
+      const lang = String(Homey.i18n && Homey.i18n.getLanguage ? Homey.i18n.getLanguage() : 'en').slice(0, 2);
+      const t = STRINGS[await loadLanguage(lang)];
+      const $ = (id) => document.getElementById(id);
+      const el = (tag, className, text) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      };
+      const number = (value, digits) => {
+        try {
+          return new Intl.NumberFormat(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+        } catch (err) {
+          return value.toFixed(digits);
+        }
+      };
+      // A calendar date (YYYY-MM-DD) as the language writes it, the same in every time zone.
+      const dateText = (date) => {
+        try {
+          return new Date(`${date}T12:00:00Z`).toLocaleDateString(lang, {
+            day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+          });
+        } catch (err) {
+          return date;
+        }
+      };
+      const duration = (minutes) => {
+        const whole = Math.round(minutes);
+        const hours = Math.floor(whole / 60);
+        return hours ? `${hours} ${t.hours} ${whole % 60} ${t.minutes}` : `${whole} ${t.minutes}`;
+      };
+      let data = null;
+      let reportedHeight = 0;
+
+      function showMessage(text) {
+        $('message').textContent = text;
+        $('message').hidden = false;
+        $('content').hidden = true;
+      }
+
+      function measureHeight() {
+        const style = window.getComputedStyle(document.body);
+        const padding = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
+        return Math.ceil($('root').getBoundingClientRect().height + padding);
+      }
+      function updateHeight() {
+        const height = measureHeight();
+        if (height <= 0 || Math.abs(height - reportedHeight) < 2) return;
+        reportedHeight = height;
+        if (typeof Homey.setHeight === 'function') Homey.setHeight(height);
+      }
+
+      function render() {
+        const rows = [
+          ['solar', data.solar, (v) => `${number(v, v >= 100 ? 0 : 1)} kWh`],
+          ['self', data.self, (v) => `${number(v, 0)} %`],
+          ['noBuy', data.noBuy, duration],
+        ].filter(([, record]) => record);
+        if (!rows.length) {
+          showMessage(data.configured ? t.empty : t.notConfigured);
+          return;
+        }
+        $('message').hidden = true;
+        $('content').hidden = false;
+        $('records').replaceChildren(...rows.map(([kind, record, format]) => {
+          const item = el('li', `record record--${kind}`);
+          item.append(el('span', 'record__name', t[kind]), el('span', 'record__value', format(record.value)), el('span', 'record__date', dateText(record.date)));
+          return item;
+        }));
+        $('note').textContent = t.note.replace('{date}', data.since ? dateText(data.since) : '');
+      }
+
+      let retryTimer = null;
+      let loading = false;
+      async function load() {
+        if (loading) return;
+        loading = true;
+        try {
+          data = await withTimeout(Homey.api('GET', '/records'), API_TIMEOUT_MS);
+          if (data.starting) {
+            showMessage(t.starting);
+            if (!retryTimer) retryTimer = setTimeout(() => { retryTimer = null; load(); }, STARTING_RETRY_MS);
+          } else {
+            render();
+          }
+        } catch (err) {
+          console.error('HousePulse: could not load the figures', err);
+          if (!data || data.starting) showMessage(t.error);
+          if (!retryTimer) retryTimer = setTimeout(() => { retryTimer = null; load(); }, STARTING_RETRY_MS);
+        } finally {
+          loading = false;
+        }
+        updateHeight();
+      }
+
+      // Tell Homey the widget is ready before talking to the app, which may still be starting.
+      showMessage(t.loading);
+      reportedHeight = measureHeight();
+      Homey.ready({ height: reportedHeight || undefined });
+      load();
+
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(() => requestAnimationFrame(updateHeight)).observe($('root'));
+      }
+
+      // Paused while the dashboard is not visible; caught up when it is shown again.
+      let timer = null;
+      const start = () => { if (!timer) timer = setInterval(load, REFRESH_MS); };
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          clearInterval(timer);
+          timer = null;
+          return;
+        }
+        start();
+        load();
+      });
+      if (document.visibilityState !== 'hidden') start();
+    }
+  </script>
+</body>
+</html>

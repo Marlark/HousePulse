@@ -15,14 +15,13 @@ Listan från 2026-12-06 är byggd, se [Byggt och släppt som testversion](#byggt
 | Plats | Idé | Varför här | Arbete |
 |---|---|---|---|
 | 1 | **O8. Samla hemuppdateringen** | Mät först med diagnostikrapportens belastningssiffror. Effekttopparna räknas på tid och måste testas noga. Datumformateraren är redan gjord en gång per tidszon (1.2.10), så vinsten kan vara mindre än den var. | Litet–medel |
-| 2 | **5. Rekord** | Billigt att visa men mest för nöjes skull. Rekorden måste sparas separat från daghistoriken. | Medel |
-| 3 | **O4. Skicka en signal i stället för att fråga** | Mer kod än O2 för ungefär samma vinst. O2 är byggd: bygg den här bara om den inte räcker. | Medel |
-| 4 | **10. Behåll historiken vid byte av mätare** | Ovanligt, och ett fel ger felaktiga toppar. | Medel |
-| 5 | **14. Annan produktion än sol** | Sällsynt, och självförsörjningen måste byggas om för en annan källa. | Medel |
+| 2 | **O4. Skicka en signal i stället för att fråga** | Mer kod än O2 för ungefär samma vinst. O2 är byggd: bygg den här bara om den inte räcker. | Medel |
+| 3 | **10. Behåll historiken vid byte av mätare** | Ovanligt, och ett fel ger felaktiga toppar. | Medel |
+| 4 | **14. Annan produktion än sol** | Sällsynt, och självförsörjningen måste byggas om för en annan källa. | Medel |
 
 **Hur ordningen är satt**
 - Dagens kurva (tidigare plats 1) är byggd, se nedan.
-- Plats 1–5 väntar tills någon ber om dem eller tills mätningar visar ett behov.
+- Plats 1–4 väntar tills någon ber om dem eller tills mätningar visar ett behov.
 - Optimeringarna O1, O2, O3, O6, O7, O9, O10 och O11 är byggda och står inte med. O2, O3 och O7 byggdes 2026-12-11 och är inte mätta på riktiga hem än, se [Byggt och släppt som testversion](#byggt-och-släppt-som-testversion).
 
 ## Kvar att bygga
@@ -31,7 +30,6 @@ Numren följer prioriteten. Förslaget är från 2026-12-01. Ordningen bygger p�
 
 | Idé | Beskrivning | Arbete | Varför den väntar |
 |---|---|---|---|
-| 5. Rekord | Bästa soldag, högsta självförsörjning och längsta tid utan köp. | Medel | Rekorden måste sparas separat från daghistoriken. Mest för nöjes skull. |
 | 10. Behåll historiken vid byte av mätare | När du byter elmätare eller växelriktare frågar appen om effekttoppar och spänningsmaximum ska följa med, i stället för att börja om. | Medel | Det är svårt att veta om den nya enheten mäter på samma sätt som den gamla. Det är ovanligt, och ett fel ger felaktiga toppar. |
 | 14. Annan produktion än sol | En nod för vindkraft eller mikro-kraftvärme, med egna kWh och med i självförsörjningen. Idag finns bara sol. | Medel | Sällsynt hos användarna. Självförsörjning och egenanvändning räknas idag bara på solen, och måste byggas om för en annan källa. |
 | 15. Se varje batteri och laddbox | Rutan för batteri och bil är kvar som en, men om du trycker på den listas varje enhet med effekt och laddnivå. Gäller de två enheter per roll som redan finns. Skiss 2026-12-15. | Litet | Ingen har bett om det. Att göra varje enhet till en egen ruta är större arbete: solandel, batterihandel och batterihälsa räknas per roll i dag. |
@@ -111,3 +109,5 @@ Byggt 2026-12-11, efter 1.2.10 (ännu inte släppt):
 - **Andra extra förbrukaren** (tidigare 13): Energiflöde har en andra extra förbrukare nere till vänster, med egen färg, linje, namn och ikon, tre egna inställningar och egen dagssiffra. Hem drar bort båda. En tredje är inte byggd: den skulle kräva en ny rad i rutnätet. Att slå ihop förbrukarna till en ruta på smala plattor är inte gjort, eftersom de två får plats som de är.
 - **Dagens kurva** (tidigare 8): en ny widget med sol, hem och nät över dagen, ett medelvärde per kvart, med en prickad linje för nu. Tryck på diagrammet för värdena vid en tid. Under diagrammet står dagens köpta, sålda och producerade kWh. Hem är förbrukningen utan laddboxen. Kurvan sparas högst en gång i timmen och börjar samlas från installationen, så den första hela kurvan kommer efter ett dygn. Batteri och laddbox kan visas som linjer med ett tryck på namnet. Extra förbrukare saknas, eftersom appen följer dem bara i Energiflöde-widgeten.
 - **Mindre arbete varje minut och färre anrop från Dagens kurva** (två optimeringsförslag från 2026-12-15): Grundlast och Dagens kurva delar en och samma avläsning av nät, sol och hem varje minut, i stället för att räkna om den var för sig. Dagens kurva frågar var femte minut och när en kvart tar slut, i stället för varje minut, eftersom kurvan bara får en ny punkt var kvart. Inget av det är mätt på riktiga hem.
+- **Rekord** (tidigare 5): en ny widget med mest sol på en dag, högsta självförsörjning och längst tid på en dag utan att köpa el, var och en med sitt datum. Bara hela dagar räknas, inte dagar med en timme eller mer av saknade värden. Rekorden sparas skilt från de 62 dagarna i historiken och räknas direkt från de dagar som redan finns när versionen installeras. Importerade dagar räknas också. Ett rekord sänks aldrig, inte heller om en dags siffra rättas senare.
+

@@ -226,6 +226,15 @@ How the day goes: solar, home and grid in one chart, from 00:00 to 24:00.
 - Under the chart: today's bought, sold and solar kWh.
 - The widget follows the same devices as the Energy Flow widget. The curve is saved at most once an hour and starts when you install this version. It starts over at midnight and when other devices are followed.
 
+### Records
+
+The best days so far: the **most solar in a day**, the **highest self-sufficiency** and the **longest time in one day without buying from the grid**, each with its date.
+
+- Only whole days count: days that HousePulse followed from start to end. A day with an hour or more of missing values does not count, because its figures are too low or wrong.
+- The records are kept apart from the 62 days of the history, so they stay when their day is gone. Days that are stored when you install this version are counted at once.
+- Days read with **Import history** count too. A record is never lowered, also if a figure of its day is corrected later.
+- The records follow no devices of their own, but come from the days the app stored. If you follow other devices, the old records stay.
+
 ## Flow cards
 
 | Card | Type | What it does |
@@ -482,7 +491,7 @@ The app uses Homey Compose: edit `.homeycompose/` and `widgets/<widget>/widget.c
 | Node details: 24 hours of power | `lib/app/details.js`, `lib/PowerHistory.js` |
 | Virtual home meter | `drivers/home_meter/`, `lib/app/homeMeter.js`, `lib/MeterCount.js`, images from `tools/make-driver-images.js` |
 | Today's figures as a device | `drivers/day_figures/`, `.homeycompose/capabilities/`, `lib/DayValues.js` |
-| Phase Current, Compact Energy, Base Load and Day Curve widgets | `widgets/phase_current/`, `widgets/compact_flow/`, `widgets/base_load/`, `widgets/day_curve/`, `lib/app/widgetData.js`, `lib/BaseLoad.js`, `lib/DayCurve.js` |
+| Phase Current, Compact Energy, Base Load, Day Curve and Records widgets | `widgets/phase_current/`, `widgets/compact_flow/`, `widgets/base_load/`, `widgets/day_curve/`, `widgets/records/`, `lib/app/widgetData.js`, `lib/BaseLoad.js`, `lib/DayCurve.js`, `lib/Records.js` |
 | Phase current, solar stopped, battery health | `lib/PhaseCurrent.js`, `lib/SolarDropout.js`, `lib/BatteryHealth.js` |
 | App life cycle (start, tick, save), logging, the widget's subscribe call | `app.js` |
 | Device listeners, sources, live values, availability | `lib/app/watchers.js` |

@@ -9,6 +9,7 @@ const path = require('node:path');
 const { JSDOM } = require('jsdom');
 const BaseLoad = require('../lib/BaseLoad');
 const DayCurve = require('../lib/DayCurve');
+const Records = require('../lib/Records');
 const HomeSetup = require('../lib/HomeSetup');
 const PhaseCurrent = require('../lib/PhaseCurrent');
 const { FakeDevice, createApp, flush } = require('./helpers/fakeHomey');
@@ -589,4 +590,67 @@ test('minute readings: one device without a value stops the home figure, not gri
   devices.bat.setAvailable(false);
   await flush();
   assert.deepStrictEqual(app.minuteReadings(), { grid: 400, solar: 1000, home: null, battery: null, ev: null });
+});
+
+/* ---------------- Records ---------------- */
+
+test('records: the best complete days, kept when the day is gone, and nothing from a day with missing values', () => {
+  const records = new Records();
+  const row = (extra) => ({
+    complete: 1, solar: 10, selfSufficiency: 50, offGridMinutes: 100, gapMinutes: 0, ...extra,
+  });
+  const days = new Map([
+    ['2026-06-10', row({ solar: 30, selfSufficiency: 70 })],
+    ['2026-06-11', row({ solar: 42, selfSufficiency: 95, offGridMinutes: 600, gapMinutes: 90 })], // too much missing
+    ['2026-06-12', row({ solar: 35, selfSufficiency: 90, offGridMinutes: 400 })],
+    ['2026-06-13', row({ solar: 35, complete: 0 })], // not followed from start to end
+    ['2026-06-14', row({ solar: 99999 })], // not believable
+    ['2026-06-15', row({ solar: 50 })], // today: not finished
+  ]);
+  assert.strictEqual(records.fold(days, '2026-06-15'), true);
+  assert.deepStrictEqual(records.toJSON(), {
+    since: '2026-06-10',
+    best: {
+      solar: { date: '2026-06-12', value: 35 },
+      self: { date: '2026-06-12', value: 90 },
+      noBuy: { date: '2026-06-12', value: 400 },
+    },
+  });
+  assert.strictEqual(records.fold(days, '2026-06-15'), false, 'going through the days again changes nothing');
+  // The same value on a later day does not take the record.
+  records.consider('2026-06-20', row({ solar: 35 }));
+  assert.strictEqual(records.best.solar.date, '2026-06-12');
+  // The day is gone from the history, the record stays, and it comes back after a restart.
+  const restored = new Records({ data: JSON.parse(JSON.stringify(records.toJSON())) });
+  restored.fold(new Map(), '2026-07-01');
+  assert.deepStrictEqual(restored.toJSON(), records.toJSON());
+  assert.strictEqual(new Records({ data: { since: 'x', best: { solar: { date: 'x', value: -3 } } } }).toJSON(), null);
+});
+
+test('records: the app counts the stored days and the widget shows them', async () => {
+  const { app } = await setUpHome();
+  app.history.record('2026-06-13', {
+    solar: 38.4, selfSufficiency: 88, offGridMinutes: 1100, bought: 1, complete: 1,
+  });
+  app.history.record('2026-06-14', {
+    solar: 12, selfSufficiency: 40, offGridMinutes: 100, bought: 5, complete: 1,
+  });
+  const view = app.getRecordsView();
+  assert.strictEqual(view.since, '2026-06-13');
+  assert.deepStrictEqual([view.solar, view.self, view.noBuy], [
+    { value: 38.4, date: '2026-06-13' }, { value: 88, date: '2026-06-13' }, { value: 1100, date: '2026-06-13' },
+  ]);
+  assert.ok(app.homeState().records, 'saved with the rest');
+
+  const w = loadWidget('records', () => view);
+  const empty = loadWidget('records', () => ({
+    starting: false, configured: true, since: null, solar: null, self: null, noBuy: null,
+  }));
+  await wait(20);
+  assert.deepStrictEqual(w.calls, ['/records']);
+  assert.match(w.$('.record--solar').textContent, /Most solar in a day.*38\.4 kWh/);
+  assert.match(w.$('.record--self').textContent, /88 %/);
+  assert.match(w.$('.record--noBuy').textContent, /18 h 20 min/);
+  assert.match(w.$('#note').textContent, /Counted from.*2026/);
+  assert.match(empty.$('#message').textContent, /No record yet/);
 });

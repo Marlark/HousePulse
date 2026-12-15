@@ -1,0 +1,23 @@
+{
+  "name": {
+    "en": "Records",
+    "sv": "Rekord",
+    "no": "Rekorder",
+    "da": "Rekorder",
+    "de": "Rekorde",
+    "nl": "Records",
+    "fr": "Records",
+    "es": "Récords",
+    "it": "Record",
+    "pl": "Rekordy"
+  },
+  "height": 200,
+  "transparent": false,
+  "settings": [],
+  "api": {
+    "getRecords": {
+      "method": "GET",
+      "path": "/records"
+    }
+  }
+}

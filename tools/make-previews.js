@@ -204,6 +204,15 @@ function curveSvg(theme) {
     + `<polyline points="${grid}" fill="none" stroke="#3b82f6" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 }
 
+/** The records widget: three rows, each with a name, a figure and a date. */
+function recordsSvg(theme) {
+  const rows = [[250, ORANGE], [500, '#1e9e6a'], [750, '#3b82f6']].map(([y, color]) => `<rect x="72" y="${y - 60}" width="360" height="44" rx="22" fill="${theme.neutral}"/>`
+    + `<rect x="72" y="${y + 4}" width="220" height="30" rx="15" fill="${theme.faint}"/>`
+    + `<rect x="592" y="${y - 70}" width="360" height="80" rx="40" fill="${color}"/>`
+    + `<line x1="72" y1="${y + 70}" x2="952" y2="${y + 70}" stroke="${theme.faint}" stroke-width="6" stroke-linecap="round"/>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">${rows}</svg>`;
+}
+
 function findBrowser() {
   const candidates = [
     process.env.CHROME_PATH,
@@ -242,6 +251,7 @@ const DRAWINGS = {
   compact_flow: compactSvg,
   base_load: baseLoadSvg,
   day_curve: curveSvg,
+  records: recordsSvg,
 };
 // Widget folders can be given as arguments to draw only those.
 const only = process.argv.slice(2);
