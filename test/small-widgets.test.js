@@ -324,3 +324,115 @@ test('a widget whose call fails tries again soon', async () => {
   assert.strictEqual(calls, 2);
   assert.match(dom.window.document.querySelector('#message').textContent, /No night counted yet/);
 });
+
+/* ---------------- Phase curve (24 hours) ---------------- */
+
+test('phase curve: each phase\'s current over 24 hours in quarter hours, kept over a restart, cleared with the meter', async () => {
+  const { app, report } = await setUp();
+  for (let i = 0; i < 20; i++) await report({ 'measure_current.phase1': 4.4, 'measure_current.phase2': i < 10 ? 12 : 2, 'measure_current.phase3': 0 });
+  const view = app.getPhaseView();
+  assert.strictEqual(view.bucketMs, 15 * MIN);
+  const l1 = view.phases.find((p) => p.phase === 'L1').curve;
+  assert.strictEqual(l1.length, 96);
+  assert.strictEqual(l1.filter((v) => v !== null).length >= 1, true);
+  assert.strictEqual(l1.find((v) => v !== null), 4.4, 'amperes with a decimal, not tenths');
+  const l2 = view.phases.find((p) => p.phase === 'L2').curve.filter((v) => v !== null);
+  assert.ok(l2.every((v) => v >= 2 && v <= 12));
+  // What is saved comes back after a restart; a gap is unknown, not zero.
+  const saved = JSON.parse(JSON.stringify(app.phaseHistory.toJSON()));
+  assert.ok(Object.keys(saved).includes('L1'));
+  const PowerHistory = require('../lib/PowerHistory');
+  const restored = new PowerHistory({ data: saved });
+  assert.strictEqual(restored.curve('L1', Date.now()).filter((v) => v !== null).length, l1.filter((v) => v !== null).length);
+  assert.strictEqual(restored.curve('L1', Date.now() + 3 * 60 * 60 * 1000)[95], null);
+  app.phaseHistory.clear();
+  assert.deepStrictEqual(app.phaseHistory.toJSON(), {});
+});
+
+test('phase curve: a phase that stops reporting is unknown from then on', async () => {
+  const { app, report } = await setUp();
+  await report({ 'measure_current.phase1': 5 });
+  await report({ 'measure_current.phase1': 5 });
+  mock.timers.tick(30 * MIN); // nothing reports: the value is no longer "now" after 10 minutes
+  for (let i = 0; i < 30; i++) { mock.timers.tick(MIN); app.onTick(); }
+  assert.strictEqual(app.phaseHistory.held.has('L1'), false);
+});
+
+test('phase widget: tapping a phase shows its curve with the highest value, a gap stays a gap, tapping again closes it', async () => {
+  const curve = Array.from({ length: 96 }, (_, i) => (i < 40 ? null : (i === 60 ? 12.5 : 4)));
+  const w = loadWidget('phase_current', () => ({
+    starting: false,
+    configured: true,
+    fuse: 20,
+    timeZone: 'Europe/Stockholm',
+    bucketMs: 15 * MIN,
+    end: NOON,
+    phases: [
+      {
+        phase: 'L1', amps: 2.6, max: 9.8, maxAt: NOON, curve,
+      },
+      {
+        phase: 'L2', amps: 1, max: 2, maxAt: NOON, curve: Array(96).fill(null),
+      },
+    ],
+  }));
+  await wait(20);
+  assert.strictEqual(w.all('.curve').length, 0);
+  assert.match(w.$('#note').textContent, /Tap a phase for its 24-hour curve/);
+  w.all('.phase__tap')[0].click();
+  assert.strictEqual(w.all('.curve').length, 1);
+  assert.match(w.$('.curve__title').textContent, /Last 24 hours · Highest: 12\.5 A at /);
+  assert.strictEqual(w.all('.curve__line').length, 1);
+  assert.strictEqual((w.$('.curve__line').getAttribute('d').match(/M/g) || []).length, 1, 'one run of values');
+  assert.ok(w.$('.curve__limit'), 'the red line');
+  assert.strictEqual(w.$('.phase__tap').getAttribute('aria-expanded'), 'true');
+  // Another phase without a curve says so; the first one closes.
+  w.all('.phase__tap')[1].click();
+  assert.strictEqual(w.all('.curve').length, 1);
+  assert.match(w.$('.curve').textContent, /No curve yet/);
+  w.all('.phase__tap')[1].click();
+  assert.strictEqual(w.all('.curve').length, 0);
+});
+
+test('phase widget: the keyboard focus stays on the phase over a redraw and when a curve opens', async () => {
+  const curve = Array.from({ length: 96 }, () => 3);
+  const w = loadWidget('phase_current', () => ({
+    starting: false,
+    configured: true,
+    fuse: 20,
+    timeZone: 'Europe/Stockholm',
+    bucketMs: 15 * MIN,
+    end: NOON,
+    phases: [
+      {
+        phase: 'L1', amps: 2, max: 3, maxAt: NOON, curve,
+      },
+      {
+        phase: 'L2', amps: 2, max: 3, maxAt: NOON, curve,
+      },
+    ],
+  }));
+  await wait(20);
+  const tapOf = (phase) => w.all('.phase__tap').find((tap) => tap.dataset.phase === phase);
+  tapOf('L2').focus();
+  const view = w.$('body').ownerDocument.defaultView;
+  tapOf('L2').dispatchEvent(new view.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  await wait(20);
+  assert.strictEqual(w.all('.curve').length, 1, 'Enter opens the curve');
+  assert.strictEqual(w.$('body').ownerDocument.activeElement.dataset.phase, 'L2', 'and the focus is still on the phase');
+});
+
+test('phase view: meters with the same phase name give the highest, like the curve and today\'s highest', () => {
+  const view = require('../lib/app/widgetData').getPhaseView.call({
+    metrics: { count() {} },
+    isStarting: false,
+    homeSetup: { config: {}, use() {}, mainFuse: () => 20 },
+    phases: {
+      get: () => ({ phases: [{ phase: 'L1', amps: 2 }, { phase: 'L1', amps: 12 }] }),
+      dayPeaks: () => ({}),
+    },
+    phaseHistory: { series: new Map(), curve: () => Array(96).fill(null) },
+    homey: { clock: { getTimezone: () => 'Europe/Stockholm' } },
+  }, NOON);
+  assert.strictEqual(view.phases.find((p) => p.phase === 'L1').amps, 12);
+});

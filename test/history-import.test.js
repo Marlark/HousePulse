@@ -171,3 +171,18 @@ test('a day of 25 hours, very large days and odd number forms: the app\'s own fi
   assert.deepStrictEqual([twice.ok, twice.error], [false, 'double_column']);
   assert.strictEqual(parseHistoryCsv('date,date,bought_kwh\n2026-06-10,2026-06-10,1').error, 'double_column');
 });
+
+test('the base load of a night is in the export (last column) and comes back with the import', () => {
+  const { HEADER } = require('../lib/HistoryCsv');
+  assert.strictEqual(HEADER[HEADER.length - 1], 'base_load_w');
+  const csv = historyCsv([{ date: '2026-06-13', bought: 3, baseLoad: 1291.4 }, { date: '2026-06-14', bought: 2 }], TODAY).csv;
+  assert.match(csv.split('\r\n')[1], /,1291$/);
+  const history = new DayHistory();
+  history.importDays(parseHistoryCsv(csv).rows, TODAY);
+  assert.strictEqual(history.days.get('2026-06-13').baseLoad, 1291);
+  assert.strictEqual(history.days.get('2026-06-14').baseLoad, null);
+  // A file from before the column still reads, and a base load alone is no day.
+  assert.strictEqual(parseHistoryCsv('date,bought_kwh\n2026-06-10,1').ok, true);
+  assert.strictEqual(parseHistoryCsv('date,base_load_w\n2026-06-10,300').error, 'wrong_lines');
+  assert.strictEqual(parseHistoryCsv('date,bought_kwh,base_load_w\n2026-06-10,1,-5').ok, false);
+});

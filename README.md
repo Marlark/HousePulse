@@ -192,7 +192,7 @@ Three widgets for one thing each. They have no device settings: they show the de
 
 ### Phase Current
 
-One bar per phase with the current now and today's highest. With a **main fuse** set in the Energy Flow widget, the whole bar is the fuse, a red line marks 90 % of it, and a warning names the phase that came that close today. It reads the same meter as [Phase current](#phase-current). The highest value per phase counts from the day you installed this version.
+One bar per phase with the current now and today's highest. With a **main fuse** set in the Energy Flow widget, the whole bar is the fuse, a red line marks 90 % of it, and a warning names the phase that came that close today. It reads the same meter as [Phase current](#phase-current). The highest value per phase counts from the day you installed this version. **Tap a phase** for its curve over the last 24 hours (quarter-hour averages, so a short peak looks lower than today's highest value above; a gap means nothing was measured). Tap it again to close. The curves start filling when you install this version, and they are kept when the app restarts.
 
 ### Compact Energy
 
@@ -399,7 +399,7 @@ Include this report when you ask about a device that isn't recognised or shows w
 
 ## Export the history
 
-**Apps → HousePulse → Settings → Export history** makes a CSV file of all days HousePulse has stored (up to 62, today included): bought, sold, solar, EV, self-sufficiency, the EV's solar share, the battery's figures, its charge level, the highest grid voltage, the minutes values were missing, and at the end the minutes without the grid, the battery's lowest level and its minutes below the reserve level. **Copy CSV** copies it; **Download** saves it where the Homey app or browser allows that.
+**Apps → HousePulse → Settings → Export history** makes a CSV file of all days HousePulse has stored (up to 62, today included): bought, sold, solar, EV, self-sufficiency, the EV's solar share, the battery's figures, its charge level, the highest grid voltage, the minutes values were missing, and at the end the minutes without the grid, the battery's lowest level and its minutes below the reserve level, and as the last column the night's [base load](#base-load) in watts (`base_load_w`). **Copy CSV** copies it; **Download** saves it where the Homey app or browser allows that.
 
 The format is the same in every language: commas between the columns, a dot as the decimal sign, dates as `YYYY-MM-DD` and English column names with units. An unknown figure is empty. `complete` is `no` for today and for a day HousePulse didn't see end. In an Excel set to a decimal comma (Swedish and many others), import the file with *Data → From Text/CSV* and choose the comma as delimiter and English (United States) as locale.
 
@@ -412,7 +412,7 @@ The format is the same in every language: commas between the columns, a dot as t
 
 The checks are strict. If one line is wrong (a date that does not exist, a number that no day can have, the same date twice, a different number of cells), nothing is read, and the first wrong lines are listed. The columns are found by their names, so a file with fewer columns, columns in another order or extra columns still works. A file saved by a spreadsheet with `;` between the cells and a decimal comma works too.
 
-A day that is stored already is **never changed**, so importing the same file twice does nothing. Today and days to come are left out, and so are days older than the 62 that the history keeps. The figures that the export does not have (the base load of a night) are not restored. A day HousePulse started on after the install is already stored, though only in part: the import leaves it as it is.
+A day that is stored already is **never changed**, so importing the same file twice does nothing. Today and days to come are left out, and so are days older than the 62 that the history keeps. The base load of a night comes back too, from a file that has the `base_load_w` column (files made before it was added have none). A day HousePulse started on after the install is already stored, though only in part: the import leaves it as it is.
 
 ## Privacy and permissions
 
