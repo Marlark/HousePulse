@@ -27,6 +27,8 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ### Changed
 
+- Day Curve asks for new figures every five minutes and when a quarter hour ends, not every minute.
+- Base Load and Day Curve share one reading of grid, solar and home each minute, which saves a little work.
 - Energy Flow widget: every minute the widget now only tells the app that it is still there. The full renewal (roles, meters and the whole snapshot) runs every 5 minutes, when the widget is shown again, and whenever the app does not know the widget (for example after a restart). Live values still arrive as events. This is much less work for a wall tablet that always shows the widget.
 - Energy History and Battery Flows widgets: an answer is kept for 30 seconds, so several dashboards share the work. It is dropped at once when the app records new figures. The widgets also no longer make the app record the history again when it did so less than 30 seconds ago.
 - Energy Flow widget: only the language in use is loaded. The other nine languages (about 30 kB of text) sit in separate files and are no longer read and parsed at every start. If a language file does not load, the widget shows English.
