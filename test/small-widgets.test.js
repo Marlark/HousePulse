@@ -597,14 +597,15 @@ test('minute readings: one device without a value stops the home figure, not gri
 test('records: the best complete days, kept when the day is gone, and nothing from a day with missing values', () => {
   const records = new Records();
   const row = (extra) => ({
-    complete: 1, solar: 10, selfSufficiency: 50, offGridMinutes: 100, gapMinutes: 0, ...extra,
+    complete: 1, solar: 10, selfSufficiency: 0.5, offGridMinutes: 100, gapMinutes: 0, ...extra,
   });
   const days = new Map([
-    ['2026-06-10', row({ solar: 30, selfSufficiency: 70 })],
-    ['2026-06-11', row({ solar: 42, selfSufficiency: 95, offGridMinutes: 600, gapMinutes: 90 })], // too much missing
-    ['2026-06-12', row({ solar: 35, selfSufficiency: 90, offGridMinutes: 400 })],
+    ['2026-06-09', row({ solar: 99, selfSufficiency: 1 })], // the oldest day: what came before it is not known
+    ['2026-06-10', row({ solar: 30, selfSufficiency: 0.7 })],
+    ['2026-06-11', row({ solar: 42, selfSufficiency: 0.95, offGridMinutes: 600, gapMinutes: 90 })], // too much missing
+    ['2026-06-12', row({ solar: 35, selfSufficiency: 0.9, offGridMinutes: 400 })],
     ['2026-06-13', row({ solar: 35, complete: 0 })], // not followed from start to end
-    ['2026-06-14', row({ solar: 99999 })], // not believable
+    ['2026-06-14', row({ solar: 77 })], // the day before did not end with the app running: its start is missing
     ['2026-06-15', row({ solar: 50 })], // today: not finished
   ]);
   assert.strictEqual(records.fold(days, '2026-06-15'), true);
@@ -612,7 +613,7 @@ test('records: the best complete days, kept when the day is gone, and nothing fr
     since: '2026-06-10',
     best: {
       solar: { date: '2026-06-12', value: 35 },
-      self: { date: '2026-06-12', value: 90 },
+      self: { date: '2026-06-12', value: 0.9 },
       noBuy: { date: '2026-06-12', value: 400 },
     },
   });
@@ -625,20 +626,26 @@ test('records: the best complete days, kept when the day is gone, and nothing fr
   restored.fold(new Map(), '2026-07-01');
   assert.deepStrictEqual(restored.toJSON(), records.toJSON());
   assert.strictEqual(new Records({ data: { since: 'x', best: { solar: { date: 'x', value: -3 } } } }).toJSON(), null);
+  // Without its first day, saved records stand from their own dates.
+  assert.strictEqual(new Records({ data: { best: { solar: { date: '2026-06-12', value: 35 } } } }).toJSON().since, '2026-06-12');
+  assert.strictEqual(new Records({ data: { best: { solar: { date: '2026-13-45', value: 35 } } } }).toJSON(), null);
 });
 
 test('records: the app counts the stored days and the widget shows them', async () => {
   const { app } = await setUpHome();
   app.history.record('2026-06-13', {
-    solar: 38.4, selfSufficiency: 88, offGridMinutes: 1100, bought: 1, complete: 1,
+    solar: 38.4, selfSufficiency: 0.88, offGridMinutes: 1100, bought: 1, complete: 1,
   });
   app.history.record('2026-06-14', {
-    solar: 12, selfSufficiency: 40, offGridMinutes: 100, bought: 5, complete: 1,
+    solar: 12, selfSufficiency: 0.4, offGridMinutes: 100, bought: 5, complete: 1,
+  });
+  app.history.record('2026-06-12', {
+    solar: 5, selfSufficiency: 0.2, offGridMinutes: 50, bought: 9, complete: 1,
   });
   const view = app.getRecordsView();
-  assert.strictEqual(view.since, '2026-06-13');
+  assert.strictEqual(view.since, '2026-06-13', '12 June is the oldest: its start is not known');
   assert.deepStrictEqual([view.solar, view.self, view.noBuy], [
-    { value: 38.4, date: '2026-06-13' }, { value: 88, date: '2026-06-13' }, { value: 1100, date: '2026-06-13' },
+    { value: 38.4, date: '2026-06-13' }, { value: 0.88, date: '2026-06-13' }, { value: 1100, date: '2026-06-13' },
   ]);
   assert.ok(app.homeState().records, 'saved with the rest');
 
@@ -650,7 +657,7 @@ test('records: the app counts the stored days and the widget shows them', async 
   assert.deepStrictEqual(w.calls, ['/records']);
   assert.match(w.$('.record--solar').textContent, /Most solar in a day.*38\.4 kWh/);
   assert.match(w.$('.record--self').textContent, /88 %/);
-  assert.match(w.$('.record--noBuy').textContent, /18 h 20 min/);
+  assert.match(w.$('.record--noBuy').textContent, /Most time without buying.*18 h 20 min/);
   assert.match(w.$('#note').textContent, /Counted from.*2026/);
   assert.match(empty.$('#message').textContent, /No record yet/);
 });

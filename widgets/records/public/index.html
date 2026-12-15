@@ -38,7 +38,7 @@
         empty: 'No record yet. A day counts when HousePulse has followed it from start to end. The first one comes after midnight.',
         solar: 'Most solar in a day',
         self: 'Highest self-sufficiency',
-        noBuy: 'Longest without buying',
+        noBuy: 'Most time without buying in a day',
         note: 'Counted from {date}. Only whole days count, and days with an hour or more of missing values do not. Days before this version are counted as far as they are stored (62 days).',
         hours: 'h',
         minutes: 'min',
@@ -128,7 +128,7 @@
       function render() {
         const rows = [
           ['solar', data.solar, (v) => `${number(v, v >= 100 ? 0 : 1)} kWh`],
-          ['self', data.self, (v) => `${number(v, 0)} %`],
+          ['self', data.self, (v) => `${number(v * 100, 0)} %`],
           ['noBuy', data.noBuy, duration],
         ].filter(([, record]) => record);
         if (!rows.length) {

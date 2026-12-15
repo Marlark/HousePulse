@@ -228,9 +228,9 @@ How the day goes: solar, home and grid in one chart, from 00:00 to 24:00.
 
 ### Records
 
-The best days so far: the **most solar in a day**, the **highest self-sufficiency** and the **longest time in one day without buying from the grid**, each with its date.
+The best days so far: the **most solar in a day**, the **highest self-sufficiency** and the **most time in one day without buying from the grid** (the minutes added up, not one stretch), each with its date.
 
-- Only whole days count: days that HousePulse followed from start to end. A day with an hour or more of missing values does not count, because its figures are too low or wrong.
+- Only whole days count: days when HousePulse ran over both midnights, the one that began the day and the one that ended it. So the day you install the app, and the day after, do not count. A day with an hour or more of missing values does not count, because its figures are too low or wrong.
 - The records are kept apart from the 62 days of the history, so they stay when their day is gone. Days that are stored when you install this version are counted at once.
 - Days read with **Import history** count too. A record is never lowered, also if a figure of its day is corrected later.
 - The records follow no devices of their own, but come from the days the app stored. If you follow other devices, the old records stay.

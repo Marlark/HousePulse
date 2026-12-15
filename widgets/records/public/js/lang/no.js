@@ -9,7 +9,7 @@ STRINGS.no = {
   empty: 'Ingen rekord ennå. En dag teller når HousePulse har fulgt den fra start til slutt. Den første kommer etter midnatt.',
   solar: 'Mest sol på en dag',
   self: 'Høyeste selvforsyning',
-  noBuy: 'Lengst uten å kjøpe',
+  noBuy: 'Mest tid uten å kjøpe på en dag',
   note: 'Regnet fra {date}. Bare hele dager teller, og ikke dager med en time eller mer manglende verdier. Dager før denne versjonen er med så langt de er lagret (62 dager).',
   hours: 't',
   minutes: 'min',

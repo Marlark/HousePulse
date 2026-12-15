@@ -9,7 +9,7 @@ STRINGS.sv = {
   empty: 'Inget rekord ännu. En dag räknas när HousePulse har följt den från början till slut. Det första kommer efter midnatt.',
   solar: 'Mest sol på en dag',
   self: 'Högsta självförsörjning',
-  noBuy: 'Längst utan att köpa',
+  noBuy: 'Mest tid utan att köpa på en dag',
   note: 'Räknat från {date}. Bara hela dagar räknas, och inte dagar med en timme eller mer av saknade värden. Dagar före den här versionen räknas så långt de är sparade (62 dagar).',
   hours: 'tim',
   minutes: 'min',
