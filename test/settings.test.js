@@ -432,8 +432,8 @@ test('the page has three tabs; the overview shows first and each tab shows only 
   const where = (id) => panels.findIndex((p) => p.contains(page.els[id]));
   assert.deepStrictEqual(['setup-checklist', 'events'].map(where), [0, 0]);
   assert.strictEqual(where('apps'), 1);
-  assert.deepStrictEqual(['export-create', 'report'].map(where), [2, 2]);
-  assert.strictEqual(page.doc.querySelectorAll('h2').length, 5, 'no section was lost');
+  assert.deepStrictEqual(['export-create', 'import-csv', 'report'].map(where), [2, 2, 2]);
+  assert.strictEqual(page.doc.querySelectorAll('h2').length, 6, 'no section was lost');
   // The tab names come from the texts
   assert.strictEqual(page.els['tab-tools'].textContent, locales.en.settings.tabTools);
 });
@@ -458,4 +458,67 @@ test('clicking a tab shows its panel; the arrow keys, Home and End move between 
   key(page.els['tab-overview'], 'End');
   assert.deepStrictEqual(shown(), ['tools']);
   assert.strictEqual(page.doc.activeElement, page.els['tab-tools']);
+});
+
+test('history import: a check first, the import only after a good check, wrong lines are listed', () => {
+  const calls = [];
+  const answers = [
+    { ok: true, dryRun: true, added: 3, existing: 2, today: 1, tooOld: 0, from: '2026-06-10', to: '2026-06-12' },
+    { ok: true, dryRun: true, added: 3, existing: 0, today: 0, tooOld: 0, from: '2026-06-10', to: '2026-06-12' },
+    { ok: true, dryRun: false, added: 3 },
+    { ok: false, error: 'wrong_lines', problems: [{ line: 4, reason: 'bad_date' }] },
+    { ok: true, dryRun: true, added: 0, existing: 2, today: 0, tooOld: 0, from: null, to: null },
+  ];
+  const page = fakePage();
+  const respond = (apiPath) => (apiPath === '/history-import' ? answers.shift() : {});
+  const homey = fakeHomey({ respond });
+  Settings.init(homey, page.doc, fakeWindow());
+  const { settings } = locales.en;
+  const sent = () => homey.calls.filter((c) => c.path === '/history-import');
+  assert.strictEqual(page.els['import-do'].disabled, true, 'nothing to import before a check');
+
+  page.els['import-csv'].value = 'date,bought_kwh\n2026-06-10,1';
+  page.fire(page.els['import-check'], 'click');
+  assert.strictEqual(sent()[0].body.dryRun, true);
+  assert.strictEqual(page.els['import-do'].disabled, false);
+  assert.ok(page.els['import-status'].textContent.includes('2026-06-12'));
+  assert.ok(page.els['import-status'].textContent.includes(settings.importLeftOut.split('{')[0]));
+
+  // Changing the text takes the import away until the next check.
+  page.fire(page.els['import-csv'], 'input');
+  assert.strictEqual(page.els['import-do'].disabled, true);
+  page.fire(page.els['import-check'], 'click');
+  assert.strictEqual(page.els['import-do'].disabled, false);
+  page.fire(page.els['import-do'], 'click');
+  assert.strictEqual(sent()[2].body.dryRun, false);
+  assert.strictEqual(page.els['import-status'].textContent, settings.importDone.replace('{added}', '3'));
+
+  page.fire(page.els['import-check'], 'click');
+  assert.ok(page.els['import-status'].textContent.includes(settings.importWhy_wrong_lines));
+  assert.strictEqual(page.els['import-problems'].hidden, false);
+  assert.strictEqual(page.els['import-problems'].textContent, settings.importLine_bad_date.replace('{line}', '4'));
+  assert.strictEqual(page.els['import-do'].disabled, true);
+
+  page.fire(page.els['import-check'], 'click');
+  assert.strictEqual(page.els['import-status'].textContent, settings.importNothing);
+  assert.strictEqual(page.els['import-do'].disabled, true);
+});
+
+test('history import: an answer that comes after the text was changed does not enable the import', () => {
+  const page = fakePage();
+  let late = null;
+  const homey = fakeHomey();
+  const api = homey.api.bind(homey);
+  homey.api = (method, apiPath, body, callback) => {
+    if (apiPath !== '/history-import') return api(method, apiPath, body, callback);
+    late = () => callback(null, { ok: true, dryRun: true, added: 1, existing: 0, today: 0, tooOld: 0, from: '2026-06-10', to: '2026-06-10' });
+    return undefined;
+  };
+  Settings.init(homey, page.doc, fakeWindow());
+  page.els['import-csv'].value = 'date,bought_kwh\n2026-06-10,1';
+  page.fire(page.els['import-check'], 'click');
+  page.els['import-csv'].value = 'date,bought_kwh\n2026-06-10,2';
+  page.fire(page.els['import-csv'], 'input');
+  late();
+  assert.strictEqual(page.els['import-do'].disabled, true);
 });

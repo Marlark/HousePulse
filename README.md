@@ -34,6 +34,7 @@ See how electricity flows through your home, live on your Homey dashboard: grid,
 - [When devices disappear or go quiet](#when-devices-disappear-or-go-quiet)
 - [Diagnostics](#diagnostics)
 - [Export the history](#export-the-history)
+- [Import the history](#import-the-history)
 - [Privacy and permissions](#privacy-and-permissions)
 - [Good to know](#good-to-know)
 - [Troubleshooting](#troubleshooting)
@@ -402,6 +403,17 @@ Include this report when you ask about a device that isn't recognised or shows w
 
 The format is the same in every language: commas between the columns, a dot as the decimal sign, dates as `YYYY-MM-DD` and English column names with units. An unknown figure is empty. `complete` is `no` for today and for a day HousePulse didn't see end. In an Excel set to a decimal comma (Swedish and many others), import the file with *Data → From Text/CSV* and choose the comma as delimiter and English (United States) as locale.
 
+## Import the history
+
+**Apps → HousePulse → Settings → Tools → Import history** reads a file made by *Export history* again, for example after you have installed the app again or moved to a new Homey. Paste the text into the box, or choose the file.
+
+1. **Check file** reads the whole file and stores nothing. It tells you how many days can be added, and which days are left out.
+2. **Import** stores the days. It is only possible after a good check, and changing the text takes it away until you check again.
+
+The checks are strict. If one line is wrong (a date that does not exist, a number that no day can have, the same date twice, a different number of cells), nothing is read, and the first wrong lines are listed. The columns are found by their names, so a file with fewer columns, columns in another order or extra columns still works. A file saved by a spreadsheet with `;` between the cells and a decimal comma works too.
+
+A day that is stored already is **never changed**, so importing the same file twice does nothing. Today and days to come are left out, and so are days older than the 62 that the history keeps. The figures that the export does not have (the base load of a night) are not restored. A day HousePulse started on after the install is already stored, though only in part: the import leaves it as it is.
+
 ## Privacy and permissions
 
 HousePulse needs the `homey:manager:api` permission, because the values it shows belong to devices of other apps. It uses it to **read** devices, zones and Homey's live energy report.
@@ -467,7 +479,7 @@ The app uses Homey Compose: edit `.homeycompose/` and `widgets/<widget>/widget.c
 | Waiting for apps at startup, app list for the settings page | `lib/app/startup.js`, `lib/AppDependencies.js` |
 | Diagnostics report, debug logging | `lib/app/diagnostics.js` |
 | Shared constants (timings, event names, picker labels) | `lib/app/constants.js` |
-| App API (events, history export, diagnostics, apps to wait for) | `api.js` |
+| App API (events, history export and import, diagnostics, apps to wait for) | `api.js` |
 | Role recognition, kWh meter choice, picker entries, suggestions | `lib/EnergyRoles.js` |
 | Today's kWh (meters, calculation, midnight) | `lib/EnergyLedger.js` |
 | Energy mix: self-sufficiency, self-consumption, charged from solar | `lib/SolarSplit.js`, `energyMix` in `flow-logic.js` |
@@ -477,8 +489,8 @@ The app uses Homey Compose: edit `.homeycompose/` and `widgets/<widget>/widget.c
 | Widget calculations (no DOM, shared with the tests) | `widgets/energy_flow_dash/public/js/flow-logic.js` |
 | Widget styling | `widgets/energy_flow_dash/public/css/style.css` |
 | Self-repair, watchdog, event log | `lib/app/watchdog.js`, `lib/DeviceHealth.js`, `lib/EventLog.js` |
-| Settings page, in three tabs: Overview (what HousePulse uses, events), Startup (apps to wait for), Tools (history export, diagnostics) | `settings/index.html`, `settings/settings.js` |
-| History as CSV | `lib/HistoryCsv.js` |
+| Settings page, in three tabs: Overview (what HousePulse uses, events), Startup (apps to wait for), Tools (history export and import, diagnostics) | `settings/index.html`, `settings/settings.js` |
+| History as CSV, and reading it again | `lib/HistoryCsv.js` (`historyCsv`, `parseHistoryCsv`), `lib/DayHistory.js` (`importDays`) |
 
 `homey app run --remote` runs the app on your Homey, `homey app install` installs it permanently and `homey app validate --level publish` checks it before publishing.
 

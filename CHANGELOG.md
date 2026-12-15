@@ -10,6 +10,7 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ### Added
 
+- **Import history** (Settings → Tools): reads a CSV file made by *Export history* again, for example after installing the app again or moving to a new Homey. The file is checked whole first, and one wrong line means nothing is read. Days that are stored already are never changed, and today and days older than 62 days are left out.
 - New widget **Phase Current**: a bar per phase with the current now, today's highest, and a warning close to the main fuse.
 - New widget **Compact Energy**: grid, solar and home in one row, in three sizes.
 - New widget **Base Load**: the lowest quarter-hour of the home's use each night, with the change from the week before and a trend. Counting starts with this version.

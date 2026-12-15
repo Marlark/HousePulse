@@ -378,6 +378,82 @@
       });
     }
 
+    /* ---------- History import ---------- */
+
+    // The file is checked first (nothing is stored). Only after a good check can it be imported, and
+    // changing the text takes that away again.
+    function importMessage(key, values = {}) {
+      return Object.entries(values).reduce((text, [name, value]) => text.replace(`{${name}}`, value), tr(key));
+    }
+    function importReset(status = '') {
+      $('import-do').disabled = true;
+      $('import-status').textContent = status;
+      $('import-problems').hidden = true;
+      $('import-problems').textContent = '';
+    }
+    function importShowFailure(result) {
+      $('import-status').textContent = `${tr('settings.importError')}. ${tr(`settings.importWhy_${result.error}`)}`;
+      const list = $('import-problems');
+      list.textContent = '';
+      for (const problem of result.problems || []) {
+        const item = doc.createElement('li');
+        item.textContent = importMessage(`settings.importLine_${problem.reason}`, { line: problem.line });
+        list.appendChild(item);
+      }
+      list.hidden = !list.children.length;
+    }
+    let importRequest = 0;
+    function importSend(dryRun) {
+      const csv = $('import-csv').value;
+      importReset(tr(dryRun ? 'settings.importChecking' : 'settings.importWorking'));
+      importRequest += 1;
+      const mine = importRequest;
+      Homey.api('POST', '/history-import', { csv, dryRun }, (err, result) => {
+        // The text was changed (or checked again) while this answer was on its way: it is out of date.
+        if (mine !== importRequest || (dryRun && $('import-csv').value !== csv)) return;
+        if (err) {
+          importReset(`${tr('settings.importError')}: ${err.message || err}`);
+          return;
+        }
+        if (!result || !result.ok) {
+          importReset();
+          importShowFailure(result || { error: 'empty', problems: [] });
+          return;
+        }
+        if (!dryRun) {
+          importReset(importMessage('settings.importDone', { added: result.added }));
+          return;
+        }
+        const left = result.existing + result.tooOld + result.today;
+        if (!result.added) {
+          importReset(tr('settings.importNothing'));
+          return;
+        }
+        importReset([
+          importMessage('settings.importReady', { added: result.added, from: result.from, to: result.to }),
+          left ? importMessage('settings.importLeftOut', { existing: result.existing, old: result.tooOld, today: result.today }) : '',
+        ].filter(Boolean).join(' '));
+        $('import-do').disabled = false;
+      });
+    }
+    function importPickFile(event) {
+      const [file] = event.target.files || [];
+      if (!file) return;
+      if (file.size > 300000) {
+        importReset(`${tr('settings.importError')}. ${tr('settings.importWhy_too_big')}`);
+        event.target.value = '';
+        return;
+      }
+      const reader = new win.FileReader();
+      reader.onload = () => {
+        $('import-csv').value = String(reader.result || '');
+        importSend(true);
+      };
+      reader.onerror = () => importReset(tr('settings.importFileError'));
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
     /* ---------- Tabs ---------- */
 
     const tabs = [...doc.querySelectorAll('[role="tab"]')];
@@ -410,10 +486,15 @@
     $('copy').addEventListener('click', copy);
     $('events-refresh').addEventListener('click', loadEvents);
     $('export-create').addEventListener('click', createExport);
+    $('import-check').addEventListener('click', () => importSend(true));
+    $('import-do').addEventListener('click', () => importSend(false));
+    $('import-csv').addEventListener('input', () => { importRequest += 1; importReset(); });
+    $('import-file').addEventListener('change', importPickFile);
     $('export-copy').addEventListener('click', () => copyText('export-csv', 'export-status'));
     $('pick-widget-apps').addEventListener('click', pickWidgetApps);
     $('app-search').addEventListener('input', filterAll);
     $('app-search').placeholder = tr('settings.searchApps');
+    $('import-csv').placeholder = tr('settings.importPlaceholder');
 
     $('setup-refresh').addEventListener('click', loadSetup);
 

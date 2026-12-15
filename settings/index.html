@@ -174,9 +174,22 @@
       color: #d97706;
     }
 
-    .export-download {
+    .export-download,
+    .import-pick {
       text-align: center;
       text-decoration: none;
+      cursor: pointer;
+    }
+
+    .import-text {
+      min-height: 120px;
+      white-space: pre;
+    }
+
+    .import-problems {
+      margin: 0 0 8px;
+      padding-left: 20px;
+      font-size: 13px;
     }
 
     /* "Show more" toggles: look like links. */
@@ -279,6 +292,18 @@
       </div>
       <textarea class="report" id="export-csv" readonly spellcheck="false"></textarea>
     </div>
+
+    <h2 class="section-title" data-i18n="settings.importTitle"></h2>
+    <p class="hint" data-i18n="settings.importText"></p>
+    <div class="buttons">
+      <label class="homey-button-secondary-small import-pick" for="import-file" data-i18n="settings.importPick"></label>
+      <input type="file" id="import-file" accept=".csv,text/csv,text/plain" hidden>
+      <button class="homey-button-secondary-small" id="import-check" data-i18n="settings.importCheck"></button>
+      <button class="homey-button-primary-small" id="import-do" data-i18n="settings.importDo" disabled></button>
+    </div>
+    <p class="status" id="import-status"></p>
+    <ul class="import-problems" id="import-problems" hidden></ul>
+    <textarea class="report import-text" id="import-csv" spellcheck="false"></textarea>
 
     <h2 class="section-title" data-i18n="settings.title"></h2>
     <p class="hint" data-i18n="settings.subtitle"></p>

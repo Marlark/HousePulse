@@ -21,6 +21,13 @@ module.exports = {
     return homey.app.getHistoryCsv();
   },
 
+  // POST /history-import { csv: string, dryRun?: boolean } → { ok, added, existing, today, tooOld, from, to }
+  // or { ok: false, error, problems }. Without dryRun: false nothing is stored.
+  async importHistory({ homey, body }) {
+    if (!body || typeof body.csv !== 'string') throw new Error('csv must be a string');
+    return homey.app.importHistoryCsv(body.csv, { dryRun: body.dryRun !== false });
+  },
+
   // GET /setup: the followed devices, where their figures come from, and a checklist
   async getSetup({ homey }) {
     return homey.app.getSetup();

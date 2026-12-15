@@ -14,18 +14,17 @@ Listan från 2026-12-06 är byggd, se [Byggt och släppt som testversion](#byggt
 
 | Plats | Idé | Varför här | Arbete |
 |---|---|---|---|
-| 1 | **9. Importera CSV** | Den enda idén som skyddar användarens data: efter en ominstallation eller vid byte till en ny Homey försvinner historiken i dag. Kräver noggrann kontroll av filen och får inte skriva över dagar som redan finns. Exporten saknar vissa uppgifter, så importen återställer inte allt. | Medel |
-| 2 | **13. Fler extra förbrukare** | Min gissning är att många hem har flera egna förbrukare: värmepump, bastu och pool finns ofta tillsammans. Det är inte bekräftat av någon användare. Layouten är trång på små platser, så den bör provas på smala kolumner. Varje förbrukare behöver egna värden för dagens kWh. | Medel |
-| 3 | **8. Dagens kurva** | Ger en översikt över dagen som inget annat i appen ger. Störst av idéerna, och 24-timmarsdiagrammet i detaljpanelen täcker en del av behovet. Bygg efter att 9 och 13 har visat vad användarna ber om. | Medel–stort |
-| 4 | **O8. Samla hemuppdateringen** | Mät först med diagnostikrapportens belastningssiffror. Effekttopparna räknas på tid och måste testas noga. Datumformateraren är redan gjord en gång per tidszon (1.2.10), så vinsten kan vara mindre än den var. | Litet–medel |
-| 5 | **5. Rekord** | Billigt att visa men mest för nöjes skull. Rekorden måste sparas separat från daghistoriken. | Medel |
-| 6 | **O4. Skicka en signal i stället för att fråga** | Mer kod än O2 för ungefär samma vinst. O2 är byggd: bygg den här bara om den inte räcker. | Medel |
-| 7 | **10. Behåll historiken vid byte av mätare** | Ovanligt, och ett fel ger felaktiga toppar. | Medel |
-| 8 | **14. Annan produktion än sol** | Sällsynt, och självförsörjningen måste byggas om för en annan källa. | Medel |
+| 1 | **13. Fler extra förbrukare** | Min gissning är att många hem har flera egna förbrukare: värmepump, bastu och pool finns ofta tillsammans. Det är inte bekräftat av någon användare. Layouten är trång på små platser, så den bör provas på smala kolumner. Varje förbrukare behöver egna värden för dagens kWh. | Medel |
+| 2 | **8. Dagens kurva** | Ger en översikt över dagen som inget annat i appen ger. Störst av idéerna, och 24-timmarsdiagrammet i detaljpanelen täcker en del av behovet. Bygg efter att 13 har visat vad användarna ber om. | Medel–stort |
+| 3 | **O8. Samla hemuppdateringen** | Mät först med diagnostikrapportens belastningssiffror. Effekttopparna räknas på tid och måste testas noga. Datumformateraren är redan gjord en gång per tidszon (1.2.10), så vinsten kan vara mindre än den var. | Litet–medel |
+| 4 | **5. Rekord** | Billigt att visa men mest för nöjes skull. Rekorden måste sparas separat från daghistoriken. | Medel |
+| 5 | **O4. Skicka en signal i stället för att fråga** | Mer kod än O2 för ungefär samma vinst. O2 är byggd: bygg den här bara om den inte räcker. | Medel |
+| 6 | **10. Behåll historiken vid byte av mätare** | Ovanligt, och ett fel ger felaktiga toppar. | Medel |
+| 7 | **14. Annan produktion än sol** | Sällsynt, och självförsörjningen måste byggas om för en annan källa. | Medel |
 
 **Hur ordningen är satt**
-- Plats 1–3 är de funktioner som ger användaren mest: data som inte går förlorad, fler förbrukare och en dagsöversikt.
-- Plats 4–8 väntar tills någon ber om dem eller tills mätningar visar ett behov.
+- Plats 1–2 är de funktioner som ger användaren mest: fler förbrukare och en dagsöversikt.
+- Plats 3–7 väntar tills någon ber om dem eller tills mätningar visar ett behov.
 - Optimeringarna O1, O2, O3, O6, O7, O9, O10 och O11 är byggda och står inte med. O2, O3 och O7 byggdes 2026-12-11 och är inte mätta på riktiga hem än, se [Byggt och släppt som testversion](#byggt-och-släppt-som-testversion).
 
 ## Kvar att bygga
@@ -36,7 +35,6 @@ Numren följer prioriteten. Förslaget är från 2026-12-01. Ordningen bygger p�
 |---|---|---|---|
 | 5. Rekord | Bästa soldag, högsta självförsörjning och längsta tid utan köp. | Medel | Rekorden måste sparas separat från daghistoriken. Mest för nöjes skull. |
 | 8. Dagens kurva | En egen widget med ett diagram över dagen: sol, förbrukning och nät över tid. | Medel–stort | Störst av idéerna, med ett eget diagram. Att trycka på en nod i Energy Flow visar redan de senaste 24 timmarna för en enhet. |
-| 9. Importera CSV | Läs in en exporterad historikfil igen, till exempel efter en ominstallation eller vid byte till en ny Homey. | Medel | Filen måste kontrolleras noga, och dagar som redan finns får inte skrivas över av misstag. Exporten har inte alla uppgifter som appen sparar. |
 | 10. Behåll historiken vid byte av mätare | När du byter elmätare eller växelriktare frågar appen om effekttoppar och spänningsmaximum ska följa med, i stället för att börja om. | Medel | Det är svårt att veta om den nya enheten mäter på samma sätt som den gamla. Det är ovanligt, och ett fel ger felaktiga toppar. |
 | 13. Fler extra förbrukare | Visa mer än en extra förbrukare i Energy Flow, till exempel värmepump, bastu och pool. | Medel | Widgeten har plats för en. Layouten blir trång på små platser, och varje förbrukare behöver egna värden för dagens kWh. |
 | 14. Annan produktion än sol | En nod för vindkraft eller mikro-kraftvärme, med egna kWh och med i självförsörjningen. Idag finns bara sol. | Medel | Sällsynt hos användarna. Självförsörjning och egenanvändning räknas idag bara på solen, och måste byggas om för en annan källa. |
@@ -110,3 +108,4 @@ Byggt 2026-12-11, efter 1.2.10 (ännu inte släppt):
 - **Bara de dagar widgeten visar (O3):** Historikwidgeten ber om 7 eller 30 dagar. Fungerar inte frågan på en Homey ber den om alla som förut. Batteri-widgeten ber fortfarande om 30, eftersom den kan växla mellan 7 och 30 dagar.
 - **Bara det språk som används (O5):** Energy Flow-widgeten läser nu bara texterna för det språk som används. Engelska ligger kvar i sidan som reserv, de andra nio ligger i egna filer (cirka 30 kB som inte längre läses vid varje start). Saknas en språkfil visas engelska.
 - **Tre små widgetar** (tidigare 3, 4 och 7): Fasström (en stapel per fas med dagens högsta och varning nära huvudsäkringen), Energi i korthet (nät, sol och hem i tre storlekar) och Grundlast (nattens lägsta kvart, jämförd med veckan innan). De följer samma enheter som Energiflöde. Kvar från skisserna: att trycka på en fas för dess 24-timmarskurva.
+- **Importera CSV** (tidigare 9): Inställningar → Verktyg → Importera historik. Filen kontrolleras hel först och en felaktig rad stoppar allt. Dagar som redan finns ändras aldrig. Idag, kommande dagar och dagar äldre än 62 hoppas över. Grundlast finns inte i exporten och kommer inte tillbaka.
