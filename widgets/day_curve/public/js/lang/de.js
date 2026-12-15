@@ -12,4 +12,9 @@ STRINGS.de = {
   bought: 'Bezogen', sold: 'Eingespeist', solarToday: 'Solar', today: 'Heute',
   hint: 'Tippe auf das Diagramm für die Werte zu einer Uhrzeit.',
   method: 'Mittelwert je Viertelstunde. Zuhause ist der Verbrauch ohne die Wallbox. Netz unter 0 bedeutet, dass das Haus einspeist.',
+  battery: 'Batterie',
+  ev: 'Wallbox',
+  charging: 'lädt',
+  discharging: 'entlädt',
+  toggleHint: 'Tippe über dem Diagramm auf Batterie oder Wallbox, um die Linie zu zeigen.',
 };

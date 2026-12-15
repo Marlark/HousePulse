@@ -12,4 +12,9 @@ STRINGS.es = {
   bought: 'Comprado', sold: 'Vendido', solarToday: 'Solar', today: 'Hoy',
   hint: 'Toca el gráfico para ver los valores a una hora.',
   method: 'Media por cuarto de hora. Casa es el consumo sin el cargador del coche. Red por debajo de 0 significa que la casa vende.',
+  battery: 'Batería',
+  ev: 'Cargador',
+  charging: 'cargando',
+  discharging: 'descargando',
+  toggleHint: 'Toca Batería o Cargador sobre el gráfico para ver su línea.',
 };

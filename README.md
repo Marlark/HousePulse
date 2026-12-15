@@ -222,6 +222,7 @@ How the day goes: solar, home and grid in one chart, from 00:00 to 24:00.
 - One point per **quarter hour**, the average of the readings. A quarter hour with fewer than three readings stays empty, and the line has a gap there.
 - **Grid** below the zero line means the home sells. **Home** is the use without the EV charger and the battery, the same as in Compact Energy.
 - A dotted line marks the quarter hour going on. Tap or drag on the chart for the values of one quarter hour; tap the same place again to close it.
+- **Battery** and **EV charger** (when you have them) are names above the chart. Tap a name to show its line, tap again to hide it. The battery is above the zero line while it charges. Lines for the extra consumers of the Energy Flow widget are not included: the app follows those only in that widget.
 - Under the chart: today's bought, sold and solar kWh.
 - The widget follows the same devices as the Energy Flow widget. The curve is saved at most once an hour and starts when you install this version. It starts over at midnight and when other devices are followed.
 

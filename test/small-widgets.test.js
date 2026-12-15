@@ -446,7 +446,9 @@ test('phase view: meters with the same phase name give the highest, like the cur
 test('day curve: quarter-hour averages, too few readings stay empty, a new day starts over, and a restart keeps it', () => {
   const curve = new DayCurve();
   const at = (hour, minute) => ({ date: '2026-06-15', hour, minute });
-  assert.deepStrictEqual(curve.curves('2026-06-15'), { grid: null, solar: null, home: null });
+  assert.deepStrictEqual(curve.curves('2026-06-15'), {
+    grid: null, solar: null, home: null, battery: null, ev: null,
+  });
   for (let m = 0; m < 15; m++) curve.add({ grid: m < 10 ? 100 : 300, solar: null, home: 500 }, at(1, m));
   curve.add({ grid: 5000, solar: null, home: 5000 }, at(1, 15)); // one reading alone is no quarter hour
   const day = curve.curves('2026-06-15');
@@ -490,6 +492,10 @@ test('day curve: counted each minute from grid, solar and home, shown with the q
   assert.deepStrictEqual([view.curves.grid[slot], view.curves.solar[slot], view.curves.home[slot]], [-500, 3000, 1500]);
   assert.strictEqual(view.curves.grid[0], null);
   assert.ok(view.today && 'bought' in view.today);
+  assert.strictEqual(view.hasBattery, true);
+  assert.strictEqual(view.hasEv, false);
+  assert.strictEqual(view.curves.battery[slot], 1000, 'positive is charging');
+  assert.strictEqual(view.curves.ev, null);
   assert.ok(app.homeState().dayCurve, 'saved with the rest');
 });
 
@@ -552,6 +558,22 @@ test('day curve widget: legend, a tap shows the quarter hour, a gap stays a gap,
   assert.match(w.$('#readout').textContent, /11:30–11:45/, 'a drag keeps the values');
   assert.doesNotMatch(w.$('#readout').textContent, /Tap the chart/);
 
+  // The battery and the EV charger have a line only when asked for.
+  const more = loadWidget('day_curve', view({
+    grid: filled(-500), solar: filled(3000), home: filled(1500), battery: filled(-800), ev: filled(4000),
+  }, { hasBattery: true, hasEv: true }));
+  await wait(20);
+  assert.strictEqual(more.all('.line--battery').length, 0);
+  assert.match(more.$('#note').textContent, /Tap Battery or EV charger/);
+  const toggle = more.$('.legend__battery');
+  assert.strictEqual(toggle.getAttribute('aria-pressed'), 'false');
+  toggle.click();
+  assert.ok(more.all('.line--battery').length > 0);
+  assert.strictEqual(more.$('.legend__battery').getAttribute('aria-pressed'), 'true');
+  assert.strictEqual(more.all('.line--ev').length, 0, 'the other is still off');
+  more.$('.legend__battery').click();
+  assert.strictEqual(more.all('.line--battery').length, 0, 'tapped again: off');
+
   const noSun = loadWidget('day_curve', view({ grid: filled(-500), solar: null, home: filled(1500) }, { hasSolar: false }));
   await wait(20);
   assert.doesNotMatch(noSun.$('#legend').textContent, /Solar/);
@@ -563,8 +585,8 @@ test('minute readings: one device without a value stops the home figure, not gri
   devices.grid.report('measure_power', 400, new Date());
   devices.sun.report('measure_power', 1000, new Date());
   devices.bat.report('measure_power', 0, new Date());
-  assert.deepStrictEqual(app.minuteReadings(), { grid: 400, solar: 1000, home: 1400 });
+  assert.deepStrictEqual(app.minuteReadings(), { grid: 400, solar: 1000, home: 1400, battery: 0, ev: null });
   devices.bat.setAvailable(false);
   await flush();
-  assert.deepStrictEqual(app.minuteReadings(), { grid: 400, solar: 1000, home: null });
+  assert.deepStrictEqual(app.minuteReadings(), { grid: 400, solar: 1000, home: null, battery: null, ev: null });
 });

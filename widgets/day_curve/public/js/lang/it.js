@@ -12,4 +12,9 @@ STRINGS.it = {
   bought: 'Acquistato', sold: 'Venduto', solarToday: 'Solare', today: 'Oggi',
   hint: 'Tocca il grafico per i valori a un orario.',
   method: "Media per quarto d'ora. Casa è il consumo senza la colonnina di ricarica. Rete sotto 0 significa che la casa immette.",
+  battery: 'Batteria',
+  ev: 'Colonnina',
+  charging: 'carica',
+  discharging: 'scarica',
+  toggleHint: 'Tocca Batteria o Colonnina sopra il grafico per mostrare la linea.',
 };

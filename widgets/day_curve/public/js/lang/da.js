@@ -12,4 +12,9 @@ STRINGS.da = {
   bought: 'Købt', sold: 'Solgt', solarToday: 'Sol', today: 'I dag',
   hint: 'Tryk på diagrammet for værdierne på et tidspunkt.',
   method: 'Gennemsnit pr. kvarter. Hjem er forbruget uden ladeboksen. Net under 0 betyder, at huset sælger.',
+  battery: 'Batteri',
+  ev: 'Ladestander',
+  charging: 'oplader',
+  discharging: 'aflader',
+  toggleHint: 'Tryk på Batteri eller Ladestander over diagrammet for at vise linjen.',
 };

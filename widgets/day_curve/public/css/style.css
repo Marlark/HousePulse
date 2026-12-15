@@ -76,7 +76,8 @@ body {
   color: var(--hp-text-muted);
 }
 
-.legend span::before {
+.legend span::before,
+.legend button::before {
   content: '';
   display: inline-block;
   width: 9px;
@@ -90,6 +91,22 @@ body {
 .legend__solar { --swatch: #f5a524; }
 .legend__home { --swatch: #64748b; }
 .legend__grid { --swatch: #3b82f6; }
+.legend__battery { --swatch: #1e9e6a; }
+.legend__ev { --swatch: #8b5cf6; }
+
+.legend__toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.55;
+}
+
+.legend__toggle[aria-pressed='true'] { opacity: 1; font-weight: 600; }
+
+.legend__toggle:focus-visible { outline: 2px solid var(--hp-text-muted); outline-offset: 2px; border-radius: 4px; }
 
 .chart {
   display: block;
@@ -124,6 +141,8 @@ body {
 .line--solar { stroke: #f5a524; }
 .line--home { stroke: #64748b; }
 .line--grid { stroke: #3b82f6; }
+.line--battery { stroke: #1e9e6a; }
+.line--ev { stroke: #8b5cf6; }
 
 .area--solar {
   fill: rgba(245, 165, 36, 0.2);

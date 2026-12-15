@@ -12,4 +12,9 @@ STRINGS.nl = {
   bought: 'Afgenomen', sold: 'Teruggeleverd', solarToday: 'Zon', today: 'Vandaag',
   hint: 'Tik op de grafiek voor de waarden op een tijdstip.',
   method: 'Gemiddelde per kwartier. Huis is het verbruik zonder de laadpaal. Net onder 0 betekent dat het huis teruglevert.',
+  battery: 'Batterij',
+  ev: 'Laadpaal',
+  charging: 'laadt',
+  discharging: 'ontlaadt',
+  toggleHint: 'Tik boven de grafiek op Batterij of Laadpaal om de lijn te tonen.',
 };

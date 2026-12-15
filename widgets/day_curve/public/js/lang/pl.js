@@ -12,4 +12,9 @@ STRINGS.pl = {
   bought: 'Pobrano', sold: 'Oddano', solarToday: 'Słońce', today: 'Dzisiaj',
   hint: 'Dotknij wykresu, aby zobaczyć wartości o danej godzinie.',
   method: 'Średnia z kwadransa. Dom to zużycie bez ładowarki samochodu. Sieć poniżej 0 oznacza, że dom oddaje energię.',
+  battery: 'Bateria',
+  ev: 'Ładowarka',
+  charging: 'ładowanie',
+  discharging: 'rozładowanie',
+  toggleHint: 'Dotknij Bateria lub Ładowarka nad wykresem, aby pokazać linię.',
 };

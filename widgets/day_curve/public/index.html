@@ -45,6 +45,11 @@
         bought: 'Bought', sold: 'Sold', solarToday: 'Solar', today: 'Today',
         hint: 'Tap the chart for the values at a time.',
         method: 'Average per quarter hour. Home is the use without the EV charger. Grid below 0 means the home sells.',
+        battery: 'Battery',
+        ev: 'EV charger',
+        charging: 'charging',
+        discharging: 'discharging',
+        toggleHint: 'Tap Battery or EV charger above the chart to show its line.',
       },
     };
 
@@ -134,7 +139,13 @@
         const minutes = slot * data.slotMinutes;
         return `${pad2(Math.floor(minutes / 60) % 24)}:${pad2(minutes % 60)}`;
       };
-      const SERIES = [['solar', 'line--solar'], ['home', 'line--home'], ['grid', 'line--grid']];
+      const SERIES = [
+        ['solar', 'line--solar'], ['home', 'line--home'], ['grid', 'line--grid'], ['battery', 'line--battery'], ['ev', 'line--ev'],
+      ];
+      // The battery and the EV charger are shown when asked for (a tap on their name above the chart).
+      const OPTIONAL = ['battery', 'ev'];
+      const shown = new Set();
+      const isShown = (curves, key) => Boolean(curves[key]) && (!OPTIONAL.includes(key) || shown.has(key));
       const slotCount = () => 24 * (60 / data.slotMinutes);
       const chartWidth = () => {
         const width = Math.round($('root').clientWidth - 24);
@@ -143,7 +154,7 @@
 
       /** A scale whose ticks are whole steps in kW and that has room for everything. */
       function scaleOf(curves) {
-        const all = SERIES.flatMap(([key]) => (curves[key] || []).filter((v) => v !== null)).map((w) => w / 1000);
+        const all = SERIES.filter(([key]) => isShown(curves, key)).flatMap(([key]) => curves[key].filter((v) => v !== null)).map((w) => w / 1000);
         const high = Math.max(0.5, ...all);
         const low = Math.min(0, ...all);
         const step = [0.5, 1, 2, 3, 5, 10, 20, 50].find((s) => (high - low) / s <= 4) || 100;
@@ -222,7 +233,7 @@
           }
         }
         for (const [key, className] of SERIES) {
-          if (!curves[key]) continue;
+          if (!isShown(curves, key)) continue;
           for (const run of runs(curves[key])) {
             // A single point has no line: a tiny one is drawn so that it shows (round caps).
             const points = run.length === 1 ? [run[0], [run[0][0] + 0.01, run[0][1]]] : run;
@@ -250,11 +261,14 @@
         const { curves } = data;
         const bits = [el('b', null, `${clock(cursor)}–${clock(cursor + 1)}`)];
         for (const [key] of SERIES) {
-          if (!curves[key]) continue;
+          if (!isShown(curves, key)) continue;
           const watts = curves[key][cursor];
           let text = `${t[key]} ${watts === null ? '—' : power(watts)}`;
           if (key === 'grid' && watts !== null && Math.abs(watts) >= 10) {
             text += ` (${watts > 0 ? t.buying : t.selling})`;
+          }
+          if (key === 'battery' && watts !== null && Math.abs(watts) >= 10) {
+            text += ` (${watts > 0 ? t.charging : t.discharging})`;
           }
           bits.push(document.createTextNode(` · ${text}`));
         }
@@ -269,7 +283,17 @@
         }
         $('message').hidden = true;
         $('content').hidden = false;
-        $('legend').replaceChildren(...SERIES.filter(([key]) => curves[key]).map(([key]) => el('span', `legend__${key}`, t[key])));
+        $('legend').replaceChildren(...SERIES.filter(([key]) => curves[key]).map(([key]) => {
+          if (!OPTIONAL.includes(key)) return el('span', `legend__${key}`, t[key]);
+          const button = el('button', `legend__${key} legend__toggle`, t[key]);
+          button.type = 'button';
+          button.setAttribute('aria-pressed', String(shown.has(key)));
+          button.addEventListener('click', () => {
+            if (shown.has(key)) shown.delete(key); else shown.add(key);
+            render();
+          });
+          return button;
+        }));
         drawChart();
         renderReadout();
         const today = data.today || {};
@@ -280,7 +304,7 @@
           item.append(el('b', null, kwh(value)));
           return item;
         }));
-        $('note').textContent = t.method;
+        $('note').textContent = SERIES.some(([key]) => OPTIONAL.includes(key) && curves[key]) ? `${t.method} ${t.toggleHint}` : t.method;
       }
 
       /** The quarter hour under the finger or the mouse. */

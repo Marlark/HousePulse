@@ -12,4 +12,9 @@ STRINGS.fr = {
   bought: 'Acheté', sold: 'Vendu', solarToday: 'Solaire', today: "Aujourd'hui",
   hint: 'Touchez le graphique pour les valeurs à une heure donnée.',
   method: "Moyenne par quart d'heure. Maison est la consommation sans la borne de recharge. Réseau sous 0 signifie que la maison vend.",
+  battery: 'Batterie',
+  ev: 'Borne',
+  charging: 'charge',
+  discharging: 'décharge',
+  toggleHint: 'Touchez Batterie ou Borne au-dessus du graphique pour afficher la ligne.',
 };

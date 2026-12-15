@@ -12,4 +12,9 @@ STRINGS.no = {
   bought: 'Kjøpt', sold: 'Solgt', solarToday: 'Sol', today: 'I dag',
   hint: 'Trykk på diagrammet for verdiene på et tidspunkt.',
   method: 'Gjennomsnitt per kvarter. Hjem er forbruket uten billaderen. Nett under 0 betyr at huset selger.',
+  battery: 'Batteri',
+  ev: 'Billader',
+  charging: 'lader',
+  discharging: 'utlading',
+  toggleHint: 'Trykk på Batteri eller Billader over diagrammet for å vise linjen.',
 };
