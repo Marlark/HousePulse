@@ -2781,6 +2781,142 @@
           "value": ""
         },
         {
+          "id": "extra2_device",
+          "type": "autocomplete",
+          "title": {
+            "en": "Second extra consumer (optional)",
+            "sv": "Andra extra förbrukare (valfri)",
+            "no": "Andre ekstra forbruker (valgfri)",
+            "da": "Anden ekstra forbruger (valgfri)",
+            "de": "Zweiter zusätzlicher Verbraucher (optional)",
+            "nl": "Tweede extra verbruiker (optioneel)",
+            "fr": "Deuxième consommateur (facultatif)",
+            "es": "Segundo consumidor adicional (opcional)",
+            "it": "Secondo consumatore extra (facoltativo)",
+            "pl": "Drugi dodatkowy odbiornik (opcjonalny)"
+          },
+          "hint": {
+            "en": "A second big consumer, shown bottom left as its own node. Its power is also subtracted from Home. Fill in the first extra consumer first.",
+            "sv": "En andra stor förbrukare som visas nere till vänster som egen nod. Effekten dras också från Hem. Fyll i den första extra förbrukaren först.",
+            "no": "En andre stor forbruker som vises nederst til venstre som egen node. Effekten trekkes også fra Hjem. Fyll inn den første ekstra forbrukeren først.",
+            "da": "En anden stor forbruger, der vises nederst til venstre som sin egen node. Effekten trækkes også fra Hjem. Udfyld den første ekstra forbruger først.",
+            "de": "Ein zweiter großer Verbraucher, unten links als eigener Knoten angezeigt. Seine Leistung wird ebenfalls vom Haus abgezogen. Fülle zuerst den ersten zusätzlichen Verbraucher aus.",
+            "nl": "Een tweede grote verbruiker, linksonder getoond als eigen knooppunt. Het vermogen wordt ook van Huis afgetrokken. Vul eerst de eerste extra verbruiker in.",
+            "fr": "Un second gros consommateur, affiché en bas à gauche comme son propre nœud. Sa puissance est aussi soustraite de Domicile. Renseignez d'abord le premier consommateur supplémentaire.",
+            "es": "Un segundo gran consumidor, que se muestra abajo a la izquierda como nodo propio. Su potencia también se resta de Casa. Rellena primero el primer consumidor adicional.",
+            "it": "Un secondo grande consumatore, mostrato in basso a sinistra come nodo proprio. La sua potenza viene sottratta anche da Casa. Compila prima il primo consumatore extra.",
+            "pl": "Drugi duży odbiornik, pokazany w lewym dolnym rogu jako osobny węzeł. Jego moc jest także odejmowana od Dom. Najpierw uzupełnij pierwszy dodatkowy odbiornik."
+          }
+        },
+        {
+          "id": "extra2_type",
+          "type": "dropdown",
+          "title": {
+            "en": "Type of second extra consumer",
+            "sv": "Typ av andra extra förbrukare",
+            "no": "Type andre ekstra forbruker",
+            "da": "Type anden ekstra forbruger",
+            "de": "Art des zweiten zusätzlichen Verbrauchers",
+            "nl": "Soort tweede extra verbruiker",
+            "fr": "Type du second consommateur",
+            "es": "Tipo del segundo consumidor adicional",
+            "it": "Tipo del secondo consumatore extra",
+            "pl": "Typ drugiego dodatkowego odbiornika"
+          },
+          "value": "other",
+          "values": [
+            {
+              "id": "heatpump",
+              "title": {
+                "en": "Heat pump",
+                "sv": "Värmepump",
+                "no": "Varmepumpe",
+                "da": "Varmepumpe",
+                "de": "Wärmepumpe",
+                "nl": "Warmtepomp",
+                "fr": "Pompe à chaleur",
+                "es": "Bomba de calor",
+                "it": "Pompa di calore",
+                "pl": "Pompa ciepła"
+              }
+            },
+            {
+              "id": "sauna",
+              "title": {
+                "en": "Sauna",
+                "sv": "Bastu",
+                "no": "Badstue",
+                "da": "Sauna",
+                "de": "Sauna",
+                "nl": "Sauna",
+                "fr": "Sauna",
+                "es": "Sauna",
+                "it": "Sauna",
+                "pl": "Sauna"
+              }
+            },
+            {
+              "id": "pool",
+              "title": {
+                "en": "Pool",
+                "sv": "Pool",
+                "no": "Basseng",
+                "da": "Pool",
+                "de": "Pool",
+                "nl": "Zwembad",
+                "fr": "Piscine",
+                "es": "Piscina",
+                "it": "Piscina",
+                "pl": "Basen"
+              }
+            },
+            {
+              "id": "other",
+              "title": {
+                "en": "Other",
+                "sv": "Övrigt",
+                "no": "Annet",
+                "da": "Andet",
+                "de": "Sonstiges",
+                "nl": "Overig",
+                "fr": "Autre",
+                "es": "Otro",
+                "it": "Altro",
+                "pl": "Inne"
+              }
+            }
+          ]
+        },
+        {
+          "id": "extra2_name",
+          "type": "text",
+          "title": {
+            "en": "Name of the second extra consumer (optional)",
+            "sv": "Namn på andra extra förbrukare (valfri)",
+            "no": "Navn på andre ekstra forbruker (valgfri)",
+            "da": "Navn på anden ekstra forbruger (valgfri)",
+            "de": "Name des zweiten zusätzlichen Verbrauchers (optional)",
+            "nl": "Naam van de tweede extra verbruiker (optioneel)",
+            "fr": "Nom du second consommateur (facultatif)",
+            "es": "Nombre del segundo consumidor adicional (opcional)",
+            "it": "Nome del secondo consumatore extra (facoltativo)",
+            "pl": "Nazwa drugiego dodatkowego odbiornika (opcjonalna)"
+          },
+          "hint": {
+            "en": "Leave empty to use the type as the name.",
+            "sv": "Lämna tomt för att använda typen som namn.",
+            "no": "La stå tomt for å bruke typen som navn.",
+            "da": "Lad stå tomt for at bruge typen som navn.",
+            "de": "Leer lassen, um die Art als Namen zu verwenden.",
+            "nl": "Laat leeg om de soort als naam te gebruiken.",
+            "fr": "Laissez vide pour utiliser le type comme nom.",
+            "es": "Déjalo vacío para usar el tipo como nombre.",
+            "it": "Lascia vuoto per usare il tipo come nome.",
+            "pl": "Zostaw puste, aby użyć typu jako nazwy."
+          },
+          "value": ""
+        },
+        {
           "id": "grid_name",
           "type": "text",
           "title": {

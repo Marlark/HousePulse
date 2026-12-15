@@ -2,6 +2,7 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert');
+const { MAX_SOURCES_PER_INSTANCE } = require('../lib/app/constants');
 const { FakeDevice, createApp, flush } = require('./helpers/fakeHomey');
 
 delete process.env.DEBUG; // debug logging off, like an installed app
@@ -40,7 +41,7 @@ test('registers a device picker for every widget setting', async () => {
   const { autocomplete } = await createApp();
   assert.deepStrictEqual(Object.keys(autocomplete).sort(), [
     'battery_device', 'battery_device_2', 'car_device', 'current_device', 'ev_device', 'ev_device_2',
-    'extra_device', 'grid_device', 'home_device', 'solar_device', 'solar_device_2', 'voltage_device',
+    'extra2_device', 'extra_device', 'grid_device', 'home_device', 'solar_device', 'solar_device_2', 'voltage_device',
   ]);
 });
 
@@ -199,7 +200,8 @@ test('subscribe rejects bad input and ignores "None" and extra sources', async (
   const many = Array.from({ length: 20 }, (_, i) => `dev${i}`);
   const { sources } = await app.subscribeWidget({ instanceId: 'w1', sourceIds: ['__none__', 'grid', ...many] });
   assert.strictEqual(sources[0].id, 'grid');
-  assert.strictEqual(sources.length, 12);
+  assert.strictEqual(sources.length, 14, 'one widget has at most 11 devices; the limit stays small');
+  assert.strictEqual(MAX_SOURCES_PER_INSTANCE, 14);
 });
 
 /* ---------------- Suggestions and diagnostics ---------------- */
@@ -402,6 +404,15 @@ test('memory stats still work in Homey\'s sandbox, where process.memoryUsage() t
   } finally {
     process.memoryUsage = original;
   }
+});
+
+test('second extra node picker: the same as the first one, and the device is a source like any other', async () => {
+  const heatPump = new FakeDevice({ id: 'hp', name: 'Heat pump', cls: 'heatpump', capabilities: { measure_power: 1800 } });
+  const plug = new FakeDevice({ id: 'plug', name: 'A plug', cls: 'socket', capabilities: { measure_power: 40 } });
+  const { app, autocomplete } = await createApp({ devices: [plug, heatPump] });
+  assert.deepStrictEqual((await autocomplete.extra2_device('')).map((r) => r.id), ['__none__', 'hp', 'plug']);
+  const { sources } = await app.subscribeWidget({ instanceId: 'w1', sourceIds: ['hp', 'plug'] });
+  assert.deepStrictEqual(sources.map((s) => s.power.value), [1800, 40]);
 });
 
 test('extra node picker: heating devices first, any device with power listed', async () => {

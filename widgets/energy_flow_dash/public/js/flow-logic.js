@@ -10,9 +10,9 @@
 }(typeof self !== 'undefined' ? self : this, () => {
   'use strict';
 
-  // Roles with their own node in the flow. 'extra' is an optional big consumer (heat pump,
-  // sauna, pool…) fed from Home, shown bottom right.
-  const NODE_ROLES = ['grid', 'solar', 'ev', 'battery', 'extra'];
+  // Roles with their own node in the flow. 'extra' and 'extra2' are optional big consumers (heat
+  // pump, sauna, pool…) fed from Home, shown bottom right and bottom left.
+  const NODE_ROLES = ['grid', 'solar', 'ev', 'battery', 'extra', 'extra2'];
   // Widget settings that feed each role. 'car' and 'home' have no node of their own:
   // the car's SoC is shown on the EV charger, the home meter drives the centre node.
   const ROLE_SETTINGS = {
@@ -23,6 +23,7 @@
     car: ['car_device'],
     home: ['home_device'],
     extra: ['extra_device'],
+    extra2: ['extra2_device'],
   };
   const ALL_ROLES = Object.keys(ROLE_SETTINGS);
   // Roles the app can suggest devices for. Home and the extra node are always the user's choice.
@@ -77,7 +78,8 @@
         ? ((suggestion && suggestion.roles && suggestion.roles[role]) || [])
         : ROLE_SETTINGS[role].map((key) => settings[key]);
 
-      const seen = new Set();
+      // The same device in both extra fields counts once (it would be taken off Home twice).
+      const seen = new Set(role === 'extra2' ? roles.extra.map((item) => item.id) : []);
       roles[role] = [];
       for (const item of picked) {
         const id = item && typeof item === 'object' ? item.id : null;
@@ -148,7 +150,8 @@
       case 'solar': return 'producing';
       case 'ev': return 'charging';
       case 'battery': return watts > 0 ? 'charging' : 'discharging';
-      case 'extra': return 'consuming';
+      case 'extra':
+      case 'extra2': return 'consuming';
       default: return 'idle';
     }
   }
@@ -161,7 +164,8 @@
       case 'solar': return true;
       case 'battery': return watts < 0;
       case 'ev': return false;
-      case 'extra': return false;
+      case 'extra':
+      case 'extra2': return false;
       default: return null;
     }
   }
@@ -209,13 +213,14 @@
   }
 
   /**
-   * What the Home node shows when an extra consumer is shown separately: the rest of the house.
+   * What the Home node shows when extra consumers are shown separately: the rest of the house.
    * `total` is the whole home consumption (measured or calculated), which includes the extra
-   * consumer, since it is fed from Home.
+   * consumers, since they are fed from Home. Give the power of each of them; one without a value
+   * takes nothing off.
    */
-  function homeRest(total, extraPower) {
+  function homeRest(total, ...extraPowers) {
     if (total === null || total === undefined) return null;
-    return Math.max(0, total - Math.max(0, extraPower || 0));
+    return Math.max(0, total - extraPowers.reduce((sum, power) => sum + Math.max(0, power || 0), 0));
   }
 
   /**
@@ -348,12 +353,12 @@
 
   /**
    * The Home node's calculated curve from the role curves. A role that is null is not set up; a
-   * point where a set-up role has no value is unknown rather than counted as 0. With an extra
-   * consumer, the curve is the rest of the house, like the Home node: where the extra consumer
-   * has no value, nothing is taken off and the point shows the whole consumption.
+   * point where a set-up role has no value is unknown rather than counted as 0. With extra
+   * consumers, the curve is the rest of the house, like the Home node: where an extra consumer
+   * has no value, nothing is taken off for it.
    */
   function homeCurve({
-    grid, solar = null, ev = null, battery = null, extra = null,
+    grid, solar = null, ev = null, battery = null, extra = null, extra2 = null,
   }) {
     if (!grid) return null;
     return grid.map((_, i) => {
@@ -362,7 +367,7 @@
       const total = Math.max(0, calcHome({
         grid: at(grid), solar: at(solar), ev: at(ev), battery: at(battery),
       }));
-      return extra ? homeRest(total, at(extra)) : total;
+      return extra || extra2 ? homeRest(total, at(extra), at(extra2)) : total;
     });
   }
 

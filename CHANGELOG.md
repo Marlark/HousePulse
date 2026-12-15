@@ -10,6 +10,7 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ### Added
 
+- Energy Flow widget: a **second extra consumer** (for example a sauna next to the heat pump), bottom left with its own colour, line, name and icon. Its power is also taken off Home, in the live value and in the 24-hour curve, and its kWh show under *Today*. The settings are the same three as for the first one. When both are used, the solar part of the EV charger's power sits on the charger's line.
 - **Import history** (Settings → Tools): reads a CSV file made by *Export history* again, for example after installing the app again or moving to a new Homey. The file is checked whole first, and one wrong line means nothing is read. Days that are stored already are never changed, and today and days older than 62 days are left out.
 - **Phase Current:** tap a phase for its curve over the last 24 hours, with the highest value and the red line for 90 % of the main fuse. The app starts saving the curves with this version.
 - **Export history** has a new last column, `base_load_w`: the base load of each night. **Import history** reads it back.

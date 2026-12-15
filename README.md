@@ -65,7 +65,7 @@ Today's totals start counting from the moment the widget first shows a device. F
 
 ## The Energy Flow widget
 
-The widget shows five nodes: **Solar** at the top, **Grid** on the left, **Home** in the centre, **Home battery** on the right and **EV charger** at the bottom. Optionally a sixth, bottom right: an **extra consumer** of your choice, such as a heat pump, sauna or pool, connected to Home with a diagonal line.
+The widget shows five nodes: **Solar** at the top, **Grid** on the left, **Home** in the centre, **Home battery** on the right and **EV charger** at the bottom. Optionally a sixth, bottom right: an **extra consumer** of your choice, such as a heat pump, sauna or pool, connected to Home with a diagonal line. A **second extra consumer** goes bottom left, with its own colour and line. With both, the solar part of the EV charger's power sits on the charger's own line.
 
 - **Live power** for every node, in W or kW.
 - **Flow lines** between the nodes and Home. Moving dots show the direction (import or export, charging or discharging); they move faster and the line gets thicker as the power increases.
@@ -137,6 +137,7 @@ If the solar device reports production while the sun is down (from Homey's locat
 | Extra consumer | Optional. A big consumer shown as its own node, e.g. a heat pump, sauna or pool. Heating devices are listed first. |
 | Type of extra consumer | Heat pump (default), sauna, pool or other: sets the icon and the default name |
 | Name of the extra consumer | Optional. Empty = the type is used as the name. |
+| Second extra consumer, its type and name | Optional, the same three settings. Shown bottom left. The type is *Other* by default. Fill in the first one first: if only the second is set, the first place stays empty. |
 | Names of the grid, solar, home, battery and EV nodes | Optional. Empty = the standard name in your language. A long name is cut off with "…". Also used as the title of the node's details. |
 | Grid voltage meter | Optional. A device that reports the grid voltage, e.g. a three-phase meter. Without it: the grid meter's voltage, otherwise the solar inverter's. |
 | Phase current meter | Optional. A device that reports current per phase. Without it: the grid voltage meter if it reports current, otherwise the grid meter. See [Phase current](#phase-current). |
@@ -316,7 +317,7 @@ A role you haven't touched in the settings is filled automatically. A role where
 | Grid | A whole-home meter. With several candidates: the one matching Homey's own grid figure (within 5 % or 50 W), otherwise a meter with an export meter over a circuit meter, otherwise the largest load. Sockets, lights and appliances are never suggested. |
 | Solar, Home battery, EV charger | Devices marked as generator, home battery or EV charger, or with that device class (up to two each) |
 | Car | A device marked as electric car, or with the class *car* |
-| Home, extra consumer | Never suggested: always your own choice |
+| Home, extra consumers | Never suggested: always your own choice |
 | Fallback | A power sub-value with a matching name (e.g. `measure_power.solar`, `measure_power.grid`, `measure_power.battery`) |
 
 While suggestions are used, the widget shows *Devices you have not chosen are picked automatically*.
@@ -432,7 +433,7 @@ The full justification for Athom's review is in [`docs/PERMISSIONS.md`](docs/PER
 - **Calculated consumption needs a grid value.** Without a home consumption meter, Home is calculated from the grid meter and the other devices. When the grid value is missing or old, Home shows *—* rather than a wrong figure.
 - **Old values.** A value that hasn't been updated within the chosen time is dimmed and shows *Last 14:02*. Values close to 0 W never count as old, so solar panels at night aren't marked.
 - **≈ means calculated.** A total marked ≈ is calculated from power because the device has no kWh meter. Totals from a kWh meter are exact.
-- **The extra consumer is part of Home.** It is fed from Home, so its power is subtracted and Home shows the rest of the house. This assumes your home consumption meter (if you use one) measures the whole house, including the extra consumer. Self-sufficiency always uses the whole consumption.
+- **The extra consumers are part of Home.** They are fed from Home, so their power is subtracted (both, if you use two) and Home shows the rest of the house. This assumes your home consumption meter (if you use one) measures the whole house, including the extra consumer. Self-sufficiency always uses the whole consumption.
 - **Two devices per role are added up.** Power and today's kWh are summed; the state of charge of two batteries is averaged.
 - **The "today" figures need grid and solar.** Without a solar device only the figures for right now are shown. Self-consumption is hidden while the solar panels produce nothing.
 - **Self-sufficiency, self-consumption and charged from solar are calculated from power.** They use the live power of grid, solar, EV and battery, so they are estimates even when the kWh totals come from meters. Devices that haven't reported for 30 minutes are left out. After an update or a new setup they start counting from that moment.

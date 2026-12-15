@@ -19,6 +19,7 @@
   --ef-battery: #1e9e6a;
   --ef-home: #64748b;
   --ef-extra: #d9467a;
+  --ef-extra2: #14b8a6;
   --ef-low: #e5484d;
   --ef-warn: #d97706;
 
@@ -123,7 +124,7 @@ body {
     ".    .      c-solar .         ."
     "grid c-grid home    c-battery battery"
     ".    .      c-ev    .         ."
-    ".    .      ev      .         extra";
+    "extra2 .    ev      .         extra";
   align-items: start;
   justify-items: center;
 }
@@ -149,6 +150,7 @@ body {
 .node--battery { --accent: var(--ef-battery); }
 .node--home { --accent: var(--ef-home); }
 .node--extra { --accent: var(--ef-extra); }
+.node--extra2 { --accent: var(--ef-extra2); }
 
 /* The ring doubles as the state-of-charge indicator (conic gradient) */
 .node__ring {
@@ -378,6 +380,7 @@ body {
 .today__item--self { --dot-color: var(--ef-battery); }
 .today__item--selfuse { --dot-color: var(--ef-solar); }
 .today__item--extra { --dot-color: var(--ef-extra); }
+.today__item--extra2 { --dot-color: var(--ef-extra2); }
 .today__item--voltage { --dot-color: var(--ef-warn); }
 .today__item--current { --dot-color: var(--ef-grid); }
 
@@ -482,6 +485,7 @@ body {
 .conn[data-conn="ev"] { --dot-color: var(--ef-ev); }
 .conn[data-conn="battery"] { --dot-color: var(--ef-battery); }
 .conn[data-conn="extra"] { --dot-color: var(--ef-extra); }
+.conn[data-conn="extra2"] { --dot-color: var(--ef-extra2); }
 
 /*
  * Diagonal connector Home → extra node: a horizontal connector (same line and dot animation),
@@ -515,6 +519,13 @@ body {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   color: var(--ef-text-muted);
+}
+
+/* With two extra consumers the diagonals leave no room beside the line: the label sits on it. */
+.has-extra2 .conn__label {
+  right: auto;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .conn__label b {
@@ -750,4 +761,6 @@ body {
     line-height: 12px;
   }
   .conn__label span { grid-column: 1 / -1; text-align: right; }
+  /* The label is two rows high: with two extra consumers it sits on the line, so the row is taller */
+  .flow.has-extra2 { --ef-gap-v: 46px; }
 }

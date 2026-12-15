@@ -257,10 +257,37 @@ test('extra node: Home shows the rest of the house; self-sufficiency still uses 
   assert.strictEqual(F.selfSufficiencyNow(powers), 0, 'all from the grid, extra consumer included');
 });
 
+test('second extra node: like the first one, never suggested, and Home shows what is left of both', () => {
+  const { roles, autoUsedRoles } = F.pickSources({ extra2_device: { id: 'sauna', name: 'Sauna' } }, {
+    roles: { ...suggestion.roles, extra2: [{ id: 'nope', name: 'x' }] },
+  });
+  assert.deepStrictEqual(ids(roles.extra2), ['sauna']);
+  assert.deepStrictEqual(ids(roles.extra), []);
+  assert.ok(!autoUsedRoles.includes('extra2'));
+  const info = { configured: true, allMissing: false, allOffline: false, staleSince: null };
+  assert.strictEqual(F.statusKey('extra2', info, 6000), 'consuming');
+  assert.strictEqual(F.towardHome('extra2', 6000), false);
+  assert.ok(F.NODE_ROLES.includes('extra2'));
+  // Home: the whole consumption minus both; a consumer without a value takes nothing off.
+  assert.strictEqual(F.homeRest(9000, 1800, 6000), 1200);
+  assert.strictEqual(F.homeRest(9000, 1800, null), 7200);
+  assert.strictEqual(F.homeRest(9000, undefined, 6000), 3000);
+  assert.strictEqual(F.homeRest(5000, 1800, 6000), 0, 'never negative');
+  assert.strictEqual(F.homeRest(9000), 9000, 'without extra consumers it is the whole');
+});
+
 test('only grid, solar, EV, battery and car are ever filled automatically', () => {
   assert.deepStrictEqual(F.autoRoles({}), ['grid', 'solar', 'ev', 'battery', 'car']);
   const allChosen = {
     grid_device: { id: 'g' }, solar_device: { id: 's' }, ev_device: { id: 'e' }, battery_device: { id: 'b' }, car_device: { id: 'c' },
   };
   assert.deepStrictEqual(F.autoRoles(allChosen), [], 'no suggestions needed although home and extra are empty');
+});
+
+test('the same device in both extra fields is one extra consumer, not two (Home is not reduced twice)', () => {
+  const { roles } = F.pickSources({ extra_device: { id: 'hp', name: 'Heat pump' }, extra2_device: { id: 'hp', name: 'Heat pump' } }, null);
+  assert.deepStrictEqual(ids(roles.extra), ['hp']);
+  assert.deepStrictEqual(ids(roles.extra2), [], 'left out of the second');
+  const other = F.pickSources({ extra_device: { id: 'hp' }, extra2_device: { id: 'sauna' } }, null).roles;
+  assert.deepStrictEqual([ids(other.extra), ids(other.extra2)], [['hp'], ['sauna']]);
 });

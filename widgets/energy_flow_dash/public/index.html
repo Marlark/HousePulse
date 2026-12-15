@@ -51,6 +51,11 @@
       <span class="conn__line"></span>
       <span class="conn__dot"></span><span class="conn__dot"></span><span class="conn__dot"></span>
     </div>
+    <!-- The same for the second extra consumer, bottom left -->
+    <div class="conn conn--h conn--d" data-conn="extra2" data-in="reverse">
+      <span class="conn__line"></span>
+      <span class="conn__dot"></span><span class="conn__dot"></span><span class="conn__dot"></span>
+    </div>
 
     <!-- Nodes -->
     <div class="node node--solar" data-node="solar" style="grid-area: solar">
@@ -110,6 +115,31 @@
       <span class="node__label" data-label></span>
       <span class="node__status" data-status></span>
       <span class="node__status node__share" data-share hidden></span>
+    </div>
+
+    <div class="node node--extra2" data-node="extra2" style="grid-area: extra2" hidden>
+      <div class="node__ring">
+        <div class="node__face">
+          <svg class="node__icon" data-extra-icon="heatpump" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <circle cx="10" cy="12" r="4"/>
+            <path d="M10 8v8M6 12h8M17 9v6"/>
+          </svg>
+          <svg class="node__icon" data-extra-icon="sauna" viewBox="0 0 24 24" aria-hidden="true" hidden>
+            <path d="M4 20h16M6 20v-4h12v4M9 4c-1 2 1 3 0 5M12 4c-1 2 1 3 0 5M15 4c-1 2 1 3 0 5"/>
+          </svg>
+          <svg class="node__icon" data-extra-icon="pool" viewBox="0 0 24 24" aria-hidden="true" hidden>
+            <path d="M3 17c2 0 2-1.5 4.5-1.5S10 17 12 17s2-1.5 4.5-1.5S19 17 21 17M3 21c2 0 2-1.5 4.5-1.5S10 21 12 21s2-1.5 4.5-1.5S19 21 21 21M8 14V6a2 2 0 0 1 4 0M16 14V6a2 2 0 0 0-4 0M8 10h8"/>
+          </svg>
+          <svg class="node__icon" data-extra-icon="other" viewBox="0 0 24 24" aria-hidden="true" hidden>
+            <path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0V8zM12 17v4"/>
+          </svg>
+          <span class="node__value" data-value>—</span>
+        </div>
+      </div>
+      <span class="node__badge" data-badge hidden></span>
+      <span class="node__label" data-label></span>
+      <span class="node__status" data-status></span>
     </div>
 
     <div class="node node--ev" data-node="ev" style="grid-area: ev">
@@ -192,6 +222,9 @@
       <span class="today__dot"></span><span data-label></span> <b data-value></b>
     </span>
     <span class="today__item today__item--extra" data-today="extra" hidden>
+      <span class="today__dot"></span><span data-label></span> <b data-value></b>
+    </span>
+    <span class="today__item today__item--extra2" data-today="extra2" hidden>
       <span class="today__dot"></span><span data-label></span> <b data-value></b>
     </span>
     <span class="today__item today__item--self" data-today="self" hidden>
@@ -465,13 +498,19 @@
         conns: {},
         todayItems: {},
       };
-      // The extra node (optional big consumer): name and icon from its settings.
+      // The extra nodes (optional big consumers, bottom right and bottom left): name and icon from
+      // their settings (extra_type, extra_name, and extra2_type, extra2_name).
+      const EXTRA_ROLES = ['extra', 'extra2'];
       const EXTRA_TYPES = ['heatpump', 'sauna', 'pool', 'other'];
-      const extraType = EXTRA_TYPES.includes(settings.extra_type) ? settings.extra_type : 'heatpump';
-      const extraLabel = (typeof settings.extra_name === 'string' && settings.extra_name.trim()) || t[`extra_${extraType}`];
+      const extras = Object.fromEntries(EXTRA_ROLES.map((role) => {
+        const chosen = settings[`${role}_type`];
+        const type = EXTRA_TYPES.includes(chosen) ? chosen : (role === 'extra' ? 'heatpump' : 'other');
+        const own = settings[`${role}_name`];
+        return [role, { type, label: (typeof own === 'string' && own.trim()) || t[`extra_${type}`] }];
+      }));
       // A node's own name from the settings (grid_name, solar_name …), else the translated one.
       const nodeName = (role) => {
-        if (role === 'extra') return extraLabel;
+        if (extras[role]) return extras[role].label;
         const own = settings[`${role}_name`];
         return (typeof own === 'string' && own.trim()) || t[role];
       };
@@ -490,10 +529,12 @@
       for (const conn of document.querySelectorAll('[data-conn]')) {
         els.conns[conn.dataset.conn] = conn;
       }
-      els.nodes.extra.label.textContent = extraLabel;
-      for (const icon of els.nodes.extra.root.querySelectorAll('[data-extra-icon]')) {
-        // An attribute, not the .hidden property: <svg> elements don't have that property.
-        icon.toggleAttribute('hidden', icon.dataset.extraIcon !== extraType);
+      for (const role of EXTRA_ROLES) {
+        els.nodes[role].label.textContent = extras[role].label;
+        for (const icon of els.nodes[role].root.querySelectorAll('[data-extra-icon]')) {
+          // An attribute, not the .hidden property: <svg> elements don't have that property.
+          icon.toggleAttribute('hidden', icon.dataset.extraIcon !== extras[role].type);
+        }
       }
 
       const todayLabels = {
@@ -503,7 +544,8 @@
         ev: t.todayEv,
         battery: t.todayBattery,
         batterySold: t.todayBatterySold,
-        extra: extraLabel,
+        extra: extras.extra.label,
+        extra2: extras.extra2.label,
         self: t.selfSufficiency,
         selfUse: t.selfConsumption,
         voltage: t.todayVoltage,
@@ -562,7 +604,7 @@
 
       function renderNode(role, info, watts) {
         const node = els.nodes[role];
-        if (role === 'extra') setHidden(node.root, !info.configured);
+        if (extras[role]) setHidden(node.root, !info.configured);
 
         toggleClass(node.root, 'is-unset', !info.configured);
         toggleClass(node.root, 'is-missing', info.allMissing);
@@ -645,9 +687,9 @@
           trackNegativeHome(null, powers, now);
         }
 
-        // The extra consumer is fed from Home and drawn separately: Home shows the rest of the
+        // The extra consumers are fed from Home and drawn separately: Home shows the rest of the
         // house. Self-sufficiency (and the return value) use the whole consumption.
-        const shown = roleIds.extra.length ? FlowLogic.homeRest(home, powers.extra) : home;
+        const shown = roleIds.extra.length || roleIds.extra2.length ? FlowLogic.homeRest(home, powers.extra, powers.extra2) : home;
         setText(node.value, formatPower(shown));
         setText(node.status, status);
         toggleClass(node.root, 'is-active', shown !== null && shown >= IDLE_THRESHOLD_W);
@@ -842,8 +884,10 @@
           ? formatKwh(battery.in, battery.approximate) + solarShare('batteryKwh', 'batterySolarKwh') : null);
         // What the battery sold to the grid (counted by the app with the energy mix).
         setTodayItem('batterySold', battery && split && split.batterySoldKwh >= 0.05 ? formatKwh(split.batterySoldKwh, true) : null);
-        const extra = roleToday('extra');
-        setTodayItem('extra', extra ? formatKwh(extra.in + extra.out, extra.approximate) : null);
+        for (const role of EXTRA_ROLES) {
+          const extra = roleToday(role);
+          setTodayItem(role, extra ? formatKwh(extra.in + extra.out, extra.approximate) : null);
+        }
 
         // Self-sufficiency: share of the house's use covered by solar (directly or via the battery).
         // "Today" is counted moment by moment by the app (split), see lib/SolarSplit.js.
@@ -901,6 +945,8 @@
           renderConnector(role, info, info.power);
           if (role === 'battery') renderBatteryShare(info);
         }
+        // With a second extra consumer both diagonals cross the EV line: its solar label sits on it.
+        toggleClass(els.flow, 'has-extra2', roleIds.extra2.length > 0);
         renderEvSolar(powers);
         renderHome(powers, now);
         renderToday(powers);
@@ -912,14 +958,17 @@
         renderDebug();
       }
 
-      // The connector Home → extra node is diagonal, so it is placed from the rings' real
+      // The connectors Home → extra nodes are diagonal, so they are placed from the rings' real
       // positions: from the edge of Home's ring to the edge of the extra node's ring.
       function positionExtraConnector() {
-        if (!roleIds.extra.length) return;
-        const conn = els.conns.extra;
+        for (const role of EXTRA_ROLES) positionDiagonal(role);
+      }
+      function positionDiagonal(role) {
+        if (!roleIds[role].length) return;
+        const conn = els.conns[role];
         const box = els.flow.getBoundingClientRect();
         const from = els.nodes.home.root.querySelector('.node__ring').getBoundingClientRect();
-        const to = els.nodes.extra.root.querySelector('.node__ring').getBoundingClientRect();
+        const to = els.nodes[role].root.querySelector('.node__ring').getBoundingClientRect();
         if (!from.width || !to.width) return; // not laid out (yet)
 
         const ax = from.left + from.width / 2 - box.left;
@@ -1110,7 +1159,7 @@
       }
 
       // Home without its own meter is calculated from these.
-      const HOME_INPUTS = ['grid', 'solar', 'battery', 'ev', 'extra'];
+      const HOME_INPUTS = ['grid', 'solar', 'battery', 'ev', 'extra', 'extra2'];
       const homeIsCalculated = () => !roleIds.home.length;
 
       function detailCurve(role) {
@@ -1119,9 +1168,9 @@
           return FlowLogic.homeCurve(Object.fromEntries(HOME_INPUTS.map((r) => [r, curveOf(r)])));
         }
         const meter = curveOf('home');
-        const extra = curveOf('extra');
-        return meter && extra
-          ? meter.map((v, i) => FlowLogic.homeRest(v, extra[i]))
+        const extraCurves = EXTRA_ROLES.map(curveOf);
+        return meter && extraCurves.some(Boolean)
+          ? meter.map((v, i) => FlowLogic.homeRest(v, ...extraCurves.map((curve) => (curve ? curve[i] : null))))
           : meter;
       }
 
@@ -1150,7 +1199,7 @@
               parts.push(`${label} ${formatKwh(split[key], true)}${share}`);
             }
           } else {
-            add(role === 'extra' ? extraLabel : todayLabels[role], today.in + today.out, today.approximate);
+            add(extras[role] ? extras[role].label : todayLabels[role], today.in + today.out, today.approximate);
           }
         }
         return parts.length ? `${t.today}: ${parts.join(' · ')}` : '';
@@ -1281,7 +1330,7 @@
         panel.style.setProperty('--accent', `var(--ef-${role})`);
         setText($('details-title'), nodeName(role));
         // The extra consumer has no label on its line: its solar part right now is shown here.
-        const solarNow = role === 'extra' ? solarPartNow(powers, powers.extra) : null;
+        const solarNow = extras[role] ? solarPartNow(powers, powers[role]) : null;
         const today = [detailTodayText(role), solarNow === null ? '' : t.solarNow.replace('{power}', formatPower(solarNow))]
           .filter(Boolean).join(' · ');
         setText($('details-today'), today);

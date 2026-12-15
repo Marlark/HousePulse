@@ -384,6 +384,10 @@ test('role and home curves: signs, the extra consumer, and unknown instead of a 
   assert.deepStrictEqual(FlowLogic.homeCurve({ grid: [1000], battery: [-500], extra: [600] }), [900]);
   // An extra consumer without a value (offline, or nothing since a restart) leaves no gap.
   assert.deepStrictEqual(FlowLogic.homeCurve({ grid: [1000, 1000], extra: [600, null] }), [400, 1000]);
+  // Two extra consumers: both come off; one without a value takes nothing off.
+  assert.deepStrictEqual(FlowLogic.homeCurve({
+    grid: [9000, 9000, 9000], extra: [1800, 1800, null], extra2: [6000, null, 6000],
+  }), [1200, 7200, 3000]);
   assert.strictEqual(FlowLogic.homeCurve({ grid: null }), null);
 });
 

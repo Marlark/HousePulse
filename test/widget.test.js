@@ -461,12 +461,48 @@ test('extra node: shown with its type name, and Home shows the rest of the house
   assert.ok(doc.querySelector('[data-conn="extra"]').classList.contains('is-active'));
 });
 
+test('second extra node: bottom left, its own name and icon, and Home shows what is left of both', async () => {
+  const devices = { ...withHeatPump, sauna: snap('sauna', { power: 600, today: { inKwh: 2.5, outKwh: 0, inSource: 'meter', outSource: 'integrated' } }) };
+  const settings = {
+    extra_device: { id: 'hp', name: 'x' }, extra2_device: { id: 'sauna', name: 'y' }, extra2_type: 'sauna', extra2_name: ' Bastun ',
+  };
+  const w = loadWidget({ settings, api: api({ subscribe: subscribeWith(devices) }), language: 'sv' });
+  await wait(60);
+  const doc = w.dom.window.document;
+  assert.strictEqual(doc.querySelector('[data-node="extra2"]').hidden, false);
+  assert.strictEqual(w.text('[data-node="extra2"] [data-label]'), 'Bastun');
+  assert.strictEqual(w.text('[data-node="extra"] [data-label]'), 'Värmepump', 'the first one keeps its own type');
+  assert.strictEqual(w.value('extra2'), '600 W');
+  assert.strictEqual(w.status('extra2'), 'Förbrukar');
+  // whole home 1700 W, of which 1200 W the heat pump and 600 W the sauna: 0, never below
+  assert.strictEqual(w.value('home'), '0 W');
+  const icons = [...doc.querySelectorAll('[data-node="extra2"] [data-extra-icon]')].filter((i) => !i.hasAttribute('hidden'));
+  assert.deepStrictEqual(icons.map((i) => i.dataset.extraIcon), ['sauna']);
+  assert.strictEqual(w.text('[data-today="extra2"] [data-label]'), 'Bastun');
+  assert.strictEqual(w.text('[data-today="extra2"] [data-value]'), '2,5 kWh');
+  assert.ok(doc.querySelector('[data-conn="extra2"]').classList.contains('is-active'));
+  assert.ok(doc.getElementById('flow').classList.contains('has-extra2'), 'the EV label moves onto its line');
+});
+
+test('second extra node: hidden until a device is chosen, and alone it leaves the first and Home as before', async () => {
+  const none = loadWidget({ api: api() });
+  const only2 = loadWidget({ settings: { extra2_device: { id: 'hp', name: 'x' } }, api: api({ subscribe: subscribeWith(withHeatPump) }) });
+  await wait(60);
+  const doc = none.dom.window.document;
+  assert.strictEqual(doc.querySelector('[data-node="extra2"]').hidden, true);
+  assert.ok(doc.querySelector('[data-conn="extra2"]').classList.contains('is-hidden'));
+  assert.strictEqual(doc.getElementById('flow').classList.contains('has-extra2'), false);
+  assert.strictEqual(only2.dom.window.document.querySelector('[data-node="extra"]').hidden, true);
+  assert.strictEqual(only2.text('[data-node="extra2"] [data-label]'), 'Consumer', 'the type defaults to "other"');
+  assert.strictEqual(only2.value('home'), '500 W');
+});
+
 test('extra node: own name and icon from the settings', async () => {
   const settings = { extra_device: { id: 'hp', name: 'x' }, extra_type: 'sauna', extra_name: '  Bastun  ' };
   const w = loadWidget({ settings, api: api({ subscribe: subscribeWith(withHeatPump) }), language: 'sv' });
   await wait(60);
   // The hidden *attribute* is what hides an <svg> (it has no .hidden property in browsers)
-  const icons = [...w.dom.window.document.querySelectorAll('[data-extra-icon]')].filter((i) => !i.hasAttribute('hidden'));
+  const icons = [...w.dom.window.document.querySelectorAll('[data-node="extra"] [data-extra-icon]')].filter((i) => !i.hasAttribute('hidden'));
   assert.deepStrictEqual(icons.map((i) => i.dataset.extraIcon), ['sauna']);
   assert.strictEqual(w.text('[data-node="extra"] [data-label]'), 'Bastun', 'trimmed custom name');
   assert.strictEqual(w.status('extra'), 'Förbrukar');
