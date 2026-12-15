@@ -26,7 +26,9 @@
     const API_TIMEOUT_MS = 10 * 1000;
     const STARTING_RETRY_MS = 5 * 1000;
 
-    // Languages follow Homey's language codes (see test/helpers/languages.js).
+    // Languages follow Homey's language codes (see test/helpers/languages.js). English is here, because
+    // it is the fallback. The others sit in js/lang/<code>.js, and only the one in use is loaded.
+    const LANGUAGES = ['en', 'sv', 'no', 'da', 'de', 'nl', 'fr', 'es', 'it', 'pl'];
     const STRINGS = {
       en: {
         loading: 'Loading…',
@@ -46,169 +48,26 @@
         curveEmpty: 'No curve yet. It fills in as HousePulse measures.',
         tapHint: 'Tap a phase for its 24-hour curve.',
       },
-      sv: {
-        loading: 'Hämtar…',
-        starting: 'HousePulse startar…',
-        error: 'Kunde inte hämta värdena. Försöker igen strax…',
-        notConfigured: 'Lägg till widgeten Energiflöde och välj en elmätare. Den här widgeten följer dess enheter.',
-        noCurrent: 'Inga fasströmmar ännu. Välj en mätare som rapporterar ström per fas i widgeten Energiflöde.',
-        title: 'Fasström',
-        phase: 'Fas {n}',
-        maxToday: 'max {value} idag',
-        warning: '{phase} nådde {value} kl. {time}, nära huvudsäkringen på {fuse}.',
-        redLine: 'Röd linje: {share} av huvudsäkringen ({value}).',
-        noFuse: 'Ange huvudsäkringen i widgeten Energiflöde för att se hur nära du är.',
-        curveTitle: 'Senaste 24 timmarna',
-        curveHighest: 'Högst: {value} kl. {time}',
-        curveNote: 'Medelvärde per kvart, så korta toppar syns lägre än de var. Tryck på fasen igen för att stänga.',
-        curveEmpty: 'Ingen kurva ännu. Den fylls på när HousePulse mäter.',
-        tapHint: 'Tryck på en fas för dess 24-timmarskurva.',
-      },
-      no: {
-        loading: 'Henter…',
-        starting: 'HousePulse starter…',
-        error: 'Kunne ikke hente verdiene. Prøver igjen snart…',
-        notConfigured: 'Legg til widgeten Energiflyt og velg en strømmåler. Denne widgeten følger enhetene der.',
-        noCurrent: 'Ingen fasestrømmer ennå. Velg en måler som rapporterer strøm per fase i widgeten Energiflyt.',
-        title: 'Fasestrøm',
-        phase: 'Fase {n}',
-        maxToday: 'maks {value} i dag',
-        warning: '{phase} nådde {value} kl. {time}, nær hovedsikringen på {fuse}.',
-        redLine: 'Rød linje: {share} av hovedsikringen ({value}).',
-        noFuse: 'Angi hovedsikringen i widgeten Energiflyt for å se hvor nær du er.',
-        curveTitle: 'Siste 24 timer',
-        curveHighest: 'Høyest: {value} kl. {time}',
-        curveNote: 'Gjennomsnitt per kvarter, så korte topper ser lavere ut enn de var. Trykk på fasen igjen for å lukke.',
-        curveEmpty: 'Ingen kurve ennå. Den fylles opp når HousePulse måler.',
-        tapHint: 'Trykk på en fase for 24-timerskurven.',
-      },
-      da: {
-        loading: 'Henter…',
-        starting: 'HousePulse starter…',
-        error: 'Kunne ikke hente værdierne. Prøver igen om lidt…',
-        notConfigured: 'Tilføj widgetten Energiflow og vælg en elmåler. Denne widget følger dens enheder.',
-        noCurrent: 'Ingen fasestrømme endnu. Vælg en måler, der rapporterer strøm pr. fase, i widgetten Energiflow.',
-        title: 'Fasestrøm',
-        phase: 'Fase {n}',
-        maxToday: 'maks. {value} i dag',
-        warning: '{phase} nåede {value} kl. {time}, tæt på hovedsikringen på {fuse}.',
-        redLine: 'Rød linje: {share} af hovedsikringen ({value}).',
-        noFuse: 'Angiv hovedsikringen i widgetten Energiflow for at se, hvor tæt du er.',
-        curveTitle: 'Seneste 24 timer',
-        curveHighest: 'Højest: {value} kl. {time}',
-        curveNote: 'Gennemsnit pr. kvarter, så korte toppe ser lavere ud, end de var. Tryk på fasen igen for at lukke.',
-        curveEmpty: 'Ingen kurve endnu. Den udfyldes, når HousePulse måler.',
-        tapHint: 'Tryk på en fase for dens 24-timers kurve.',
-      },
-      de: {
-        loading: 'Wird geladen…',
-        starting: 'HousePulse startet…',
-        error: 'Werte konnten nicht geladen werden. Neuer Versuch in Kürze…',
-        notConfigured: 'Füge das Widget Energiefluss hinzu und wähle einen Stromzähler. Dieses Widget folgt dessen Geräten.',
-        noCurrent: 'Noch keine Phasenströme. Wähle im Widget Energiefluss einen Zähler, der den Strom je Phase meldet.',
-        title: 'Phasenstrom',
-        phase: 'Phase {n}',
-        maxToday: 'max. {value} heute',
-        warning: '{phase} erreichte {value} um {time}, nahe an der Hauptsicherung mit {fuse}.',
-        redLine: 'Rote Linie: {share} der Hauptsicherung ({value}).',
-        noFuse: 'Gib im Widget Energiefluss die Hauptsicherung an, um zu sehen, wie nah du bist.',
-        curveTitle: 'Letzte 24 Stunden',
-        curveHighest: 'Höchstwert: {value} um {time}',
-        curveNote: 'Mittelwert je Viertelstunde, daher wirken kurze Spitzen niedriger, als sie waren. Tippe die Phase erneut an, um zu schließen.',
-        curveEmpty: 'Noch keine Kurve. Sie füllt sich, sobald HousePulse misst.',
-        tapHint: 'Tippe auf eine Phase für ihre 24-Stunden-Kurve.',
-      },
-      nl: {
-        loading: 'Laden…',
-        starting: 'HousePulse start…',
-        error: 'Kon de waarden niet laden. Zo meteen opnieuw…',
-        notConfigured: 'Voeg de widget Energiestroom toe en kies een energiemeter. Deze widget volgt die apparaten.',
-        noCurrent: 'Nog geen fasestromen. Kies in de widget Energiestroom een meter die de stroom per fase meldt.',
-        title: 'Fasestroom',
-        phase: 'Fase {n}',
-        maxToday: 'max {value} vandaag',
-        warning: '{phase} bereikte {value} om {time}, dicht bij de hoofdzekering van {fuse}.',
-        redLine: 'Rode lijn: {share} van de hoofdzekering ({value}).',
-        noFuse: 'Stel in de widget Energiestroom de hoofdzekering in om te zien hoe dicht je erbij bent.',
-        curveTitle: 'Laatste 24 uur',
-        curveHighest: 'Hoogste: {value} om {time}',
-        curveNote: 'Gemiddelde per kwartier, dus korte pieken lijken lager dan ze waren. Tik de fase nogmaals aan om te sluiten.',
-        curveEmpty: 'Nog geen curve. Die vult zich zodra HousePulse meet.',
-        tapHint: 'Tik op een fase voor de 24-uurscurve.',
-      },
-      fr: {
-        loading: 'Chargement…',
-        starting: 'HousePulse démarre…',
-        error: 'Impossible de charger les valeurs. Nouvel essai bientôt…',
-        notConfigured: 'Ajoutez le widget Flux énergétique et choisissez un compteur de réseau. Ce widget suit ses appareils.',
-        noCurrent: 'Pas encore de courant par phase. Choisissez dans le widget Flux énergétique un compteur qui indique le courant de chaque phase.',
-        title: 'Courant par phase',
-        phase: 'Phase {n}',
-        maxToday: 'max {value} aujourd\'hui',
-        warning: '{phase} a atteint {value} à {time}, près du fusible principal de {fuse}.',
-        redLine: 'Ligne rouge : {share} du fusible principal ({value}).',
-        noFuse: 'Indiquez le fusible principal dans le widget Flux énergétique pour voir la marge.',
-        curveTitle: 'Dernières 24 heures',
-        curveHighest: 'Maximum : {value} à {time}',
-        curveNote: 'Moyenne par quart d\'heure : les pointes courtes paraissent donc plus basses qu\'elles ne l\'étaient. Touchez à nouveau la phase pour fermer.',
-        curveEmpty: 'Pas encore de courbe. Elle se remplit au fil des mesures de HousePulse.',
-        tapHint: 'Touchez une phase pour sa courbe sur 24 heures.',
-      },
-      es: {
-        loading: 'Cargando…',
-        starting: 'HousePulse se está iniciando…',
-        error: 'No se pudieron cargar los valores. Se reintentará en breve…',
-        notConfigured: 'Añade el widget Flujo de energía y elige un contador de red. Este widget sigue sus dispositivos.',
-        noCurrent: 'Aún no hay corrientes por fase. Elige en el widget Flujo de energía un contador que informe la corriente de cada fase.',
-        title: 'Corriente por fase',
-        phase: 'Fase {n}',
-        maxToday: 'máx. {value} hoy',
-        warning: '{phase} llegó a {value} a las {time}, cerca del fusible principal de {fuse}.',
-        redLine: 'Línea roja: {share} del fusible principal ({value}).',
-        noFuse: 'Indica el fusible principal en el widget Flujo de energía para ver lo cerca que estás.',
-        curveTitle: 'Últimas 24 horas',
-        curveHighest: 'Máximo: {value} a las {time}',
-        curveNote: 'Media por cuarto de hora, así que los picos breves parecen más bajos de lo que fueron. Toca la fase otra vez para cerrar.',
-        curveEmpty: 'Aún no hay curva. Se rellena a medida que HousePulse mide.',
-        tapHint: 'Toca una fase para ver su curva de 24 horas.',
-      },
-      it: {
-        loading: 'Caricamento…',
-        starting: 'HousePulse si sta avviando…',
-        error: 'Impossibile caricare i valori. Nuovo tentativo a breve…',
-        notConfigured: 'Aggiungi il widget Flusso energetico e scegli un contatore di rete. Questo widget segue i suoi dispositivi.',
-        noCurrent: 'Ancora nessuna corrente di fase. Nel widget Flusso energetico scegli un contatore che indichi la corrente di ogni fase.',
-        title: 'Corrente per fase',
-        phase: 'Fase {n}',
-        maxToday: 'max {value} oggi',
-        warning: '{phase} ha raggiunto {value} alle {time}, vicino al fusibile principale da {fuse}.',
-        redLine: 'Linea rossa: {share} del fusibile principale ({value}).',
-        noFuse: 'Imposta il fusibile principale nel widget Flusso energetico per vedere quanto sei vicino.',
-        curveTitle: 'Ultime 24 ore',
-        curveHighest: 'Massimo: {value} alle {time}',
-        curveNote: 'Media per quarto d\'ora, quindi i picchi brevi sembrano più bassi di quanto fossero. Tocca di nuovo la fase per chiudere.',
-        curveEmpty: 'Ancora nessuna curva. Si riempie man mano che HousePulse misura.',
-        tapHint: 'Tocca una fase per la sua curva di 24 ore.',
-      },
-      pl: {
-        loading: 'Ładowanie…',
-        starting: 'HousePulse się uruchamia…',
-        error: 'Nie udało się pobrać wartości. Ponowna próba za chwilę…',
-        notConfigured: 'Dodaj widżet Przepływ energii i wybierz licznik sieciowy. Ten widżet korzysta z jego urządzeń.',
-        noCurrent: 'Brak jeszcze prądów fazowych. W widżecie Przepływ energii wybierz licznik podający prąd na każdej fazie.',
-        title: 'Prąd fazowy',
-        phase: 'Faza {n}',
-        maxToday: 'maks. {value} dzisiaj',
-        warning: '{phase}: {value} o {time}, blisko bezpiecznika głównego {fuse}.',
-        redLine: 'Czerwona linia: {share} bezpiecznika głównego ({value}).',
-        noFuse: 'Ustaw bezpiecznik główny w widżecie Przepływ energii, aby widzieć zapas.',
-        curveTitle: 'Ostatnie 24 godziny',
-        curveHighest: 'Maksimum: {value} o {time}',
-        curveNote: 'Średnia z kwadransa, więc krótkie piki wyglądają na niższe, niż były. Dotknij fazy ponownie, aby zamknąć.',
-        curveEmpty: 'Brak jeszcze krzywej. Wypełnia się w miarę pomiarów HousePulse.',
-        tapHint: 'Dotknij fazy, aby zobaczyć jej krzywą z 24 godzin.',
-      },
     };
+
+    // How long the start waits for a language file before it goes on in English.
+    const LANGUAGE_WAIT_MS = 3 * 1000;
+
+    // Adds the texts of one language to STRINGS. Resolves to the language whose texts can be used:
+    // English when the language is unknown, or its file is missing, does not load or is too slow.
+    function loadLanguage(lang) {
+      if (STRINGS[lang]) return Promise.resolve(lang);
+      if (!LANGUAGES.includes(lang)) return Promise.resolve('en');
+      return new Promise((resolve) => {
+        const script = document.createElement('script');
+        const done = () => { clearTimeout(timer); script.remove(); resolve(STRINGS[lang] ? lang : 'en'); };
+        const timer = setTimeout(done, LANGUAGE_WAIT_MS);
+        script.onload = done;
+        script.onerror = done;
+        script.src = `js/lang/${lang}.js`;
+        document.head.appendChild(script);
+      });
+    }
 
     const withTimeout = (promise, ms) => new Promise((resolve, reject) => {
       const timer = setTimeout(() => reject(new Error(`Timed out after ${ms} ms`)), ms);
@@ -218,9 +77,9 @@
       );
     });
 
-    function onHomeyReady(Homey) {
+    async function onHomeyReady(Homey) {
       const lang = String(Homey.i18n && Homey.i18n.getLanguage ? Homey.i18n.getLanguage() : 'en').slice(0, 2);
-      const t = STRINGS[lang] || STRINGS.en;
+      const t = STRINGS[await loadLanguage(lang)];
       const $ = (id) => document.getElementById(id);
       const el = (tag, className, text) => {
         const node = document.createElement(tag);

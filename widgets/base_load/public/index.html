@@ -28,7 +28,9 @@
     const API_TIMEOUT_MS = 10 * 1000;
     const STARTING_RETRY_MS = 5 * 1000;
 
-    // Languages follow Homey's language codes (see test/helpers/languages.js).
+    // Languages follow Homey's language codes (see test/helpers/languages.js). English is here, because
+    // it is the fallback. The others sit in js/lang/<code>.js, and only the one in use is loaded.
+    const LANGUAGES = ['en', 'sv', 'no', 'da', 'de', 'nl', 'fr', 'es', 'it', 'pl'];
     const STRINGS = {
       en: {
         loading: 'Loading…',
@@ -44,133 +46,26 @@
         method: 'The lowest quarter-hour average between 01:00 and 05:00. The EV charger and the home battery are not included.',
         yearly: '≈ {value} a year if the house always used this much ({watts}).',
       },
-      sv: {
-        loading: 'Hämtar…',
-        starting: 'HousePulse startar…',
-        error: 'Kunde inte hämta värdena. Försöker igen strax…',
-        notConfigured: 'Lägg till widgeten Energiflöde och välj en elmätare. Den här widgeten följer dess enheter.',
-        empty: 'Ingen natt räknad ännu. Första värdet visas efter kl. 05, när husets förbrukning har kunnat räknas ut under minst två timmar av natten.',
-        lastNight: 'I natt',
-        weekBefore: 'Veckan innan',
-        change: 'Skillnad',
-        nightByNight: 'Natt för natt',
-        trend: 'Trend',
-        method: 'Lägsta kvartsmedelvärdet mellan kl. 01 och 05. Laddboxen och hembatteriet är inte med.',
-        yearly: '≈ {value} per år om huset alltid drog så här mycket ({watts}).',
-      },
-      no: {
-        loading: 'Henter…',
-        starting: 'HousePulse starter…',
-        error: 'Kunne ikke hente verdiene. Prøver igjen snart…',
-        notConfigured: 'Legg til widgeten Energiflyt og velg en strømmåler. Denne widgeten følger enhetene der.',
-        empty: 'Ingen natt er talt ennå. Den første verdien vises etter kl. 05, når husets forbruk har kunnet regnes ut i minst to timer av natten.',
-        lastNight: 'I natt',
-        weekBefore: 'Uken før',
-        change: 'Endring',
-        nightByNight: 'Natt for natt',
-        trend: 'Trend',
-        method: 'Laveste kvartersgjennomsnitt mellom kl. 01 og 05. Elbilladeren og husbatteriet er ikke med.',
-        yearly: '≈ {value} i året om huset alltid brukte så mye ({watts}).',
-      },
-      da: {
-        loading: 'Henter…',
-        starting: 'HousePulse starter…',
-        error: 'Kunne ikke hente værdierne. Prøver igen om lidt…',
-        notConfigured: 'Tilføj widgetten Energiflow og vælg en elmåler. Denne widget følger dens enheder.',
-        empty: 'Ingen nat er talt endnu. Den første værdi vises efter kl. 05, når husets forbrug har kunnet beregnes i mindst to timer af natten.',
-        lastNight: 'I nat',
-        weekBefore: 'Ugen før',
-        change: 'Ændring',
-        nightByNight: 'Nat for nat',
-        trend: 'Tendens',
-        method: 'Laveste kvartersgennemsnit mellem kl. 01 og 05. Ladeboksen og husbatteriet er ikke med.',
-        yearly: '≈ {value} om året, hvis huset altid brugte så meget ({watts}).',
-      },
-      de: {
-        loading: 'Wird geladen…',
-        starting: 'HousePulse startet…',
-        error: 'Werte konnten nicht geladen werden. Neuer Versuch in Kürze…',
-        notConfigured: 'Füge das Widget Energiefluss hinzu und wähle einen Stromzähler. Dieses Widget folgt dessen Geräten.',
-        empty: 'Noch keine Nacht gezählt. Der erste Wert erscheint nach 05:00, wenn der Hausverbrauch mindestens zwei Stunden der Nacht berechnet werden konnte.',
-        lastNight: 'Letzte Nacht',
-        weekBefore: 'Woche davor',
-        change: 'Änderung',
-        nightByNight: 'Nacht für Nacht',
-        trend: 'Trend',
-        method: 'Der niedrigste Viertelstundenmittelwert zwischen 01:00 und 05:00. Wallbox und Hausspeicher sind nicht enthalten.',
-        yearly: '≈ {value} im Jahr, wenn das Haus immer so viel verbrauchte ({watts}).',
-      },
-      nl: {
-        loading: 'Laden…',
-        starting: 'HousePulse start…',
-        error: 'Kon de waarden niet laden. Zo meteen opnieuw…',
-        notConfigured: 'Voeg de widget Energiestroom toe en kies een energiemeter. Deze widget volgt die apparaten.',
-        empty: 'Nog geen nacht geteld. De eerste waarde verschijnt na 05:00, als het verbruik van het huis minstens twee uur van de nacht kon worden berekend.',
-        lastNight: 'Vannacht',
-        weekBefore: 'Week ervoor',
-        change: 'Verschil',
-        nightByNight: 'Nacht per nacht',
-        trend: 'Trend',
-        method: 'Het laagste kwartiergemiddelde tussen 01:00 en 05:00. De laadpaal en de thuisbatterij tellen niet mee.',
-        yearly: '≈ {value} per jaar als het huis altijd zoveel verbruikte ({watts}).',
-      },
-      fr: {
-        loading: 'Chargement…',
-        starting: 'HousePulse démarre…',
-        error: 'Impossible de charger les valeurs. Nouvel essai bientôt…',
-        notConfigured: 'Ajoutez le widget Flux énergétique et choisissez un compteur de réseau. Ce widget suit ses appareils.',
-        empty: 'Aucune nuit comptée. La première valeur apparaît après 05:00, quand la consommation de la maison a pu être calculée pendant au moins deux heures de la nuit.',
-        lastNight: 'Cette nuit',
-        weekBefore: 'Semaine d\'avant',
-        change: 'Écart',
-        nightByNight: 'Nuit par nuit',
-        trend: 'Tendance',
-        method: 'La plus faible moyenne sur un quart d\'heure entre 01:00 et 05:00. La borne de recharge et la batterie domestique ne sont pas comprises.',
-        yearly: '≈ {value} par an si la maison consommait toujours autant ({watts}).',
-      },
-      es: {
-        loading: 'Cargando…',
-        starting: 'HousePulse se está iniciando…',
-        error: 'No se pudieron cargar los valores. Se reintentará en breve…',
-        notConfigured: 'Añade el widget Flujo de energía y elige un contador de red. Este widget sigue sus dispositivos.',
-        empty: 'Aún no se ha contado ninguna noche. El primer valor aparece después de las 05:00, cuando el consumo de la casa se ha podido calcular durante al menos dos horas de la noche.',
-        lastNight: 'Anoche',
-        weekBefore: 'Semana anterior',
-        change: 'Cambio',
-        nightByNight: 'Noche a noche',
-        trend: 'Tendencia',
-        method: 'La media de cuarto de hora más baja entre las 01:00 y las 05:00. No incluye el cargador del coche ni la batería doméstica.',
-        yearly: '≈ {value} al año si la casa consumiera siempre así ({watts}).',
-      },
-      it: {
-        loading: 'Caricamento…',
-        starting: 'HousePulse si sta avviando…',
-        error: 'Impossibile caricare i valori. Nuovo tentativo a breve…',
-        notConfigured: 'Aggiungi il widget Flusso energetico e scegli un contatore di rete. Questo widget segue i suoi dispositivi.',
-        empty: 'Nessuna notte ancora contata. Il primo valore appare dopo le 05:00, quando è stato possibile calcolare il consumo della casa per almeno due ore della notte.',
-        lastNight: 'Stanotte',
-        weekBefore: 'Settimana prima',
-        change: 'Variazione',
-        nightByNight: 'Notte per notte',
-        trend: 'Tendenza',
-        method: 'La media di un quarto d\'ora più bassa tra le 01:00 e le 05:00. Colonnina e batteria di casa non sono incluse.',
-        yearly: '≈ {value} all\'anno se la casa consumasse sempre così ({watts}).',
-      },
-      pl: {
-        loading: 'Ładowanie…',
-        starting: 'HousePulse się uruchamia…',
-        error: 'Nie udało się pobrać wartości. Ponowna próba za chwilę…',
-        notConfigured: 'Dodaj widżet Przepływ energii i wybierz licznik sieciowy. Ten widżet korzysta z jego urządzeń.',
-        empty: 'Nie policzono jeszcze żadnej nocy. Pierwsza wartość pojawi się po 05:00, gdy zużycie domu uda się obliczyć przez co najmniej dwie godziny nocy.',
-        lastNight: 'Ostatnia noc',
-        weekBefore: 'Tydzień wcześniej',
-        change: 'Zmiana',
-        nightByNight: 'Noc po nocy',
-        trend: 'Trend',
-        method: 'Najniższa średnia kwadransowa między 01:00 a 05:00. Bez ładowarki samochodu i magazynu energii.',
-        yearly: '≈ {value} rocznie, gdyby dom zawsze pobierał tyle ({watts}).',
-      },
     };
+
+    // How long the start waits for a language file before it goes on in English.
+    const LANGUAGE_WAIT_MS = 3 * 1000;
+
+    // Adds the texts of one language to STRINGS. Resolves to the language whose texts can be used:
+    // English when the language is unknown, or its file is missing, does not load or is too slow.
+    function loadLanguage(lang) {
+      if (STRINGS[lang]) return Promise.resolve(lang);
+      if (!LANGUAGES.includes(lang)) return Promise.resolve('en');
+      return new Promise((resolve) => {
+        const script = document.createElement('script');
+        const done = () => { clearTimeout(timer); script.remove(); resolve(STRINGS[lang] ? lang : 'en'); };
+        const timer = setTimeout(done, LANGUAGE_WAIT_MS);
+        script.onload = done;
+        script.onerror = done;
+        script.src = `js/lang/${lang}.js`;
+        document.head.appendChild(script);
+      });
+    }
 
     const withTimeout = (promise, ms) => new Promise((resolve, reject) => {
       const timer = setTimeout(() => reject(new Error(`Timed out after ${ms} ms`)), ms);
@@ -180,9 +75,9 @@
       );
     });
 
-    function onHomeyReady(Homey) {
+    async function onHomeyReady(Homey) {
       const lang = String(Homey.i18n && Homey.i18n.getLanguage ? Homey.i18n.getLanguage() : 'en').slice(0, 2);
-      const t = STRINGS[lang] || STRINGS.en;
+      const t = STRINGS[await loadLanguage(lang)];
       const $ = (id) => document.getElementById(id);
       const el = (tag, className, text) => {
         const node = document.createElement(tag);

@@ -27,6 +27,7 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ### Changed
 
+- Phase Current, Compact Energy, Base Load and Day Curve widgets: only the language in use is loaded. The other nine languages sit in separate files, as in the Energy Flow widget, and English is used if a file does not load.
 - Day Curve asks for new figures every five minutes and when a quarter hour ends, not every minute.
 - Base Load and Day Curve share one reading of grid, solar and home each minute, which saves a little work.
 - Energy Flow widget: every minute the widget now only tells the app that it is still there. The full renewal (roles, meters and the whole snapshot) runs every 5 minutes, when the widget is shown again, and whenever the app does not know the widget (for example after a restart). Live values still arrive as events. This is much less work for a wall tablet that always shows the widget.

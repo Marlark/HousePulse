@@ -31,6 +31,9 @@ function loadWidget(widget, result, { language = 'en', settings = {} } = {}) {
     .replace(/<link rel="stylesheet"[^>]*>/, '');
   const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://homey.local/widget/' });
   open.push(dom);
+  // Other languages are loaded from their file by the page: here it is put in the page at once.
+  const langFile = path.join(ROOT, widget, 'public', 'js', 'lang', `${language}.js`);
+  if (fs.existsSync(langFile)) dom.window.eval(fs.readFileSync(langFile, 'utf8'));
   const calls = [];
   dom.window.console.error = () => {};
   dom.window.onHomeyReady({

@@ -30,7 +30,9 @@
     const API_TIMEOUT_MS = 10 * 1000;
     const STARTING_RETRY_MS = 5 * 1000;
 
-    // Languages follow Homey's language codes (see test/helpers/languages.js).
+    // Languages follow Homey's language codes (see test/helpers/languages.js). English is here, because
+    // it is the fallback. The others sit in js/lang/<code>.js, and only the one in use is loaded.
+    const LANGUAGES = ['en', 'sv', 'no', 'da', 'de', 'nl', 'fr', 'es', 'it', 'pl'];
     const STRINGS = {
       en: {
         loading: 'Loading…',
@@ -44,115 +46,26 @@
         hint: 'Tap the chart for the values at a time.',
         method: 'Average per quarter hour. Home is the use without the EV charger. Grid below 0 means the home sells.',
       },
-      sv: {
-        loading: 'Hämtar…',
-        starting: 'HousePulse startar…',
-        error: 'Kunde inte hämta värdena. Försöker igen strax…',
-        notConfigured: 'Lägg till widgeten Energiflöde och välj en elmätare. Den här widgeten följer dess enheter.',
-        empty: 'Ingen kurva ännu idag. Den fylls på när HousePulse mäter, en punkt var kvart.',
-        grid: 'Nät', solar: 'Sol', home: 'Hem',
-        buying: 'köper', selling: 'säljer',
-        bought: 'Köpt', sold: 'Sålt', solarToday: 'Sol', today: 'Idag',
-        hint: 'Tryck på diagrammet för värdena vid en tid.',
-        method: 'Medelvärde per kvart. Hem är förbrukningen utan laddboxen. Nät under 0 betyder att huset säljer.',
-      },
-      no: {
-        loading: 'Henter…',
-        starting: 'HousePulse starter…',
-        error: 'Kunne ikke hente verdiene. Prøver igjen snart…',
-        notConfigured: 'Legg til widgeten Energiflyt og velg en strømmåler. Denne widgeten følger enhetene der.',
-        empty: 'Ingen kurve ennå i dag. Den fylles opp når HousePulse måler, ett punkt hvert kvarter.',
-        grid: 'Nett', solar: 'Sol', home: 'Hjem',
-        buying: 'kjøper', selling: 'selger',
-        bought: 'Kjøpt', sold: 'Solgt', solarToday: 'Sol', today: 'I dag',
-        hint: 'Trykk på diagrammet for verdiene på et tidspunkt.',
-        method: 'Gjennomsnitt per kvarter. Hjem er forbruket uten billaderen. Nett under 0 betyr at huset selger.',
-      },
-      da: {
-        loading: 'Henter…',
-        starting: 'HousePulse starter…',
-        error: 'Kunne ikke hente værdierne. Prøver igen om lidt…',
-        notConfigured: 'Tilføj widgetten Energiflow og vælg en elmåler. Denne widget følger dens enheder.',
-        empty: 'Ingen kurve endnu i dag. Den udfyldes, når HousePulse måler, ét punkt hvert kvarter.',
-        grid: 'Net', solar: 'Sol', home: 'Hjem',
-        buying: 'køber', selling: 'sælger',
-        bought: 'Købt', sold: 'Solgt', solarToday: 'Sol', today: 'I dag',
-        hint: 'Tryk på diagrammet for værdierne på et tidspunkt.',
-        method: 'Gennemsnit pr. kvarter. Hjem er forbruget uden ladeboksen. Net under 0 betyder, at huset sælger.',
-      },
-      de: {
-        loading: 'Wird geladen…',
-        starting: 'HousePulse startet…',
-        error: 'Werte konnten nicht geladen werden. Neuer Versuch in Kürze…',
-        notConfigured: 'Füge das Widget Energiefluss hinzu und wähle einen Stromzähler. Dieses Widget folgt dessen Geräten.',
-        empty: 'Heute noch keine Kurve. Sie füllt sich, sobald HousePulse misst, ein Punkt je Viertelstunde.',
-        grid: 'Netz', solar: 'Solar', home: 'Zuhause',
-        buying: 'Bezug', selling: 'Einspeisung',
-        bought: 'Bezogen', sold: 'Eingespeist', solarToday: 'Solar', today: 'Heute',
-        hint: 'Tippe auf das Diagramm für die Werte zu einer Uhrzeit.',
-        method: 'Mittelwert je Viertelstunde. Zuhause ist der Verbrauch ohne die Wallbox. Netz unter 0 bedeutet, dass das Haus einspeist.',
-      },
-      nl: {
-        loading: 'Laden…',
-        starting: 'HousePulse start…',
-        error: 'Kon de waarden niet laden. Zo meteen opnieuw…',
-        notConfigured: 'Voeg de widget Energiestroom toe en kies een energiemeter. Deze widget volgt die apparaten.',
-        empty: 'Vandaag nog geen curve. Ze vult zich zodra HousePulse meet, één punt per kwartier.',
-        grid: 'Net', solar: 'Zon', home: 'Huis',
-        buying: 'afname', selling: 'teruglevering',
-        bought: 'Afgenomen', sold: 'Teruggeleverd', solarToday: 'Zon', today: 'Vandaag',
-        hint: 'Tik op de grafiek voor de waarden op een tijdstip.',
-        method: 'Gemiddelde per kwartier. Huis is het verbruik zonder de laadpaal. Net onder 0 betekent dat het huis teruglevert.',
-      },
-      fr: {
-        loading: 'Chargement…',
-        starting: 'HousePulse démarre…',
-        error: 'Impossible de charger les valeurs. Nouvel essai bientôt…',
-        notConfigured: 'Ajoutez le widget Flux énergétique et choisissez un compteur de réseau. Ce widget suit ses appareils.',
-        empty: "Pas encore de courbe aujourd'hui. Elle se remplit au fil des mesures de HousePulse, un point tous les quarts d'heure.",
-        grid: 'Réseau', solar: 'Solaire', home: 'Maison',
-        buying: 'achat', selling: 'vente',
-        bought: 'Acheté', sold: 'Vendu', solarToday: 'Solaire', today: "Aujourd'hui",
-        hint: 'Touchez le graphique pour les valeurs à une heure donnée.',
-        method: "Moyenne par quart d'heure. Maison est la consommation sans la borne de recharge. Réseau sous 0 signifie que la maison vend.",
-      },
-      es: {
-        loading: 'Cargando…',
-        starting: 'HousePulse se está iniciando…',
-        error: 'No se pudieron cargar los valores. Se reintentará en breve…',
-        notConfigured: 'Añade el widget Flujo de energía y elige un contador de red. Este widget sigue sus dispositivos.',
-        empty: 'Aún no hay curva hoy. Se rellena a medida que HousePulse mide, un punto cada cuarto de hora.',
-        grid: 'Red', solar: 'Solar', home: 'Casa',
-        buying: 'comprando', selling: 'vendiendo',
-        bought: 'Comprado', sold: 'Vendido', solarToday: 'Solar', today: 'Hoy',
-        hint: 'Toca el gráfico para ver los valores a una hora.',
-        method: 'Media por cuarto de hora. Casa es el consumo sin el cargador del coche. Red por debajo de 0 significa que la casa vende.',
-      },
-      it: {
-        loading: 'Caricamento…',
-        starting: 'HousePulse si sta avviando…',
-        error: 'Impossibile caricare i valori. Nuovo tentativo a breve…',
-        notConfigured: 'Aggiungi il widget Flusso energetico e scegli un contatore di rete. Questo widget segue i suoi dispositivi.',
-        empty: "Oggi ancora nessuna curva. Si riempie man mano che HousePulse misura, un punto ogni quarto d'ora.",
-        grid: 'Rete', solar: 'Solare', home: 'Casa',
-        buying: 'prelievo', selling: 'immissione',
-        bought: 'Acquistato', sold: 'Venduto', solarToday: 'Solare', today: 'Oggi',
-        hint: 'Tocca il grafico per i valori a un orario.',
-        method: "Media per quarto d'ora. Casa è il consumo senza la colonnina di ricarica. Rete sotto 0 significa che la casa immette.",
-      },
-      pl: {
-        loading: 'Ładowanie…',
-        starting: 'HousePulse się uruchamia…',
-        error: 'Nie udało się pobrać wartości. Ponowna próba za chwilę…',
-        notConfigured: 'Dodaj widżet Przepływ energii i wybierz licznik sieciowy. Ten widżet korzysta z jego urządzeń.',
-        empty: 'Dzisiaj jeszcze nie ma krzywej. Wypełnia się w miarę pomiarów HousePulse, jeden punkt co kwadrans.',
-        grid: 'Sieć', solar: 'Słońce', home: 'Dom',
-        buying: 'pobór', selling: 'oddawanie',
-        bought: 'Pobrano', sold: 'Oddano', solarToday: 'Słońce', today: 'Dzisiaj',
-        hint: 'Dotknij wykresu, aby zobaczyć wartości o danej godzinie.',
-        method: 'Średnia z kwadransa. Dom to zużycie bez ładowarki samochodu. Sieć poniżej 0 oznacza, że dom oddaje energię.',
-      },
     };
+
+    // How long the start waits for a language file before it goes on in English.
+    const LANGUAGE_WAIT_MS = 3 * 1000;
+
+    // Adds the texts of one language to STRINGS. Resolves to the language whose texts can be used:
+    // English when the language is unknown, or its file is missing, does not load or is too slow.
+    function loadLanguage(lang) {
+      if (STRINGS[lang]) return Promise.resolve(lang);
+      if (!LANGUAGES.includes(lang)) return Promise.resolve('en');
+      return new Promise((resolve) => {
+        const script = document.createElement('script');
+        const done = () => { clearTimeout(timer); script.remove(); resolve(STRINGS[lang] ? lang : 'en'); };
+        const timer = setTimeout(done, LANGUAGE_WAIT_MS);
+        script.onload = done;
+        script.onerror = done;
+        script.src = `js/lang/${lang}.js`;
+        document.head.appendChild(script);
+      });
+    }
 
     const withTimeout = (promise, ms) => new Promise((resolve, reject) => {
       const timer = setTimeout(() => reject(new Error(`Timed out after ${ms} ms`)), ms);
@@ -162,9 +75,9 @@
       );
     });
 
-    function onHomeyReady(Homey) {
+    async function onHomeyReady(Homey) {
       const lang = String(Homey.i18n && Homey.i18n.getLanguage ? Homey.i18n.getLanguage() : 'en').slice(0, 2);
-      const t = STRINGS[lang] || STRINGS.en;
+      const t = STRINGS[await loadLanguage(lang)];
       const $ = (id) => document.getElementById(id);
       const el = (tag, className, text) => {
         const node = document.createElement(tag);
