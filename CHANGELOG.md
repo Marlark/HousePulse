@@ -10,6 +10,10 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ### Added
 
+- Energy Flow widget: under the battery, about when it is **full or empty** at the power it has now. Needs the battery's capacity in the widget settings; empty means down to the reserve level.
+- Flow card **The night's base load has risen** by at least a percentage, compared with the week before.
+- Flow card **A new energy record**, when a finished day beats one of the Records widget's records.
+- Energy History widget: **the last 7 days against the 7 before**, for solar, bought, sold and self-sufficiency.
 - Energy History widget: **Where the solar went**, for the picked day and for the days shown: used at home, to the battery, to the car and sold. Estimated from the day's figures.
 - Energy History widget: **Car charging** for the last 7 days, this month and last month, with how much came from solar.
 - Energy Flow widget: with two batteries or two chargers, the details of the node list **each device** with its power, charge level and today's kWh.

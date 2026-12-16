@@ -27,4 +27,5 @@ STRINGS.da = {
   evSolarOf: 'af {total}', solarNow: 'Sol lige nu: {power}',
   yesterdaySame: 'I går på samme tid: {value}', arrowsNote: '↑↓ sammenlignet med i går på samme tid', thisMonth: 'Denne måned', thisYear: 'I år', countedSince: 'siden {date}',
   todayVoltage: 'Højeste spænding', voltageHint: 'Netspændingen er {volts} V. Solcelleinvertere kan koble fra ved cirka 253 V.',
+  etaFull: 'fuldt ≈ {time}', etaEmpty: 'tomt ≈ {time}',
 };

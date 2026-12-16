@@ -115,6 +115,7 @@
       <span class="node__label" data-label></span>
       <span class="node__status" data-status></span>
       <span class="node__status node__share" data-share hidden></span>
+      <span class="node__status node__share" data-eta hidden></span>
     </div>
 
     <div class="node node--extra2" data-node="extra2" style="grid-area: extra2" hidden>
@@ -332,7 +333,7 @@
         solarNightHint: 'The solar device reports production when the sun is down, so its value probably includes the battery. Choose the inverter’s PV input (for example "Solar Input Power") as the solar device.',
         todayDischarged: 'Discharged', detailsClose: 'Close details', last24h: 'Last 24 hours', loadingDetails: 'Loading…', detailsError: 'Could not load the details.', noCurve: 'No curve yet. It fills up over 24 hours.', noDevice: 'No device chosen.', reads: 'Values read', chargeLevel: 'Charge level', kwhMeters: 'kWh from {caps}', kwhCalculated: 'kWh calculated from power', calculatedHome: 'Calculated: grid + solar − battery charging − EV charger.', belowGrid: 'Below the line: sold.', belowBattery: 'Below the line: discharging.',
         todayCurrent: 'Phase current', currentMax: 'max {amps} A', fuseHint: '{phase} is at {amps} A, close to the {fuse} A main fuse.',
-        evSolarOf: 'of {total}', solarNow: 'Solar now: {power}',
+        evSolarOf: 'of {total}', solarNow: 'Solar now: {power}', etaFull: 'full ≈ {time}', etaEmpty: 'empty ≈ {time}',
         yesterdaySame: 'Yesterday at this time: {value}', arrowsNote: '↑↓ compared with yesterday at this time', thisMonth: 'This month', thisYear: 'This year', countedSince: 'since {date}',
         todayVoltage: 'Max voltage', voltageHint: 'Grid voltage is {volts} V. Solar inverters can switch off around 253 V.',
       },
@@ -527,6 +528,7 @@
         els.nodes[role].label.textContent = nodeName(role);
       }
       els.nodes.battery.share = els.nodes.battery.root.querySelector('[data-share]');
+      els.nodes.battery.eta = els.nodes.battery.root.querySelector('[data-eta]');
       for (const conn of document.querySelectorAll('[data-conn]')) {
         els.conns[conn.dataset.conn] = conn;
       }
@@ -798,6 +800,18 @@
         setHidden(el, !known);
       }
 
+      /** "full ≈ 14:10" under the battery, when its capacity is set (see FlowLogic.batteryEta). */
+      function renderBatteryEta(info) {
+        const el = els.nodes.battery.eta;
+        const capacity = toNumber(settings.battery_capacity) || 0;
+        const eta = info.configured && info.staleSince === null
+          ? FlowLogic.batteryEta(info.soc, info.power, capacity, toNumber(settings.battery_reserve) || 0) : null;
+        if (eta) {
+          setText(el, (eta.full ? t.etaFull : t.etaEmpty).replace('{time}', formatTime(homeyNow() + eta.minutes * 60000)));
+        }
+        setHidden(el, !eta);
+      }
+
       // The solar share of what the home battery holds (0 until the app knows it).
       const batterySolarShare = () => (split ? split.batterySolarShare || 0 : 0);
 
@@ -944,7 +958,10 @@
           powers[role] = info.power;
           renderNode(role, info, info.power);
           renderConnector(role, info, info.power);
-          if (role === 'battery') renderBatteryShare(info);
+          if (role === 'battery') {
+            renderBatteryShare(info);
+            renderBatteryEta(info);
+          }
         }
         // With a second extra consumer both diagonals cross the EV line: its solar label sits on it.
         toggleClass(els.flow, 'has-extra2', roleIds.extra2.length > 0);

@@ -241,6 +241,13 @@ The best days so far: the **most solar in a day**, the **highest self-sufficienc
 - **Car charging** (Energy History): kWh for the last 7 days, this month and last month, and the solar part (when it is known for every day with charging). Last month shows only when the history still holds its first day (62 days are kept).
 - **Each battery and charger** (Energy Flow): tap the battery or EV node. With two devices, the details list each one with its power, state, charge level (when the device reports one) and today's kWh. The node stays their sum.
 
+### Battery time, two weeks and two more cards
+
+- **Full or empty** (Energy Flow): with the battery's capacity set, the battery node shows about when it is full, or empty down to the reserve level, at the power it has now. Nothing shows below 100 W or more than a day away. With two batteries the capacity is for both together.
+- **Week against week** (Energy History): the last 7 finished days against the 7 before. A figure shows only when all 14 days have it.
+- **Base load card**: runs once after 05:00 when the night's base load is at least the chosen percentage above the average of the week before (at least three earlier nights).
+- **Record card**: runs after midnight when the day that ended beat a record. Not for the first value of a record, and not for imported days.
+
 ## Flow cards
 
 | Card | Type | What it does |

@@ -27,4 +27,5 @@ STRINGS.sv = {
   evSolarOf: 'av {total}', solarNow: 'Sol just nu: {power}',
   yesterdaySame: 'Igår vid samma tid: {value}', arrowsNote: '↑↓ jämfört med igår vid samma tid', thisMonth: 'Denna månad', thisYear: 'I år', countedSince: 'sedan {date}',
   todayVoltage: 'Högsta spänning', voltageHint: 'Nätspänningen är {volts} V. Solcellsväxelriktare kan slå ifrån vid ungefär 253 V.',
+  etaFull: 'full ≈ {time}', etaEmpty: 'tomt ≈ {time}',
 };

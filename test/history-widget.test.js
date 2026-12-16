@@ -256,3 +256,17 @@ test('car charging report: shown when the app sends one, hidden without', async 
   assert.doesNotMatch(w.$('#car-report').textContent, /Last month/);
   assert.strictEqual(none.$('#car-report').hidden, true);
 });
+
+test('week against week: the figures and their change, hidden without', async () => {
+  const weekCompare = {
+    solar: { now: 84, before: 70 }, bought: null, sold: { now: 1, before: 0.2 }, selfSufficiency: { now: 0.7, before: 0.5 },
+  };
+  const w = loadWidget({ result: () => ({ ...response(), weekCompare }), language: 'en' });
+  const none = loadWidget({ result: () => response(), language: 'en' });
+  await wait(50);
+  const text = w.$('#weeks').textContent;
+  assert.match(text, /Solar 84\.0 kWh \+20 % from the week before/);
+  assert.match(text, /Self-sufficient 70\s?% \+20 points from the week before/);
+  assert.match(text, /Sold 1\.0 kWh(?! \+)/, 'no percent of almost nothing');
+  assert.strictEqual(none.$('#weeks').hidden, true);
+});

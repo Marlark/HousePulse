@@ -28,7 +28,7 @@ const {
   TICK_INTERVAL_MS, SAVE_INTERVAL_MS, HOURLY_SAVE_KEYS, HOURLY_SAVE_MS, MAX_RECENT_ERRORS, HOUR_MS, EVENT_LOG_SETTING, DEBUG_ENABLED,
   DEBUG_STATUS_INTERVAL_MS, NONE_ID, HOME_SETUP_SETTING, PEAKS_SETTING, VOLTAGE_SETTING, HISTORY_SETTING,
   CHARGE_SETTING, POWER_HISTORY_SETTING, CURRENT_SETTING, CHARGE_LOG_SETTING, PERIOD_TOTALS_SETTING,
-  DAY_PEAKS_SETTING, DAY_GAPS_SETTING, DAY_SNAPSHOTS_SETTING, CAPACITY_SETTING, BASE_LOAD_SETTING, PHASE_HISTORY_SETTING, DAY_CURVE_SETTING, RECORDS_SETTING,
+  DAY_PEAKS_SETTING, DAY_GAPS_SETTING, DAY_SNAPSHOTS_SETTING, CAPACITY_SETTING, BASE_LOAD_SETTING, PHASE_HISTORY_SETTING, DAY_CURVE_SETTING, RECORDS_SETTING, BASE_ALARM_SETTING,
 } = require('./lib/app/constants');
 
 // The app's methods, one module per responsibility (see the header of each file).
@@ -119,6 +119,8 @@ class HousePulseApp extends Homey.App {
     this.dayCurve = new DayCurve({ data: this.homey.settings.get(DAY_CURVE_SETTING) });
     // The best days so far (kept apart from the 62 days of the history).
     this.records = new Records({ data: this.homey.settings.get(RECORDS_SETTING) });
+    // The night the base load card has looked at, so it runs once per night.
+    this.baseAlarmDate = this.homey.settings.get(BASE_ALARM_SETTING) || null;
     this.flowArgs = new Map(); // trigger card id -> the arguments the user's flows use
     this.voltageKeys = new Set(); // "<deviceId>|<capability>" currently read as grid voltage
     this.currentKeys = new Set(); // the same for the phase currents

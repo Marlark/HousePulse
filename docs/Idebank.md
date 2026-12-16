@@ -112,4 +112,6 @@ Byggt 2026-12-11, efter 1.2.10 (ännu inte släppt):
 - **Se varje batteri och laddbox** (tidigare 15): med två enheter i en roll listar detaljpanelen var och en med effekt, läge, laddnivå och dagens kWh.
 - **Vart solelen gick** (Energihistorik): dagens sol delad på hemmet, batteriet, bilen och såld el, för vald dag och för visade dagar. Uppskattat från dagens siffror.
 - **Laddrapport för bilen** (Energihistorik): senaste 7 dagarna, denna och förra månaden, med solandel.
-
+- **Batteriets tid** (Energiflöde): ungefär när batteriet är fullt eller tomt vid effekten just nu, när kapaciteten är angiven.
+- **Vecka mot vecka** (Energihistorik): de senaste 7 avslutade dagarna mot de 7 före, för sol, köpt, sålt och självförsörjning.
+- **Flödeskort för grundlast och rekord:** ett kort när nattens grundlast har stigit jämfört med veckan före, och ett när en dag slår ett rekord.

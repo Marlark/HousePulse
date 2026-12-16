@@ -72,4 +72,5 @@ STRINGS.fr = {
   yesterdaySame: 'Hier à la même heure : {value}', arrowsNote: '↑↓ par rapport à hier à la même heure', thisMonth: 'Ce mois-ci', thisYear: 'Cette année', countedSince: 'depuis le {date}',
   todayVoltage: 'Tension max',
   voltageHint: 'La tension du réseau est de {volts} V. Les onduleurs solaires peuvent se couper vers 253 V.',
+  etaFull: 'pleine ≈ {time}', etaEmpty: 'vide ≈ {time}',
 };

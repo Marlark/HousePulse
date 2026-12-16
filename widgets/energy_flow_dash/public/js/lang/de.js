@@ -27,4 +27,5 @@ STRINGS.de = {
   evSolarOf: 'von {total}', solarNow: 'Solar jetzt: {power}',
   yesterdaySame: 'Gestern um diese Zeit: {value}', arrowsNote: '↑↓ im Vergleich zu gestern um diese Zeit', thisMonth: 'Dieser Monat', thisYear: 'Dieses Jahr', countedSince: 'seit {date}',
   todayVoltage: 'Max. Spannung', voltageHint: 'Die Netzspannung beträgt {volts} V. Solar-Wechselrichter können sich bei etwa 253 V abschalten.',
+  etaFull: 'voll ≈ {time}', etaEmpty: 'leer ≈ {time}',
 };

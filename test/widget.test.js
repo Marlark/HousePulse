@@ -910,3 +910,15 @@ test('with two batteries the details list each one, and not with one', async () 
   click('grid');
   assert.strictEqual(w.isHidden('details-devices'), true);
 });
+
+test('the battery says when it is full, only with its capacity set', async () => {
+  const run = async (settings) => {
+    const w = loadWidget({ settings, api: api(), language: 'en' });
+    await wait(60);
+    return w.dom.window.document.querySelector('[data-node="battery"] [data-eta]');
+  };
+  const set = await run({ battery_capacity: 10 });
+  assert.match(set.textContent, /^full ≈ \d{1,2}[:.]\d{2}/);
+  assert.strictEqual(set.hidden, false);
+  assert.strictEqual((await run({})).hidden, true);
+});

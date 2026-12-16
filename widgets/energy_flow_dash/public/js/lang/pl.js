@@ -72,4 +72,5 @@ STRINGS.pl = {
   yesterdaySame: 'Wczoraj o tej porze: {value}', arrowsNote: '↑↓ w porównaniu z wczoraj o tej porze', thisMonth: 'Ten miesiąc', thisYear: 'Ten rok', countedSince: 'od {date}',
   todayVoltage: 'Najwyższe napięcie',
   voltageHint: 'Napięcie sieci wynosi {volts} V. Falowniki fotowoltaiczne mogą się wyłączyć przy około 253 V.',
+  etaFull: 'pełna ≈ {time}', etaEmpty: 'pusta ≈ {time}',
 };

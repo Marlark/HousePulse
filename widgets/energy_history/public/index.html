@@ -25,6 +25,7 @@
     <!-- Figures of the tapped day (today until one is tapped) -->
     <div id="readout" class="readout" aria-live="polite"></div>
 
+    <section id="weeks" class="peaks" hidden></section>
     <section id="solar-use" class="peaks" hidden></section>
 
     <button id="table-toggle" class="toggle" type="button" aria-expanded="false"></button>
@@ -73,6 +74,9 @@
         carMonth: 'This month',
         carLastMonth: 'Last month',
         carSolar: '{value} from solar',
+        weeksTitle: 'Last 7 days and the 7 before',
+        weeksChange: '{value} from the week before',
+        points: 'points',
       },
       sv: {
         loading: 'Hämtar historik…', starting: 'HousePulse startar…', error: 'Kunde inte hämta historiken. Försöker igen strax…',
@@ -94,6 +98,9 @@
         carMonth: 'Denna månad',
         carLastMonth: 'Förra månaden',
         carSolar: '{value} från sol',
+        weeksTitle: 'Senaste 7 dagarna mot de 7 före',
+        weeksChange: '{value} mot veckan före',
+        points: 'enheter',
       },
       no: {
         loading: 'Henter historikk…', starting: 'HousePulse starter…', error: 'Kunne ikke hente historikken. Prøver igjen snart…',
@@ -115,6 +122,9 @@
         carMonth: 'Denne måneden',
         carLastMonth: 'Forrige måned',
         carSolar: '{value} fra sol',
+        weeksTitle: 'Siste 7 dager mot de 7 før',
+        weeksChange: '{value} mot uken før',
+        points: 'poeng',
       },
       da: {
         loading: 'Henter historik…', starting: 'HousePulse starter…', error: 'Kunne ikke hente historikken. Prøver igen om lidt…',
@@ -136,6 +146,9 @@
         carMonth: 'Denne måned',
         carLastMonth: 'Sidste måned',
         carSolar: '{value} fra sol',
+        weeksTitle: 'Seneste 7 dage mod de 7 før',
+        weeksChange: '{value} mod ugen før',
+        points: 'point',
       },
       de: {
         loading: 'Verlauf wird geladen…', starting: 'HousePulse startet…', error: 'Verlauf konnte nicht geladen werden. Neuer Versuch in Kürze…',
@@ -157,6 +170,9 @@
         carMonth: 'Dieser Monat',
         carLastMonth: 'Letzter Monat',
         carSolar: '{value} aus Solar',
+        weeksTitle: 'Letzte 7 Tage gegen die 7 davor',
+        weeksChange: '{value} zur Vorwoche',
+        points: 'Punkte',
       },
       nl: {
         loading: 'Geschiedenis laden…', starting: 'HousePulse start…', error: 'Kon de geschiedenis niet laden. Zo meteen opnieuw…',
@@ -178,6 +194,9 @@
         carMonth: 'Deze maand',
         carLastMonth: 'Vorige maand',
         carSolar: '{value} uit zon',
+        weeksTitle: 'Laatste 7 dagen tegen de 7 ervoor',
+        weeksChange: '{value} t.o.v. de week ervoor',
+        points: 'punten',
       },
       fr: {
         date: 'Date',
@@ -229,6 +248,9 @@
         carMonth: 'Ce mois-ci',
         carLastMonth: 'Le mois dernier',
         carSolar: '{value} d’origine solaire',
+        weeksTitle: '7 derniers jours et les 7 précédents',
+        weeksChange: '{value} par rapport à la semaine d’avant',
+        points: 'points',
       },
       es: {
         date: 'Fecha',
@@ -280,6 +302,9 @@
         carMonth: 'Este mes',
         carLastMonth: 'El mes pasado',
         carSolar: '{value} solar',
+        weeksTitle: 'Últimos 7 días frente a los 7 anteriores',
+        weeksChange: '{value} respecto a la semana anterior',
+        points: 'puntos',
       },
       it: {
         date: 'Data',
@@ -331,6 +356,9 @@
         carMonth: 'Questo mese',
         carLastMonth: 'Mese scorso',
         carSolar: '{value} dal solare',
+        weeksTitle: 'Ultimi 7 giorni e i 7 precedenti',
+        weeksChange: '{value} rispetto alla settimana prima',
+        points: 'punti',
       },
       pl: {
         date: 'Data',
@@ -382,6 +410,9 @@
         carMonth: 'Ten miesiąc',
         carLastMonth: 'Poprzedni miesiąc',
         carSolar: '{value} ze słońca',
+        weeksTitle: 'Ostatnie 7 dni i 7 wcześniejszych',
+        weeksChange: '{value} wobec poprzedniego tygodnia',
+        points: 'pkt',
       },
     };
 
@@ -711,6 +742,27 @@
         section.replaceChildren(...blocks);
       }
 
+      /** The last 7 finished days against the 7 before (see lib/WeekCompare.js). */
+      function renderWeeks() {
+        const section = $('weeks');
+        const compare = data.weekCompare || {};
+        const rows = ['solar', 'bought', 'sold', 'selfSufficiency'].filter((key) => compare[key]);
+        section.hidden = !rows.length;
+        if (section.hidden) return;
+        const signed = (value) => `${value > 0 ? '+' : value < 0 ? '−' : '±'}${number(Math.abs(value), 0)}`;
+        section.replaceChildren(el('p', 'peaks__title', t.weeksTitle), ...rows.map((key) => {
+          const { now, before } = compare[key];
+          let change = null;
+          // Self-sufficiency is a share: its change is in percentage points.
+          if (key === 'selfSufficiency') change = `${signed(Math.round((now - before) * 100))} ${t.points}`;
+          else if (before >= 0.5) change = `${signed(Math.round((now / before - 1) * 100))} %`;
+          const p = el('p', 'peaks__line');
+          p.append(el('span', null, t[key]), document.createTextNode(' '), el('b', null, format(key, now)));
+          if (change) p.append(document.createTextNode(' '), el('span', null, t.weeksChange.replace('{value}', change)));
+          return p;
+        }));
+      }
+
       /** The car's charging over the last week, this month and last month (see lib/EvReport.js). */
       function renderCarReport() {
         const section = $('car-report');
@@ -843,6 +895,7 @@
         $('readout').hidden = !anyHistory;
         $('table-toggle').hidden = !anyHistory;
         if (anyHistory) renderReadout();
+        renderWeeks();
         renderSolarUse();
         renderTable();
         renderDayPeaks();

@@ -201,6 +201,25 @@
     return { in: inKwh, out: outKwh, approximate };
   }
 
+  /* ---------------- Battery ---------------- */
+
+  // Below this power the time would be a wild guess; beyond a day it says nothing.
+  const ETA_MIN_W = 100;
+  const ETA_MAX_MINUTES = 24 * 60;
+
+  /**
+   * When the battery is full or empty at the power it has now: { full, minutes }, or null. `soc` in %,
+   * `watts` + charging, `capacity` in kWh. Empty means down to the reserve level, if one is set.
+   */
+  function batteryEta(soc, watts, capacity, reserve = 0) {
+    if (soc === null || watts === null || !(capacity > 0) || Math.abs(watts) < ETA_MIN_W) return null;
+    const full = watts > 0;
+    const percent = full ? 100 - soc : soc - (reserve > 0 ? reserve : 0);
+    if (!(percent >= 1)) return null;
+    const minutes = Math.round(((percent / 100) * capacity * 1000 / Math.abs(watts)) * 60);
+    return minutes <= ETA_MAX_MINUTES ? { full, minutes } : null;
+  }
+
   /* ---------------- Home and self-sufficiency ---------------- */
 
   /**
@@ -396,6 +415,7 @@
     toNumber,
     autoRoles,
     pickSources,
+    batteryEta,
     normalise,
     isStale,
     aggregateRole,

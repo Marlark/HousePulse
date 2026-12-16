@@ -72,4 +72,5 @@ STRINGS.it = {
   yesterdaySame: 'Ieri a quest\'ora: {value}', arrowsNote: '↑↓ rispetto a ieri alla stessa ora', thisMonth: 'Questo mese', thisYear: 'Quest\'anno', countedSince: 'dal {date}',
   todayVoltage: 'Tensione max',
   voltageHint: 'La tensione di rete è {volts} V. Gli inverter fotovoltaici possono spegnersi intorno a 253 V.',
+  etaFull: 'piena ≈ {time}', etaEmpty: 'scarica ≈ {time}',
 };

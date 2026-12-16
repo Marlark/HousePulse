@@ -1,0 +1,79 @@
+{
+  "title": {
+    "en": "A new energy record",
+    "sv": "Ett nytt energirekord",
+    "no": "Et nytt energirekord",
+    "da": "En ny energirekord",
+    "de": "Ein neuer Energierekord",
+    "nl": "Een nieuw energierecord",
+    "fr": "Un nouveau record d'énergie",
+    "es": "Un nuevo récord de energía",
+    "it": "Un nuovo record energetico",
+    "pl": "Nowy rekord energii"
+  },
+  "hint": {
+    "en": "Runs when a day beats one of the records in the HousePulse Records widget: most solar in a day, highest self-sufficiency, or most time without buying from the grid. It runs after midnight, when the day is finished. It does not run for the first days counted or for imported history.",
+    "sv": "Körs när en dag slår ett av rekorden i widgeten HousePulse Rekord: mest sol på en dag, högst egenförsörjning eller längst tid utan att köpa el från nätet. Körs efter midnatt, när dagen är slut. Körs inte för de första dagarna som räknas eller för importerad historik.",
+    "no": "Kjøres når en dag slår en av rekordene i widgeten HousePulse Rekord: mest sol på én dag, høyest egendekning eller lengst tid uten å kjøpe strøm fra nettet. Den kjøres etter midnatt, når dagen er over. Den kjøres ikke for de første dagene som telles eller for importert historikk.",
+    "da": "Kører, når en dag slår en af rekorderne i widgetten HousePulse Rekorder: mest sol på en dag, højeste selvforsyningsgrad eller længst tid uden at købe strøm fra nettet. Den kører efter midnat, når dagen er slut. Den kører ikke for de første dage, der tælles, eller for importeret historik.",
+    "de": "Läuft, wenn ein Tag einen der Rekorde im HousePulse-Widget Rekorde schlägt: meiste Sonne an einem Tag, höchster Autarkiegrad oder längste Zeit ohne Strombezug aus dem Netz. Er läuft nach Mitternacht, wenn der Tag vorbei ist. Er läuft nicht für die ersten gezählten Tage oder für importierte Historie.",
+    "nl": "Wordt uitgevoerd wanneer een dag een van de records in de widget HousePulse Records verbetert: meeste zon op een dag, hoogste zelfvoorzieningsgraad of langste tijd zonder stroom van het net te kopen. Wordt uitgevoerd na middernacht, als de dag voorbij is. Wordt niet uitgevoerd voor de eerste geteld dagen of voor geïmporteerde geschiedenis.",
+    "fr": "Se déclenche quand une journée bat un des records du widget HousePulse Records : le plus de solaire en une journée, la plus forte autosuffisance ou le plus long temps sans achat au réseau. Il se déclenche après minuit, quand la journée est terminée. Il ne se déclenche pas pour les premiers jours comptés ni pour l'historique importé.",
+    "es": "Se activa cuando un día supera uno de los récords del widget HousePulse Records: más energía solar en un día, mayor autosuficiencia o más tiempo sin comprar a la red. Se activa después de medianoche, cuando el día ha terminado. No se activa para los primeros días contados ni para el historial importado.",
+    "it": "Si attiva quando un giorno batte uno dei record del widget HousePulse Record: più solare in un giorno, massima autosufficienza o più tempo senza acquistare dalla rete. Si attiva dopo mezzanotte, quando la giornata è finita. Non si attiva per i primi giorni conteggiati né per lo storico importato.",
+    "pl": "Uruchamia się, gdy dzień pobije jeden z rekordów w widżecie HousePulse Rekordy: najwięcej energii słonecznej w ciągu dnia, najwyższa samowystarczalność lub najdłuższy czas bez kupowania prądu z sieci. Uruchamia się po północy, gdy dzień się skończył. Nie uruchamia się dla pierwszych policzonych dni ani dla zaimportowanej historii."
+  },
+  "tokens": [
+    {
+      "name": "record",
+      "type": "string",
+      "example": "Most solar in a day",
+      "title": {
+        "en": "Record",
+        "sv": "Rekord",
+        "no": "Rekord",
+        "da": "Rekord",
+        "de": "Rekord",
+        "nl": "Record",
+        "fr": "Record",
+        "es": "Récord",
+        "it": "Record",
+        "pl": "Rekord"
+      }
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "example": "42.3 kWh",
+      "title": {
+        "en": "Value",
+        "sv": "Värde",
+        "no": "Verdi",
+        "da": "Værdi",
+        "de": "Wert",
+        "nl": "Waarde",
+        "fr": "Valeur",
+        "es": "Valor",
+        "it": "Valore",
+        "pl": "Wartość"
+      }
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "example": "2026-12-15",
+      "title": {
+        "en": "Date",
+        "sv": "Datum",
+        "no": "Dato",
+        "da": "Dato",
+        "de": "Datum",
+        "nl": "Datum",
+        "fr": "Date",
+        "es": "Fecha",
+        "it": "Data",
+        "pl": "Data"
+      }
+    }
+  ]
+}

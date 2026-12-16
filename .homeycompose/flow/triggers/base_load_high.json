@@ -1,0 +1,124 @@
+{
+  "title": {
+    "en": "The night's base load has risen",
+    "sv": "Nattens baslast har ökat",
+    "no": "Nattens grunnlast har steget",
+    "da": "Nattens grundlast er steget",
+    "de": "Die Grundlast der Nacht ist gestiegen",
+    "nl": "De basisbelasting van de nacht is gestegen",
+    "fr": "La charge de base de la nuit a augmenté",
+    "es": "La carga base de la noche ha subido",
+    "it": "Il carico di base della notte è aumentato",
+    "pl": "Podstawowe zużycie w nocy wzrosło"
+  },
+  "titleFormatted": {
+    "en": "The night's base load is at least [[percent]] % higher than usual",
+    "sv": "Nattens baslast är minst [[percent]] % högre än vanligt",
+    "no": "Nattens grunnlast er minst [[percent]] % høyere enn vanlig",
+    "da": "Nattens grundlast er mindst [[percent]] % højere end normalt",
+    "de": "Die Grundlast der Nacht liegt mindestens [[percent]] % über dem Üblichen",
+    "nl": "De basisbelasting van de nacht ligt minstens [[percent]] % hoger dan gebruikelijk",
+    "fr": "La charge de base de la nuit est supérieure d'au moins [[percent]] % à la normale",
+    "es": "La carga base de la noche es al menos un [[percent]] % más alta de lo habitual",
+    "it": "Il carico di base della notte è almeno il [[percent]] % più alto del solito",
+    "pl": "Podstawowe zużycie w nocy jest o co najmniej [[percent]] % wyższe niż zwykle"
+  },
+  "hint": {
+    "en": "Runs once after 05:00 when the home's base load of the night (the lowest quarter-hour between 01:00 and 05:00) is at least this much higher than the average of the nights in the week before. Needs at least three earlier nights. Uses the devices of the HousePulse Energy Flow widget. Something left on overnight, or an appliance that started to use more, can set it off.",
+    "sv": "Körs en gång efter 05:00 när hemmets baslast under natten (lägsta kvartsvärdet mellan 01:00 och 05:00) är minst så mycket högre än medelvärdet för nätterna under veckan innan. Kräver minst tre tidigare nätter. Använder enheterna i widgeten HousePulse Energiflöde. Något som lämnats på under natten, eller en apparat som börjat använda mer, kan utlösa den.",
+    "no": "Kjøres én gang etter kl. 05:00 når husets grunnlast om natten (laveste kvarterverdi mellom 01:00 og 05:00) er minst så mye høyere enn gjennomsnittet for nettene i uken før. Krever minst tre tidligere netter. Bruker enhetene i widgeten HousePulse Energiflyt. Noe som er latt på over natten, eller en apparat som begynte å bruke mer, kan utløse den.",
+    "da": "Kører én gang efter kl. 05:00, når husets grundlast om natten (den laveste kvarterværdi mellem 01:00 og 05:00) er mindst så meget højere end gennemsnittet for nætterne i ugen før. Kræver mindst tre tidligere nætter. Bruger enhederne i widgetten HousePulse Energiflow. Noget, der er tændt hele natten, eller en apparat, der er begyndt at bruge mere, kan udløse den.",
+    "de": "Läuft einmal nach 05:00, wenn die Grundlast des Hauses in der Nacht (der niedrigste Viertelstundenwert zwischen 01:00 und 05:00) mindestens so viel höher ist als der Durchschnitt der Nächte in der Woche davor. Braucht mindestens drei vorherige Nächte. Nutzt die Geräte des HousePulse-Widgets Energiefluss. Etwas, das über Nacht eingeschaltet bleibt, oder ein Gerät, das mehr verbraucht, kann sie auslösen.",
+    "nl": "Wordt één keer uitgevoerd na 05:00 als de basisbelasting van het huis in de nacht (het laagste kwartierwaarde tussen 01:00 en 05:00) minstens zoveel hoger is dan het gemiddelde van de nachten in de week ervoor. Heeft minstens drie eerdere nachten nodig. Gebruikt de apparaten van de widget HousePulse Energiestroom. Iets dat 's nachts aanstaat, of een apparaat dat meer is gaan gebruiken, kan hem activeren.",
+    "fr": "Se déclenche une fois après 05:00 lorsque la charge de base de la maison pendant la nuit (la plus basse valeur d'un quart d'heure entre 01:00 et 05:00) est au moins aussi supérieure à la moyenne des nuits de la semaine précédente. Il faut au moins trois nuits précédentes. Utilise les appareils du widget HousePulse Flux énergétique. Un appareil resté allumé toute la nuit, ou un appareil qui consomme davantage, peut le déclencher.",
+    "es": "Se activa una vez después de las 05:00 cuando la carga base de la casa durante la noche (el valor más bajo de cuarto de hora entre las 01:00 y las 05:00) es al menos así de superior a la media de las noches de la semana anterior. Necesita al menos tres noches anteriores. Usa los dispositivos del widget Flujo de energía de HousePulse. Algo que se queda encendido por la noche, o un aparato que empieza a consumir más, puede activarlo.",
+    "it": "Si attiva una volta dopo le 05:00 quando il carico di base della casa di notte (il valore più basso di un quarto d'ora tra le 01:00 e le 05:00) è almeno altrettanto più alto della media delle notti della settimana precedente. Servono almeno tre notti precedenti. Usa i dispositivi del widget HousePulse Flusso energetico. Qualcosa lasciato acceso di notte, o un elettrodomestico che inizia a consumare di più, può attivarlo.",
+    "pl": "Uruchamia się raz po godz. 05:00, gdy podstawowe zużycie domu w nocy (najniższa wartość kwadransa między 01:00 a 05:00) jest co najmniej tyle wyższe niż średnia z nocy z poprzedniego tygodnia. Wymaga co najmniej trzech wcześniejszych nocy. Używa urządzeń z widżetu HousePulse Przepływ energii. Coś włączonego przez noc albo urządzenie, które zaczęło zużywać więcej, może go uruchomić."
+  },
+  "args": [
+    {
+      "name": "percent",
+      "type": "number",
+      "min": 5,
+      "max": 500,
+      "step": 1,
+      "title": {
+        "en": "Higher than usual (%)",
+        "sv": "Högre än vanligt (%)",
+        "no": "Høyere enn vanlig (%)",
+        "da": "Højere end normalt (%)",
+        "de": "Höher als üblich (%)",
+        "nl": "Hoger dan gebruikelijk (%)",
+        "fr": "Plus élevé que la normale (%)",
+        "es": "Más alto de lo habitual (%)",
+        "it": "Più alto del solito (%)",
+        "pl": "Wyżej niż zwykle (%)"
+      },
+      "placeholder": {
+        "en": "For example 30",
+        "sv": "Till exempel 30",
+        "no": "For eksempel 30",
+        "da": "F.eks. 30",
+        "de": "Zum Beispiel 30",
+        "nl": "Bijvoorbeeld 30",
+        "fr": "Par exemple 30",
+        "es": "Por ejemplo 30",
+        "it": "Per esempio 30",
+        "pl": "Na przykład 30"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "watts",
+      "type": "number",
+      "example": 320,
+      "title": {
+        "en": "Base load (W)",
+        "sv": "Baslast (W)",
+        "no": "Grunnlast (W)",
+        "da": "Grundlast (W)",
+        "de": "Grundlast (W)",
+        "nl": "Basisbelasting (W)",
+        "fr": "Charge de base (W)",
+        "es": "Carga base (W)",
+        "it": "Carico di base (W)",
+        "pl": "Zużycie podstawowe (W)"
+      }
+    },
+    {
+      "name": "usual",
+      "type": "number",
+      "example": 240,
+      "title": {
+        "en": "Usual base load (W)",
+        "sv": "Vanlig baslast (W)",
+        "no": "Vanlig grunnlast (W)",
+        "da": "Normal grundlast (W)",
+        "de": "Übliche Grundlast (W)",
+        "nl": "Gebruikelijke basisbelasting (W)",
+        "fr": "Charge de base habituelle (W)",
+        "es": "Carga base habitual (W)",
+        "it": "Carico di base abituale (W)",
+        "pl": "Zwykłe zużycie podstawowe (W)"
+      }
+    },
+    {
+      "name": "rise",
+      "type": "number",
+      "example": 33,
+      "title": {
+        "en": "Increase (%)",
+        "sv": "Ökning (%)",
+        "no": "Økning (%)",
+        "da": "Stigning (%)",
+        "de": "Anstieg (%)",
+        "nl": "Toename (%)",
+        "fr": "Hausse (%)",
+        "es": "Aumento (%)",
+        "it": "Aumento (%)",
+        "pl": "Wzrost (%)"
+      }
+    }
+  ]
+}

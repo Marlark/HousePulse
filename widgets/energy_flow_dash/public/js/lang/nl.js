@@ -27,4 +27,5 @@ STRINGS.nl = {
   evSolarOf: 'van {total}', solarNow: 'Zon nu: {power}',
   yesterdaySame: 'Gisteren op dit tijdstip: {value}', arrowsNote: '↑↓ vergeleken met gisteren op dit tijdstip', thisMonth: 'Deze maand', thisYear: 'Dit jaar', countedSince: 'sinds {date}',
   todayVoltage: 'Hoogste spanning', voltageHint: 'De netspanning is {volts} V. Omvormers kunnen rond 253 V uitschakelen.',
+  etaFull: 'vol ≈ {time}', etaEmpty: 'leeg ≈ {time}',
 };

@@ -27,4 +27,5 @@ STRINGS.no = {
   evSolarOf: 'av {total}', solarNow: 'Sol akkurat nå: {power}',
   yesterdaySame: 'I går på samme tid: {value}', arrowsNote: '↑↓ sammenlignet med i går på samme tid', thisMonth: 'Denne måneden', thisYear: 'I år', countedSince: 'siden {date}',
   todayVoltage: 'Høyeste spenning', voltageHint: 'Nettspenningen er {volts} V. Solcelleomformere kan koble ut ved omtrent 253 V.',
+  etaFull: 'fullt ≈ {time}', etaEmpty: 'tomt ≈ {time}',
 };

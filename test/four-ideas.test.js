@@ -1,0 +1,82 @@
+'use strict';
+
+/** Battery time estimate, the week against the week before, and the base load and record cards. */
+
+const { test, mock, afterEach } = require('node:test');
+const assert = require('node:assert');
+const DayHistory = require('../lib/DayHistory');
+const { weekCompare } = require('../lib/WeekCompare');
+const { batteryEta } = require('../widgets/energy_flow_dash/public/js/flow-logic');
+const { createApp } = require('./helpers/fakeHomey');
+
+delete process.env.DEBUG;
+
+// Noon in Stockholm.
+const NOON = Date.parse('2026-06-15T10:00:00Z');
+afterEach(() => mock.timers.reset());
+
+test('battery time: full or empty (to the reserve) at the power now, and nothing when it cannot be said', () => {
+  assert.deepStrictEqual(batteryEta(50, 2000, 10), { full: true, minutes: 150 });
+  assert.deepStrictEqual(batteryEta(50, -1000, 10, 10), { full: false, minutes: 240 });
+  assert.strictEqual(batteryEta(50, 50, 10), null, 'too little power');
+  assert.strictEqual(batteryEta(10, -1000, 10, 10), null, 'at the reserve already');
+  assert.strictEqual(batteryEta(100, 1000, 10), null, 'full already');
+  assert.strictEqual(batteryEta(50, 1000, 0), null, 'no capacity set');
+  assert.strictEqual(batteryEta(null, 1000, 10), null);
+  assert.strictEqual(batteryEta(0, 100, 100), null, 'more than a day away');
+});
+
+test('week against week: only figures that all 14 days have, today left out', () => {
+  const history = new DayHistory();
+  for (let i = 1; i <= 14; i++) {
+    const date = `2026-06-${String(i).padStart(2, '0')}`;
+    history.record(date, {
+      solar: i <= 7 ? 10 : 12, bought: i === 3 ? null : 2, selfSufficiency: i <= 7 ? 0.5 : 0.7,
+    });
+  }
+  history.record('2026-06-15', { solar: 99 });
+  const compare = weekCompare(history.list(62, '2026-06-15'), '2026-06-15');
+  assert.deepStrictEqual(compare.solar, { now: 84, before: 70 });
+  assert.deepStrictEqual(compare.selfSufficiency, { now: 0.7, before: 0.5 });
+  assert.strictEqual(compare.bought, null, 'one day is missing');
+  assert.strictEqual(weekCompare(history.list(62, '2026-07-30'), '2026-07-30'), null);
+});
+
+async function app() {
+  mock.timers.enable({ apis: ['Date'], now: NOON });
+  return createApp({ devices: [], homeMeters: [] });
+}
+
+test('base load card: once a night, against the average of the week before', async () => {
+  const world = await app();
+  const home = world.app;
+  for (const [date, baseLoad] of [['2026-06-12', 200], ['2026-06-13', 200], ['2026-06-14', 200]]) {
+    home.history.record(date, { bought: 1, baseLoad });
+  }
+  for (let minute = 0; minute < 120; minute++) {
+    home.baseLoad.add(300, { date: '2026-06-15', hour: 1 + Math.floor(minute / 60), minute: minute % 60 });
+  }
+  const fired = () => world.flowTriggers.filter((f) => f.id === 'base_load_high');
+  home.checkBaseLoad(Date.now());
+  home.checkBaseLoad(Date.now());
+  assert.deepStrictEqual(fired().map((f) => [f.tokens, f.state]), [[{ watts: 300, usual: 200, rise: 50 }, { rise: 50 }]]);
+  const listener = world.homey.flow.getTriggerCard('base_load_high').runListener;
+  assert.strictEqual(await listener({ percent: 30 }, { rise: 50 }), true);
+  assert.strictEqual(await listener({ percent: 60 }, { rise: 50 }), false);
+  assert.ok(home.homeState().baseAlarm, 'kept over a restart');
+});
+
+test('new record card: not for the first value, then when a finished day beats it', async () => {
+  const world = await app();
+  const home = world.app;
+  const day = (date, solar) => home.history.record(date, { solar, complete: 1 });
+  const fired = () => world.flowTriggers.filter((f) => f.id === 'new_record').map((f) => f.tokens);
+  day('2026-06-10', 10);
+  day('2026-06-11', 20);
+  home.foldRecords(Date.now());
+  assert.deepStrictEqual(fired(), []);
+  day('2026-06-12', 25);
+  home.foldRecords(Date.now());
+  home.foldRecords(Date.now());
+  assert.deepStrictEqual(fired(), [{ record: 'Most solar in a day', value: '25.0 kWh', date: '2026-06-12' }]);
+});

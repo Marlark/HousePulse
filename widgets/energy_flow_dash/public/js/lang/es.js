@@ -72,4 +72,5 @@ STRINGS.es = {
   yesterdaySame: 'Ayer a esta hora: {value}', arrowsNote: '↑↓ comparado con ayer a esta hora', thisMonth: 'Este mes', thisYear: 'Este año', countedSince: 'desde el {date}',
   todayVoltage: 'Tensión máxima',
   voltageHint: 'La tensión de red es de {volts} V. Los inversores solares pueden desconectarse hacia 253 V.',
+  etaFull: 'llena ≈ {time}', etaEmpty: 'vacía ≈ {time}',
 };
