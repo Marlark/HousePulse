@@ -115,3 +115,4 @@ Byggt 2026-12-11, efter 1.2.10 (ännu inte släppt):
 - **Batteriets tid** (Energiflöde): ungefär när batteriet är fullt eller tomt vid effekten just nu, när kapaciteten är angiven.
 - **Vecka mot vecka** (Energihistorik): de senaste 7 avslutade dagarna mot de 7 före, för sol, köpt, sålt och självförsörjning.
 - **Flödeskort för grundlast och rekord:** ett kort när nattens grundlast har stigit jämfört med veckan före, och ett när en dag slår ett rekord.
+- **Veckosammanfattning:** ett flödeskort som körs natten mot måndag med en färdig text att skicka som notis.

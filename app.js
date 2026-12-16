@@ -14,6 +14,7 @@ const BatteryCapacity = require('./lib/BatteryCapacity');
 const BaseLoad = require('./lib/BaseLoad');
 const DayCurve = require('./lib/DayCurve');
 const Records = require('./lib/Records');
+const { mondayOf } = require('./lib/DayHistory');
 const DayHistory = require('./lib/DayHistory');
 const ThresholdWatch = require('./lib/ThresholdWatch');
 const ChargeSession = require('./lib/ChargeSession');
@@ -402,6 +403,7 @@ class HousePulseApp extends Homey.App {
         step('close day', () => this.history.close(endedDate));
         step('records', () => this.foldRecords(now)); // before the save below
         step('day summary', () => this.sendDaySummary(endedDate));
+        if (mondayOf(endedDate) !== mondayOf(date)) step('week summary', () => this.sendWeekSummary(mondayOf(endedDate)));
         // The ended day was added to its month by this tick (see recordHistory).
         if (endedDate.slice(0, 7) !== date.slice(0, 7)) step('month summary', () => this.sendMonthSummary(endedDate.slice(0, 7)));
       }

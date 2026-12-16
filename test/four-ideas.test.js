@@ -5,6 +5,7 @@
 const { test, mock, afterEach } = require('node:test');
 const assert = require('node:assert');
 const DayHistory = require('../lib/DayHistory');
+const { mondayOf } = require('../lib/DayHistory');
 const { weekCompare } = require('../lib/WeekCompare');
 const { batteryEta } = require('../widgets/energy_flow_dash/public/js/flow-logic');
 const { createApp } = require('./helpers/fakeHomey');
@@ -86,4 +87,25 @@ test('new record card: not for the first value, then when a finished day beats i
   home.foldRecords(Date.now());
   home.foldRecords(Date.now());
   assert.deepStrictEqual(fired(), [{ record: 'Most solar in a day', value: '25.0 kWh', date: '2026-06-12' }]);
+});
+
+test('week summary: Monday to Sunday, summed, with the car\'s solar share and the days counted', async () => {
+  assert.deepStrictEqual(['2026-06-08', '2026-06-14', '2026-06-15'].map(mondayOf), ['2026-06-08', '2026-06-08', '2026-06-15']);
+  const world = await app();
+  const home = world.app;
+  home.history.record('2026-06-07', { bought: 99 }); // the week before
+  home.history.record('2026-06-08', {
+    bought: 2, sold: 1, solar: 10, ev: 10, evSolarShare: 0.2, selfSufficiency: 0.6,
+  });
+  home.history.record('2026-06-14', {
+    bought: 3, sold: 4, solar: 20, ev: 30, evSolarShare: 0.6, selfSufficiency: 0.8,
+  });
+  home.sendWeekSummary('2026-06-08');
+  const [card] = world.flowTriggers.filter((f) => f.id === 'week_summary');
+  assert.deepStrictEqual(card.tokens, {
+    summary: 'Last week: bought 5.0 kWh, sold 5.0 kWh, solar 30.0 kWh, EV 40.0 kWh (50 % solar), self-sufficient 70 % (2 of 7 days counted)',
+    week_start: '2026-06-08', bought: 5, sold: 5, solar: 30, ev: 40, ev_solar_share: 50, self_sufficiency: 70, days: 2,
+  });
+  home.sendWeekSummary('2026-05-04');
+  assert.strictEqual(world.flowTriggers.filter((f) => f.id === 'week_summary').length, 1, 'nothing stored: no card');
 });

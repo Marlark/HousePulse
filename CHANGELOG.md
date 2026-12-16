@@ -10,6 +10,7 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ### Added
 
+- Flow card **Last week's energy summary is ready**: runs just after midnight on Monday, with a ready-made text to send as a notification and tags for bought, sold, solar, EV, the EV's solar share and self-sufficiency.
 - Energy Flow widget: under the battery, about when it is **full or empty** at the power it has now. Needs the battery's capacity in the widget settings; empty means down to the reserve level.
 - Flow card **The night's base load has risen** by at least a percentage, compared with the week before.
 - Flow card **A new energy record**, when a finished day beats one of the Records widget's records.
