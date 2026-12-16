@@ -212,7 +212,7 @@ test('where the solar went: split for the picked day and for the days shown', as
     solar: 20, sold: 7, batterySold: 2, batteryCharged: 6, batteryFromGrid: 1, ev: 8, evSolarShare: 0.5,
   });
   history.record('2026-06-15', {
-    solar: 10, sold: 30, batteryCharged: 0, ev: 0,
+    solar: 10, sold: 30, batteryCharged: 0, batterySold: 0, ev: 0,
   });
   const answer = () => ({ ...response(), days: history.list(7, '2026-06-15') });
   const w = loadWidget({ result: answer, language: 'en' });
@@ -225,7 +225,24 @@ test('where the solar went: split for the picked day and for the days shown', as
   w.all('[data-chart="energy"] .hit')[5].dispatchEvent(new w.doc.defaultView.MouseEvent('click'));
   // Day 14: 5 to the battery (6 less 1 from the grid), 4 to the car, 5 sold (7 less 2), 6 at home.
   assert.match(bars()[0], /Used at home 6\.0 kWh · 30 %.*To the battery 5\.0 kWh · 25 %.*To the car 4\.0 kWh · 20 %.*Sold 5\.0 kWh · 25 %/);
-  assert.match(bars()[1], /Last 7 days.*Sold 15\.0 kWh/);
+  assert.match(bars()[1], /Last 2 days.*Sold 15\.0 kWh/);
+});
+
+test('where the solar went: not guessed when the battery or the car figures are unknown, and battery solar to the car counts once', async () => {
+  const history = new DayHistory();
+  // A battery with kWh meters only: what it charged and sold is not known.
+  history.record('2026-06-14', {
+    solar: 10, sold: 30, batteryIn: 5, batteryOut: 20,
+  });
+  history.record('2026-06-15', {
+    solar: 20, sold: 2, batteryCharged: 10, batteryFromGrid: 0, batterySold: 0, batteryToEv: 8, ev: 8, evSolarShare: 1,
+  });
+  const w = loadWidget({ result: () => ({ ...response(), days: history.list(7, '2026-06-15') }), language: 'en' });
+  await wait(50);
+  const bars = w.all('#solar-use .use').map((use) => use.textContent);
+  assert.match(bars[0], /Used at home 8\.0 kWh · 40 %.*To the battery 10\.0 kWh · 50 %.*Sold 2\.0 kWh · 10 %/);
+  assert.doesNotMatch(bars[0], /To the car/);
+  assert.strictEqual(bars.length, 1, 'one day with figures: no period bar, the unknown day is not counted');
 });
 
 test('car charging report: shown when the app sends one, hidden without', async () => {

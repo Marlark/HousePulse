@@ -1212,26 +1212,31 @@
        * today's kWh. The node above stays their sum.
        */
       function deviceRows(role) {
-        if ((role !== 'battery' && role !== 'ev') || roleIds[role].length < 2) return [];
-        return roleIds[role].map((id) => {
+        if (role !== 'battery' && role !== 'ev') return [];
+        // A source for the charge level only is not a second device.
+        const ids = roleIds[role].filter((id) => !(sources.get(id).hasSoc && !sources.get(id).hasPower));
+        if (ids.length < 2) return [];
+        const now = homeyNow();
+        return ids.map((id) => {
           const source = sources.get(id);
-          const reachable = !source.missing && source.available;
-          let watts = reachable && source.hasPower && typeof source.power === 'number' ? source.power : null;
-          if (watts !== null) watts = role === 'ev' ? Math.abs(watts) : watts * (invert.battery ? -1 : 1);
-          let state = null;
+          // The node's own rules for one source: an old value is not shown as what happens now.
+          const info = FlowLogic.aggregateRole(role, [source], { now, staleMs, invert });
+          const watts = info.power;
+          let state = '';
           if (source.missing) state = t.missing;
           else if (!source.available) state = t.offline;
+          else if (info.staleSince !== null) state = t.lastSeen.replace('{time}', formatTime(info.staleSince));
           else if (watts !== null) {
             if (Math.abs(watts) < IDLE_THRESHOLD_W) state = t.idle;
             else state = watts > 0 ? t.charging : t.discharging;
           }
-          const soc = reachable && typeof source.soc === 'number' ? Math.round(Math.max(0, Math.min(100, source.soc))) : null;
+          const soc = info.soc === null ? null : Math.round(Math.max(0, Math.min(100, info.soc)));
           const today = FlowLogic.aggregateToday(role, [source], invert);
           let todayText = '';
           if (today && role === 'ev') todayText = `${t.today}: ${formatKwh(today.in + today.out, today.approximate)}`;
           else if (today) todayText = `${t.today}: ${t.todayBattery} ${formatKwh(today.in, today.approximate)} · ${t.todayDischarged} ${formatKwh(today.out, today.approximate)}`;
           return {
-            name: source.name || id, power: watts === null ? '—' : formatPower(Math.abs(watts)), state: state || '', soc, today: todayText,
+            name: source.name || id, power: watts === null ? '—' : formatPower(Math.abs(watts)), state, soc, today: todayText,
           };
         });
       }

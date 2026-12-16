@@ -642,14 +642,22 @@
         minutes % 60 || minutes < 60 ? `${Math.round(minutes % 60)} min` : null].filter(Boolean).join(' ');
 
       /**
-       * Where one day's solar went (kWh): into the home battery, into the car, sold, and the rest
-       * used at home. The battery's charging from the grid and what it sold itself are not solar's.
-       * Parts that add up to more than the day's solar (rounding, meters that disagree) are scaled.
+       * Where one day's solar went (kWh): into the home battery, straight into the car, sold, and the
+       * rest used at home. The battery's charging from the grid and what it sold itself are not
+       * solar's. Solar that goes through the battery to the car counts as battery, not twice. null
+       * when a figure the split needs is unknown: it would otherwise move its energy to the home.
        */
       function solarParts(day) {
         if (!(day.solar > 0) || typeof day.sold !== 'number') return null;
-        const battery = Math.max(0, (day.batteryCharged || 0) - (day.batteryFromGrid || 0));
-        const car = (day.ev || 0) * (day.evSolarShare || 0);
+        const known = (v) => typeof v === 'number';
+        const hasBattery = [day.batteryIn, day.batteryOut, day.batteryCharged].some(known);
+        if (hasBattery && !(known(day.batteryCharged) && known(day.batterySold))) return null;
+        if (day.ev > 0 && !known(day.evSolarShare)) return null;
+        const charged = day.batteryCharged || 0;
+        const battery = Math.max(0, charged - (day.batteryFromGrid || 0));
+        // The car's solar share includes what came from the battery: that part is taken off.
+        const solarInBattery = charged > 0 ? battery / charged : 1;
+        const car = Math.max(0, (day.ev || 0) * (day.evSolarShare || 0) - (day.batteryToEv || 0) * solarInBattery);
         const sold = Math.max(0, day.sold - (day.batterySold || 0));
         const sum = battery + car + sold;
         const scale = sum > day.solar ? day.solar / sum : 1;
@@ -684,7 +692,10 @@
       function renderSolarUse() {
         const section = $('solar-use');
         const day = data.days.find((d) => d.date === selected) || data.days[data.days.length - 1];
-        const withParts = data.days.map(solarParts).filter(Boolean);
+        const all = data.days.map(solarParts);
+        const withParts = all.filter(Boolean);
+        // The period starts with the first day that has figures.
+        const period = data.days.length - all.findIndex(Boolean);
         section.hidden = !withParts.length;
         if (section.hidden) return;
         const sum = Object.fromEntries(USES.map(([key]) => [key, withParts.reduce((all, p) => all + p[key], 0)]));
@@ -694,7 +705,9 @@
           const today = data.days[data.days.length - 1].date;
           blocks.push(solarBar(day.date === today ? t.today : dateText(day.date, { weekday: 'short', day: 'numeric', month: 'short' }), parts));
         }
-        blocks.push(solarBar(t.useLastDays.replace('{days}', data.days.length), sum), el('p', 'peaks__line', t.useNote));
+        // With one day of figures, the period would only repeat it.
+        if (period > 1) blocks.push(solarBar(t.useLastDays.replace('{days}', period), sum));
+        blocks.push(el('p', 'peaks__line', t.useNote));
         section.replaceChildren(...blocks);
       }
 

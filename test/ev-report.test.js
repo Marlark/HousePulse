@@ -20,8 +20,11 @@ test('car charging: the last 7 days, this month and last month, solar only where
     '2026-06-10': { ev: 6, evSolarShare: 0.5 },
     '2026-06-16': { ev: 2 },
   }, '2026-06-16'), '2026-06-16');
-  assert.deepStrictEqual(report.week, { kwh: 8, solarKwh: 3, solarShare: 0.5 });
-  assert.deepStrictEqual(report.month, { kwh: 17, solarKwh: 5, solarShare: 0.5 });
+  assert.deepStrictEqual(evReport(rows({ '2026-06-16': { ev: 4, evSolarShare: 0.25 } }, '2026-06-16'), '2026-06-16').week, {
+    kwh: 4, solarKwh: 1, solarShare: 0.25,
+  });
+  assert.deepStrictEqual(report.week, { kwh: 8, solarKwh: null, solarShare: null }, 'one day has no share');
+  assert.deepStrictEqual(report.month, { kwh: 17, solarKwh: null, solarShare: null });
   assert.deepStrictEqual(report.lastMonth, { kwh: 20, solarKwh: 10, solarShare: 0.5 });
 });
 
