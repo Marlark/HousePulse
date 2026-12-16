@@ -8,6 +8,8 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+## [1.3.0] – 2026-12-16
+
 ### Added
 
 - Flow card **Last week's energy summary is ready**: runs just after midnight on Monday, with a ready-made text to send as a notification and tags for bought, sold, solar, EV, the EV's solar share and self-sufficiency.
@@ -265,7 +267,8 @@ First build, uploaded to the Homey developer portal for testing (not published i
 - Light and dark mode; English, Swedish, Norwegian, Danish, German and Dutch.
 - Tests (node:test and jsdom) and a GitHub Actions workflow running them and Homey's publish validation.
 
-[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.2.10...HEAD
+[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/Marlark/HousePulse/compare/v1.2.10...v1.3.0
 [1.2.10]: https://github.com/Marlark/HousePulse/compare/v1.2.9...v1.2.10
 [1.2.9]: https://github.com/Marlark/HousePulse/compare/v1.2.8...v1.2.9
 [1.2.8]: https://github.com/Marlark/HousePulse/compare/v1.2.7...v1.2.8
