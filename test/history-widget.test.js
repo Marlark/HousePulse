@@ -205,3 +205,37 @@ test('a timeout does not turn the days query off: it is tried again next time', 
   await wait(60);
   assert.deepStrictEqual(paths, ['/history?days=7', '/history?days=7'], 'the query again, not the plain call');
 });
+
+test('where the solar went: split for the picked day and for the days shown', async () => {
+  const history = new DayHistory();
+  history.record('2026-06-14', {
+    solar: 20, sold: 7, batterySold: 2, batteryCharged: 6, batteryFromGrid: 1, ev: 8, evSolarShare: 0.5,
+  });
+  history.record('2026-06-15', {
+    solar: 10, sold: 30, batteryCharged: 0, ev: 0,
+  });
+  const answer = () => ({ ...response(), days: history.list(7, '2026-06-15') });
+  const w = loadWidget({ result: answer, language: 'en' });
+  await wait(50);
+  const bars = () => w.all('#solar-use .use').map((use) => use.textContent);
+  assert.strictEqual(bars().length, 2);
+  // Parts that add up to more than the day's solar are scaled to it.
+  assert.match(bars()[0], /Today.*Sold 10\.0 kWh · 100 %/);
+  assert.doesNotMatch(bars()[0], /Used at home/);
+  w.all('[data-chart="energy"] .hit')[5].dispatchEvent(new w.doc.defaultView.MouseEvent('click'));
+  // Day 14: 5 to the battery (6 less 1 from the grid), 4 to the car, 5 sold (7 less 2), 6 at home.
+  assert.match(bars()[0], /Used at home 6\.0 kWh · 30 %.*To the battery 5\.0 kWh · 25 %.*To the car 4\.0 kWh · 20 %.*Sold 5\.0 kWh · 25 %/);
+  assert.match(bars()[1], /Last 7 days.*Sold 15\.0 kWh/);
+});
+
+test('car charging report: shown when the app sends one, hidden without', async () => {
+  const evReport = {
+    week: { kwh: 40, solarKwh: 10, solarShare: 0.25 }, month: { kwh: 90, solarKwh: null, solarShare: null }, lastMonth: null,
+  };
+  const w = loadWidget({ result: () => ({ ...response(), evReport }), language: 'en' });
+  const none = loadWidget({ result: () => response(), language: 'en' });
+  await wait(50);
+  assert.match(w.$('#car-report').textContent, /Car charging.*Last 7 days 40\.0 kWh · 10\.0 kWh from solar \(25 %\).*This month 90\.0 kWh/);
+  assert.doesNotMatch(w.$('#car-report').textContent, /Last month/);
+  assert.strictEqual(none.$('#car-report').hidden, true);
+});

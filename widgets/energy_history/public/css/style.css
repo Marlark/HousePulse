@@ -205,3 +205,38 @@ body {
   margin: 0 0 5px;
   padding-left: 18px;
 }
+
+/* Where the solar went: one bar in four colours per period. */
+.use { margin-bottom: 6px; }
+
+.use__bar {
+  display: flex;
+  gap: 1px;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.use__segment { flex-basis: 0; min-width: 2px; background: var(--use); }
+
+.use__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 10px;
+  margin-top: 3px;
+}
+
+.use__item::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: var(--use);
+}
+
+.use--home { --use: #64748b; }
+.use--battery { --use: #1e9e6a; }
+.use--car { --use: #8b5cf6; }
+.use--sold { --use: #3b82f6; }

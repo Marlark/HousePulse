@@ -235,6 +235,12 @@ The best days so far: the **most solar in a day**, the **highest self-sufficienc
 - Days read with **Import history** count too. A record is never lowered, also if a figure of its day is corrected later.
 - The records follow no devices of their own, but come from the days the app stored. If you follow other devices, the old records stay.
 
+### Solar use, car charging and single devices
+
+- **Where the solar went** (Energy History): the day's solar split into what went into the battery, what charged the car, what was sold, and the rest, used at home. It is an estimate from the day's figures: the battery's charging from the grid is left out, and so is what the battery itself sold. Parts that add up to more than the day's solar are scaled down.
+- **Car charging** (Energy History): kWh for the last 7 days, this month and last month, and the solar part. Last month shows only when the history still holds its first day (62 days are kept).
+- **Each battery and charger** (Energy Flow): tap the battery or EV node. With two devices, the details list each one with its power, state, charge level (when the device reports one) and today's kWh. The node stays their sum.
+
 ## Flow cards
 
 | Card | Type | What it does |

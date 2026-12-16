@@ -25,10 +25,13 @@
     <!-- Figures of the tapped day (today until one is tapped) -->
     <div id="readout" class="readout" aria-live="polite"></div>
 
+    <section id="solar-use" class="peaks" hidden></section>
+
     <button id="table-toggle" class="toggle" type="button" aria-expanded="false"></button>
     <div id="table-wrap" class="table-wrap" hidden><table id="table"></table></div>
 
     <section id="day-peaks" class="peaks" hidden></section>
+    <section id="car-report" class="peaks" hidden></section>
     <section id="charges" class="peaks" hidden></section>
     <section id="peaks" class="peaks" hidden></section>
     <section id="battery" class="peaks" hidden></section>
@@ -59,6 +62,17 @@
         thisHour: 'This hour', average: 'used {value}', forecast: 'forecast {value}', monthPeaks: 'Top peaks this month',
         noPeaks: 'No full hour yet this month.', voltage: 'Grid voltage', voltageNow: 'now {value}', voltageMax: 'today max {value} at {time}',
         battery: 'Battery health', batteryPeriod: 'Last {days} days', efficiency: 'efficiency {value}', cycles: '{value} full cycles', dayPeaks: 'Today\'s peaks', peakSolar: 'Solar', peakUse: 'Use (home + EV)', peakImport: 'Bought', peakAt: '{value} at {time}', gaps: 'Values missing', gapsText: 'Values missing for {time}', charges: 'Latest charges', chargeSolar: '{value} solar', batteryWait: 'Shown after 7 full days of battery data.', missing_charged: 'too little charged to tell', missing_level: 'efficiency needs the battery charge level', missing_capacity: 'efficiency needs the battery capacity (Energy Flow widget settings)', missing_implausible: 'the meter values do not add up (check the capacity)',
+        solarUseTitle: 'Where the solar went',
+        useHome: 'Used at home',
+        useBattery: 'To the battery',
+        useCar: 'To the car',
+        useSold: 'Sold',
+        useLastDays: 'Last {days} days',
+        useNote: 'Estimated from the figures of each day.',
+        carTitle: 'Car charging',
+        carMonth: 'This month',
+        carLastMonth: 'Last month',
+        carSolar: '{value} from solar',
       },
       sv: {
         loading: 'Hämtar historik…', starting: 'HousePulse startar…', error: 'Kunde inte hämta historiken. Försöker igen strax…',
@@ -69,6 +83,17 @@
         thisHour: 'Den här timmen', average: 'hittills {value}', forecast: 'prognos {value}', monthPeaks: 'Månadens högsta toppar',
         noPeaks: 'Ingen hel timme ännu den här månaden.', voltage: 'Nätspänning', voltageNow: 'nu {value}', voltageMax: 'högst i dag {value} kl. {time}',
         battery: 'Batterihälsa', batteryPeriod: 'Senaste {days} dagarna', efficiency: 'verkningsgrad {value}', cycles: '{value} hela cykler', dayPeaks: 'Dagens toppar', peakSolar: 'Sol', peakUse: 'Förbrukning (hus + bil)', peakImport: 'Köpt', peakAt: '{value} kl. {time}', gaps: 'Värden saknas', gapsText: 'Värden saknas i {time}', charges: 'Senaste laddningarna', chargeSolar: '{value} sol', batteryWait: 'Visas efter 7 hela dagar med batteridata.', missing_charged: 'för lite laddat för att avgöra', missing_level: 'verkningsgraden kräver batteriets laddnivå', missing_capacity: 'verkningsgraden kräver batteriets kapacitet (inställningar i widgeten Energiflöde)', missing_implausible: 'mätarvärdena går inte ihop (kontrollera kapaciteten)',
+        solarUseTitle: 'Vart solelen gick',
+        useHome: 'Använd hemma',
+        useBattery: 'Till batteriet',
+        useCar: 'Till bilen',
+        useSold: 'Såld',
+        useLastDays: 'Senaste {days} dagarna',
+        useNote: 'Uppskattat från varje dags siffror.',
+        carTitle: 'Laddning av bilen',
+        carMonth: 'Denna månad',
+        carLastMonth: 'Förra månaden',
+        carSolar: '{value} från sol',
       },
       no: {
         loading: 'Henter historikk…', starting: 'HousePulse starter…', error: 'Kunne ikke hente historikken. Prøver igjen snart…',
@@ -79,6 +104,17 @@
         thisHour: 'Denne timen', average: 'så langt {value}', forecast: 'prognose {value}', monthPeaks: 'Månedens høyeste topper',
         noPeaks: 'Ingen hel time ennå denne måneden.', voltage: 'Nettspenning', voltageNow: 'nå {value}', voltageMax: 'høyest i dag {value} kl. {time}',
         battery: 'Batterihelse', batteryPeriod: 'Siste {days} dager', efficiency: 'virkningsgrad {value}', cycles: '{value} hele sykluser', dayPeaks: 'Dagens topper', peakSolar: 'Sol', peakUse: 'Forbruk (hus + bil)', peakImport: 'Kjøpt', peakAt: '{value} kl. {time}', gaps: 'Verdier mangler', gapsText: 'Verdier mangler i {time}', charges: 'Siste ladinger', chargeSolar: '{value} sol', batteryWait: 'Vises etter 7 hele dager med batteridata.', missing_charged: 'for lite ladet til å si noe', missing_level: 'virkningsgraden krever batteriets ladenivå', missing_capacity: 'virkningsgraden krever batteriets kapasitet (innstillinger i widgeten Energiflyt)', missing_implausible: 'målerverdiene går ikke opp (sjekk kapasiteten)',
+        solarUseTitle: 'Hvor solstrømmen gikk',
+        useHome: 'Brukt hjemme',
+        useBattery: 'Til batteriet',
+        useCar: 'Til bilen',
+        useSold: 'Solgt',
+        useLastDays: 'Siste {days} dager',
+        useNote: 'Anslått fra tallene for hver dag.',
+        carTitle: 'Lading av bilen',
+        carMonth: 'Denne måneden',
+        carLastMonth: 'Forrige måned',
+        carSolar: '{value} fra sol',
       },
       da: {
         loading: 'Henter historik…', starting: 'HousePulse starter…', error: 'Kunne ikke hente historikken. Prøver igen om lidt…',
@@ -89,6 +125,17 @@
         thisHour: 'Denne time', average: 'indtil nu {value}', forecast: 'prognose {value}', monthPeaks: 'Månedens højeste spidser',
         noPeaks: 'Ingen hel time endnu i denne måned.', voltage: 'Netspænding', voltageNow: 'nu {value}', voltageMax: 'højest i dag {value} kl. {time}',
         battery: 'Batterisundhed', batteryPeriod: 'Seneste {days} dage', efficiency: 'virkningsgrad {value}', cycles: '{value} hele cyklusser', dayPeaks: 'Dagens toppe', peakSolar: 'Sol', peakUse: 'Forbrug (hus + bil)', peakImport: 'Købt', peakAt: '{value} kl. {time}', gaps: 'Værdier mangler', gapsText: 'Værdier mangler i {time}', charges: 'Seneste opladninger', chargeSolar: '{value} sol', batteryWait: 'Vises efter 7 hele dage med batteridata.', missing_charged: 'for lidt opladet til at afgøre det', missing_level: 'virkningsgraden kræver batteriets ladeniveau', missing_capacity: 'virkningsgraden kræver batteriets kapacitet (indstillinger i widgetten Energiflow)', missing_implausible: 'målerværdierne stemmer ikke (tjek kapaciteten)',
+        solarUseTitle: 'Hvor solstrømmen gik hen',
+        useHome: 'Brugt hjemme',
+        useBattery: 'Til batteriet',
+        useCar: 'Til bilen',
+        useSold: 'Solgt',
+        useLastDays: 'Seneste {days} dage',
+        useNote: 'Skønnet ud fra hver dags tal.',
+        carTitle: 'Opladning af bilen',
+        carMonth: 'Denne måned',
+        carLastMonth: 'Sidste måned',
+        carSolar: '{value} fra sol',
       },
       de: {
         loading: 'Verlauf wird geladen…', starting: 'HousePulse startet…', error: 'Verlauf konnte nicht geladen werden. Neuer Versuch in Kürze…',
@@ -99,6 +146,17 @@
         thisHour: 'Diese Stunde', average: 'bisher {value}', forecast: 'Prognose {value}', monthPeaks: 'Höchste Spitzen diesen Monat',
         noPeaks: 'Noch keine volle Stunde in diesem Monat.', voltage: 'Netzspannung', voltageNow: 'jetzt {value}', voltageMax: 'heute max. {value} um {time}',
         battery: 'Speicherzustand', batteryPeriod: 'Letzte {days} Tage', efficiency: 'Wirkungsgrad {value}', cycles: '{value} Vollzyklen', dayPeaks: 'Spitzen heute', peakSolar: 'Solar', peakUse: 'Verbrauch (Haus + Auto)', peakImport: 'Bezogen', peakAt: '{value} um {time}', gaps: 'Werte fehlen', gapsText: 'Werte fehlen für {time}', charges: 'Letzte Ladevorgänge', chargeSolar: '{value} Solar', batteryWait: 'Wird nach 7 vollen Tagen mit Speicherdaten angezeigt.', missing_charged: 'zu wenig geladen für eine Aussage', missing_level: 'der Wirkungsgrad braucht den Ladestand des Speichers', missing_capacity: 'der Wirkungsgrad braucht die Speicherkapazität (Einstellungen im Widget Energiefluss)', missing_implausible: 'die Zählerwerte passen nicht zusammen (Kapazität prüfen)',
+        solarUseTitle: 'Wohin der Solarstrom ging',
+        useHome: 'Im Haus genutzt',
+        useBattery: 'In die Batterie',
+        useCar: 'Ins Auto',
+        useSold: 'Verkauft',
+        useLastDays: 'Letzte {days} Tage',
+        useNote: 'Geschätzt aus den Werten jedes Tages.',
+        carTitle: 'Laden des Autos',
+        carMonth: 'Dieser Monat',
+        carLastMonth: 'Letzter Monat',
+        carSolar: '{value} aus Solar',
       },
       nl: {
         loading: 'Geschiedenis laden…', starting: 'HousePulse start…', error: 'Kon de geschiedenis niet laden. Zo meteen opnieuw…',
@@ -109,6 +167,17 @@
         thisHour: 'Dit uur', average: 'tot nu {value}', forecast: 'verwacht {value}', monthPeaks: 'Hoogste pieken deze maand',
         noPeaks: 'Nog geen vol uur deze maand.', voltage: 'Netspanning', voltageNow: 'nu {value}', voltageMax: 'vandaag max. {value} om {time}',
         battery: 'Batterijgezondheid', batteryPeriod: 'Laatste {days} dagen', efficiency: 'rendement {value}', cycles: '{value} volledige cycli', dayPeaks: 'Pieken van vandaag', peakSolar: 'Zon', peakUse: 'Verbruik (huis + auto)', peakImport: 'Afgenomen', peakAt: '{value} om {time}', gaps: 'Waarden ontbreken', gapsText: 'Waarden ontbreken gedurende {time}', charges: 'Laatste laadsessies', chargeSolar: '{value} zon', batteryWait: 'Zichtbaar na 7 volle dagen met batterijgegevens.', missing_charged: 'te weinig geladen om iets te zeggen', missing_level: 'voor het rendement is het laadniveau van de batterij nodig', missing_capacity: 'voor het rendement is de batterijcapaciteit nodig (instellingen van de widget Energiestroom)', missing_implausible: 'de meterstanden kloppen niet (controleer de capaciteit)',
+        solarUseTitle: 'Waar de zonnestroom heen ging',
+        useHome: 'Thuis gebruikt',
+        useBattery: 'Naar de batterij',
+        useCar: 'Naar de auto',
+        useSold: 'Verkocht',
+        useLastDays: 'Laatste {days} dagen',
+        useNote: 'Geschat uit de cijfers van elke dag.',
+        carTitle: 'Laden van de auto',
+        carMonth: 'Deze maand',
+        carLastMonth: 'Vorige maand',
+        carSolar: '{value} uit zon',
       },
       fr: {
         date: 'Date',
@@ -149,6 +218,17 @@
         missing_level: 'le rendement nécessite le niveau de charge de la batterie',
         missing_capacity: 'le rendement nécessite la capacité de la batterie (réglages du widget Flux énergétique)',
         missing_implausible: 'les valeurs des compteurs ne concordent pas (vérifiez la capacité)',
+        solarUseTitle: 'Où est allé le solaire',
+        useHome: 'Utilisé à la maison',
+        useBattery: 'Vers la batterie',
+        useCar: 'Vers la voiture',
+        useSold: 'Vendu',
+        useLastDays: '{days} derniers jours',
+        useNote: 'Estimé à partir des chiffres de chaque jour.',
+        carTitle: 'Recharge de la voiture',
+        carMonth: 'Ce mois-ci',
+        carLastMonth: 'Le mois dernier',
+        carSolar: '{value} d’origine solaire',
       },
       es: {
         date: 'Fecha',
@@ -189,6 +269,17 @@
         missing_level: 'la eficiencia necesita el nivel de carga de la batería',
         missing_capacity: 'la eficiencia necesita la capacidad de la batería (ajustes del widget Flujo de energía)',
         missing_implausible: 'los valores del contador no cuadran (revisa la capacidad)',
+        solarUseTitle: 'Adónde fue la energía solar',
+        useHome: 'Usada en casa',
+        useBattery: 'A la batería',
+        useCar: 'Al coche',
+        useSold: 'Vendida',
+        useLastDays: 'Últimos {days} días',
+        useNote: 'Estimado a partir de las cifras de cada día.',
+        carTitle: 'Carga del coche',
+        carMonth: 'Este mes',
+        carLastMonth: 'El mes pasado',
+        carSolar: '{value} solar',
       },
       it: {
         date: 'Data',
@@ -229,6 +320,17 @@
         missing_level: 'il rendimento richiede il livello di carica della batteria',
         missing_capacity: 'il rendimento richiede la capacità della batteria (impostazioni del widget Flusso energetico)',
         missing_implausible: 'i valori del contatore non tornano (controlla la capacità)',
+        solarUseTitle: 'Dove è andato il solare',
+        useHome: 'Usata in casa',
+        useBattery: 'Alla batteria',
+        useCar: 'All’auto',
+        useSold: 'Venduta',
+        useLastDays: 'Ultimi {days} giorni',
+        useNote: 'Stimato dai dati di ogni giorno.',
+        carTitle: 'Ricarica dell’auto',
+        carMonth: 'Questo mese',
+        carLastMonth: 'Mese scorso',
+        carSolar: '{value} dal solare',
       },
       pl: {
         date: 'Data',
@@ -269,6 +371,17 @@
         missing_level: 'sprawność wymaga poziomu naładowania baterii',
         missing_capacity: 'sprawność wymaga pojemności baterii (ustawienia widżetu Przepływ energii)',
         missing_implausible: 'odczyty liczników się nie zgadzają (sprawdź pojemność)',
+        solarUseTitle: 'Dokąd trafiła energia słoneczna',
+        useHome: 'Zużyta w domu',
+        useBattery: 'Do baterii',
+        useCar: 'Do samochodu',
+        useSold: 'Sprzedana',
+        useLastDays: 'Ostatnie {days} dni',
+        useNote: 'Oszacowane z danych z każdego dnia.',
+        carTitle: 'Ładowanie samochodu',
+        carMonth: 'Ten miesiąc',
+        carLastMonth: 'Poprzedni miesiąc',
+        carSolar: '{value} ze słońca',
       },
     };
 
@@ -528,6 +641,81 @@
       const durationText = (minutes) => [minutes >= 60 ? `${Math.floor(minutes / 60)} h` : null,
         minutes % 60 || minutes < 60 ? `${Math.round(minutes % 60)} min` : null].filter(Boolean).join(' ');
 
+      /**
+       * Where one day's solar went (kWh): into the home battery, into the car, sold, and the rest
+       * used at home. The battery's charging from the grid and what it sold itself are not solar's.
+       * Parts that add up to more than the day's solar (rounding, meters that disagree) are scaled.
+       */
+      function solarParts(day) {
+        if (!(day.solar > 0) || typeof day.sold !== 'number') return null;
+        const battery = Math.max(0, (day.batteryCharged || 0) - (day.batteryFromGrid || 0));
+        const car = (day.ev || 0) * (day.evSolarShare || 0);
+        const sold = Math.max(0, day.sold - (day.batterySold || 0));
+        const sum = battery + car + sold;
+        const scale = sum > day.solar ? day.solar / sum : 1;
+        return {
+          home: day.solar - sum * scale, battery: battery * scale, car: car * scale, sold: sold * scale,
+        };
+      }
+      const USES = [['home', 'useHome'], ['battery', 'useBattery'], ['car', 'useCar'], ['sold', 'useSold']];
+
+      /** One bar in four colours with its figures under it. */
+      function solarBar(title, parts) {
+        const total = USES.reduce((all, [key]) => all + parts[key], 0);
+        const block = el('div', 'use');
+        const bar = el('div', 'use__bar');
+        const shown = USES.filter(([key]) => parts[key] >= 0.05);
+        bar.append(...shown.map(([key]) => {
+          const segment = el('span', `use__segment use--${key}`);
+          segment.style.flexGrow = String(parts[key]);
+          return segment;
+        }));
+        const legend = el('div', 'use__legend');
+        legend.append(...shown.map(([key, label]) => {
+          const item = el('span', `use__item use--${key}`);
+          item.append(el('span', null, t[label]), document.createTextNode(' '),
+            el('b', null, `${format('solar', parts[key])} · ${number((parts[key] / total) * 100, 0)} %`));
+          return item;
+        }));
+        block.append(el('p', 'peaks__line', title), bar, legend);
+        return block;
+      }
+
+      function renderSolarUse() {
+        const section = $('solar-use');
+        const day = data.days.find((d) => d.date === selected) || data.days[data.days.length - 1];
+        const withParts = data.days.map(solarParts).filter(Boolean);
+        section.hidden = !withParts.length;
+        if (section.hidden) return;
+        const sum = Object.fromEntries(USES.map(([key]) => [key, withParts.reduce((all, p) => all + p[key], 0)]));
+        const blocks = [el('p', 'peaks__title', t.solarUseTitle)];
+        const parts = solarParts(day);
+        if (parts) {
+          const today = data.days[data.days.length - 1].date;
+          blocks.push(solarBar(day.date === today ? t.today : dateText(day.date, { weekday: 'short', day: 'numeric', month: 'short' }), parts));
+        }
+        blocks.push(solarBar(t.useLastDays.replace('{days}', data.days.length), sum), el('p', 'peaks__line', t.useNote));
+        section.replaceChildren(...blocks);
+      }
+
+      /** The car's charging over the last week, this month and last month (see lib/EvReport.js). */
+      function renderCarReport() {
+        const section = $('car-report');
+        const report = data.evReport || {};
+        const rows = [['week', t.useLastDays.replace('{days}', 7)], ['month', t.carMonth], ['lastMonth', t.carLastMonth]]
+          .filter(([key]) => report[key]);
+        section.hidden = !rows.length;
+        if (section.hidden) return;
+        section.replaceChildren(el('p', 'peaks__title', t.carTitle), ...rows.map(([key, label]) => {
+          const { kwh, solarKwh, solarShare } = report[key];
+          const figures = [format('ev', kwh)];
+          if (solarShare !== null) figures.push(`${t.carSolar.replace('{value}', format('solar', solarKwh))} (${number(solarShare * 100, 0)} %)`);
+          const p = el('p', 'peaks__line');
+          p.append(el('span', null, label), document.createTextNode(' '), el('b', null, figures.join(' · ')));
+          return p;
+        }));
+      }
+
       /** When each of the latest charging sessions ran, its energy and its solar share. */
       function renderCharges() {
         const section = $('charges');
@@ -642,8 +830,10 @@
         $('readout').hidden = !anyHistory;
         $('table-toggle').hidden = !anyHistory;
         if (anyHistory) renderReadout();
+        renderSolarUse();
         renderTable();
         renderDayPeaks();
+        renderCarReport();
         renderCharges();
         renderPeaks();
         renderBattery();

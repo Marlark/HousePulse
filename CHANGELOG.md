@@ -10,6 +10,9 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ### Added
 
+- Energy History widget: **Where the solar went**, for the picked day and for the days shown: used at home, to the battery, to the car and sold. Estimated from the day's figures.
+- Energy History widget: **Car charging** for the last 7 days, this month and last month, with how much came from solar.
+- Energy Flow widget: with two batteries or two chargers, the details of the node list **each device** with its power, charge level and today's kWh.
 - New widget **Records**: the most solar in a day, the highest self-sufficiency and the most time in one day without buying from the grid, each with its date. Only days that HousePulse followed over both midnights count. The records are kept apart from the 62 days of the history, and the days that are stored when you install this version are counted at once.
 - New widget **Day Curve**: solar, home and grid over the day, one average per quarter hour, with a dotted line for now. Tap the chart for the values at a time. Grid below 0 means the home sells. Under the chart: today's bought, sold and solar kWh. Home is the use without the EV charger. Battery and EV charger lines can be shown with a tap on their name. Counting starts with this version, so the first whole curve comes after one day.
 - Energy Flow widget: a **second extra consumer** (for example a sauna next to the heat pump), bottom left with its own colour, line, name and icon. Its power is also taken off Home, in the live value and in the 24-hour curve, and its kWh show under *Today*. The settings are the same three as for the first one. When both are used, the solar part of the EV charger's power sits on the charger's line.

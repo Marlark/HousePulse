@@ -192,6 +192,7 @@
       <button id="details-close" class="details__close" type="button">✕</button>
     </header>
     <p id="details-today" class="details__today" hidden></p>
+    <div id="details-devices" class="details__devices" hidden></div>
     <p class="details__heading" id="details-chart-title"></p>
     <svg id="details-chart" class="details__chart" role="img" hidden></svg>
     <p id="details-readout" class="details__note" aria-live="polite" hidden></p>
@@ -1145,6 +1146,7 @@
       let detailsFailed = false;
       let drawnChart = ''; // what the chart shows, so live updates don't redraw it
       let drawnReads = '';
+      let drawnDevices = '';
 
       const detailOf = (id) => (details ? details.sources.find((s) => s.id === id) : null);
 
@@ -1203,6 +1205,70 @@
           }
         }
         return parts.length ? `${t.today}: ${parts.join(' · ')}` : '';
+      }
+
+      /**
+       * With two batteries or chargers, each one on its own: what it does now, its charge level and
+       * today's kWh. The node above stays their sum.
+       */
+      function deviceRows(role) {
+        if ((role !== 'battery' && role !== 'ev') || roleIds[role].length < 2) return [];
+        return roleIds[role].map((id) => {
+          const source = sources.get(id);
+          const reachable = !source.missing && source.available;
+          let watts = reachable && source.hasPower && typeof source.power === 'number' ? source.power : null;
+          if (watts !== null) watts = role === 'ev' ? Math.abs(watts) : watts * (invert.battery ? -1 : 1);
+          let state = null;
+          if (source.missing) state = t.missing;
+          else if (!source.available) state = t.offline;
+          else if (watts !== null) {
+            if (Math.abs(watts) < IDLE_THRESHOLD_W) state = t.idle;
+            else state = watts > 0 ? t.charging : t.discharging;
+          }
+          const soc = reachable && typeof source.soc === 'number' ? Math.round(Math.max(0, Math.min(100, source.soc))) : null;
+          const today = FlowLogic.aggregateToday(role, [source], invert);
+          let todayText = '';
+          if (today && role === 'ev') todayText = `${t.today}: ${formatKwh(today.in + today.out, today.approximate)}`;
+          else if (today) todayText = `${t.today}: ${t.todayBattery} ${formatKwh(today.in, today.approximate)} · ${t.todayDischarged} ${formatKwh(today.out, today.approximate)}`;
+          return {
+            name: source.name || id, power: watts === null ? '—' : formatPower(Math.abs(watts)), state: state || '', soc, today: todayText,
+          };
+        });
+      }
+
+      function renderDeviceRows(role) {
+        const rows = deviceRows(role);
+        const box = $('details-devices');
+        setHidden(box, !rows.length);
+        const key = JSON.stringify(rows);
+        if (key === drawnDevices) return;
+        drawnDevices = key;
+        const line = (className, left, right) => {
+          const el = document.createElement('div');
+          el.className = className;
+          const a = document.createElement('span');
+          a.textContent = left;
+          const b = document.createElement('span');
+          b.textContent = right;
+          el.append(a, b);
+          return el;
+        };
+        box.replaceChildren(...rows.map((row) => {
+          const block = document.createElement('div');
+          block.className = 'details__device';
+          block.append(line('details__device-head', row.name, row.power),
+            line('details__device-state', row.state, row.soc === null ? '' : `${row.soc} %`));
+          if (row.soc !== null) {
+            const level = document.createElement('div');
+            level.className = 'details__level';
+            const fill = document.createElement('div');
+            fill.style.width = `${row.soc}%`;
+            level.append(fill);
+            block.append(level);
+          }
+          if (row.today) block.append(line('details__device-state', row.today, ''));
+          return block;
+        }));
       }
 
       /** Which devices and which of their values the node reads, with the values as reported. */
@@ -1335,6 +1401,7 @@
           .filter(Boolean).join(' · ');
         setText($('details-today'), today);
         setHidden($('details-today'), !today);
+        renderDeviceRows(role);
 
         const curve = details ? detailCurve(role) : null;
         const hasCurve = Boolean(curve && curve.some((v) => v !== null));
@@ -1392,6 +1459,7 @@
         detailRole = detailRole === role ? null : role;
         drawnChart = '';
         drawnReads = '';
+        drawnDevices = '';
         render();
         updateHeight();
         if (detailRole) loadDetails();

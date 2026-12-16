@@ -879,3 +879,34 @@ test('an app that does not know the widget makes it subscribe in full again', as
   assert.ok(lights >= 1, 'it tried the light renewal first');
   assert.ok(full >= 2, 'the app said it does not know it: ' + full + ' full subscribes');
 });
+
+test('with two batteries the details list each one, and not with one', async () => {
+  const devices = {
+    ...DEVICES,
+    bat: snap('bat', {
+      power: 1600, soc: 86, today: { inKwh: 4.1, outKwh: 1.2, inSource: 'meter', outSource: 'meter' },
+    }),
+    bat2: snap('bat2', { power: -900, soc: 64 }),
+  };
+  const two = {
+    roles: { ...SUGGESTION.roles, battery: [{ id: 'bat', name: 'Garage' }, { id: 'bat2', name: 'Cellar' }] },
+  };
+  const base = api({ suggest: async () => two, subscribe: subscribeWith(devices) });
+  const details = (body) => Promise.resolve({ bucketMs: 900000, end: now(), sources: body.sourceIds.map((id) => ({ id, curve: Array(96).fill(null), meters: { in: null, out: null } })) });
+  const w = loadWidget({
+    settings: { battery_device: { id: 'bat', name: 'Garage' }, battery_device_2: { id: 'bat2', name: 'Cellar' } },
+    api: (apiPath, body) => (apiPath === '/details' ? details(body) : base(apiPath, body)),
+    language: 'en',
+  });
+  await wait(60);
+  const click = (role) => w.dom.window.document.querySelector(`[data-node="${role}"]`)
+    .dispatchEvent(new w.dom.window.MouseEvent('click', { bubbles: true }));
+  click('battery');
+  await wait(60);
+  const rows = [...w.dom.window.document.querySelectorAll('.details__device')].map((row) => row.textContent);
+  assert.strictEqual(rows.length, 2);
+  assert.match(rows[0], /1\.60 kW.*Charging.*86 %.*Today: Battery charged 4\.1 kWh · Discharged 1\.2 kWh/);
+  assert.match(rows[1], /900 W.*Discharging.*64 %/);
+  click('grid');
+  assert.strictEqual(w.isHidden('details-devices'), true);
+});
