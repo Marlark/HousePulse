@@ -804,7 +804,9 @@
       function renderBatteryEta(info) {
         const el = els.nodes.battery.eta;
         const capacity = toNumber(settings.battery_capacity) || 0;
-        const eta = info.configured && info.staleSince === null
+        // With two batteries their sizes are not known, and they may work against each other.
+        const one = roleIds.battery.filter((id) => sources.get(id).hasPower).length === 1;
+        const eta = one && info.configured && info.staleSince === null
           ? FlowLogic.batteryEta(info.soc, info.power, capacity, toNumber(settings.battery_reserve) || 0) : null;
         if (eta) {
           setText(el, (eta.full ? t.etaFull : t.etaEmpty).replace('{time}', formatTime(homeyNow() + eta.minutes * 60000)));

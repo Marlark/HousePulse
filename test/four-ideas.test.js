@@ -31,7 +31,7 @@ test('week against week: only figures that all 14 days have, today left out', ()
   for (let i = 1; i <= 14; i++) {
     const date = `2026-06-${String(i).padStart(2, '0')}`;
     history.record(date, {
-      solar: i <= 7 ? 10 : 12, bought: i === 3 ? null : 2, selfSufficiency: i <= 7 ? 0.5 : 0.7,
+      complete: 1, solar: i <= 7 ? 10 : 12, bought: i === 3 ? null : 2, selfSufficiency: i <= 7 ? 0.5 : 0.7,
     });
   }
   history.record('2026-06-15', { solar: 99 });
@@ -39,6 +39,8 @@ test('week against week: only figures that all 14 days have, today left out', ()
   assert.deepStrictEqual(compare.solar, { now: 84, before: 70 });
   assert.deepStrictEqual(compare.selfSufficiency, { now: 0.7, before: 0.5 });
   assert.strictEqual(compare.bought, null, 'one day is missing');
+  history.record('2026-06-02', { complete: 1, solar: 10, gapMinutes: 360 });
+  assert.strictEqual(weekCompare(history.list(62, '2026-06-15'), '2026-06-15'), null, 'a day cut short is not compared');
   assert.strictEqual(weekCompare(history.list(62, '2026-07-30'), '2026-07-30'), null);
 });
 
@@ -63,7 +65,12 @@ test('base load card: once a night, against the average of the week before', asy
   const listener = world.homey.flow.getTriggerCard('base_load_high').runListener;
   assert.strictEqual(await listener({ percent: 30 }, { rise: 50 }), true);
   assert.strictEqual(await listener({ percent: 60 }, { rise: 50 }), false);
-  assert.ok(home.homeState().baseAlarm, 'kept over a restart');
+  assert.strictEqual(home.homeState().baseAlarm.date, '2026-06-15', 'kept over a restart');
+
+  // After other devices were chosen, the earlier nights are not the usual ones.
+  home.baseAlarm = { date: null, since: '2026-06-13' };
+  home.checkBaseLoad(Date.now());
+  assert.strictEqual(fired().length, 1);
 });
 
 test('new record card: not for the first value, then when a finished day beats it', async () => {

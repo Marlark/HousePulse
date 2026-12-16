@@ -119,8 +119,9 @@ class HousePulseApp extends Homey.App {
     this.dayCurve = new DayCurve({ data: this.homey.settings.get(DAY_CURVE_SETTING) });
     // The best days so far (kept apart from the 62 days of the history).
     this.records = new Records({ data: this.homey.settings.get(RECORDS_SETTING) });
-    // The night the base load card has looked at, so it runs once per night.
-    this.baseAlarmDate = this.homey.settings.get(BASE_ALARM_SETTING) || null;
+    // For the base load card, so it runs once per night.
+    // { date, since }: the night looked at last, and the day the devices changed last.
+    this.baseAlarm = { date: null, since: null, ...this.homey.settings.get(BASE_ALARM_SETTING) };
     this.flowArgs = new Map(); // trigger card id -> the arguments the user's flows use
     this.voltageKeys = new Set(); // "<deviceId>|<capability>" currently read as grid voltage
     this.currentKeys = new Set(); // the same for the phase currents
@@ -399,6 +400,7 @@ class HousePulseApp extends Homey.App {
     if (newDay) {
       if (!this.isStarting) {
         step('close day', () => this.history.close(endedDate));
+        step('records', () => this.foldRecords(now)); // before the save below
         step('day summary', () => this.sendDaySummary(endedDate));
         // The ended day was added to its month by this tick (see recordHistory).
         if (endedDate.slice(0, 7) !== date.slice(0, 7)) step('month summary', () => this.sendMonthSummary(endedDate.slice(0, 7)));
