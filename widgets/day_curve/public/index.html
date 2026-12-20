@@ -80,8 +80,19 @@
       );
     });
 
+    /** Homey's language; a widget without it goes by the language of the phone or browser. */
+    function pickLanguage(Homey) {
+      let lang = null;
+      try {
+        if (Homey.i18n && typeof Homey.i18n.getLanguage === 'function') lang = Homey.i18n.getLanguage();
+      } catch (err) { /* older firmware: use the browser language */ }
+      lang = String(lang || navigator.language || 'en').slice(0, 2).toLowerCase();
+      if (lang === 'nb' || lang === 'nn') lang = 'no'; // browser codes for Norwegian
+      return LANGUAGES.includes(lang) ? lang : 'en';
+    }
+
     async function onHomeyReady(Homey) {
-      const lang = String(Homey.i18n && Homey.i18n.getLanguage ? Homey.i18n.getLanguage() : 'en').slice(0, 2);
+      const lang = pickLanguage(Homey);
       const t = STRINGS[await loadLanguage(lang)];
       const $ = (id) => document.getElementById(id);
       const el = (tag, className, text) => {

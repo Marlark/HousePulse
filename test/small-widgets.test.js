@@ -661,3 +661,14 @@ test('records: the app counts the stored days and the widget shows them', async 
   assert.match(w.$('#note').textContent, /Counted from.*2026/);
   assert.match(empty.$('#message').textContent, /No record yet/);
 });
+
+test('without a language from Homey the small widgets go by the browser', async () => {
+  for (const widget of ['base_load', 'compact_flow', 'day_curve', 'phase_current', 'records']) {
+    const html = fs.readFileSync(path.join(ROOT, widget, 'public', 'index.html'), 'utf8');
+    const dom = new JSDOM(html.replace(/<link rel="stylesheet"[^>]*>/, ''), { runScripts: 'dangerously', url: 'https://homey.local/widget/' });
+    open.push(dom);
+    Object.defineProperty(dom.window.navigator, 'language', { value: 'nb-NO' });
+    assert.strictEqual(dom.window.pickLanguage({}), 'no', widget);
+    assert.strictEqual(dom.window.pickLanguage({ i18n: { getLanguage: () => 'sv' } }), 'sv', widget);
+  }
+});
