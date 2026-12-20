@@ -44,6 +44,9 @@ Numren följer prioriteten. Förslaget är från 2026-12-01. Ordningen bygger p�
 | 27. Obalans mellan faserna | Ett flow-kort när en fas drar klart mer än de andra, till exempel när bilen laddar. | Litet | Förslag 2026-12-20. Kräver en mätare med ström per fas. |
 | 28. Säkerhetskopia av allt | En fil med rekord, månads- och årssummor och historik, för flytt till en ny Homey. Idag kan bara dagarna exporteras. | Medel | Förslag 2026-12-20. Återläsningen får inte skriva över något utan en tydlig kontroll. |
 | 29. Saknade värden i sammanfattningen | Dags- och veckosammanfattningen säger till när siffrorna är ofullständiga, så att man inte litar på en för låg siffra. | Litet | Förslag 2026-12-20. Historiken vet redan hur många minuter som saknas. |
+| 30. Laddningen i efterhand | Tryck på en tidigare laddning och se varifrån elen kom timme för timme: sol, nät och batteri. | Medel | Förslag 2026-12-20. Kräver att varje laddning sparas med mer detaljer än idag. |
+| 31. Flytta en värmekrävande förbrukare | Hur mycket såld sol som varmvatten eller pool hade kunnat använda den senaste veckan, i kWh. | Medel | Förslag 2026-12-20. En uppskattning efteråt, ingen styrning och inga priser. |
+| 32. "Vad har hänt?" | En kort veckolista i klartext: nytt rekord, högre grundlast, batteriet stod stilla, en enhet slutade rapportera. | Litet–medel | Förslag 2026-12-20. Händelseloggen finns redan, men allt i listan loggas inte idag. |
 
 ## Optimeringar
 
