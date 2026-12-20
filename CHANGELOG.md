@@ -8,6 +8,14 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+### Added
+
+- The diagnostics report counts the **home updates** and the time they take (`homeUpdates`, `homeUpdateMicros`, `homeUpdatesWithin1s`).
+
+### Fixed
+
+- Phase Current, Compact Energy, Base Load, Day Curve and Records widgets showed **English** when Homey did not tell the widget its language. They now go by the language of the phone or browser, like the other widgets.
+
 ## [1.3.0] – 2026-12-16
 
 ### Added

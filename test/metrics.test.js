@@ -135,3 +135,19 @@ test('the first widget after a quiet spell gets the next change even if it is sm
   await app.subscribeWidget({ instanceId: 'w2', sourceIds: [] });
   assert.strictEqual(app.lastVoltageShown, 'kept');
 });
+
+test('diagnostics count and time the home updates', async () => {
+  const grid = new FakeDevice({
+    id: 'g', name: 'Grid', class: 'other', capabilities: { measure_power: 100 }, driverId: 'homey:app:x:y',
+  });
+  const { app } = await createApp({ devices: [grid] });
+  const before = app.metrics.get('homeUpdates');
+  app.updateHome();
+  app.updateHome();
+  assert.strictEqual(app.metrics.get('homeUpdates'), before + 2);
+  const { total } = app.metrics.snapshot().counts.homeUpdateMicros;
+  assert.ok(Number.isInteger(total) && total >= 0, 'whole microseconds');
+  assert.ok(app.metrics.get('homeUpdatesWithin1s') >= 1, 'the second one came at once');
+  const report = await app.buildDiagnostics();
+  for (const name of ['homeUpdates', 'homeUpdateMicros', 'homeUpdatesWithin1s']) assert.ok(name in report.load.counts, name);
+});
