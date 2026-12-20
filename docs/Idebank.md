@@ -4,13 +4,15 @@ Idéer på nya funktioner. Ingen av dem bygger på elpris.
 
 Före nya idéer: samla in felrapporter och synpunkter om det som är [byggt och släppt som testversion](#byggt-och-släppt-som-testversion), i [tråden på Homey Community](https://community.homey.app/t/163021).
 
+**Innehåll:** [Prioritetslista](#prioritetslista) · [Kvar att bygga](#kvar-att-bygga) · [Optimeringar](#optimeringar) · [Byggt](#byggt-och-släppt-som-testversion)
+
 ## Prioritetslista
 
 En gemensam ordning för idéerna nedan och optimeringarna (O-numren), uppdaterad 2026-12-11. Ordningen bygger på nytta för användarna, litet arbete och låg risk. Idéer som inte står här väntar tills någon ber om dem.
 
 Listan från 2026-12-06 är byggd, se [Byggt och släppt som testversion](#byggt-och-släppt-som-testversion). Den här listan är ny och bygger på en genomgång av koden 2026-12-11, inte på önskemål från användare: ingen användare har ännu bett om något av det som står här. Gör om listan när tråden på Homey Community har gett synpunkter. Numren är samma som i tabellerna nedan.
 
-**Först, innan något nytt byggs:** samla in felrapporter om 1.2.10. Den versionen rättar flera fel i hur kWh räknas, och det är det som är viktigast att få bekräftat på riktiga hem.
+**Först, innan något nytt byggs:** få ut version 1.3.1 (med språkrättningen för de små widgetarna) och samla in felrapporter. Det viktigaste att få bekräftat på riktiga hem är att kWh räknas rätt.
 
 | Plats | Idé | Varför här | Arbete |
 |---|---|---|---|
@@ -26,27 +28,49 @@ Listan från 2026-12-06 är byggd, se [Byggt och släppt som testversion](#byggt
 
 ## Kvar att bygga
 
-Numren följer prioriteten. Förslaget är från 2026-12-01. Ordningen bygger på nytta, arbete och risk för fel. Arbetet är en grov uppskattning från idébeskrivningarna. Koden är inte genomgången för varje idé.
+Idéerna är ordnade efter område. Numren är namn på idéerna och säger inget om ordningen: den står i [prioritetslistan](#prioritetslista). Arbetet är en grov uppskattning från idébeskrivningarna. Koden är inte genomgången för varje idé. Ingen användare har ännu bett om någon av idéerna.
 
-| Idé | Beskrivning | Arbete | Varför den väntar |
+### Historik och uppföljning
+
+| Idé | Beskrivning | Arbete | Varför den väntar / notering |
 |---|---|---|---|
-| 10. Behåll historiken vid byte av mätare | När du byter elmätare eller växelriktare frågar appen om effekttoppar och spänningsmaximum ska följa med, i stället för att börja om. | Medel | Det är svårt att veta om den nya enheten mäter på samma sätt som den gamla. Det är ovanligt, och ett fel ger felaktiga toppar. |
-| 14. Annan produktion än sol | En nod för vindkraft eller mikro-kraftvärme, med egna kWh och med i självförsörjningen. Idag finns bara sol. | Medel | Sällsynt hos användarna. Självförsörjning och egenanvändning räknas idag bara på solen, och måste byggas om för en annan källa. |
-| 18. Importen ersätter en delvis dag | Importen låter en dag som redan finns vara. Den kunde i stället byta ut en dag som är ofullständig (appen startade mitt på dagen) mot en hel dag ur filen. | Litet | Går emot regeln att en lagrad dag aldrig ändras. Bör bara göras om användare ber om det, och med en tydlig kontroll först. |
-| 19. Fler "Och"-kort | "Solöverskottet är över X W" och "Bilen laddar från hembatteriet" som villkor. Idag finns bara tre villkorskort, så flows får svårt att kombinera HousePulse med andra appar, till exempel Grid Rewards och MelPump. | Litet | Förslag 2026-12-20. Ingen användare har bett om det. |
-| 20. Nollställ rekorden | En knapp i inställningarna, till exempel efter byte av mätare eller ett felaktigt värde. Idag sänks ett rekord aldrig. | Litet | Förslag 2026-12-20. Kräver en tydlig bekräftelse, eftersom rekorden inte går att få tillbaka. |
-| 21. Räckte batteriet natten? | Klockslaget då batteriet nådde reservnivån, och hur många nätter det räckte den senaste veckan. Hjälper den som funderar på batteriets storlek eller reserv. | Litet–medel | Förslag 2026-12-20. Idag sparas tiden under reservnivån, inte klockslaget. |
 | 22. Värmepumpen i historiken | Hur stor del av hemmets förbrukning som gick till de extra förbrukarna, dag för dag. Idag visas deras kWh bara för dagen. | Medel | Förslag 2026-12-20. Historiken behöver nya fält, och appen följer extra förbrukare bara i Energy Flow-widgeten. |
-| 23. Grid Rewards märks ut | Batteriets flöden och Dagens kurva visar när batteriet styrdes av en session i appen Tibber Grid Rewards. Läser den appens enheter, utan ny behörighet. Bara tillstånd och tider, inga pengar. | Medel | Förslag 2026-12-20. Hjälper bara den som har den appen, och den finns inte i butiken. HousePulse måste fungera lika bra utan den. |
 | 24. Månad för månad | Sol, köpt, sålt och billaddning per månad under ett år. Idag sparas dagar i 62 dagar, och bara summor för innevarande månad och år. | Medel | Förslag 2026-12-20. Börjar samlas från installationen. |
 | 25. Gårdagen i Dagens kurva | En svag linje för gårdagen bakom dagens, så att man ser vad som skiljer. | Litet–medel | Förslag 2026-12-20. Idag sparas bara dagens kurva. |
 | 26. Bästa timmarna för sol | När på dagen överskottet brukar vara störst, räknat på den senaste veckan. Hjälper vid val av tid för tvätt, pool eller billaddning. | Medel | Förslag 2026-12-20. Kräver att kurvorna sparas i flera dagar. Beskriver vad som har hänt och är ingen prognos. |
-| 27. Obalans mellan faserna | Ett flow-kort när en fas drar klart mer än de andra, till exempel när bilen laddar. | Litet | Förslag 2026-12-20. Kräver en mätare med ström per fas. |
-| 28. Säkerhetskopia av allt | En fil med rekord, månads- och årssummor och historik, för flytt till en ny Homey. Idag kan bara dagarna exporteras. | Medel | Förslag 2026-12-20. Återläsningen får inte skriva över något utan en tydlig kontroll. |
-| 29. Saknade värden i sammanfattningen | Dags- och veckosammanfattningen säger till när siffrorna är ofullständiga, så att man inte litar på en för låg siffra. | Litet | Förslag 2026-12-20. Historiken vet redan hur många minuter som saknas. |
-| 30. Laddningen i efterhand | Tryck på en tidigare laddning och se varifrån elen kom timme för timme: sol, nät och batteri. | Medel | Förslag 2026-12-20. Kräver att varje laddning sparas med mer detaljer än idag. |
 | 31. Flytta en värmekrävande förbrukare | Hur mycket såld sol som varmvatten eller pool hade kunnat använda den senaste veckan, i kWh. | Medel | Förslag 2026-12-20. En uppskattning efteråt, ingen styrning och inga priser. |
+| 21. Räckte batteriet natten? | Klockslaget då batteriet nådde reservnivån, och hur många nätter det räckte den senaste veckan. Hjälper den som funderar på batteriets storlek eller reserv. | Litet–medel | Förslag 2026-12-20. Idag sparas tiden under reservnivån, inte klockslaget. |
+
+### Bil och laddning
+
+| Idé | Beskrivning | Arbete | Varför den väntar / notering |
+|---|---|---|---|
+| 30. Laddningen i efterhand | Tryck på en tidigare laddning och se varifrån elen kom timme för timme: sol, nät och batteri. | Medel | Förslag 2026-12-20. Kräver att varje laddning sparas med mer detaljer än idag. |
+
+### Flow-kort och notiser
+
+| Idé | Beskrivning | Arbete | Varför den väntar / notering |
+|---|---|---|---|
+| 19. Fler "Och"-kort | "Solöverskottet är över X W" och "Bilen laddar från hembatteriet" som villkor. Idag finns bara tre villkorskort, så flows får svårt att kombinera HousePulse med andra appar, till exempel Grid Rewards och MelPump. | Litet | Förslag 2026-12-20. Ingen användare har bett om det. |
+| 27. Obalans mellan faserna | Ett flow-kort när en fas drar klart mer än de andra, till exempel när bilen laddar. | Litet | Förslag 2026-12-20. Kräver en mätare med ström per fas. |
+| 29. Saknade värden i sammanfattningen | Dags- och veckosammanfattningen säger till när siffrorna är ofullständiga, så att man inte litar på en för låg siffra. | Litet | Förslag 2026-12-20. Historiken vet redan hur många minuter som saknas. |
 | 32. "Vad har hänt?" | En kort veckolista i klartext: nytt rekord, högre grundlast, batteriet stod stilla, en enhet slutade rapportera. | Litet–medel | Förslag 2026-12-20. Händelseloggen finns redan, men allt i listan loggas inte idag. |
+
+### Data och underhåll
+
+| Idé | Beskrivning | Arbete | Varför den väntar / notering |
+|---|---|---|---|
+| 28. Säkerhetskopia av allt | En fil med rekord, månads- och årssummor och historik, för flytt till en ny Homey. Idag kan bara dagarna exporteras. | Medel | Förslag 2026-12-20. Återläsningen får inte skriva över något utan en tydlig kontroll. |
+| 18. Importen ersätter en delvis dag | Importen låter en dag som redan finns vara. Den kunde i stället byta ut en dag som är ofullständig (appen startade mitt på dagen) mot en hel dag ur filen. | Litet | Går emot regeln att en lagrad dag aldrig ändras. Bör bara göras om användare ber om det, och med en tydlig kontroll först. |
+| 20. Nollställ rekorden | En knapp i inställningarna, till exempel efter byte av mätare eller ett felaktigt värde. Idag sänks ett rekord aldrig. | Litet | Förslag 2026-12-20. Kräver en tydlig bekräftelse, eftersom rekorden inte går att få tillbaka. |
+| 10. Behåll historiken vid byte av mätare | När du byter elmätare eller växelriktare frågar appen om effekttoppar och spänningsmaximum ska följa med, i stället för att börja om. | Medel | Det är svårt att veta om den nya enheten mäter på samma sätt som den gamla. Det är ovanligt, och ett fel ger felaktiga toppar. |
+
+### Andra energikällor och appar
+
+| Idé | Beskrivning | Arbete | Varför den väntar / notering |
+|---|---|---|---|
+| 14. Annan produktion än sol | En nod för vindkraft eller mikro-kraftvärme, med egna kWh och med i självförsörjningen. Idag finns bara sol. | Medel | Sällsynt hos användarna. Självförsörjning och egenanvändning räknas idag bara på solen, och måste byggas om för en annan källa. |
+| 23. Grid Rewards märks ut | Batteriets flöden och Dagens kurva visar när batteriet styrdes av en session i appen Tibber Grid Rewards. Läser den appens enheter, utan ny behörighet. Bara tillstånd och tider, inga pengar. | Medel | Förslag 2026-12-20. Hjälper bara den som har den appen, och den finns inte i butiken. HousePulse måste fungera lika bra utan den. |
 
 ## Optimeringar
 
@@ -54,8 +78,8 @@ Idéer för att göra appen snabbare och lättare. Appen är redan väl optimera
 
 | Idé | Beskrivning | Arbete | Notering |
 |---|---|---|---|
-| O4. Skicka en signal i stället för att fråga | Historik- och batteri-widgetarna hämtar data varje minut, även när inget har ändrats. Appen kan skicka en signal när siffrorna ändras. | Medel | Mer kod än O2 för ungefär samma vinst. O2 är byggd: bygg den här bara om den inte räcker. |
 | O8. Samla hemuppdateringen | Varje värde från varje följd enhet kör åtta kontroller: effekttoppar, laddning, dagens toppar, solstopp och flödeskort. Kontrollerna körs högst en gång per sekund i stället. | Litet–medel | Effekttopparna räknas på tid och måste testas noga så att de inte blir fel. Mät först med diagnostikrapportens belastningssiffror. |
+| O4. Skicka en signal i stället för att fråga | Historik- och batteri-widgetarna hämtar data varje minut, även när inget har ändrats. Appen kan skicka en signal när siffrorna ändras. | Medel | Mer kod än O2 för ungefär samma vinst. O2 är byggd: bygg den här bara om den inte räcker. |
 
 **Mätning 2026-12-06** (en användare, 11 timmar, dashboarden sällan öppen):
 - Cirka 8 500 realtidsmeddelanden per dygn. Mer än 98 % skickades när ingen widget lyssnade. Därför byggdes O6.
@@ -110,7 +134,7 @@ Byggt 2026-12-07 och släppt i 1.2.7:
 - **CSV-exporten** har tre nya kolumner sist: tid utan nät, batteriets lägsta nivå och tid under reservnivån.
 - **Batteriet står stilla** använder reservnivån från Energy Flow-widgeten som gräns för "nästan tomt" (upp till 2 procentenheter över), och 10 % utan reservnivå.
 
-Byggt 2026-12-11, efter 1.2.10 (ännu inte släppt):
+Byggt 2026-12-11, efter 1.2.10 (med i version 1.3.0, som inte är publicerad i butiken):
 
 - **Lätt förnyelse (O7):** Energy Flow säger varje minut bara "jag är kvar". Månads- och årssummorna och jämförelsen med igår följer med i svaret. Hela förnyelsen körs var femte minut, när widgeten visas igen och när appen inte känner widgeten, till exempel efter en omstart.
 - **Svaret sparas en kort stund (O2):** Historik- och batteri-widgetarna får samma svar i 30 sekunder, och det slängs vid varje ny sparning av siffrorna. Appen sparar inte historiken igen om det gjordes för mindre än 30 sekunder sedan.
