@@ -8,23 +8,22 @@ Före nya idéer: samla in felrapporter och synpunkter om det som är [byggt och
 
 ## Prioritetslista
 
-En gemensam ordning för idéerna nedan och optimeringarna (O-numren), uppdaterad 2026-12-11. Ordningen bygger på nytta för användarna, litet arbete och låg risk. Idéer som inte står här väntar tills någon ber om dem.
-
-Listan från 2026-12-06 är byggd, se [Byggt och släppt som testversion](#byggt-och-släppt-som-testversion). Den här listan är ny och bygger på en genomgång av koden 2026-12-11, inte på önskemål från användare: ingen användare har ännu bett om något av det som står här. Gör om listan när tråden på Homey Community har gett synpunkter. Numren är samma som i tabellerna nedan.
+En gemensam ordning för idéerna nedan och optimeringarna (O-numren), uppdaterad 2026-12-20. Ordningen bygger på nytta för användarna, litet arbete och låg risk, och på att HousePulse ska vara tydligt om hur elen fördelas. Den bygger på egna bedömningar, inte på önskemål från användare. Gör om listan när tråden på Homey Community har gett synpunkter.
 
 **Först, innan något nytt byggs:** få ut version 1.3.1 (med språkrättningen för de små widgetarna) och samla in felrapporter. Det viktigaste att få bekräftat på riktiga hem är att kWh räknas rätt.
 
 | Plats | Idé | Varför här | Arbete |
 |---|---|---|---|
-| 1 | **O8. Samla hemuppdateringen** | Mät först med diagnostikrapportens belastningssiffror. Effekttopparna räknas på tid och måste testas noga. Datumformateraren är redan gjord en gång per tidszon (1.2.10), så vinsten kan vara mindre än den var. | Litet–medel |
-| 2 | **O4. Skicka en signal i stället för att fråga** | Mer kod än O2 för ungefär samma vinst. O2 är byggd: bygg den här bara om den inte räcker. | Medel |
-| 3 | **10. Behåll historiken vid byte av mätare** | Ovanligt, och ett fel ger felaktiga toppar. | Medel |
-| 4 | **14. Annan produktion än sol** | Sällsynt, och självförsörjningen måste byggas om för en annan källa. | Medel |
+| 1 | **29. Saknade värden i sammanfattningen** | En för låg siffra utan förklaring får användaren att tvivla på allt annat. Historiken vet redan vad som saknas. | Litet |
+| 2 | **19. Fler "Och"-kort** | Små kort som gör att flows kan kombinera HousePulse med andra appar. | Litet |
+| 3 | **24. Månad för månad** | Samlas först från installationen: ju tidigare den byggs, desto förr finns ett helt år. | Medel |
+| 4 | **20. Nollställ rekorden** | Idag kan ett felaktigt rekord inte tas bort. | Litet |
+| 5 | **28. Säkerhetskopia av allt** | Skyddar det som appen har samlat. Större nytta när månaderna (24) sparas. | Medel |
+| 6 | **21. Räckte batteriet natten?** | Gräver djupare i batteriet, som är appens kärna. | Litet–medel |
 
-**Hur ordningen är satt**
-- Dagens kurva (tidigare plats 1) är byggd, se nedan.
-- Plats 1–4 väntar tills någon ber om dem eller tills mätningar visar ett behov.
-- Optimeringarna O1, O2, O3, O6, O7, O9, O10 och O11 är byggda och står inte med. O2, O3 och O7 byggdes 2026-12-11 och är inte mätta på riktiga hem än, se [Byggt och släppt som testversion](#byggt-och-släppt-som-testversion).
+**Väntar på mätning:** O8 (räknarna i diagnostikrapporten är inlagda 2026-12-20) och O4 (anropen från widgetarna räknas redan). Visar siffrorna att vinsten är liten stryks de.
+
+**Övriga idéer** väntar tills någon ber om dem.
 
 ## Kvar att bygga
 
