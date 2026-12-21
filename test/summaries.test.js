@@ -332,12 +332,6 @@ test('details API: curves and the kWh meters read, saved with the app\'s state',
   assert.ok(result.sources[1].curve.every((v) => v === null));
   app.saveState();
   assert.ok(homey.settings.get('powerHistory').grid.length >= 2);
-  const saved = JSON.stringify(homey.settings.get('powerHistory'));
-  await pass(5);
-  app.saveState();
-  assert.strictEqual(JSON.stringify(homey.settings.get('powerHistory')), saved, 'at most once an hour');
-  app.saveState({ stopping: true });
-  assert.notStrictEqual(JSON.stringify(homey.settings.get('powerHistory')), saved, 'and when stopping');
   await assert.rejects(api.details({ homey, body: {} }));
 });
 

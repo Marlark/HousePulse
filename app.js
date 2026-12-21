@@ -1,6 +1,7 @@
 'use strict';
 
 const Homey = require('homey');
+const StopFile = require('./lib/StopFile');
 const EnergyLedger = require('./lib/EnergyLedger');
 const SolarSplit = require('./lib/SolarSplit');
 const EventLog = require('./lib/EventLog');
@@ -27,10 +28,10 @@ const DayGaps = require('./lib/DayGaps');
 const DaySnapshots = require('./lib/DaySnapshots');
 const {
   MAX_SOURCES_PER_INSTANCE, MAX_SOURCE_ID_LENGTH, INSTANCE_TTL_MS, SOURCE_RETENTION_MS,
-  TICK_INTERVAL_MS, SAVE_INTERVAL_MS, HOURLY_SAVE_KEYS, HOURLY_SAVE_MS, MAX_RECENT_ERRORS, HOUR_MS, EVENT_LOG_SETTING, DEBUG_ENABLED,
+  TICK_INTERVAL_MS, SAVE_INTERVAL_MS, HOURLY_SAVE_KEYS, HOURLY_SAVE_MS, CURVE_SAVE_KEYS, CURVE_SAVE_MS, MAX_RECENT_ERRORS, HOUR_MS, EVENT_LOG_SETTING, DEBUG_ENABLED,
   DEBUG_STATUS_INTERVAL_MS, NONE_ID, HOME_SETUP_SETTING, PEAKS_SETTING, VOLTAGE_SETTING, HISTORY_SETTING,
   CHARGE_SETTING, POWER_HISTORY_SETTING, CURRENT_SETTING, CHARGE_LOG_SETTING, PERIOD_TOTALS_SETTING, BATTERY_NIGHT_SETTING,
-  DAY_PEAKS_SETTING, DAY_GAPS_SETTING, DAY_SNAPSHOTS_SETTING, CAPACITY_SETTING, BASE_LOAD_SETTING, PHASE_HISTORY_SETTING, DAY_CURVE_SETTING, RECORDS_SETTING, BASE_ALARM_SETTING,
+  DAY_PEAKS_SETTING, DAY_GAPS_SETTING, DAY_SNAPSHOTS_SETTING, CAPACITY_SETTING, BASE_LOAD_SETTING, PHASE_HISTORY_SETTING, DAY_CURVE_SETTING, RECORDS_SETTING, BASE_ALARM_SETTING, STOPPED_SETTING,
 } = require('./lib/app/constants');
 
 // The app's methods, one module per responsibility (see the header of each file).
@@ -74,6 +75,13 @@ class HousePulseApp extends Homey.App {
 
   async onInit() {
     this.apiPromise = null;
+    // What the last stop wrote to the file is at least as new as the settings: take it first.
+    this.userdataDir = this.userdataDir || '/userdata';
+    const stopFile = StopFile.take(this.userdataDir);
+    for (const [key, value] of Object.entries(stopFile ? stopFile.state : {})) this.homey.settings.set(key, value);
+    // Did Homey let the app stop (and save) the last time? Shown in the diagnostics report.
+    const stoppedAt = this.homey.settings.get(STOPPED_SETTING);
+    if (stoppedAt) this.homey.settings.set(STOPPED_SETTING, null);
     this.metrics = new Metrics(); // how much work the app does (diagnostics report)
     // Right after a start no widget has subscribed yet, but open ones still listen: send anyway
     // until they have had time to subscribe again.
@@ -154,6 +162,9 @@ class HousePulseApp extends Homey.App {
     this.createFreeCurrentToken();
     this.tickTimer = this.homey.setInterval(() => this.onTick(), TICK_INTERVAL_MS);
     this.saveTimer = this.homey.setInterval(() => this.saveState({ scheduled: true }), SAVE_INTERVAL_MS);
+    this.curveTimer = this.homey.setInterval(() => this.saveState({ only: CURVE_SAVE_KEYS }), CURVE_SAVE_MS);
+
+    this.homey.on('unload', () => this.saveAtStop());
 
     if (DEBUG_ENABLED) {
       this.debugStats = {
@@ -176,6 +187,10 @@ class HousePulseApp extends Homey.App {
     // Wait for the apps the user depends on, then resume listening to sources from before the
     // restart. Runs in the background: onInit() must return quickly or Homey thinks we hang.
     this.startup = {
+      cleanStopAt: stoppedAt ? new Date(stoppedAt).toISOString() : null,
+      // The same for the file written at the stop: set while cleanStopAt is not means the app was
+      // told to stop, but its settings did not reach storage.
+      stopFileAt: stopFile ? new Date(stopFile.at).toISOString() : null,
       state: 'waiting', startedAt: Date.now(), readyAt: null, waitedFor: [], waitedMs: 0, timedOut: false, pending: [],
     };
     this.startupPromise = this.waitForDependencies()
@@ -188,16 +203,33 @@ class HousePulseApp extends Homey.App {
     this.log('HousePulse initialized');
   }
 
+  /**
+   * The last save before the app goes away. From both onUninit() and Homey's 'unload' event, as
+   * it is not documented which of them a stop for an install or a Homey update gets to.
+   */
+  saveAtStop() {
+    try {
+      this.ledger.tick();
+      this.updateSplit();
+      this.updatePeaks();
+    } catch (err) {
+      this.error('Could not count up to the stop:', err.message); // save what there is anyway
+    }
+    // The file first: it is written at once.
+    const failed = StopFile.write(this.userdataDir, this.currentState());
+    if (failed) this.error('Could not write the stop file:', failed);
+    this.saveState();
+    this.homey.settings.set(STOPPED_SETTING, Date.now());
+  }
+
   async onUninit() {
     this.homey.clearInterval(this.tickTimer);
     this.homey.clearInterval(this.saveTimer);
+    this.homey.clearInterval(this.curveTimer);
     this.clearFreeCurrent();
     if (this.debugTimer) this.homey.clearInterval(this.debugTimer);
 
-    this.ledger.tick();
-    this.updateSplit();
-    this.updatePeaks();
-    this.saveState({ stopping: true });
+    this.saveAtStop();
     for (const deviceId of [...this.watchers.keys()]) {
       await this.destroyWatcher(deviceId);
     }
@@ -440,13 +472,25 @@ class HousePulseApp extends Homey.App {
     });
   }
 
+  /** Everything that is saved: settings key -> value. */
+  currentState() {
+    return {
+      ledger: this.ledger.toJSON(),
+      trackedDevices: this.tracked,
+      solarSplit: this.split.toJSON(),
+      [EVENT_LOG_SETTING]: this.eventLog.toJSON(),
+      ...this.homeState(),
+    };
+  }
+
   /**
    * Persist today's totals and the tracked sources, but only what actually changed since the
    * last save: every write ends up in Homey's flash storage.
    * `scheduled`: the 15-minute timer. It writes the keys in HOURLY_SAVE_KEYS at most once an hour.
+   * `only`: write just these keys (the curves, on their own timer).
    * Other saves (a new day, a stop) write every change at once.
    */
-  saveState({ stopping = false, scheduled = false } = {}) {
+  saveState({ scheduled = false, only = null } = {}) {
     try {
       // Drop ledger entries of released sources once their day is over.
       this.ledger.pruneReleased((sourceId) => sourceId in this.tracked);
@@ -456,22 +500,12 @@ class HousePulseApp extends Homey.App {
         if (!this.split.entries.has(key)) this.lastEmittedSplit.delete(key);
       }
 
-      const state = {
-        ledger: this.ledger.toJSON(),
-        trackedDevices: this.tracked,
-        solarSplit: this.split.toJSON(),
-        [EVENT_LOG_SETTING]: this.eventLog.toJSON(),
-        ...this.homeState(),
-      };
+      const state = this.currentState();
       const now = Date.now();
       if (!this.hourlySavedAt) this.hourlySavedAt = new Map(); // key -> when it was last written
       for (const [key, value] of Object.entries(state)) {
         const json = JSON.stringify(value);
-        if (json === this.savedJson[key]) continue;
-        if (key === POWER_HISTORY_SETTING && !stopping) {
-          if (now - (this.powerHistorySavedAt || 0) < HOUR_MS) continue;
-          this.powerHistorySavedAt = now;
-        }
+        if ((only && !only.has(key)) || json === this.savedJson[key]) continue;
         if (HOURLY_SAVE_KEYS.has(key)) {
           if (scheduled && now - (this.hourlySavedAt.get(key) || 0) < HOURLY_SAVE_MS) continue;
           this.hourlySavedAt.set(key, now);

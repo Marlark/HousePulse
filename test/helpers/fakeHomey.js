@@ -110,6 +110,7 @@ async function createApp({
   apps = {}, // id -> { id, name, state, enabled }; tests may change states later
   homeMeters = [], // the paired home meter devices (objects with report())
   dayDevices = [], // the paired "today's figures" devices (objects with report())
+  userdataDir = 'no-such-folder', // the app's /userdata
 } = {}) {
   const byId = Object.fromEntries(devices.map((d) => [d.id, d]));
   const apiCalls = { getDevices: 0 };
@@ -167,6 +168,9 @@ async function createApp({
   const homey = {
     manifest: { id: 'io.github.marlark.housepulse', version: '1.0.0' },
     version: '12.2.0',
+    // Homey's own events ('unload'): tests call `homey.listeners.unload()`.
+    listeners: {},
+    on(event, fn) { this.listeners[event] = fn; },
     platform: 'local',
     platformVersion: 2,
     settings: {
@@ -217,6 +221,7 @@ async function createApp({
   const HousePulseApp = require('../../app');
   const app = new HousePulseApp();
   app.homey = homey;
+  app.userdataDir = userdataDir;
   homey.app = app; // like Homey: api.js reaches the app through homey.app
   await app.onInit();
   await flush();

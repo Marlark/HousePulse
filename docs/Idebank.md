@@ -149,3 +149,10 @@ Byggt 2026-12-21, inte släppt än:
 - **Säkerhetskopia av allt (28):** historik, månads- och årssummor och rekord. Återläsningen kontrolleras först, ändrar ingen lagrad dag och räknar ingen dag två gånger.
 - **Räckte batteriet natten? (21):** i Energy History-widgeten, och två nya kolumner i CSV-exporten. Natten är 18:00–08:00.
 - **Grid Rewards märks ut (23):** Dagens kurva skuggar när appen Tibber Grid Rewards styrde hembatteriet, och Batteriets flöden visar hur länge. Bara batteriets tillstånd läses.
+
+Byggt 2026-12-21 (inte släppt):
+
+- **Hål i kurvorna efter installation eller Homey-uppdatering:** dagskurvan och 24-timmarskurvorna sparades en gång i timmen och räknade med sparningen vid stopp. De sparas nu var femte minut. Möjligt nästa steg: fyll även själva stopptiden från Homeys Insights efter start.
+
+- **Historik vid omstart:** dagens kWh nollställdes om en enhet inte var klar när appen startade. Rättat. Öppet: vid en omstart av Homey är det inte känt om appen får stoppa rent (om inte kan upp till en timme av dagens räkning försvinna). Fältet `startup.cleanStopAt` i diagnostikrapporten visar det efter nästa omstart.
+- **Bekräftat 2026-12-21 (Homey 13.7.0):** vid `homey app install` anropas appen vid stopp, men `settings.set` då går förlorat (`cleanStopAt` tomt, `stopFileAt` satt). Filen i `/userdata` räddar läget. Inte kontrollerat: omstart av Homey och firmware-uppgradering. Om filen räcker även där kan femminuterssparningen av kurvorna glesas ut.

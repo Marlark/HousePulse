@@ -23,6 +23,10 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ### Fixed
 
+- The day curve and the 24-hour curves could have a hole of up to an hour after an install or a Homey update. They are now saved every 5 minutes instead of once an hour.
+- Today's kWh of a device could drop to 0 when HousePulse started before the device was ready, for example after a restart of Homey. The total is now kept.
+- What HousePulse had counted could be lost when it was stopped. It is now also written to a file at the stop, and saved on Homey's stop event.
+- The diagnostics report says when the app last stopped cleanly (`startup.cleanStopAt` for the settings, `startup.stopFileAt` for the file; empty if not).
 - The flow card for a **solar surplus** did not run while the home battery had been at rest for more than half an hour (for example when it is full), because a battery then sends no new value.
 
 ## [1.3.1] – 2026-12-20
