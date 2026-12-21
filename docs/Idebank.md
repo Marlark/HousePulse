@@ -8,18 +8,9 @@ Före nya idéer: samla in felrapporter och synpunkter om det som är [byggt och
 
 ## Prioritetslista
 
-En gemensam ordning för idéerna nedan och optimeringarna (O-numren), uppdaterad 2026-12-20. Ordningen bygger på nytta för användarna, litet arbete och låg risk, och på att HousePulse ska vara tydligt om hur elen fördelas. Den bygger på egna bedömningar, inte på önskemål från användare. Gör om listan när tråden på Homey Community har gett synpunkter.
+Listan är tom. De sex idéer som stod här (29, 19, 24, 20, 28 och 21) byggdes 2026-12-21, se [Byggt](#byggt-och-släppt-som-testversion). Gör en ny ordning när tråden på Homey Community har gett synpunkter.
 
-**Först, innan något nytt byggs:** få ut version 1.3.1 (med språkrättningen för de små widgetarna) och samla in felrapporter. Det viktigaste att få bekräftat på riktiga hem är att kWh räknas rätt.
-
-| Plats | Idé | Varför här | Arbete |
-|---|---|---|---|
-| 1 | **29. Saknade värden i sammanfattningen** | En för låg siffra utan förklaring får användaren att tvivla på allt annat. Historiken vet redan vad som saknas. | Litet |
-| 2 | **19. Fler "Och"-kort** | Små kort som gör att flows kan kombinera HousePulse med andra appar. | Litet |
-| 3 | **24. Månad för månad** | Samlas först från installationen: ju tidigare den byggs, desto förr finns ett helt år. | Medel |
-| 4 | **20. Nollställ rekorden** | Idag kan ett felaktigt rekord inte tas bort. | Litet |
-| 5 | **28. Säkerhetskopia av allt** | Skyddar det som appen har samlat. Större nytta när månaderna (24) sparas. | Medel |
-| 6 | **21. Räckte batteriet natten?** | Gräver djupare i batteriet, som är appens kärna. | Litet–medel |
+**Först, innan något nytt byggs:** samla in felrapporter. Det viktigaste att få bekräftat på riktiga hem är att kWh räknas rätt.
 
 **Strukna efter mätning 2026-12-21:** O8 och O4, se [Optimeringar](#optimeringar).
 
@@ -34,11 +25,9 @@ Idéerna är ordnade efter område. Numren är namn på idéerna och säger inge
 | Idé | Beskrivning | Arbete | Varför den väntar / notering |
 |---|---|---|---|
 | 22. Värmepumpen i historiken | Hur stor del av hemmets förbrukning som gick till de extra förbrukarna, dag för dag. Idag visas deras kWh bara för dagen. | Medel | Förslag 2026-12-20. Historiken behöver nya fält, och appen följer extra förbrukare bara i Energy Flow-widgeten. |
-| 24. Månad för månad | Sol, köpt, sålt och billaddning per månad under ett år. Idag sparas dagar i 62 dagar, och bara summor för innevarande månad och år. | Medel | Förslag 2026-12-20. Börjar samlas från installationen. |
 | 25. Gårdagen i Dagens kurva | En svag linje för gårdagen bakom dagens, så att man ser vad som skiljer. | Litet–medel | Förslag 2026-12-20. Idag sparas bara dagens kurva. |
 | 26. Bästa timmarna för sol | När på dagen överskottet brukar vara störst, räknat på den senaste veckan. Hjälper vid val av tid för tvätt, pool eller billaddning. | Medel | Förslag 2026-12-20. Kräver att kurvorna sparas i flera dagar. Beskriver vad som har hänt och är ingen prognos. |
 | 31. Flytta en värmekrävande förbrukare | Hur mycket såld sol som varmvatten eller pool hade kunnat använda den senaste veckan, i kWh. | Medel | Förslag 2026-12-20. En uppskattning efteråt, ingen styrning och inga priser. |
-| 21. Räckte batteriet natten? | Klockslaget då batteriet nådde reservnivån, och hur många nätter det räckte den senaste veckan. Hjälper den som funderar på batteriets storlek eller reserv. | Litet–medel | Förslag 2026-12-20. Idag sparas tiden under reservnivån, inte klockslaget. |
 
 ### Bil och laddning
 
@@ -50,18 +39,14 @@ Idéerna är ordnade efter område. Numren är namn på idéerna och säger inge
 
 | Idé | Beskrivning | Arbete | Varför den väntar / notering |
 |---|---|---|---|
-| 19. Fler "Och"-kort | "Solöverskottet är över X W" och "Bilen laddar från hembatteriet" som villkor. Idag finns bara tre villkorskort, så flows får svårt att kombinera HousePulse med andra appar, till exempel Grid Rewards och MelPump. | Litet | Förslag 2026-12-20. Ingen användare har bett om det. |
 | 27. Obalans mellan faserna | Ett flow-kort när en fas drar klart mer än de andra, till exempel när bilen laddar. | Litet | Förslag 2026-12-20. Kräver en mätare med ström per fas. |
-| 29. Saknade värden i sammanfattningen | Dags- och veckosammanfattningen säger till när siffrorna är ofullständiga, så att man inte litar på en för låg siffra. | Litet | Förslag 2026-12-20. Historiken vet redan hur många minuter som saknas. |
 | 32. "Vad har hänt?" | En kort veckolista i klartext: nytt rekord, högre grundlast, batteriet stod stilla, en enhet slutade rapportera. | Litet–medel | Förslag 2026-12-20. Händelseloggen finns redan, men allt i listan loggas inte idag. |
 
 ### Data och underhåll
 
 | Idé | Beskrivning | Arbete | Varför den väntar / notering |
 |---|---|---|---|
-| 28. Säkerhetskopia av allt | En fil med rekord, månads- och årssummor och historik, för flytt till en ny Homey. Idag kan bara dagarna exporteras. | Medel | Förslag 2026-12-20. Återläsningen får inte skriva över något utan en tydlig kontroll. |
 | 18. Importen ersätter en delvis dag | Importen låter en dag som redan finns vara. Den kunde i stället byta ut en dag som är ofullständig (appen startade mitt på dagen) mot en hel dag ur filen. | Litet | Går emot regeln att en lagrad dag aldrig ändras. Bör bara göras om användare ber om det, och med en tydlig kontroll först. |
-| 20. Nollställ rekorden | En knapp i inställningarna, till exempel efter byte av mätare eller ett felaktigt värde. Idag sänks ett rekord aldrig. | Litet | Förslag 2026-12-20. Kräver en tydlig bekräftelse, eftersom rekorden inte går att få tillbaka. |
 | 10. Behåll historiken vid byte av mätare | När du byter elmätare eller växelriktare frågar appen om effekttoppar och spänningsmaximum ska följa med, i stället för att börja om. | Medel | Det är svårt att veta om den nya enheten mäter på samma sätt som den gamla. Det är ovanligt, och ett fel ger felaktiga toppar. |
 
 ### Andra energikällor och appar
@@ -155,3 +140,12 @@ Byggt 2026-12-11, efter 1.2.10 (med i version 1.3.0, som inte är publicerad i b
 - **Vecka mot vecka** (Energihistorik): de senaste 7 avslutade dagarna mot de 7 före, för sol, köpt, sålt och självförsörjning.
 - **Flödeskort för grundlast och rekord:** ett kort när nattens grundlast har stigit jämfört med veckan före, och ett när en dag slår ett rekord.
 - **Veckosammanfattning:** ett flödeskort som körs natten mot måndag med en färdig text att skicka som notis.
+
+Byggt 2026-12-21, inte släppt än:
+
+- **Saknade värden i sammanfattningen (29):** dags- och veckosammanfattningen säger till när siffrorna är ofullständiga.
+- **Två nya "Och"-kort (19):** solöverskottet är över X W, och hembatteriet ger bilen mer än X W.
+- **Månad för månad (24):** en tabell i Energy History-widgeten. Appen sparade redan 25 månader, så bara visningen behövde byggas.
+- **Nollställ rekorden (20):** en knapp under Verktyg. Räkningen börjar om från nästa dag.
+- **Säkerhetskopia av allt (28):** historik, månads- och årssummor och rekord. Återläsningen kontrolleras först, ändrar ingen lagrad dag och räknar ingen dag två gånger.
+- **Räckte batteriet natten? (21):** i Energy History-widgeten, och två nya kolumner i CSV-exporten. Natten är 18:00–08:00.

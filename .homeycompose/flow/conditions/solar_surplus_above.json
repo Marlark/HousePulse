@@ -1,0 +1,71 @@
+{
+  "title": {
+    "en": "Solar surplus !{{is|is not}} above a level right now",
+    "sv": "Solöverskottet !{{är|är inte}} över en gräns just nu",
+    "no": "Soloverskuddet !{{er|er ikke}} over en grense akkurat nå",
+    "da": "Soloverskuddet !{{er|er ikke}} over en grænse lige nu",
+    "de": "Der Solarüberschuss !{{ist|ist nicht}} gerade über einem Grenzwert",
+    "nl": "Het zonne-overschot !{{is|is niet}} nu boven een grens",
+    "fr": "Le surplus solaire !{{est|n'est pas}} au-dessus d'une limite en ce moment",
+    "es": "El excedente solar !{{está|no está}} por encima de un límite ahora mismo",
+    "it": "Il surplus solare !{{è|non è}} sopra un limite in questo momento",
+    "pl": "Nadwyżka z fotowoltaiki !{{jest|nie jest}} powyżej poziomu w tej chwili"
+  },
+  "titleFormatted": {
+    "en": "Solar surplus !{{is|is not}} above [[watts]] W right now",
+    "sv": "Solöverskottet !{{är|är inte}} över [[watts]] W just nu",
+    "no": "Soloverskuddet !{{er|er ikke}} over [[watts]] W akkurat nå",
+    "da": "Soloverskuddet !{{er|er ikke}} over [[watts]] W lige nu",
+    "de": "Der Solarüberschuss !{{ist|ist nicht}} gerade über [[watts]] W",
+    "nl": "Het zonne-overschot !{{is|is niet}} nu boven [[watts]] W",
+    "fr": "Le surplus solaire !{{est|n'est pas}} au-dessus de [[watts]] W en ce moment",
+    "es": "El excedente solar !{{está|no está}} por encima de [[watts]] W ahora mismo",
+    "it": "Il surplus solare !{{è|non è}} sopra [[watts]] W in questo momento",
+    "pl": "Nadwyżka z fotowoltaiki !{{jest|nie jest}} powyżej [[watts]] W w tej chwili"
+  },
+  "hint": {
+    "en": "Surplus is power sent to the grid that does not come from the home battery. It is true right now, with no waiting time. Uses the grid meter and solar inverter chosen in the HousePulse Energy Flow widget.",
+    "sv": "Överskott är el som skickas ut på nätet och inte kommer från hembatteriet. Gäller just nu, utan väntetid. Använder nätmätaren och solcellsväxelriktaren som valts i widgeten HousePulse Energiflöde.",
+    "no": "Overskudd er strøm som sendes ut til nettet og ikke kommer fra hjemmebatteriet. Gjelder akkurat nå, uten ventetid. Bruker nettmåleren og solcelleomformeren som er valgt i widgeten HousePulse Energiflyt.",
+    "da": "Overskud er strøm, der sendes ud til nettet og ikke kommer fra hjemmebatteriet. Gælder lige nu, uden ventetid. Bruger netmåleren og solcelleinverteren, der er valgt i widgetten HousePulse Energiflow.",
+    "de": "Überschuss ist der Strom, der ins Netz eingespeist wird und nicht aus dem Heimspeicher kommt. Gilt sofort, ohne Wartezeit. Verwendet den Netzzähler und den Solar-Wechselrichter, die im HousePulse-Widget Energiefluss gewählt sind.",
+    "nl": "Overschot is stroom die naar het net gaat en niet uit de thuisbatterij komt. Geldt nu meteen, zonder wachttijd. Gebruikt de energiemeter en de omvormer van zonnepanelen die in de widget HousePulse Energiestroom zijn gekozen.",
+    "fr": "Le surplus est l'électricité envoyée au réseau qui ne vient pas de la batterie domestique. La condition est vraie tout de suite, sans délai. Utilise le compteur de réseau et l'onduleur solaire choisis dans le widget HousePulse Flux énergétique.",
+    "es": "El excedente es la electricidad que se envía a la red y que no viene de la batería de casa. Se cumple ahora mismo, sin esperar. Usa el contador de red y el inversor solar elegidos en el widget Flujo de energía de HousePulse.",
+    "it": "Il surplus è l'energia immessa in rete che non arriva dalla batteria di casa. Vale subito, senza attesa. Usa il contatore di rete e l'inverter fotovoltaico scelti nel widget Flusso energetico di HousePulse.",
+    "pl": "Nadwyżka to moc wysyłana do sieci, która nie pochodzi z baterii domowej. Działa od razu, bez czekania. Używa licznika sieci i falownika fotowoltaicznego wybranych w widżecie Przepływ energii HousePulse."
+  },
+  "args": [
+    {
+      "name": "watts",
+      "type": "number",
+      "min": 50,
+      "max": 100000,
+      "step": 1,
+      "title": {
+        "en": "Limit in W",
+        "sv": "Gräns i W",
+        "no": "Grense i W",
+        "da": "Grænse i W",
+        "de": "Grenzwert in W",
+        "nl": "Grens in W",
+        "fr": "Limite en W",
+        "es": "Límite en W",
+        "it": "Limite in W",
+        "pl": "Limit w W"
+      },
+      "placeholder": {
+        "en": "For example 2000",
+        "sv": "Till exempel 2000",
+        "no": "For eksempel 2000",
+        "da": "F.eks. 2000",
+        "de": "Zum Beispiel 2000",
+        "nl": "Bijvoorbeeld 2000",
+        "fr": "Par exemple 2000",
+        "es": "Por ejemplo 2000",
+        "it": "Per esempio 2000",
+        "pl": "Na przykład 2000"
+      }
+    }
+  ]
+}

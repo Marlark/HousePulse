@@ -34,6 +34,9 @@
     <section id="day-peaks" class="peaks" hidden></section>
     <section id="car-report" class="peaks" hidden></section>
     <section id="charges" class="peaks" hidden></section>
+    <section id="night" class="peaks" hidden></section>
+    <button id="months-toggle" class="toggle" type="button" aria-expanded="false" hidden></button>
+    <div id="months-wrap" class="table-wrap" hidden><table id="months"></table></div>
     <section id="peaks" class="peaks" hidden></section>
     <section id="battery" class="peaks" hidden></section>
   </div>
@@ -55,6 +58,7 @@
     // Languages follow Homey's language codes (see test/helpers/languages.js).
     const STRINGS = {
       en: {
+        nightTitle: "Battery through the night", nightEmpty: "Last night: empty at {time}", nightLasted: "Last night: lasted until 08:00", nightCount: "Lasted {n} of the last {nights} nights", nightNote: "A night is 18:00–08:00. Without a reserve level, 10 % counts as empty.", monthsShow: "Show months", monthsHide: "Hide months", monthsMonth: "Month", monthsDays: "Days",
         loading: 'Loading history…', starting: 'HousePulse is starting…', error: 'Could not load the history. Retrying shortly…',
         notConfigured: 'Add the Energy Flow widget and choose a grid meter. The history follows its devices.',
         empty: 'The history starts today. It fills up one day at a time.',
@@ -79,6 +83,7 @@
         points: 'points',
       },
       sv: {
+        nightTitle: "Batteriet genom natten", nightEmpty: "I natt: tomt kl. {time}", nightLasted: "I natt: räckte till 08:00", nightCount: "Räckte {n} av de senaste {nights} nätterna", nightNote: "En natt är 18:00–08:00. Utan reservnivå räknas 10 % som tomt.", monthsShow: "Visa månader", monthsHide: "Dölj månader", monthsMonth: "Månad", monthsDays: "Dagar",
         loading: 'Hämtar historik…', starting: 'HousePulse startar…', error: 'Kunde inte hämta historiken. Försöker igen strax…',
         notConfigured: 'Lägg till widgeten Energiflöde och välj en elmätare. Historiken följer dess enheter.',
         empty: 'Historiken börjar i dag. Den fylls på en dag i taget.',
@@ -103,6 +108,7 @@
         points: 'enheter',
       },
       no: {
+        nightTitle: "Batteriet gjennom natten", nightEmpty: "I natt: tomt kl. {time}", nightLasted: "I natt: holdt til 08:00", nightCount: "Holdt {n} av de siste {nights} nettene", nightNote: "En natt er 18:00–08:00. Uten reservenivå regnes 10 % som tomt.", monthsShow: "Vis måneder", monthsHide: "Skjul måneder", monthsMonth: "Måned", monthsDays: "Dager",
         loading: 'Henter historikk…', starting: 'HousePulse starter…', error: 'Kunne ikke hente historikken. Prøver igjen snart…',
         notConfigured: 'Legg til widgeten Energiflyt og velg en strømmåler. Historikken følger enhetene der.',
         empty: 'Historikken starter i dag. Den fylles opp én dag om gangen.',
@@ -127,6 +133,7 @@
         points: 'poeng',
       },
       da: {
+        nightTitle: "Batteriet gennem natten", nightEmpty: "I nat: tomt kl. {time}", nightLasted: "I nat: holdt til 08:00", nightCount: "Holdt {n} af de seneste {nights} nætter", nightNote: "En nat er 18:00–08:00. Uden reserveniveau regnes 10 % som tomt.", monthsShow: "Vis måneder", monthsHide: "Skjul måneder", monthsMonth: "Måned", monthsDays: "Dage",
         loading: 'Henter historik…', starting: 'HousePulse starter…', error: 'Kunne ikke hente historikken. Prøver igen om lidt…',
         notConfigured: 'Tilføj widgetten Energiflow og vælg en elmåler. Historikken følger dens enheder.',
         empty: 'Historikken starter i dag. Den fyldes op én dag ad gangen.',
@@ -151,6 +158,7 @@
         points: 'point',
       },
       de: {
+        nightTitle: "Speicher durch die Nacht", nightEmpty: "Letzte Nacht: leer um {time}", nightLasted: "Letzte Nacht: hat bis 08:00 gereicht", nightCount: "Hat in {n} der letzten {nights} Nächte gereicht", nightNote: "Eine Nacht ist 18:00–08:00. Ohne Reserve gelten 10 % als leer.", monthsShow: "Monate zeigen", monthsHide: "Monate ausblenden", monthsMonth: "Monat", monthsDays: "Tage",
         loading: 'Verlauf wird geladen…', starting: 'HousePulse startet…', error: 'Verlauf konnte nicht geladen werden. Neuer Versuch in Kürze…',
         notConfigured: 'Füge das Widget Energiefluss hinzu und wähle einen Stromzähler. Der Verlauf folgt dessen Geräten.',
         empty: 'Der Verlauf beginnt heute. Er füllt sich Tag für Tag.',
@@ -175,6 +183,7 @@
         points: 'Punkte',
       },
       nl: {
+        nightTitle: "Batterij door de nacht", nightEmpty: "Afgelopen nacht: leeg om {time}", nightLasted: "Afgelopen nacht: hield tot 08:00", nightCount: "Hield {n} van de laatste {nights} nachten", nightNote: "Een nacht is 18:00–08:00. Zonder reserveniveau geldt 10 % als leeg.", monthsShow: "Maanden tonen", monthsHide: "Maanden verbergen", monthsMonth: "Maand", monthsDays: "Dagen",
         loading: 'Geschiedenis laden…', starting: 'HousePulse start…', error: 'Kon de geschiedenis niet laden. Zo meteen opnieuw…',
         notConfigured: 'Voeg de widget Energiestroom toe en kies een energiemeter. De geschiedenis volgt die apparaten.',
         empty: 'De geschiedenis begint vandaag. Er komt elke dag een dag bij.',
@@ -199,6 +208,7 @@
         points: 'punten',
       },
       fr: {
+        nightTitle: "La batterie pendant la nuit", nightEmpty: "Cette nuit : vide à {time}", nightLasted: "Cette nuit : a tenu jusqu’à 08:00", nightCount: "A tenu {n} des {nights} dernières nuits", nightNote: "Une nuit va de 18:00 à 08:00. Sans réserve, 10 % compte comme vide.", monthsShow: "Afficher les mois", monthsHide: "Masquer les mois", monthsMonth: "Mois", monthsDays: "Jours",
         date: 'Date',
         today: 'Aujourd\'hui',
         solar: 'Solaire',
@@ -253,6 +263,7 @@
         points: 'points',
       },
       es: {
+        nightTitle: "La batería durante la noche", nightEmpty: "Anoche: vacía a las {time}", nightLasted: "Anoche: aguantó hasta las 08:00", nightCount: "Aguantó {n} de las últimas {nights} noches", nightNote: "Una noche va de 18:00 a 08:00. Sin reserva, el 10 % cuenta como vacía.", monthsShow: "Mostrar meses", monthsHide: "Ocultar meses", monthsMonth: "Mes", monthsDays: "Días",
         date: 'Fecha',
         today: 'Hoy',
         solar: 'Solar',
@@ -307,6 +318,7 @@
         points: 'puntos',
       },
       it: {
+        nightTitle: "La batteria durante la notte", nightEmpty: "Stanotte: scarica alle {time}", nightLasted: "Stanotte: è durata fino alle 08:00", nightCount: "È durata {n} delle ultime {nights} notti", nightNote: "Una notte va dalle 18:00 alle 08:00. Senza riserva, il 10 % conta come scarica.", monthsShow: "Mostra mesi", monthsHide: "Nascondi mesi", monthsMonth: "Mese", monthsDays: "Giorni",
         date: 'Data',
         today: 'Oggi',
         solar: 'Solare',
@@ -361,6 +373,7 @@
         points: 'punti',
       },
       pl: {
+        nightTitle: "Bateria przez noc", nightEmpty: "Ostatnia noc: pusta o {time}", nightLasted: "Ostatnia noc: wystarczyła do 08:00", nightCount: "Wystarczyła w {n} z ostatnich {nights} nocy", nightNote: "Noc to 18:00–08:00. Bez rezerwy 10 % liczy się jako pusta.", monthsShow: "Pokaż miesiące", monthsHide: "Ukryj miesiące", monthsMonth: "Miesiąc", monthsDays: "Dni",
         date: 'Data',
         today: 'Dziś',
         solar: 'Fotowoltaika',
@@ -743,6 +756,47 @@
       }
 
       /** The last 7 finished days against the 7 before (see lib/WeekCompare.js). */
+      function renderNight() {
+        const section = $('night');
+        const rows = (data.days || []).filter((row) => row.nightLasted === 0 || row.nightLasted === 1).slice(-7);
+        section.hidden = !rows.length;
+        if (section.hidden) return;
+        const last = data.days[data.days.length - 1];
+        const lines = [el('p', 'peaks__title', t.nightTitle)];
+        if (last.nightLasted === 0 && typeof last.nightEmptyAt === 'number') {
+          const time = `${String(Math.floor(last.nightEmptyAt / 60)).padStart(2, '0')}:${String(last.nightEmptyAt % 60).padStart(2, '0')}`;
+          lines.push(el('p', 'peaks__line', t.nightEmpty.replace('{time}', time)));
+        } else if (last.nightLasted === 1) lines.push(el('p', 'peaks__line', t.nightLasted));
+        lines.push(el('p', 'peaks__line', t.nightCount.replace('{n}', rows.filter((row) => row.nightLasted === 1).length).replace('{nights}', rows.length)));
+        lines.push(el('p', 'peaks__line', t.nightNote));
+        section.replaceChildren(...lines);
+      }
+
+      let monthsOpen = false;
+      /** Month by month, newest first (see lib/PeriodTotals.js). */
+      function renderMonths() {
+        const months = data.months || [];
+        const toggle = $('months-toggle');
+        toggle.hidden = !months.length;
+        $('months-wrap').hidden = !months.length || !monthsOpen;
+        toggle.textContent = monthsOpen ? t.monthsHide : t.monthsShow;
+        toggle.setAttribute('aria-expanded', String(monthsOpen));
+        if ($('months-wrap').hidden) return;
+        const columns = ['solar', 'bought', 'sold', 'ev'].filter((key) => months.some((row) => typeof row[key] === 'number'));
+        const line = (tag, cells) => {
+          const tr = document.createElement('tr');
+          tr.append(...cells.map((text) => el(tag, null, text)));
+          return tr;
+        };
+        const name = (month) => dateText(`${month}-15`, { month: 'short', year: 'numeric' });
+        $('months').replaceChildren(
+          line('th', [t.monthsMonth, ...columns.map((key) => `${t[key]} (kWh)`), t.monthsDays]),
+          ...[...months].reverse().map((row) => line('td', [
+            name(row.month), ...columns.map((key) => (typeof row[key] === 'number' ? number(row[key], 0) : '–')), String(row.days),
+          ])),
+        );
+      }
+
       function renderWeeks() {
         const section = $('weeks');
         const compare = data.weekCompare || {};
@@ -896,6 +950,8 @@
         $('table-toggle').hidden = !anyHistory;
         if (anyHistory) renderReadout();
         renderWeeks();
+        renderNight();
+        renderMonths();
         renderSolarUse();
         renderTable();
         renderDayPeaks();
@@ -949,6 +1005,11 @@
         updateHeight();
       }
 
+      $('months-toggle').addEventListener('click', () => {
+        monthsOpen = !monthsOpen;
+        renderMonths();
+        updateHeight();
+      });
       $('table-toggle').addEventListener('click', () => {
         tableOpen = !tableOpen;
         renderTable();

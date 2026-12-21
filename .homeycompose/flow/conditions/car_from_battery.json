@@ -1,0 +1,71 @@
+{
+  "title": {
+    "en": "The EV !{{is|is not}} charging from the home battery right now",
+    "sv": "Bilen !{{laddar|laddar inte}} från hembatteriet just nu",
+    "no": "Bilen !{{lader|lader ikke}} fra hjemmebatteriet akkurat nå",
+    "da": "Bilen !{{lades|lades ikke}} fra husbatteriet lige nu",
+    "de": "Das Auto !{{wird|wird nicht}} gerade aus dem Heimspeicher geladen",
+    "nl": "De auto !{{laadt|laadt niet}} nu van de thuisbatterij",
+    "fr": "La voiture !{{se charge|ne se charge pas}} depuis la batterie domestique en ce moment",
+    "es": "El coche !{{se carga|no se carga}} desde la batería de casa ahora mismo",
+    "it": "L'auto !{{si ricarica|non si ricarica}} dalla batteria di casa in questo momento",
+    "pl": "EV !{{ładuje się|nie ładuje się}} teraz z baterii domowej"
+  },
+  "titleFormatted": {
+    "en": "More than [[watts]] W from the home battery !{{goes|does not go}} to the EV right now",
+    "sv": "Mer än [[watts]] W från hembatteriet !{{går|går inte}} till bilen just nu",
+    "no": "Mer enn [[watts]] W fra hjemmebatteriet !{{går|går ikke}} til bilen akkurat nå",
+    "da": "Mere end [[watts]] W fra husbatteriet !{{går|går ikke}} til bilen lige nu",
+    "de": "Mehr als [[watts]] W aus dem Heimspeicher !{{gehen|gehen nicht}} gerade ins Auto",
+    "nl": "Meer dan [[watts]] W uit de thuisbatterij !{{gaat|gaat niet}} nu naar de auto",
+    "fr": "Plus de [[watts]] W de la batterie domestique !{{vont|ne vont pas}} à la voiture en ce moment",
+    "es": "Más de [[watts]] W de la batería de casa !{{van|no van}} al coche ahora mismo",
+    "it": "Più di [[watts]] W dalla batteria di casa !{{vanno|non vanno}} all'auto in questo momento",
+    "pl": "Ponad [[watts]] W z baterii domowej !{{idzie|nie idzie}} teraz do EV"
+  },
+  "hint": {
+    "en": "It is an estimate: everything that uses power gets the same mix of solar, grid and battery. It is true right now, with no waiting time. HousePulse does not pause or control the charger. Uses the grid meter, EV charger and home battery chosen in the HousePulse Energy Flow widget.",
+    "sv": "Det är en uppskattning: allt som använder el får samma blandning av sol, nät och batteri. Gäller just nu, utan väntetid. HousePulse pausar eller styr inte laddaren. Använder nätmätaren, laddboxen och hembatteriet som valts i widgeten HousePulse Energiflöde.",
+    "no": "Det er et anslag: alt som bruker strøm får samme blanding av sol, nett og batteri. Gjelder akkurat nå, uten ventetid. HousePulse stopper eller styrer ikke laderen. Bruker nettmåleren, elbilladeren og hjemmebatteriet som er valgt i widgeten HousePulse Energiflyt.",
+    "da": "Det er et skøn: alt, der bruger strøm, får samme blanding af sol, net og batteri. Gælder lige nu, uden ventetid. HousePulse stopper eller styrer ikke laderen. Bruger netmåleren, elbilladeren og husbatteriet, der er valgt i widgetten HousePulse Energiflow.",
+    "de": "Es ist eine Schätzung: Alles, was Strom verbraucht, bekommt den gleichen Mix aus Solar, Netz und Speicher. Gilt sofort, ohne Wartezeit. HousePulse pausiert oder steuert die Wallbox nicht. Nutzt den Netzzähler, die Wallbox und den Heimspeicher, die im Widget HousePulse Energiefluss gewählt sind.",
+    "nl": "Het is een schatting: alles wat stroom gebruikt, krijgt dezelfde mix van zon, net en batterij. Geldt nu meteen, zonder wachttijd. HousePulse pauzeert of bestuurt de laadpaal niet. Gebruikt de energiemeter, laadpaal en thuisbatterij die in de widget HousePulse Energiestroom zijn gekozen.",
+    "fr": "C'est une estimation : tout ce qui consomme de l'énergie reçoit le même mélange de solaire, réseau et batterie. La condition est vraie tout de suite, sans délai. HousePulse ne met pas en pause et ne pilote pas la borne. Utilise le compteur de réseau, la borne de recharge et la batterie domestique choisis dans le widget HousePulse Flux énergétique.",
+    "es": "Es una estimación: todo lo que usa energía recibe la misma mezcla de solar, red y batería. Se cumple ahora mismo, sin esperar. HousePulse no pausa ni controla el cargador. Usa el contador de red, el cargador del coche y la batería de casa elegidos en el widget Flujo de energía de HousePulse.",
+    "it": "È una stima: tutto ciò che usa energia riceve lo stesso mix di solare, rete e batteria. Vale subito, senza attesa. HousePulse non mette in pausa né controlla la wallbox. Usa il contatore di rete, la wallbox e la batteria di casa scelti nel widget Flusso energetico di HousePulse.",
+    "pl": "To szacunek: wszystko, co zużywa moc, dostaje taki sam miks z fotowoltaiki, sieci i baterii. Działa od razu, bez czekania. HousePulse nie wstrzymuje ani nie steruje ładowarką. Używa licznika sieci, ładowarki EV i baterii domowej wybranych w widżecie Przepływ energii HousePulse."
+  },
+  "args": [
+    {
+      "name": "watts",
+      "type": "number",
+      "min": 50,
+      "max": 100000,
+      "step": 1,
+      "title": {
+        "en": "Limit in W",
+        "sv": "Gräns i W",
+        "no": "Grense i W",
+        "da": "Grænse i W",
+        "de": "Grenzwert in W",
+        "nl": "Grens in W",
+        "fr": "Limite en W",
+        "es": "Límite en W",
+        "it": "Limite in W",
+        "pl": "Limit w W"
+      },
+      "placeholder": {
+        "en": "For example 1000",
+        "sv": "Till exempel 1000",
+        "no": "For eksempel 1000",
+        "da": "F.eks. 1000",
+        "de": "Zum Beispiel 1000",
+        "nl": "Bijvoorbeeld 1000",
+        "fr": "Par exemple 1000",
+        "es": "Por ejemplo 1000",
+        "it": "Per esempio 1000",
+        "pl": "Na przykład 1000"
+      }
+    }
+  ]
+}

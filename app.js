@@ -21,6 +21,7 @@ const ChargeSession = require('./lib/ChargeSession');
 const PowerHistory = require('./lib/PowerHistory');
 const ChargeLog = require('./lib/ChargeLog');
 const PeriodTotals = require('./lib/PeriodTotals');
+const BatteryNight = require('./lib/BatteryNight');
 const DayPeaks = require('./lib/DayPeaks');
 const DayGaps = require('./lib/DayGaps');
 const DaySnapshots = require('./lib/DaySnapshots');
@@ -28,7 +29,7 @@ const {
   MAX_SOURCES_PER_INSTANCE, MAX_SOURCE_ID_LENGTH, INSTANCE_TTL_MS, SOURCE_RETENTION_MS,
   TICK_INTERVAL_MS, SAVE_INTERVAL_MS, HOURLY_SAVE_KEYS, HOURLY_SAVE_MS, MAX_RECENT_ERRORS, HOUR_MS, EVENT_LOG_SETTING, DEBUG_ENABLED,
   DEBUG_STATUS_INTERVAL_MS, NONE_ID, HOME_SETUP_SETTING, PEAKS_SETTING, VOLTAGE_SETTING, HISTORY_SETTING,
-  CHARGE_SETTING, POWER_HISTORY_SETTING, CURRENT_SETTING, CHARGE_LOG_SETTING, PERIOD_TOTALS_SETTING,
+  CHARGE_SETTING, POWER_HISTORY_SETTING, CURRENT_SETTING, CHARGE_LOG_SETTING, PERIOD_TOTALS_SETTING, BATTERY_NIGHT_SETTING,
   DAY_PEAKS_SETTING, DAY_GAPS_SETTING, DAY_SNAPSHOTS_SETTING, CAPACITY_SETTING, BASE_LOAD_SETTING, PHASE_HISTORY_SETTING, DAY_CURVE_SETTING, RECORDS_SETTING, BASE_ALARM_SETTING,
 } = require('./lib/app/constants');
 
@@ -112,6 +113,7 @@ class HousePulseApp extends Homey.App {
     this.phaseHistory = new PowerHistory({ data: this.homey.settings.get(PHASE_HISTORY_SETTING) });
     this.chargeLog = new ChargeLog({ data: this.homey.settings.get(CHARGE_LOG_SETTING) });
     this.periodTotals = new PeriodTotals({ data: this.homey.settings.get(PERIOD_TOTALS_SETTING) });
+    this.batteryNight = new BatteryNight({ data: this.homey.settings.get(BATTERY_NIGHT_SETTING) });
     this.dayPeaks = new DayPeaks({ data: this.homey.settings.get(DAY_PEAKS_SETTING) });
     this.dayGaps = new DayGaps({ today, data: this.homey.settings.get(DAY_GAPS_SETTING) });
     this.daySnapshots = new DaySnapshots({ data: this.homey.settings.get(DAY_SNAPSHOTS_SETTING) });

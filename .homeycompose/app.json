@@ -80,6 +80,18 @@
       "method": "POST",
       "path": "/history-import"
     },
+    "getBackup": {
+      "method": "GET",
+      "path": "/backup"
+    },
+    "restoreBackup": {
+      "method": "POST",
+      "path": "/backup-restore"
+    },
+    "resetRecords": {
+      "method": "POST",
+      "path": "/records-reset"
+    },
     "getSetup": {
       "method": "GET",
       "path": "/setup"

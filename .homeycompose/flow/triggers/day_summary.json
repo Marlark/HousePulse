@@ -12,16 +12,16 @@
     "pl": "Podsumowanie energii za wczoraj jest gotowe"
   },
   "hint": {
-    "en": "Runs shortly after midnight with the numbers for the day that just ended. Uses the devices in the HousePulse Energy Flow widget. A missing number (for example no battery or no solar selected) is 0 in the tokens and is left out of the text in summary. Does not run if HousePulse was restarted just after midnight. Battery numbers and self-sufficiency need solar.",
-    "sv": "Körs strax efter midnatt med siffrorna för den avslutade dagen. Använder enheterna i widgeten HousePulse Energiflöde. En siffra som saknas (t.ex. inget batteri eller ingen sol vald) är 0 i taggarna och utelämnas i texten summary. Körs inte om HousePulse startades om strax efter midnatt. Batterisiffrorna och självförsörjningen kräver sol.",
-    "no": "Kjøres kort tid etter midnatt med tallene for dagen som nettopp er over. Bruker enhetene i widgeten HousePulse Energiflyt. Et manglende tall (for eksempel ingen batteri eller ingen sol valgt) er 0 i taggene og utelates fra teksten summary. Kjøres ikke hvis HousePulse ble startet på nytt like etter midnatt. Batteritallene og selvforsyningen krever sol.",
-    "da": "Kører kort efter midnat med tallene for den dag, der lige er gået. Bruger enhederne i widgetten HousePulse Energiflow. Et manglende tal (f.eks. intet batteri eller ingen sol valgt) er 0 i tokens og udelades fra teksten summary. Kører ikke, hvis HousePulse blev genstartet lige efter midnat. Batteritallene og selvforsyningen kræver sol.",
-    "de": "Läuft kurz nach Mitternacht mit den Zahlen des gerade beendeten Tages. Nutzt die Geräte im HousePulse-Widget Energiefluss. Eine fehlende Zahl (z. B. kein Speicher oder keine Solaranlage gewählt) ist 0 in den Tokens und wird im Text summary weggelassen. Läuft nicht, wenn HousePulse kurz nach Mitternacht neu gestartet wurde. Speicherzahlen und Eigenversorgung brauchen Solar.",
-    "nl": "Wordt kort na middernacht uitgevoerd met de cijfers van de afgelopen dag. Gebruikt de apparaten in de widget HousePulse Energiestroom. Een ontbrekend getal (bijv. geen batterij of geen zon gekozen) is 0 in de tokens en wordt weggelaten uit de tekst summary. Wordt niet uitgevoerd als HousePulse net na middernacht is herstart. Batterijcijfers en zelfvoorziening vereisen zon.",
-    "fr": "Se déclenche peu après minuit avec les chiffres de la journée qui vient de se terminer. Utilise les appareils du widget HousePulse Flux énergétique. Une valeur manquante (par exemple pas de batterie ou pas de solaire choisi) vaut 0 dans les jetons et est omise dans le texte summary. Ne se déclenche pas si HousePulse a redémarré juste après minuit. Les chiffres de la batterie et l'autosuffisance nécessitent du solaire.",
-    "es": "Se activa poco después de medianoche con los datos del día que acaba de terminar. Usa los dispositivos del widget Flujo de energía de HousePulse. Un dato que falta (por ejemplo, sin batería o sin solar elegidos) es 0 en las etiquetas y se omite en el texto del resumen (summary). No se activa si HousePulse se reinició justo después de medianoche. Los datos de la batería y la autosuficiencia necesitan solar.",
-    "it": "Si attiva poco dopo mezzanotte con i numeri del giorno appena finito. Usa i dispositivi del widget Flusso energetico di HousePulse. Un numero mancante (per esempio nessuna batteria o nessun solare selezionato) è 0 nei token e viene omesso dal testo summary. Non si attiva se HousePulse è stato riavviato subito dopo mezzanotte. I numeri della batteria e l'autosufficienza richiedono il solare.",
-    "pl": "Uruchamia się krótko po północy z danymi za dzień, który właśnie się skończył. Używa urządzeń z widżetu Przepływ energii HousePulse. Brakująca liczba (na przykład brak baterii lub fotowoltaiki) wynosi 0 w znacznikach i nie pojawia się w tekście podsumowania. Nie uruchamia się, jeśli HousePulse został uruchomiony ponownie tuż po północy. Dane baterii i samowystarczalność wymagają fotowoltaiki."
+    "en": "Runs shortly after midnight with the numbers for the day that just ended. Uses the devices in the HousePulse Energy Flow widget. A missing number (for example no battery or no solar selected) is 0 in the tokens and is left out of the text in summary. Does not run if HousePulse was restarted just after midnight. Battery numbers and self-sufficiency need solar. If the day is incomplete (an hour or more with missing values, or not the whole day counted), the summary text says so.",
+    "sv": "Körs strax efter midnatt med siffrorna för den avslutade dagen. Använder enheterna i widgeten HousePulse Energiflöde. En siffra som saknas (t.ex. inget batteri eller ingen sol vald) är 0 i taggarna och utelämnas i texten summary. Körs inte om HousePulse startades om strax efter midnatt. Batterisiffrorna och självförsörjningen kräver sol. Om dagen är ofullständig (en timme eller mer med saknade värden, eller inte hela dygnet räknat), säger texten summary det.",
+    "no": "Kjøres kort tid etter midnatt med tallene for dagen som nettopp er over. Bruker enhetene i widgeten HousePulse Energiflyt. Et manglende tall (for eksempel ingen batteri eller ingen sol valgt) er 0 i taggene og utelates fra teksten summary. Kjøres ikke hvis HousePulse ble startet på nytt like etter midnatt. Batteritallene og selvforsyningen krever sol. Hvis dagen er ufullstendig (en time eller mer med manglende verdier, eller ikke hele døgnet talt), sier teksten summary det.",
+    "da": "Kører kort efter midnat med tallene for den dag, der lige er gået. Bruger enhederne i widgetten HousePulse Energiflow. Et manglende tal (f.eks. intet batteri eller ingen sol valgt) er 0 i tokens og udelades fra teksten summary. Kører ikke, hvis HousePulse blev genstartet lige efter midnat. Batteritallene og selvforsyningen kræver sol. Hvis dagen er ufuldstændig (en time eller mere med manglende værdier, eller ikke hele døgnet talt), siger teksten summary det.",
+    "de": "Läuft kurz nach Mitternacht mit den Zahlen des gerade beendeten Tages. Nutzt die Geräte im HousePulse-Widget Energiefluss. Eine fehlende Zahl (z. B. kein Speicher oder keine Solaranlage gewählt) ist 0 in den Tokens und wird im Text summary weggelassen. Läuft nicht, wenn HousePulse kurz nach Mitternacht neu gestartet wurde. Speicherzahlen und Eigenversorgung brauchen Solar. Ist der Tag unvollständig (eine Stunde oder mehr mit fehlenden Werten oder nicht der ganze Tag gezählt), sagt der Text summary das.",
+    "nl": "Wordt kort na middernacht uitgevoerd met de cijfers van de afgelopen dag. Gebruikt de apparaten in de widget HousePulse Energiestroom. Een ontbrekend getal (bijv. geen batterij of geen zon gekozen) is 0 in de tokens en wordt weggelaten uit de tekst summary. Wordt niet uitgevoerd als HousePulse net na middernacht is herstart. Batterijcijfers en zelfvoorziening vereisen zon. Is de dag onvolledig (een uur of meer met ontbrekende waarden, of niet de hele dag geteld), dan zegt de tekst summary dat.",
+    "fr": "Se déclenche peu après minuit avec les chiffres de la journée qui vient de se terminer. Utilise les appareils du widget HousePulse Flux énergétique. Une valeur manquante (par exemple pas de batterie ou pas de solaire choisi) vaut 0 dans les jetons et est omise dans le texte summary. Ne se déclenche pas si HousePulse a redémarré juste après minuit. Les chiffres de la batterie et l'autosuffisance nécessitent du solaire. Si la journée est incomplète (une heure ou plus de valeurs manquantes, ou la journée entière n'a pas été comptée), le texte summary le signale.",
+    "es": "Se activa poco después de medianoche con los datos del día que acaba de terminar. Usa los dispositivos del widget Flujo de energía de HousePulse. Un dato que falta (por ejemplo, sin batería o sin solar elegidos) es 0 en las etiquetas y se omite en el texto del resumen (summary). No se activa si HousePulse se reinició justo después de medianoche. Los datos de la batería y la autosuficiencia necesitan solar. Si el día está incompleto (una hora o más con datos que faltan, o no se contó el día entero), el texto del resumen (summary) lo dice.",
+    "it": "Si attiva poco dopo mezzanotte con i numeri del giorno appena finito. Usa i dispositivi del widget Flusso energetico di HousePulse. Un numero mancante (per esempio nessuna batteria o nessun solare selezionato) è 0 nei token e viene omesso dal testo summary. Non si attiva se HousePulse è stato riavviato subito dopo mezzanotte. I numeri della batteria e l'autosufficienza richiedono il solare. Se la giornata è incompleta (un'ora o più di valori mancanti, o non è stata conteggiata tutta la giornata), il testo summary lo dice.",
+    "pl": "Uruchamia się krótko po północy z danymi za dzień, który właśnie się skończył. Używa urządzeń z widżetu Przepływ energii HousePulse. Brakująca liczba (na przykład brak baterii lub fotowoltaiki) wynosi 0 w znacznikach i nie pojawia się w tekście podsumowania. Nie uruchamia się, jeśli HousePulse został uruchomiony ponownie tuż po północy. Dane baterii i samowystarczalność wymagają fotowoltaiki. Jeśli dzień jest niepełny (godzina lub więcej brakujących wartości albo nie policzono całej doby), tekst summary to mówi."
   },
   "tokens": [
     {
@@ -243,6 +243,23 @@
         "es": "Batería al coche (kWh)",
         "it": "Batteria verso auto (kWh)",
         "pl": "Bateria do EV (kWh)"
+      }
+    },
+    {
+      "name": "missing_minutes",
+      "type": "number",
+      "example": 0,
+      "title": {
+        "en": "Minutes with missing values",
+        "sv": "Minuter med saknade värden",
+        "no": "Minutter med manglende verdier",
+        "da": "Minutter med manglende værdier",
+        "de": "Minuten mit fehlenden Werten",
+        "nl": "Minuten met ontbrekende waarden",
+        "fr": "Minutes avec des valeurs manquantes",
+        "es": "Minutos con datos que faltan",
+        "it": "Minuti con valori mancanti",
+        "pl": "Minuty z brakującymi wartościami"
       }
     }
   ]

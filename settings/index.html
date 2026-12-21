@@ -305,6 +305,36 @@
     <ul class="import-problems" id="import-problems" hidden></ul>
     <textarea class="report import-text" id="import-csv" spellcheck="false"></textarea>
 
+    <h2 class="section-title" data-i18n="settings.backupTitle"></h2>
+    <p class="hint" data-i18n="settings.backupText"></p>
+    <button class="homey-button-secondary-small" id="backup-create" data-i18n="settings.backupCreate"></button>
+    <p class="status" id="backup-status"></p>
+    <div id="backup-result" hidden>
+      <div class="buttons">
+        <button class="homey-button-primary-small" id="backup-copy" data-i18n="settings.exportCopy"></button>
+        <a class="homey-button-secondary-small export-download" id="backup-download" data-i18n="settings.exportDownload"></a>
+      </div>
+      <textarea class="report" id="backup-text" readonly spellcheck="false"></textarea>
+    </div>
+    <p class="hint" data-i18n="settings.restoreText"></p>
+    <div class="buttons">
+      <label class="homey-button-secondary-small import-pick" for="restore-file" data-i18n="settings.restorePick"></label>
+      <input type="file" id="restore-file" accept=".json,application/json,text/plain" hidden>
+      <button class="homey-button-secondary-small" id="restore-check" data-i18n="settings.restoreCheck"></button>
+      <button class="homey-button-primary-small" id="restore-do" data-i18n="settings.restoreDo" disabled></button>
+    </div>
+    <p class="status" id="restore-status"></p>
+    <textarea class="report import-text" id="restore-input" spellcheck="false"></textarea>
+
+    <h2 class="section-title" data-i18n="settings.resetTitle"></h2>
+    <p class="hint" data-i18n="settings.resetText"></p>
+    <button class="homey-button-secondary-small" id="reset-records" data-i18n="settings.resetButton"></button>
+    <div class="buttons" id="reset-sure" hidden>
+      <button class="homey-button-primary-small" id="reset-yes" data-i18n="settings.resetConfirm"></button>
+      <button class="homey-button-secondary-small" id="reset-no" data-i18n="settings.resetCancel"></button>
+    </div>
+    <p class="status" id="reset-status"></p>
+
     <h2 class="section-title" data-i18n="settings.title"></h2>
     <p class="hint" data-i18n="settings.subtitle"></p>
 

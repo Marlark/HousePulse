@@ -454,6 +454,84 @@
       event.target.value = '';
     }
 
+    /* ---------- Backup and records ---------- */
+
+    function createBackup() {
+      $('backup-status').textContent = tr('settings.backupLoading');
+      $('backup-result').hidden = true;
+      Homey.api('GET', '/backup', null, (err, result) => {
+        if (err) {
+          $('backup-status').textContent = `${tr('settings.backupError')}: ${err.message || err}`;
+          return;
+        }
+        $('backup-text').value = result.backup;
+        const link = $('backup-download');
+        link.href = `data:application/json;charset=utf-8,${encodeURIComponent(result.backup)}`;
+        link.setAttribute('download', result.filename);
+        $('backup-result').hidden = false;
+        $('backup-status').textContent = tr('settings.backupReady');
+      });
+    }
+
+    // As for the CSV import: checked first, and changing the text takes the go-ahead away again.
+    let restoreRequest = 0;
+    function restoreReset(status = '') {
+      $('restore-do').disabled = true;
+      $('restore-status').textContent = status;
+    }
+    function restoreSend(dryRun) {
+      const backup = $('restore-input').value;
+      restoreReset(tr(dryRun ? 'settings.restoreChecking' : 'settings.restoreWorking'));
+      restoreRequest += 1;
+      const mine = restoreRequest;
+      Homey.api('POST', '/backup-restore', { backup, dryRun }, (err, result) => {
+        if (mine !== restoreRequest) return;
+        if (err) {
+          restoreReset(`${tr('settings.restoreError')}: ${err.message || err}`);
+          return;
+        }
+        if (!result || !result.ok) {
+          restoreReset(`${tr('settings.restoreError')}. ${tr(`settings.restoreWhy_${(result && result.error) || 'invalid'}`)}`);
+          return;
+        }
+        const kept = result.kept ? importMessage('settings.restoreKept', { kept: result.kept }) : '';
+        const nothing = !result.days && !result.months && !result.records;
+        const key = dryRun ? 'settings.restoreReady' : 'settings.restoreDone';
+        const main = dryRun && nothing ? tr('settings.restoreNothing') : importMessage(key, result);
+        restoreReset([main, kept].filter(Boolean).join(' '));
+        if (dryRun && !nothing) $('restore-do').disabled = false;
+      });
+    }
+    function restorePickFile(event) {
+      const [file] = event.target.files || [];
+      if (!file) return;
+      if (file.size > 300000) {
+        restoreReset(`${tr('settings.restoreError')}. ${tr('settings.restoreWhy_too_big')}`);
+        event.target.value = '';
+        return;
+      }
+      const reader = new win.FileReader();
+      reader.onload = () => {
+        $('restore-input').value = String(reader.result || '');
+        restoreSend(true);
+      };
+      reader.onerror = () => restoreReset(tr('settings.restoreWhy_file'));
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // Two presses, as it cannot be undone.
+    function askReset(ask) {
+      $('reset-sure').hidden = !ask;
+      $('reset-records').hidden = ask;
+    }
+    function resetRecords() {
+      askReset(false);
+      Homey.api('POST', '/records-reset', {}, (err) => {
+        $('reset-status').textContent = err ? `${tr('settings.resetError')}: ${err.message || err}` : tr('settings.resetDone');
+      });
+    }
+
     /* ---------- Tabs ---------- */
 
     const tabs = [...doc.querySelectorAll('[role="tab"]')];
@@ -486,6 +564,16 @@
     $('copy').addEventListener('click', copy);
     $('events-refresh').addEventListener('click', loadEvents);
     $('export-create').addEventListener('click', createExport);
+    $('backup-create').addEventListener('click', createBackup);
+    $('backup-copy').addEventListener('click', () => copyText('backup-text', 'backup-status'));
+    $('restore-check').addEventListener('click', () => restoreSend(true));
+    $('restore-do').addEventListener('click', () => restoreSend(false));
+    $('restore-input').addEventListener('input', () => { restoreRequest += 1; restoreReset(); });
+    $('restore-file').addEventListener('change', restorePickFile);
+    $('restore-input').placeholder = tr('settings.restorePlaceholder');
+    $('reset-records').addEventListener('click', () => askReset(true));
+    $('reset-no').addEventListener('click', () => askReset(false));
+    $('reset-yes').addEventListener('click', resetRecords);
     $('import-check').addEventListener('click', () => importSend(true));
     $('import-do').addEventListener('click', () => importSend(false));
     $('import-csv').addEventListener('input', () => { importRequest += 1; importReset(); });

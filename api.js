@@ -28,6 +28,23 @@ module.exports = {
     return homey.app.importHistoryCsv(body.csv, { dryRun: body.dryRun !== false });
   },
 
+  // GET /backup → { filename, backup }
+  async getBackup({ homey }) {
+    return homey.app.getBackup();
+  },
+
+  // POST /backup-restore { backup: string, dryRun?: boolean } → { ok, days, months, kept, records }
+  // or { ok: false, error }. Without dryRun: false nothing is changed.
+  async restoreBackup({ homey, body }) {
+    if (!body || typeof body.backup !== 'string') throw new Error('backup must be a string');
+    return homey.app.restoreBackupText(body.backup, { dryRun: body.dryRun !== false });
+  },
+
+  // POST /records-reset
+  async resetRecords({ homey }) {
+    return homey.app.resetRecords();
+  },
+
   // GET /setup: the followed devices, where their figures come from, and a checklist
   async getSetup({ homey }) {
     return homey.app.getSetup();

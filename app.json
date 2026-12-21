@@ -81,6 +81,18 @@
       "method": "POST",
       "path": "/history-import"
     },
+    "getBackup": {
+      "method": "GET",
+      "path": "/backup"
+    },
+    "restoreBackup": {
+      "method": "POST",
+      "path": "/backup-restore"
+    },
+    "resetRecords": {
+      "method": "POST",
+      "path": "/records-reset"
+    },
     "getSetup": {
       "method": "GET",
       "path": "/setup"
@@ -432,16 +444,16 @@
           "pl": "Podsumowanie energii za wczoraj jest gotowe"
         },
         "hint": {
-          "en": "Runs shortly after midnight with the numbers for the day that just ended. Uses the devices in the HousePulse Energy Flow widget. A missing number (for example no battery or no solar selected) is 0 in the tokens and is left out of the text in summary. Does not run if HousePulse was restarted just after midnight. Battery numbers and self-sufficiency need solar.",
-          "sv": "Körs strax efter midnatt med siffrorna för den avslutade dagen. Använder enheterna i widgeten HousePulse Energiflöde. En siffra som saknas (t.ex. inget batteri eller ingen sol vald) är 0 i taggarna och utelämnas i texten summary. Körs inte om HousePulse startades om strax efter midnatt. Batterisiffrorna och självförsörjningen kräver sol.",
-          "no": "Kjøres kort tid etter midnatt med tallene for dagen som nettopp er over. Bruker enhetene i widgeten HousePulse Energiflyt. Et manglende tall (for eksempel ingen batteri eller ingen sol valgt) er 0 i taggene og utelates fra teksten summary. Kjøres ikke hvis HousePulse ble startet på nytt like etter midnatt. Batteritallene og selvforsyningen krever sol.",
-          "da": "Kører kort efter midnat med tallene for den dag, der lige er gået. Bruger enhederne i widgetten HousePulse Energiflow. Et manglende tal (f.eks. intet batteri eller ingen sol valgt) er 0 i tokens og udelades fra teksten summary. Kører ikke, hvis HousePulse blev genstartet lige efter midnat. Batteritallene og selvforsyningen kræver sol.",
-          "de": "Läuft kurz nach Mitternacht mit den Zahlen des gerade beendeten Tages. Nutzt die Geräte im HousePulse-Widget Energiefluss. Eine fehlende Zahl (z. B. kein Speicher oder keine Solaranlage gewählt) ist 0 in den Tokens und wird im Text summary weggelassen. Läuft nicht, wenn HousePulse kurz nach Mitternacht neu gestartet wurde. Speicherzahlen und Eigenversorgung brauchen Solar.",
-          "nl": "Wordt kort na middernacht uitgevoerd met de cijfers van de afgelopen dag. Gebruikt de apparaten in de widget HousePulse Energiestroom. Een ontbrekend getal (bijv. geen batterij of geen zon gekozen) is 0 in de tokens en wordt weggelaten uit de tekst summary. Wordt niet uitgevoerd als HousePulse net na middernacht is herstart. Batterijcijfers en zelfvoorziening vereisen zon.",
-          "fr": "Se déclenche peu après minuit avec les chiffres de la journée qui vient de se terminer. Utilise les appareils du widget HousePulse Flux énergétique. Une valeur manquante (par exemple pas de batterie ou pas de solaire choisi) vaut 0 dans les jetons et est omise dans le texte summary. Ne se déclenche pas si HousePulse a redémarré juste après minuit. Les chiffres de la batterie et l'autosuffisance nécessitent du solaire.",
-          "es": "Se activa poco después de medianoche con los datos del día que acaba de terminar. Usa los dispositivos del widget Flujo de energía de HousePulse. Un dato que falta (por ejemplo, sin batería o sin solar elegidos) es 0 en las etiquetas y se omite en el texto del resumen (summary). No se activa si HousePulse se reinició justo después de medianoche. Los datos de la batería y la autosuficiencia necesitan solar.",
-          "it": "Si attiva poco dopo mezzanotte con i numeri del giorno appena finito. Usa i dispositivi del widget Flusso energetico di HousePulse. Un numero mancante (per esempio nessuna batteria o nessun solare selezionato) è 0 nei token e viene omesso dal testo summary. Non si attiva se HousePulse è stato riavviato subito dopo mezzanotte. I numeri della batteria e l'autosufficienza richiedono il solare.",
-          "pl": "Uruchamia się krótko po północy z danymi za dzień, który właśnie się skończył. Używa urządzeń z widżetu Przepływ energii HousePulse. Brakująca liczba (na przykład brak baterii lub fotowoltaiki) wynosi 0 w znacznikach i nie pojawia się w tekście podsumowania. Nie uruchamia się, jeśli HousePulse został uruchomiony ponownie tuż po północy. Dane baterii i samowystarczalność wymagają fotowoltaiki."
+          "en": "Runs shortly after midnight with the numbers for the day that just ended. Uses the devices in the HousePulse Energy Flow widget. A missing number (for example no battery or no solar selected) is 0 in the tokens and is left out of the text in summary. Does not run if HousePulse was restarted just after midnight. Battery numbers and self-sufficiency need solar. If the day is incomplete (an hour or more with missing values, or not the whole day counted), the summary text says so.",
+          "sv": "Körs strax efter midnatt med siffrorna för den avslutade dagen. Använder enheterna i widgeten HousePulse Energiflöde. En siffra som saknas (t.ex. inget batteri eller ingen sol vald) är 0 i taggarna och utelämnas i texten summary. Körs inte om HousePulse startades om strax efter midnatt. Batterisiffrorna och självförsörjningen kräver sol. Om dagen är ofullständig (en timme eller mer med saknade värden, eller inte hela dygnet räknat), säger texten summary det.",
+          "no": "Kjøres kort tid etter midnatt med tallene for dagen som nettopp er over. Bruker enhetene i widgeten HousePulse Energiflyt. Et manglende tall (for eksempel ingen batteri eller ingen sol valgt) er 0 i taggene og utelates fra teksten summary. Kjøres ikke hvis HousePulse ble startet på nytt like etter midnatt. Batteritallene og selvforsyningen krever sol. Hvis dagen er ufullstendig (en time eller mer med manglende verdier, eller ikke hele døgnet talt), sier teksten summary det.",
+          "da": "Kører kort efter midnat med tallene for den dag, der lige er gået. Bruger enhederne i widgetten HousePulse Energiflow. Et manglende tal (f.eks. intet batteri eller ingen sol valgt) er 0 i tokens og udelades fra teksten summary. Kører ikke, hvis HousePulse blev genstartet lige efter midnat. Batteritallene og selvforsyningen kræver sol. Hvis dagen er ufuldstændig (en time eller mere med manglende værdier, eller ikke hele døgnet talt), siger teksten summary det.",
+          "de": "Läuft kurz nach Mitternacht mit den Zahlen des gerade beendeten Tages. Nutzt die Geräte im HousePulse-Widget Energiefluss. Eine fehlende Zahl (z. B. kein Speicher oder keine Solaranlage gewählt) ist 0 in den Tokens und wird im Text summary weggelassen. Läuft nicht, wenn HousePulse kurz nach Mitternacht neu gestartet wurde. Speicherzahlen und Eigenversorgung brauchen Solar. Ist der Tag unvollständig (eine Stunde oder mehr mit fehlenden Werten oder nicht der ganze Tag gezählt), sagt der Text summary das.",
+          "nl": "Wordt kort na middernacht uitgevoerd met de cijfers van de afgelopen dag. Gebruikt de apparaten in de widget HousePulse Energiestroom. Een ontbrekend getal (bijv. geen batterij of geen zon gekozen) is 0 in de tokens en wordt weggelaten uit de tekst summary. Wordt niet uitgevoerd als HousePulse net na middernacht is herstart. Batterijcijfers en zelfvoorziening vereisen zon. Is de dag onvolledig (een uur of meer met ontbrekende waarden, of niet de hele dag geteld), dan zegt de tekst summary dat.",
+          "fr": "Se déclenche peu après minuit avec les chiffres de la journée qui vient de se terminer. Utilise les appareils du widget HousePulse Flux énergétique. Une valeur manquante (par exemple pas de batterie ou pas de solaire choisi) vaut 0 dans les jetons et est omise dans le texte summary. Ne se déclenche pas si HousePulse a redémarré juste après minuit. Les chiffres de la batterie et l'autosuffisance nécessitent du solaire. Si la journée est incomplète (une heure ou plus de valeurs manquantes, ou la journée entière n'a pas été comptée), le texte summary le signale.",
+          "es": "Se activa poco después de medianoche con los datos del día que acaba de terminar. Usa los dispositivos del widget Flujo de energía de HousePulse. Un dato que falta (por ejemplo, sin batería o sin solar elegidos) es 0 en las etiquetas y se omite en el texto del resumen (summary). No se activa si HousePulse se reinició justo después de medianoche. Los datos de la batería y la autosuficiencia necesitan solar. Si el día está incompleto (una hora o más con datos que faltan, o no se contó el día entero), el texto del resumen (summary) lo dice.",
+          "it": "Si attiva poco dopo mezzanotte con i numeri del giorno appena finito. Usa i dispositivi del widget Flusso energetico di HousePulse. Un numero mancante (per esempio nessuna batteria o nessun solare selezionato) è 0 nei token e viene omesso dal testo summary. Non si attiva se HousePulse è stato riavviato subito dopo mezzanotte. I numeri della batteria e l'autosufficienza richiedono il solare. Se la giornata è incompleta (un'ora o più di valori mancanti, o non è stata conteggiata tutta la giornata), il testo summary lo dice.",
+          "pl": "Uruchamia się krótko po północy z danymi za dzień, który właśnie się skończył. Używa urządzeń z widżetu Przepływ energii HousePulse. Brakująca liczba (na przykład brak baterii lub fotowoltaiki) wynosi 0 w znacznikach i nie pojawia się w tekście podsumowania. Nie uruchamia się, jeśli HousePulse został uruchomiony ponownie tuż po północy. Dane baterii i samowystarczalność wymagają fotowoltaiki. Jeśli dzień jest niepełny (godzina lub więcej brakujących wartości albo nie policzono całej doby), tekst summary to mówi."
         },
         "tokens": [
           {
@@ -663,6 +675,23 @@
               "es": "Batería al coche (kWh)",
               "it": "Batteria verso auto (kWh)",
               "pl": "Bateria do EV (kWh)"
+            }
+          },
+          {
+            "name": "missing_minutes",
+            "type": "number",
+            "example": 0,
+            "title": {
+              "en": "Minutes with missing values",
+              "sv": "Minuter med saknade värden",
+              "no": "Minutter med manglende verdier",
+              "da": "Minutter med manglende værdier",
+              "de": "Minuten mit fehlenden Werten",
+              "nl": "Minuten met ontbrekende waarden",
+              "fr": "Minutes avec des valeurs manquantes",
+              "es": "Minutos con datos que faltan",
+              "it": "Minuti con valori mancanti",
+              "pl": "Minuty z brakującymi wartościami"
             }
           }
         ],
@@ -1766,16 +1795,16 @@
           "pl": "Podsumowanie energii za poprzedni tydzień jest gotowe"
         },
         "hint": {
-          "en": "Runs just after midnight on Monday, for the week (Monday to Sunday) that ended. Send the summary tag as a notification. Uses the same devices as the history. Only days HousePulse has counted are included; the days token says how many. Does not run if HousePulse was not running when the week changed. A figure that is not known is 0 in the tokens and left out of the summary text.",
-          "sv": "Körs strax efter midnatt på måndag, för veckan (måndag till söndag) som just tog slut. Skickar taggen summary som notis. Använder samma enheter som historiken. Endast dagar som HousePulse har räknat ingår; taggen days visar hur många. Körs inte om HousePulse inte var igång när veckan bytte. Ett okänt värde är 0 i sin tagg och utelämnas i texten summary.",
-          "no": "Kjøres kort tid etter midnatt på mandag, for uken (mandag til søndag) som nettopp er over. Sender taggen summary som varsel. Bruker de samme enhetene som historikken. Kun dager HousePulse har registrert er med; taggen days viser hvor mange. Kjøres ikke hvis HousePulse ikke kjørte da uken skiftet. Et tall som ikke er kjent er 0 i taggene og utelates fra teksten summary.",
-          "da": "Kører kort efter midnat på mandag, for ugen (mandag til søndag), der lige er gået. Sender tokenet summary som notifikation. Bruger de samme enheder som historikken. Kun dage, som HousePulse har talt, er med; tokenet days viser hvor mange. Kører ikke, hvis HousePulse ikke kørte, da ugen skiftede. Et tal, der ikke er kendt, er 0 i tokens og udelades fra teksten summary.",
-          "de": "Läuft kurz nach Mitternacht am Montag, für die Woche (Montag bis Sonntag), die gerade geendet hat. Sendet das Token summary als Benachrichtigung. Nutzt dieselben Geräte wie der Verlauf. Es sind nur Tage enthalten, die HousePulse gezählt hat; das Token days zeigt, wie viele es sind. Läuft nicht, wenn HousePulse nicht lief, als die Woche wechselte. Eine unbekannte Zahl ist 0 in den Tokens und wird im Text summary weggelassen.",
-          "nl": "Wordt kort na middernacht op maandag uitgevoerd, voor de week (maandag tot zondag) die net voorbij is. Stuurt de token summary als melding. Gebruikt dezelfde apparaten als de geschiedenis. Alleen dagen die HousePulse heeft geteld zijn meegerekend; de token days geeft aan hoeveel het er zijn. Wordt niet uitgevoerd als HousePulse niet draaide toen de week wisselde. Een onbekend getal is 0 in de tokens en wordt weggelaten uit de tekst summary.",
-          "fr": "Se déclenche peu après minuit le lundi, pour la semaine (du lundi au dimanche) qui vient de se terminer. Envoie le jeton summary comme notification. Utilise les mêmes appareils que l'historique. Seuls les jours comptés par HousePulse sont inclus ; le jeton days indique combien. Ne se déclenche pas si HousePulse ne fonctionnait pas au changement de semaine. Un chiffre inconnu vaut 0 dans les jetons et est omis du texte summary.",
-          "es": "Se activa poco después de medianoche el lunes, para la semana (de lunes a domingo) que terminó. Envía la etiqueta summary como notificación. Usa los mismos dispositivos que el historial. Solo se incluyen los días que HousePulse ha contado; la etiqueta days indica cuántos son. No se activa si HousePulse no estaba en marcha cuando cambió la semana. Un dato desconocido es 0 en las etiquetas y se omite del texto del resumen (summary).",
-          "it": "Si attiva poco dopo mezzanotte di lunedì, per la settimana (da lunedì a domenica) appena terminata. Invia il token summary come notifica. Usa gli stessi dispositivi dello storico. Sono inclusi solo i giorni che HousePulse ha conteggiato; il token days indica quanti sono. Non si attiva se HousePulse non era in funzione quando è cambiata la settimana. Un numero non noto è 0 nei token e viene omesso dal testo summary.",
-          "pl": "Uruchamia się krótko po północy w poniedziałek, dla tygodnia (od poniedziałku do niedzieli), który się skończył. Wysyła znacznik summary jako powiadomienie. Używa tych samych urządzeń co historia. Uwzględniane są tylko dni, które HousePulse policzył; znacznik days pokazuje, ile ich jest. Nie uruchamia się, jeśli HousePulse nie działał, gdy tydzień się zmienił. Nieznana wartość wynosi 0 w znacznikach i jest pomijana w tekście summary."
+          "en": "Runs just after midnight on Monday, for the week (Monday to Sunday) that ended. Send the summary tag as a notification. Uses the same devices as the history. Only days HousePulse has counted are included; the days token says how many. Does not run if HousePulse was not running when the week changed. A figure that is not known is 0 in the tokens and left out of the summary text. Days that are incomplete are counted in the incomplete_days token and named in the summary text.",
+          "sv": "Körs strax efter midnatt på måndag, för veckan (måndag till söndag) som just tog slut. Skickar taggen summary som notis. Använder samma enheter som historiken. Endast dagar som HousePulse har räknat ingår; taggen days visar hur många. Körs inte om HousePulse inte var igång när veckan bytte. Ett okänt värde är 0 i sin tagg och utelämnas i texten summary. Dagar som är ofullständiga räknas i taggen incomplete_days och nämns i texten summary.",
+          "no": "Kjøres kort tid etter midnatt på mandag, for uken (mandag til søndag) som nettopp er over. Sender taggen summary som varsel. Bruker de samme enhetene som historikken. Kun dager HousePulse har registrert er med; taggen days viser hvor mange. Kjøres ikke hvis HousePulse ikke kjørte da uken skiftet. Et tall som ikke er kjent er 0 i taggene og utelates fra teksten summary. Dager som er ufullstendige telles med i taggen incomplete_days og nevnes i teksten summary.",
+          "da": "Kører kort efter midnat på mandag, for ugen (mandag til søndag), der lige er gået. Sender tokenet summary som notifikation. Bruger de samme enheder som historikken. Kun dage, som HousePulse har talt, er med; tokenet days viser hvor mange. Kører ikke, hvis HousePulse ikke kørte, da ugen skiftede. Et tal, der ikke er kendt, er 0 i tokens og udelades fra teksten summary. Dage, der er ufuldstændige, tælles med i tokenet incomplete_days og nævnes i teksten summary.",
+          "de": "Läuft kurz nach Mitternacht am Montag, für die Woche (Montag bis Sonntag), die gerade geendet hat. Sendet das Token summary als Benachrichtigung. Nutzt dieselben Geräte wie der Verlauf. Es sind nur Tage enthalten, die HousePulse gezählt hat; das Token days zeigt, wie viele es sind. Läuft nicht, wenn HousePulse nicht lief, als die Woche wechselte. Eine unbekannte Zahl ist 0 in den Tokens und wird im Text summary weggelassen. Unvollständige Tage werden im Token incomplete_days gezählt und im Text summary genannt.",
+          "nl": "Wordt kort na middernacht op maandag uitgevoerd, voor de week (maandag tot zondag) die net voorbij is. Stuurt de token summary als melding. Gebruikt dezelfde apparaten als de geschiedenis. Alleen dagen die HousePulse heeft geteld zijn meegerekend; de token days geeft aan hoeveel het er zijn. Wordt niet uitgevoerd als HousePulse niet draaide toen de week wisselde. Een onbekend getal is 0 in de tokens en wordt weggelaten uit de tekst summary. Onvolledige dagen worden geteld in de token incomplete_days en genoemd in de tekst summary.",
+          "fr": "Se déclenche peu après minuit le lundi, pour la semaine (du lundi au dimanche) qui vient de se terminer. Envoie le jeton summary comme notification. Utilise les mêmes appareils que l'historique. Seuls les jours comptés par HousePulse sont inclus ; le jeton days indique combien. Ne se déclenche pas si HousePulse ne fonctionnait pas au changement de semaine. Un chiffre inconnu vaut 0 dans les jetons et est omis du texte summary. Les jours incomplets sont comptés dans le jeton incomplete_days et cités dans le texte summary.",
+          "es": "Se activa poco después de medianoche el lunes, para la semana (de lunes a domingo) que terminó. Envía la etiqueta summary como notificación. Usa los mismos dispositivos que el historial. Solo se incluyen los días que HousePulse ha contado; la etiqueta days indica cuántos son. No se activa si HousePulse no estaba en marcha cuando cambió la semana. Un dato desconocido es 0 en las etiquetas y se omite del texto del resumen (summary). Los días incompletos se cuentan en la etiqueta incomplete_days y se mencionan en el texto del resumen (summary).",
+          "it": "Si attiva poco dopo mezzanotte di lunedì, per la settimana (da lunedì a domenica) appena terminata. Invia il token summary come notifica. Usa gli stessi dispositivi dello storico. Sono inclusi solo i giorni che HousePulse ha conteggiato; il token days indica quanti sono. Non si attiva se HousePulse non era in funzione quando è cambiata la settimana. Un numero non noto è 0 nei token e viene omesso dal testo summary. I giorni incompleti sono conteggiati nel token incomplete_days e citati nel testo summary.",
+          "pl": "Uruchamia się krótko po północy w poniedziałek, dla tygodnia (od poniedziałku do niedzieli), który się skończył. Wysyła znacznik summary jako powiadomienie. Używa tych samych urządzeń co historia. Uwzględniane są tylko dni, które HousePulse policzył; znacznik days pokazuje, ile ich jest. Nie uruchamia się, jeśli HousePulse nie działał, gdy tydzień się zmienił. Nieznana wartość wynosi 0 w znacznikach i jest pomijana w tekście summary. Niepełne dni są liczone w znaczniku incomplete_days i wymieniane w tekście summary."
         },
         "tokens": [
           {
@@ -1930,6 +1959,23 @@
               "it": "Giorni conteggiati",
               "pl": "Liczba policzonych dni"
             }
+          },
+          {
+            "name": "incomplete_days",
+            "type": "number",
+            "example": 0,
+            "title": {
+              "en": "Days with missing values",
+              "sv": "Dagar med saknade värden",
+              "no": "Dager med manglende verdier",
+              "da": "Dage med manglende værdier",
+              "de": "Tage mit fehlenden Werten",
+              "nl": "Dagen met ontbrekende waarden",
+              "fr": "Jours avec des valeurs manquantes",
+              "es": "Días con datos que faltan",
+              "it": "Giorni con valori mancanti",
+              "pl": "Dni z brakującymi wartościami"
+            }
           }
         ],
         "id": "week_summary"
@@ -2007,6 +2053,78 @@
           }
         ],
         "id": "battery_below"
+      },
+      {
+        "title": {
+          "en": "The EV !{{is|is not}} charging from the home battery right now",
+          "sv": "Bilen !{{laddar|laddar inte}} från hembatteriet just nu",
+          "no": "Bilen !{{lader|lader ikke}} fra hjemmebatteriet akkurat nå",
+          "da": "Bilen !{{lades|lades ikke}} fra husbatteriet lige nu",
+          "de": "Das Auto !{{wird|wird nicht}} gerade aus dem Heimspeicher geladen",
+          "nl": "De auto !{{laadt|laadt niet}} nu van de thuisbatterij",
+          "fr": "La voiture !{{se charge|ne se charge pas}} depuis la batterie domestique en ce moment",
+          "es": "El coche !{{se carga|no se carga}} desde la batería de casa ahora mismo",
+          "it": "L'auto !{{si ricarica|non si ricarica}} dalla batteria di casa in questo momento",
+          "pl": "EV !{{ładuje się|nie ładuje się}} teraz z baterii domowej"
+        },
+        "titleFormatted": {
+          "en": "More than [[watts]] W from the home battery !{{goes|does not go}} to the EV right now",
+          "sv": "Mer än [[watts]] W från hembatteriet !{{går|går inte}} till bilen just nu",
+          "no": "Mer enn [[watts]] W fra hjemmebatteriet !{{går|går ikke}} til bilen akkurat nå",
+          "da": "Mere end [[watts]] W fra husbatteriet !{{går|går ikke}} til bilen lige nu",
+          "de": "Mehr als [[watts]] W aus dem Heimspeicher !{{gehen|gehen nicht}} gerade ins Auto",
+          "nl": "Meer dan [[watts]] W uit de thuisbatterij !{{gaat|gaat niet}} nu naar de auto",
+          "fr": "Plus de [[watts]] W de la batterie domestique !{{vont|ne vont pas}} à la voiture en ce moment",
+          "es": "Más de [[watts]] W de la batería de casa !{{van|no van}} al coche ahora mismo",
+          "it": "Più di [[watts]] W dalla batteria di casa !{{vanno|non vanno}} all'auto in questo momento",
+          "pl": "Ponad [[watts]] W z baterii domowej !{{idzie|nie idzie}} teraz do EV"
+        },
+        "hint": {
+          "en": "It is an estimate: everything that uses power gets the same mix of solar, grid and battery. It is true right now, with no waiting time. HousePulse does not pause or control the charger. Uses the grid meter, EV charger and home battery chosen in the HousePulse Energy Flow widget.",
+          "sv": "Det är en uppskattning: allt som använder el får samma blandning av sol, nät och batteri. Gäller just nu, utan väntetid. HousePulse pausar eller styr inte laddaren. Använder nätmätaren, laddboxen och hembatteriet som valts i widgeten HousePulse Energiflöde.",
+          "no": "Det er et anslag: alt som bruker strøm får samme blanding av sol, nett og batteri. Gjelder akkurat nå, uten ventetid. HousePulse stopper eller styrer ikke laderen. Bruker nettmåleren, elbilladeren og hjemmebatteriet som er valgt i widgeten HousePulse Energiflyt.",
+          "da": "Det er et skøn: alt, der bruger strøm, får samme blanding af sol, net og batteri. Gælder lige nu, uden ventetid. HousePulse stopper eller styrer ikke laderen. Bruger netmåleren, elbilladeren og husbatteriet, der er valgt i widgetten HousePulse Energiflow.",
+          "de": "Es ist eine Schätzung: Alles, was Strom verbraucht, bekommt den gleichen Mix aus Solar, Netz und Speicher. Gilt sofort, ohne Wartezeit. HousePulse pausiert oder steuert die Wallbox nicht. Nutzt den Netzzähler, die Wallbox und den Heimspeicher, die im Widget HousePulse Energiefluss gewählt sind.",
+          "nl": "Het is een schatting: alles wat stroom gebruikt, krijgt dezelfde mix van zon, net en batterij. Geldt nu meteen, zonder wachttijd. HousePulse pauzeert of bestuurt de laadpaal niet. Gebruikt de energiemeter, laadpaal en thuisbatterij die in de widget HousePulse Energiestroom zijn gekozen.",
+          "fr": "C'est une estimation : tout ce qui consomme de l'énergie reçoit le même mélange de solaire, réseau et batterie. La condition est vraie tout de suite, sans délai. HousePulse ne met pas en pause et ne pilote pas la borne. Utilise le compteur de réseau, la borne de recharge et la batterie domestique choisis dans le widget HousePulse Flux énergétique.",
+          "es": "Es una estimación: todo lo que usa energía recibe la misma mezcla de solar, red y batería. Se cumple ahora mismo, sin esperar. HousePulse no pausa ni controla el cargador. Usa el contador de red, el cargador del coche y la batería de casa elegidos en el widget Flujo de energía de HousePulse.",
+          "it": "È una stima: tutto ciò che usa energia riceve lo stesso mix di solare, rete e batteria. Vale subito, senza attesa. HousePulse non mette in pausa né controlla la wallbox. Usa il contatore di rete, la wallbox e la batteria di casa scelti nel widget Flusso energetico di HousePulse.",
+          "pl": "To szacunek: wszystko, co zużywa moc, dostaje taki sam miks z fotowoltaiki, sieci i baterii. Działa od razu, bez czekania. HousePulse nie wstrzymuje ani nie steruje ładowarką. Używa licznika sieci, ładowarki EV i baterii domowej wybranych w widżecie Przepływ energii HousePulse."
+        },
+        "args": [
+          {
+            "name": "watts",
+            "type": "number",
+            "min": 50,
+            "max": 100000,
+            "step": 1,
+            "title": {
+              "en": "Limit in W",
+              "sv": "Gräns i W",
+              "no": "Grense i W",
+              "da": "Grænse i W",
+              "de": "Grenzwert in W",
+              "nl": "Grens in W",
+              "fr": "Limite en W",
+              "es": "Límite en W",
+              "it": "Limite in W",
+              "pl": "Limit w W"
+            },
+            "placeholder": {
+              "en": "For example 1000",
+              "sv": "Till exempel 1000",
+              "no": "For eksempel 1000",
+              "da": "F.eks. 1000",
+              "de": "Zum Beispiel 1000",
+              "nl": "Bijvoorbeeld 1000",
+              "fr": "Par exemple 1000",
+              "es": "Por ejemplo 1000",
+              "it": "Per esempio 1000",
+              "pl": "Na przykład 1000"
+            }
+          }
+        ],
+        "id": "car_from_battery"
       },
       {
         "title": {
@@ -2154,6 +2272,78 @@
           }
         ],
         "id": "self_sufficiency_above"
+      },
+      {
+        "title": {
+          "en": "Solar surplus !{{is|is not}} above a level right now",
+          "sv": "Solöverskottet !{{är|är inte}} över en gräns just nu",
+          "no": "Soloverskuddet !{{er|er ikke}} over en grense akkurat nå",
+          "da": "Soloverskuddet !{{er|er ikke}} over en grænse lige nu",
+          "de": "Der Solarüberschuss !{{ist|ist nicht}} gerade über einem Grenzwert",
+          "nl": "Het zonne-overschot !{{is|is niet}} nu boven een grens",
+          "fr": "Le surplus solaire !{{est|n'est pas}} au-dessus d'une limite en ce moment",
+          "es": "El excedente solar !{{está|no está}} por encima de un límite ahora mismo",
+          "it": "Il surplus solare !{{è|non è}} sopra un limite in questo momento",
+          "pl": "Nadwyżka z fotowoltaiki !{{jest|nie jest}} powyżej poziomu w tej chwili"
+        },
+        "titleFormatted": {
+          "en": "Solar surplus !{{is|is not}} above [[watts]] W right now",
+          "sv": "Solöverskottet !{{är|är inte}} över [[watts]] W just nu",
+          "no": "Soloverskuddet !{{er|er ikke}} over [[watts]] W akkurat nå",
+          "da": "Soloverskuddet !{{er|er ikke}} over [[watts]] W lige nu",
+          "de": "Der Solarüberschuss !{{ist|ist nicht}} gerade über [[watts]] W",
+          "nl": "Het zonne-overschot !{{is|is niet}} nu boven [[watts]] W",
+          "fr": "Le surplus solaire !{{est|n'est pas}} au-dessus de [[watts]] W en ce moment",
+          "es": "El excedente solar !{{está|no está}} por encima de [[watts]] W ahora mismo",
+          "it": "Il surplus solare !{{è|non è}} sopra [[watts]] W in questo momento",
+          "pl": "Nadwyżka z fotowoltaiki !{{jest|nie jest}} powyżej [[watts]] W w tej chwili"
+        },
+        "hint": {
+          "en": "Surplus is power sent to the grid that does not come from the home battery. It is true right now, with no waiting time. Uses the grid meter and solar inverter chosen in the HousePulse Energy Flow widget.",
+          "sv": "Överskott är el som skickas ut på nätet och inte kommer från hembatteriet. Gäller just nu, utan väntetid. Använder nätmätaren och solcellsväxelriktaren som valts i widgeten HousePulse Energiflöde.",
+          "no": "Overskudd er strøm som sendes ut til nettet og ikke kommer fra hjemmebatteriet. Gjelder akkurat nå, uten ventetid. Bruker nettmåleren og solcelleomformeren som er valgt i widgeten HousePulse Energiflyt.",
+          "da": "Overskud er strøm, der sendes ud til nettet og ikke kommer fra hjemmebatteriet. Gælder lige nu, uden ventetid. Bruger netmåleren og solcelleinverteren, der er valgt i widgetten HousePulse Energiflow.",
+          "de": "Überschuss ist der Strom, der ins Netz eingespeist wird und nicht aus dem Heimspeicher kommt. Gilt sofort, ohne Wartezeit. Verwendet den Netzzähler und den Solar-Wechselrichter, die im HousePulse-Widget Energiefluss gewählt sind.",
+          "nl": "Overschot is stroom die naar het net gaat en niet uit de thuisbatterij komt. Geldt nu meteen, zonder wachttijd. Gebruikt de energiemeter en de omvormer van zonnepanelen die in de widget HousePulse Energiestroom zijn gekozen.",
+          "fr": "Le surplus est l'électricité envoyée au réseau qui ne vient pas de la batterie domestique. La condition est vraie tout de suite, sans délai. Utilise le compteur de réseau et l'onduleur solaire choisis dans le widget HousePulse Flux énergétique.",
+          "es": "El excedente es la electricidad que se envía a la red y que no viene de la batería de casa. Se cumple ahora mismo, sin esperar. Usa el contador de red y el inversor solar elegidos en el widget Flujo de energía de HousePulse.",
+          "it": "Il surplus è l'energia immessa in rete che non arriva dalla batteria di casa. Vale subito, senza attesa. Usa il contatore di rete e l'inverter fotovoltaico scelti nel widget Flusso energetico di HousePulse.",
+          "pl": "Nadwyżka to moc wysyłana do sieci, która nie pochodzi z baterii domowej. Działa od razu, bez czekania. Używa licznika sieci i falownika fotowoltaicznego wybranych w widżecie Przepływ energii HousePulse."
+        },
+        "args": [
+          {
+            "name": "watts",
+            "type": "number",
+            "min": 50,
+            "max": 100000,
+            "step": 1,
+            "title": {
+              "en": "Limit in W",
+              "sv": "Gräns i W",
+              "no": "Grense i W",
+              "da": "Grænse i W",
+              "de": "Grenzwert in W",
+              "nl": "Grens in W",
+              "fr": "Limite en W",
+              "es": "Límite en W",
+              "it": "Limite in W",
+              "pl": "Limit w W"
+            },
+            "placeholder": {
+              "en": "For example 2000",
+              "sv": "Till exempel 2000",
+              "no": "For eksempel 2000",
+              "da": "F.eks. 2000",
+              "de": "Zum Beispiel 2000",
+              "nl": "Bijvoorbeeld 2000",
+              "fr": "Par exemple 2000",
+              "es": "Por ejemplo 2000",
+              "it": "Per esempio 2000",
+              "pl": "Na przykład 2000"
+            }
+          }
+        ],
+        "id": "solar_surplus_above"
       }
     ]
   },

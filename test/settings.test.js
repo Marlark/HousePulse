@@ -432,8 +432,8 @@ test('the page has three tabs; the overview shows first and each tab shows only 
   const where = (id) => panels.findIndex((p) => p.contains(page.els[id]));
   assert.deepStrictEqual(['setup-checklist', 'events'].map(where), [0, 0]);
   assert.strictEqual(where('apps'), 1);
-  assert.deepStrictEqual(['export-create', 'import-csv', 'report'].map(where), [2, 2, 2]);
-  assert.strictEqual(page.doc.querySelectorAll('h2').length, 6, 'no section was lost');
+  assert.deepStrictEqual(['export-create', 'import-csv', 'report', 'backup-create', 'reset-records'].map(where), [2, 2, 2, 2, 2]);
+  assert.strictEqual(page.doc.querySelectorAll('h2').length, 8, 'no section was lost');
   // The tab names come from the texts
   assert.strictEqual(page.els['tab-tools'].textContent, locales.en.settings.tabTools);
 });
