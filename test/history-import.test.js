@@ -27,7 +27,7 @@ test('a file made by the export is read back with the same figures', () => {
   const history = new DayHistory();
   history.importDays(parsed.rows, TODAY);
   assert.deepStrictEqual(history.days.get('2026-06-13'), {
-    ...FULL_ROW, baseLoad: null, nightLasted: null, nightEmptyAt: null,
+    ...FULL_ROW, baseLoad: null, nightLasted: null, nightEmptyAt: null, gridRewardMinutes: null,
   });
   assert.strictEqual(history.days.get('2026-06-14').bought, 1);
   assert.strictEqual(history.days.get('2026-06-14').sold, null);
@@ -176,9 +176,9 @@ test('a day of 25 hours, very large days and odd number forms: the app\'s own fi
 
 test('the base load of a night is in the export (last column) and comes back with the import', () => {
   const { HEADER } = require('../lib/HistoryCsv');
-  assert.strictEqual(HEADER[HEADER.length - 3], 'base_load_w');
+  assert.strictEqual(HEADER[HEADER.length - 4], 'base_load_w');
   const csv = historyCsv([{ date: '2026-06-13', bought: 3, baseLoad: 1291.4 }, { date: '2026-06-14', bought: 2 }], TODAY).csv;
-  assert.match(csv.split('\r\n')[1], /,1291,,$/);
+  assert.match(csv.split('\r\n')[1], /,1291,,,$/);
   const history = new DayHistory();
   history.importDays(parseHistoryCsv(csv).rows, TODAY);
   assert.strictEqual(history.days.get('2026-06-13').baseLoad, 1291);

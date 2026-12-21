@@ -231,6 +231,15 @@
           label.textContent = pad2(hour);
           parts.push(label);
         }
+        // The quarters in which a Grid Rewards session controlled the home battery.
+        const slotWidth = (width - PAD.left - PAD.right) / slots;
+        (curves.gridRewards || []).forEach((share, slot) => {
+          if (share > 0) {
+            parts.push(svg('rect', {
+              class: 'band--rewards', x: (x(slot) - slotWidth / 2).toFixed(1), y: PAD.top, width: slotWidth.toFixed(1), height: plotHeight,
+            }));
+          }
+        });
         const zero = y(0);
         const point = ([slot, value]) => `${x(slot).toFixed(1)} ${y(value).toFixed(1)}`;
         if (curves.solar) {
@@ -283,6 +292,8 @@
           }
           bits.push(document.createTextNode(` · ${text}`));
         }
+        const share = curves.gridRewards ? curves.gridRewards[cursor] : null;
+        if (share > 0) bits.push(document.createTextNode(` · Grid Rewards ${Math.round((share / 100) * data.slotMinutes)} min`));
         readout.replaceChildren(...bits);
       }
 
@@ -294,6 +305,7 @@
         }
         $('message').hidden = true;
         $('content').hidden = false;
+        const rewards = (curves.gridRewards || []).some((share) => share > 0) ? [el('span', 'legend__rewards', 'Grid Rewards')] : [];
         $('legend').replaceChildren(...SERIES.filter(([key]) => curves[key]).map(([key]) => {
           if (!OPTIONAL.includes(key)) return el('span', `legend__${key}`, t[key]);
           const button = el('button', `legend__${key} legend__toggle`, t[key]);
@@ -304,7 +316,7 @@
             render();
           });
           return button;
-        }));
+        }), ...rewards);
         drawChart();
         renderReadout();
         const today = data.today || {};

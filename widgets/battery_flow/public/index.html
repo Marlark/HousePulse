@@ -31,6 +31,7 @@
     </div>
 
     <p id="empty" class="message" hidden></p>
+    <p id="steered" class="note" hidden></p>
     <p id="note" class="note"></p>
   </div>
 
@@ -57,6 +58,7 @@
       en: {
         loading: 'Loading battery flows…', starting: 'HousePulse is starting…', error: 'Could not load the battery flows. Retrying shortly…',
         noBattery: 'Choose a grid meter and a home battery in the Energy Flow widget. This widget follows its devices.',
+        steered: "Grid Rewards controlled the battery: {time}", steeredNow: "Grid Rewards controls it now",
         noSolar: 'The battery flows also need a solar inverter chosen in the Energy Flow widget.',
         today: 'Today', week: '7 days', month: '30 days', from: 'Came from', to: 'Went to',
         solar: 'Solar', grid: 'Grid', home: 'Home', ev: 'EV', sold: 'Sold',
@@ -69,6 +71,7 @@
       sv: {
         loading: 'Hämtar batteriets flöden…', starting: 'HousePulse startar…', error: 'Kunde inte hämta batteriets flöden. Försöker igen strax…',
         noBattery: 'Välj en elmätare och ett hembatteri i widgeten Energiflöde. Den här widgeten följer dess enheter.',
+        steered: "Grid Rewards styrde batteriet: {time}", steeredNow: "Grid Rewards styr det nu",
         noSolar: 'Batteriets flöden kräver också en solcellsväxelriktare vald i widgeten Energiflöde.',
         today: 'I dag', week: '7 dagar', month: '30 dagar', from: 'Kom från', to: 'Gick till',
         solar: 'Sol', grid: 'Nät', home: 'Huset', ev: 'Bilen', sold: 'Sålt',
@@ -83,6 +86,7 @@
         starting: "HousePulse starter…",
         error: "Kunne ikke hente batteriets flyt. Prøver igjen snart…",
         noBattery: "Velg en strømmåler og et hjemmebatteri i widgeten Energiflyt. Denne widgeten følger enhetene der.",
+        steered: "Grid Rewards styrte batteriet: {time}", steeredNow: "Grid Rewards styrer det nå",
         noSolar: "Batteriets flyt krever også en solcelleomformer valgt i widgeten Energiflyt.",
         today: "I dag",
         week: "7 dager",
@@ -109,6 +113,7 @@
         starting: "HousePulse starter…",
         error: "Kunne ikke hente batteriets flow. Prøver igen om lidt…",
         noBattery: "Vælg en elmåler og et hjemmebatteri i widgetten Energiflow. Denne widget følger dens enheder.",
+        steered: "Grid Rewards styrede batteriet: {time}", steeredNow: "Grid Rewards styrer det nu",
         noSolar: "Batteriets flow kræver også en solcelleinverter valgt i widgetten Energiflow.",
         today: "I dag",
         week: "7 dage",
@@ -135,6 +140,7 @@
         starting: "HousePulse startet…",
         error: "Batterieflüsse konnten nicht geladen werden. Neuer Versuch in Kürze…",
         noBattery: "Wähle im Widget Energiefluss einen Netzzähler und einen Heimspeicher. Dieses Widget folgt dessen Geräten.",
+        steered: "Grid Rewards hat den Speicher gesteuert: {time}", steeredNow: "Grid Rewards steuert ihn jetzt",
         noSolar: "Die Batterieflüsse brauchen außerdem einen Solar-Wechselrichter, der im Widget Energiefluss gewählt ist.",
         today: "Heute",
         week: "7 Tage",
@@ -161,6 +167,7 @@
         starting: "HousePulse start…",
         error: "Kon de batterijstromen niet laden. Zo meteen opnieuw…",
         noBattery: "Kies in de widget Energiestroom een netmeter en een thuisbatterij. Deze widget volgt die apparaten.",
+        steered: "Grid Rewards stuurde de batterij: {time}", steeredNow: "Grid Rewards stuurt hem nu",
         noSolar: "De batterijstromen vragen ook om een omvormer voor zonnepanelen, gekozen in de widget Energiestroom.",
         today: "Vandaag",
         week: "7 dagen",
@@ -187,6 +194,7 @@
         starting: "HousePulse démarre…",
         error: "Impossible de charger les flux de la batterie. Nouvel essai bientôt…",
         noBattery: "Choisissez un compteur réseau et une batterie domestique dans le widget Flux énergétique. Ce widget suit ses appareils.",
+        steered: "Grid Rewards a piloté la batterie : {time}", steeredNow: "Grid Rewards la pilote en ce moment",
         noSolar: "Les flux de la batterie demandent aussi un onduleur solaire choisi dans le widget Flux énergétique.",
         today: "Aujourd'hui",
         week: "7 jours",
@@ -213,6 +221,7 @@
         starting: "HousePulse arranca…",
         error: "No se pudieron cargar los flujos de la batería. Reintentando en breve…",
         noBattery: "Elige un contador de red y una batería de casa en el widget Flujo de energía. Este widget sigue sus dispositivos.",
+        steered: "Grid Rewards controló la batería: {time}", steeredNow: "Grid Rewards la controla ahora",
         noSolar: "Los flujos de la batería también necesitan un inversor solar elegido en el widget Flujo de energía.",
         today: "Hoy",
         week: "7 días",
@@ -239,6 +248,7 @@
         starting: "HousePulse si avvia…",
         error: "Impossibile caricare i flussi della batteria. Riprovo tra poco…",
         noBattery: "Scegli un contatore di rete e una batteria di casa nel widget Flusso energetico. Questo widget segue i suoi dispositivi.",
+        steered: "Grid Rewards ha controllato la batteria: {time}", steeredNow: "Grid Rewards la controlla ora",
         noSolar: "I flussi della batteria richiedono anche un inverter fotovoltaico scelto nel widget Flusso energetico.",
         today: "Oggi",
         week: "7 giorni",
@@ -265,6 +275,7 @@
         starting: "HousePulse się uruchamia…",
         error: "Nie udało się wczytać przepływów baterii. Ponawiam wkrótce…",
         noBattery: "Wybierz licznik sieci i baterię domową w widżecie Przepływ energii. Ten widżet śledzi jego urządzenia.",
+        steered: "Grid Rewards sterował baterią: {time}", steeredNow: "Grid Rewards steruje nią teraz",
         noSolar: "Przepływy baterii wymagają też falownika fotowoltaicznego wybranego w widżecie Przepływ energii.",
         today: "Dziś",
         week: "7 dni",
@@ -464,7 +475,8 @@
         };
         const text = live === null ? t.liveUnknown
           : side(['solar', 'grid'], t.liveCharging) || side(['home', 'ev', 'sold'], t.liveDischarging) || t.liveIdle;
-        if (el.textContent !== text) el.textContent = text;
+        const now = live && live.steered ? `${text} · ${t.steeredNow}` : text;
+        if (el.textContent !== now) el.textContent = now;
       }
 
       let loadingLive = false;
@@ -488,6 +500,16 @@
         const value = document.createElement('b');
         value.textContent = text;
         $(id).replaceChildren(label, value);
+      }
+
+      /** How long Grid Rewards controlled the battery in the shown period; nothing without its app. */
+      function renderSteered() {
+        const wanted = PERIODS[period];
+        const minutes = data.days.slice(-wanted).map((day) => day.gridRewardMinutes).filter((value) => typeof value === 'number');
+        const total = minutes.reduce((a, b) => a + b, 0);
+        $('steered').hidden = !(total > 0);
+        const time = total < 60 ? `${total} min` : `${Math.floor(total / 60)} h ${total % 60} min`;
+        $('steered').textContent = total > 0 ? t.steered.replace('{time}', time) : '';
       }
 
       function showMessage(text) {
@@ -535,6 +557,7 @@
         $('figures').hidden = !shown;
         $('empty').hidden = shown;
         $('empty').textContent = t.empty;
+        renderSteered();
         const note = [];
         if (shown && totals.days < totals.wanted) {
           note.push(t.counted.replace('{days}', totals.days).replace('{wanted}', totals.wanted));

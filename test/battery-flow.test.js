@@ -246,7 +246,7 @@ test('app: the flow figures, the level now, and what is missing', async () => {
   assert.strictEqual(result.days.length, 30);
   const today = result.days.at(-1);
   assert.deepStrictEqual(Object.keys(today).sort(),
-    ['batteryCharged', 'batteryFromGrid', 'batterySold', 'batteryToEv', 'batteryToHome', 'complete', 'date']);
+    ['batteryCharged', 'batteryFromGrid', 'batterySold', 'batteryToEv', 'batteryToHome', 'complete', 'date', 'gridRewardMinutes']);
   assert.strictEqual(result.noPower, false);
   const totals = BatteryFlow.periodTotals(result.days, 'today');
   assert.ok(Math.abs(totals.charged - 1) < 0.1, `charged ${totals.charged}`);

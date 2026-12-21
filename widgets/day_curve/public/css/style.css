@@ -93,6 +93,7 @@ body {
 .legend__grid { --swatch: #3b82f6; }
 .legend__battery { --swatch: #1e9e6a; }
 .legend__ev { --swatch: #8b5cf6; }
+.legend__rewards { --swatch: rgba(219, 39, 119, 0.6); }
 
 .legend__toggle {
   padding: 0;
@@ -143,6 +144,11 @@ body {
 .line--grid { stroke: #3b82f6; }
 .line--battery { stroke: #1e9e6a; }
 .line--ev { stroke: #8b5cf6; }
+
+.band--rewards {
+  fill: rgba(219, 39, 119, 0.18);
+  stroke: none;
+}
 
 .area--solar {
   fill: rgba(245, 165, 36, 0.2);

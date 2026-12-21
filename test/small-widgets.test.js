@@ -448,7 +448,7 @@ test('day curve: quarter-hour averages, too few readings stay empty, a new day s
   const curve = new DayCurve();
   const at = (hour, minute) => ({ date: '2026-06-15', hour, minute });
   assert.deepStrictEqual(curve.curves('2026-06-15'), {
-    grid: null, solar: null, home: null, battery: null, ev: null,
+    grid: null, solar: null, home: null, battery: null, ev: null, gridRewards: null,
   });
   for (let m = 0; m < 15; m++) curve.add({ grid: m < 10 ? 100 : 300, solar: null, home: 500 }, at(1, m));
   curve.add({ grid: 5000, solar: null, home: 5000 }, at(1, 15)); // one reading alone is no quarter hour

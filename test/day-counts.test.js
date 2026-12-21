@@ -120,7 +120,7 @@ test('a reserve level outside 1–99 % is ignored', async () => {
 
 test('the CSV export has the new day figures as the last columns', () => {
   const { historyCsv, HEADER } = require('../lib/HistoryCsv');
-  assert.deepStrictEqual(HEADER.slice(-7), ['values_missing_min', 'without_grid_min', 'battery_lowest_level_pct', 'battery_below_reserve_min', 'base_load_w', 'battery_lasted_night', 'battery_empty_at_min']);
+  assert.deepStrictEqual(HEADER.slice(-8), ['values_missing_min', 'without_grid_min', 'battery_lowest_level_pct', 'battery_below_reserve_min', 'base_load_w', 'battery_lasted_night', 'battery_empty_at_min', 'grid_rewards_min']);
   const rows = [
     { date: '2026-06-14', offGridMinutes: 300, batteryMinSoc: 8 }, // counts alone: no row
     {
@@ -129,5 +129,5 @@ test('the CSV export has the new day figures as the last columns', () => {
   ];
   const lines = historyCsv(rows, '2026-06-15').csv.split('\r\n');
   assert.strictEqual(lines.length, 3);
-  assert.match(lines[1], /,95,12\.5,40,,,$/);
+  assert.match(lines[1], /,95,12\.5,40,,,,$/);
 });

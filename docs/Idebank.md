@@ -54,7 +54,6 @@ Idéerna är ordnade efter område. Numren är namn på idéerna och säger inge
 | Idé | Beskrivning | Arbete | Varför den väntar / notering |
 |---|---|---|---|
 | 14. Annan produktion än sol | En nod för vindkraft eller mikro-kraftvärme, med egna kWh och med i självförsörjningen. Idag finns bara sol. | Medel | Sällsynt hos användarna. Självförsörjning och egenanvändning räknas idag bara på solen, och måste byggas om för en annan källa. |
-| 23. Grid Rewards märks ut | Batteriets flöden och Dagens kurva visar när batteriet styrdes av en session i appen Tibber Grid Rewards. Läser den appens enheter, utan ny behörighet. Bara tillstånd och tider, inga pengar. | Medel | Förslag 2026-12-20. Hjälper bara den som har den appen, och den finns inte i butiken. HousePulse måste fungera lika bra utan den. |
 
 ## Optimeringar
 
@@ -149,3 +148,4 @@ Byggt 2026-12-21, inte släppt än:
 - **Nollställ rekorden (20):** en knapp under Verktyg. Räkningen börjar om från nästa dag.
 - **Säkerhetskopia av allt (28):** historik, månads- och årssummor och rekord. Återläsningen kontrolleras först, ändrar ingen lagrad dag och räknar ingen dag två gånger.
 - **Räckte batteriet natten? (21):** i Energy History-widgeten, och två nya kolumner i CSV-exporten. Natten är 18:00–08:00.
+- **Grid Rewards märks ut (23):** Dagens kurva skuggar när appen Tibber Grid Rewards styrde hembatteriet, och Batteriets flöden visar hur länge. Bara batteriets tillstånd läses.

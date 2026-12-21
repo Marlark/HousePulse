@@ -250,6 +250,10 @@ The best days so far: the **most solar in a day**, the **highest self-sufficienc
 - **Week summary card**: runs just after midnight on Monday for Monday to Sunday, with a text to send as a notification. Figures are the sum of the days counted.
 - **Record card**: runs after midnight when the day that ended beat a record. Not for the first value of a record, and not for imported days.
 
+## Grid Rewards
+
+With the app **Tibber Grid Rewards** and its home battery added to Homey, HousePulse marks when a session of that app controlled the battery: a shaded band in the Day Curve widget, and in the Battery Flows widget how long for the period shown, and whether it does so now. Only the battery's state is read, never money, and the car's sessions are not counted. That app asks Tibber every few minutes, so a mark can be that much late. Counting starts when you install this version. Without the app nothing is shown.
+
 ## Flow cards
 
 | Card | Type | What it does |
@@ -437,7 +441,7 @@ Include this report when you ask about a device that isn't recognised or shows w
 
 ## Export the history
 
-**Apps → HousePulse → Settings → Export history** makes a CSV file of all days HousePulse has stored (up to 62, today included): bought, sold, solar, EV, self-sufficiency, the EV's solar share, the battery's figures, its charge level, the highest grid voltage, the minutes values were missing, and at the end the minutes without the grid, the battery's lowest level and its minutes below the reserve level, and the night's [base load](#base-load) in watts (`base_load_w`), and as the last two columns whether the home battery lasted the night (`battery_lasted_night`, 1 or 0) and when it was empty (`battery_empty_at_min`, minutes after midnight). **Copy CSV** copies it; **Download** saves it where the Homey app or browser allows that.
+**Apps → HousePulse → Settings → Export history** makes a CSV file of all days HousePulse has stored (up to 62, today included): bought, sold, solar, EV, self-sufficiency, the EV's solar share, the battery's figures, its charge level, the highest grid voltage, the minutes values were missing, and at the end the minutes without the grid, the battery's lowest level and its minutes below the reserve level, and the night's [base load](#base-load) in watts (`base_load_w`), whether the home battery lasted the night (`battery_lasted_night`, 1 or 0) and when it was empty (`battery_empty_at_min`, minutes after midnight), and as the last column the minutes [Grid Rewards](#grid-rewards) controlled the battery (`grid_rewards_min`). **Copy CSV** copies it; **Download** saves it where the Homey app or browser allows that.
 
 The format is the same in every language: commas between the columns, a dot as the decimal sign, dates as `YYYY-MM-DD` and English column names with units. An unknown figure is empty. `complete` is `no` for today and for a day HousePulse didn't see end. In an Excel set to a decimal comma (Swedish and many others), import the file with *Data → From Text/CSV* and choose the comma as delimiter and English (United States) as locale.
 

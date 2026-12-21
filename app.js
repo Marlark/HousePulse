@@ -43,6 +43,7 @@ const PARTS = [
   require('./lib/app/insights'),
   require('./lib/app/reports'),
   require('./lib/app/details'),
+  require('./lib/app/gridRewards'),
   require('./lib/app/homeMeter'),
   require('./lib/app/widgetData'),
   require('./lib/app/setup'),
@@ -200,6 +201,7 @@ class HousePulseApp extends Homey.App {
     for (const deviceId of [...this.watchers.keys()]) {
       await this.destroyWatcher(deviceId);
     }
+    await this.stopSteering();
     this.widgetInstances.clear();
   }
 

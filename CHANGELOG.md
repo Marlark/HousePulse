@@ -13,6 +13,7 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 - Flow cards (conditions) **The solar surplus is above** a number of watts, and **the home battery gives the EV more than** a number of watts.
 - Energy History widget: **month by month** (bought, sold, solar, EV and the days counted) for the last 12 months.
 - Energy History widget: **did the home battery last the night** (18:00–08:00): when it was empty, and how many of the last nights it lasted. The export has two new last columns, `battery_lasted_night` and `battery_empty_at_min`.
+- Day Curve and Battery Flows widgets: **when Tibber Grid Rewards controlled the home battery**, if that app is installed. The export has a new last column, `grid_rewards_min`.
 - Settings: **Reset records**. Counting starts again from the next day.
 - Settings: **Backup and restore** of the history, the month and year totals and the records, for a move to a new Homey. A restore never changes a day that is stored already.
 
