@@ -21,6 +21,10 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 - The day and week summaries **say when figures are incomplete**, with the new tags `missing_minutes` and `incomplete_days`.
 
+### Fixed
+
+- The flow card for a **solar surplus** did not run while the home battery had been at rest for more than half an hour (for example when it is full), because a battery then sends no new value.
+
 ## [1.3.1] – 2026-12-20
 
 ### Added
