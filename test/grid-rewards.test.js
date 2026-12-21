@@ -9,7 +9,7 @@ const DayHistory = require('../lib/DayHistory');
 const { buildBackup, parseBackup, restoreBackup } = require('../lib/Backup');
 const PeriodTotals = require('../lib/PeriodTotals');
 const Records = require('../lib/Records');
-const { createApp, FakeDevice } = require('./helpers/fakeHomey');
+const { createApp, FakeDevice, flush } = require('./helpers/fakeHomey');
 
 delete process.env.DEBUG;
 afterEach(() => mock.timers.reset());
@@ -107,4 +107,34 @@ test('other followed devices do not restart the minutes of the day', () => {
   assert.strictEqual(curve.curves('2026-06-15').grid[4], 200);
   curve.add({ gridRewards: 0 }, { date: '2026-06-16', hour: 0, minute: 0 });
   assert.strictEqual(curve.steeredMinutes('2026-06-16'), 0);
+});
+
+test('app: a delivering minute reaches both widgets, also while the grid meter is silent', async () => {
+  const MIN = 60 * 1000;
+  mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-06-15T10:00:00Z') });
+  const grid = new FakeDevice({ id: 'grid', name: 'Meter', capabilities: { measure_power: 0 } });
+  const sun = new FakeDevice({ id: 'sun', name: 'Solar', capabilities: { measure_power: 0 } });
+  const bat = new FakeDevice({ id: 'bat', name: 'Battery', capabilities: { measure_power: 0, measure_battery: 40 } });
+  const { app: home, homey } = await createApp({ devices: [grid, sun, bat, battery('delivering')] });
+  await home.subscribeWidget({
+    instanceId: 'w1',
+    sourceIds: ['grid', 'sun', 'bat'],
+    split: {
+      grid: ['grid'], solar: ['sun'], ev: [], battery: ['bat'], invert: {},
+    },
+  });
+  for (let i = 0; i < 45; i++) {
+    mock.timers.tick(MIN);
+    if (i < 30) grid.report('measure_power', 1000); // then nothing: its value grows old
+    sun.report('measure_power', 1000);
+    bat.report('measure_power', 2000);
+    home.onTick();
+    await flush();
+  }
+  const flow = await require('../widgets/battery_flow/api').getFlow({ homey });
+  // The first minute only starts the look for the device.
+  assert.strictEqual(flow.days.at(-1).gridRewardMinutes, 44);
+  const view = home.getDayCurveView(Date.now());
+  const quarters = view.curves.gridRewards.filter((share) => share !== null);
+  assert.ok(quarters.length >= 2 && quarters.every((share) => share === 100), String(quarters));
 });
