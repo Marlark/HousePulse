@@ -118,6 +118,22 @@ function api({ suggest = async () => SUGGESTION, subscribe = subscribeWith() } =
   return (apiPath, body) => (apiPath === '/suggest' ? suggest() : Promise.resolve(subscribe(body)));
 }
 
+test('the solar node shows solar and wind together, each part under the name', async () => {
+  const devices = { ...DEVICES, solar: snap('solar', { power: 3000 }), mill: snap('mill', { power: 1000 }) };
+  const w = loadWidget({
+    settings: { other_device: { id: 'mill', name: 'Mill' }, other_type: 'wind' },
+    api: (apiPath, body) => (apiPath === '/details' ? Promise.resolve({ sources: [] }) : api({ subscribe: subscribeWith(devices) })(apiPath, body)),
+  });
+  await wait(30);
+  assert.strictEqual(w.value('solar'), '4.00 kW');
+  assert.strictEqual(w.status('solar'), 'Solar 75 %\nWind 25 %');
+  assert.strictEqual(w.text('[data-node="solar"] [data-label]'), 'Production');
+  assert.ok(w.hasClass('solar', 'has-mix'));
+  w.dom.window.document.querySelector('[data-node="solar"]').click();
+  await wait(30);
+  assert.match(w.text('#details-devices'), /Solar.*3\.00 kW.*Wind.*1\.00 kW/s);
+});
+
 /* ---------------- Startup ---------------- */
 
 test('loads only the language in use: English none, Swedish one', async () => {

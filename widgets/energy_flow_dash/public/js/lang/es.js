@@ -69,6 +69,7 @@ STRINGS.es = {
   currentMax: 'máx. {amps} A',
   fuseHint: '{phase} tiene {amps} A, cerca del fusible principal de {fuse} A.',
   evSolarOf: 'de {total}', solarNow: 'Solar ahora: {power}',
+  production: 'Producción', other_wind: 'Eólica', other_chp: 'Microcogeneración', other_other: 'Otra fuente', fromOwn: 'propia', selfConsumptionOwn: 'Autoconsumo', ownNow: 'Propia ahora: {power}',
   yesterdaySame: 'Ayer a esta hora: {value}', arrowsNote: '↑↓ comparado con ayer a esta hora', thisMonth: 'Este mes', thisYear: 'Este año', countedSince: 'desde el {date}',
   todayVoltage: 'Tensión máxima',
   voltageHint: 'La tensión de red es de {volts} V. Los inversores solares pueden desconectarse hacia 253 V.',

@@ -25,6 +25,7 @@ STRINGS.sv = {
   todayDischarged: 'Urladdat', detailsClose: 'Stäng detaljer', last24h: 'Senaste 24 timmarna', loadingDetails: 'Hämtar…', detailsError: 'Kunde inte hämta detaljerna.', noCurve: 'Ingen kurva ännu. Den fylls på under 24 timmar.', noDevice: 'Ingen enhet vald.', reads: 'Värden som läses', chargeLevel: 'Laddnivå', kwhMeters: 'kWh från {caps}', kwhCalculated: 'kWh beräknas från effekten', calculatedHome: 'Beräknat: nät + sol − batteriladdning − laddbox.', belowGrid: 'Under linjen: sålt.', belowBattery: 'Under linjen: urladdning.',
   todayCurrent: 'Fasström', currentMax: 'högst {amps} A', fuseHint: '{phase} drar {amps} A, nära huvudsäkringen på {fuse} A.',
   evSolarOf: 'av {total}', solarNow: 'Sol just nu: {power}',
+  production: 'Produktion', other_wind: 'Vind', other_chp: 'Kraftvärme', other_other: 'Övrig källa', fromOwn: 'egen el', selfConsumptionOwn: 'Egenanvändning', ownNow: 'Egen el nu: {power}',
   yesterdaySame: 'Igår vid samma tid: {value}', arrowsNote: '↑↓ jämfört med igår vid samma tid', thisMonth: 'Denna månad', thisYear: 'I år', countedSince: 'sedan {date}',
   todayVoltage: 'Högsta spänning', voltageHint: 'Nätspänningen är {volts} V. Solcellsväxelriktare kan slå ifrån vid ungefär 253 V.',
   etaFull: 'full ≈ {time}', etaEmpty: 'tomt ≈ {time}',

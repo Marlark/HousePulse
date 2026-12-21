@@ -53,7 +53,7 @@ Idéerna är ordnade efter område. Numren är namn på idéerna och säger inge
 
 | Idé | Beskrivning | Arbete | Varför den väntar / notering |
 |---|---|---|---|
-| 14. Annan produktion än sol | En nod för vindkraft eller mikro-kraftvärme, med egna kWh och med i självförsörjningen. Idag finns bara sol. | Medel | Sällsynt hos användarna. Självförsörjning och egenanvändning räknas idag bara på solen, och måste byggas om för en annan källa. |
+| 33. Annan produktion i historiken | Vind och kraftvärme (byggt i Energiflöde, nr 14) räknas även i Energihistorik, CSV, rekord, månads- och årssummor, sammanfattningar och de andra widgetarna. | Medel | Förslag 2026-12-21. Historiken behöver nya fält. Idag visar de bara sol, medan självförsörjningen räknar med båda. |
 
 ## Optimeringar
 
@@ -142,6 +142,7 @@ Byggt 2026-12-11, efter 1.2.10 (med i version 1.3.0, som inte är publicerad i b
 
 Byggt 2026-12-21, inte släppt än:
 
+- **Annan produktion än sol (14):** en valfri källa (vind, mikro-kraftvärme eller övrigt) i Energiflöde. Toppnoden heter då Produktion, ringen delas mellan sol och den andra källan och ett tryck visar båda. Egen roll `other`: räknas som egen produktion i självförsörjning och egenanvändning, medan nattskydden gäller bara sol. Skisser i `docs/mockups/14-*.png`.
 - **Saknade värden i sammanfattningen (29):** dags- och veckosammanfattningen säger till när siffrorna är ofullständiga.
 - **Två nya "Och"-kort (19):** solöverskottet är över X W, och hembatteriet ger bilen mer än X W.
 - **Månad för månad (24):** en tabell i Energy History-widgeten. Appen sparade redan 25 månader, så bara visningen behövde byggas.

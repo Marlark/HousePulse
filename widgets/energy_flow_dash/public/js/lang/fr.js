@@ -69,6 +69,7 @@ STRINGS.fr = {
   currentMax: 'max {amps} A',
   fuseHint: '{phase} est à {amps} A, proche du disjoncteur principal de {fuse} A.',
   evSolarOf: 'sur {total}', solarNow: 'Solaire en ce moment : {power}',
+  production: 'Production', other_wind: 'Éolien', other_chp: 'Micro-cogénération', other_other: 'Autre source', fromOwn: 'propre', selfConsumptionOwn: 'Autoconsommation', ownNow: 'Production propre en ce moment : {power}',
   yesterdaySame: 'Hier à la même heure : {value}', arrowsNote: '↑↓ par rapport à hier à la même heure', thisMonth: 'Ce mois-ci', thisYear: 'Cette année', countedSince: 'depuis le {date}',
   todayVoltage: 'Tension max',
   voltageHint: 'La tension du réseau est de {volts} V. Les onduleurs solaires peuvent se couper vers 253 V.',

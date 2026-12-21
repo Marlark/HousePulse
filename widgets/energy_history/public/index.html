@@ -692,6 +692,8 @@
        * when a figure the split needs is unknown: it would otherwise move its energy to the home.
        */
       function solarParts(day) {
+        // With wind or the like, what was sold, charged and driven is not all solar's: no split then.
+        if (data && data.otherProduction) return null;
         if (!(day.solar > 0) || typeof day.sold !== 'number') return null;
         const known = (v) => typeof v === 'number';
         const hasBattery = [day.batteryIn, day.batteryOut, day.batteryCharged].some(known);

@@ -10,6 +10,7 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ### Added
 
+- Energy Flow widget: **other own production** besides solar, such as a wind turbine or micro-CHP (settings **Other production**, its type and name). The top node then shows **Production**: solar and the other source together, the ring split between them, and both listed when tapped. It counts in self-sufficiency and own use, also at night. The daily history, the export, the records, the month and year totals, the reports and the other widgets still count solar only.
 - Flow cards (conditions) **The solar surplus is above** a number of watts, and **the home battery gives the EV more than** a number of watts.
 - Energy History widget: **month by month** (bought, sold, solar, EV and the days counted) for the last 12 months.
 - Energy History widget: **did the home battery last the night** (18:00–08:00): when it was empty, and how many of the last nights it lasted. The export has two new last columns, `battery_lasted_night` and `battery_empty_at_min`.

@@ -25,6 +25,7 @@ STRINGS.de = {
   todayDischarged: 'Entladen', detailsClose: 'Details schließen', last24h: 'Letzte 24 Stunden', loadingDetails: 'Wird geladen…', detailsError: 'Details konnten nicht geladen werden.', noCurve: 'Noch keine Kurve. Sie füllt sich über 24 Stunden.', noDevice: 'Kein Gerät gewählt.', reads: 'Gelesene Werte', chargeLevel: 'Ladestand', kwhMeters: 'kWh aus {caps}', kwhCalculated: 'kWh aus der Leistung berechnet', calculatedHome: 'Berechnet: Netz + Solar − Speicherladung − Wallbox.', belowGrid: 'Unter der Linie: eingespeist.', belowBattery: 'Unter der Linie: Entladung.',
   todayCurrent: 'Phasenstrom', currentMax: 'max. {amps} A', fuseHint: '{phase} liegt bei {amps} A, nahe an der {fuse}-A-Hauptsicherung.',
   evSolarOf: 'von {total}', solarNow: 'Solar jetzt: {power}',
+  production: 'Erzeugung', other_wind: 'Wind', other_chp: 'Mikro-BHKW', other_other: 'Andere Quelle', fromOwn: 'Eigenstrom', selfConsumptionOwn: 'Eigenverbrauch', ownNow: 'Eigenstrom jetzt: {power}',
   yesterdaySame: 'Gestern um diese Zeit: {value}', arrowsNote: '↑↓ im Vergleich zu gestern um diese Zeit', thisMonth: 'Dieser Monat', thisYear: 'Dieses Jahr', countedSince: 'seit {date}',
   todayVoltage: 'Max. Spannung', voltageHint: 'Die Netzspannung beträgt {volts} V. Solar-Wechselrichter können sich bei etwa 253 V abschalten.',
   etaFull: 'voll ≈ {time}', etaEmpty: 'leer ≈ {time}',

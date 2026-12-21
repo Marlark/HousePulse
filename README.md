@@ -129,6 +129,7 @@ If the solar device reports production while the sun is down (from Homey's locat
 | Grid meter | Your electricity meter, or the grid value of a hybrid inverter. Positive = import, negative = export. |
 | Invert grid sign | For meters that report export as positive. Off by default. |
 | Solar inverter, Solar inverter 2 | Power and today's production of two inverters are added up. |
+| Other production, its type and name | A wind turbine, micro-CHP or other source of your own. The top node becomes **Production**, with solar and the other source together and each one listed when tapped. It counts in self-sufficiency and own use. History, export, records, totals and the other widgets count solar only. Don't choose the same device as a solar inverter. |
 | EV charger, EV charger 2 | Power of two chargers is added up. |
 | Car (battery %) | Shown on the EV charger. Without a car, the charger's own battery level is used if it has one. |
 | Home battery, Home battery 2 | Power is added up; the state of charge is averaged. Positive power = charging. |

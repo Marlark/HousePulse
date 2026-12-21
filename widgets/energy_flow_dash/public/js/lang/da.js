@@ -25,6 +25,7 @@ STRINGS.da = {
   todayDischarged: 'Afladet', detailsClose: 'Luk detaljer', last24h: 'Seneste 24 timer', loadingDetails: 'Henter…', detailsError: 'Kunne ikke hente detaljerne.', noCurve: 'Ingen kurve endnu. Den fyldes op i løbet af 24 timer.', noDevice: 'Ingen enhed valgt.', reads: 'Værdier, der læses', chargeLevel: 'Ladeniveau', kwhMeters: 'kWh fra {caps}', kwhCalculated: 'kWh beregnes ud fra effekten', calculatedHome: 'Beregnet: net + sol − batteriopladning − elbillader.', belowGrid: 'Under linjen: solgt.', belowBattery: 'Under linjen: afladning.',
   todayCurrent: 'Fasestrøm', currentMax: 'højest {amps} A', fuseHint: '{phase} trækker {amps} A, tæt på hovedsikringen på {fuse} A.',
   evSolarOf: 'af {total}', solarNow: 'Sol lige nu: {power}',
+  production: 'Produktion', other_wind: 'Vind', other_chp: 'Kraftvarme', other_other: 'Anden kilde', fromOwn: 'egen strøm', selfConsumptionOwn: 'Egetforbrug', ownNow: 'Egen strøm nu: {power}',
   yesterdaySame: 'I går på samme tid: {value}', arrowsNote: '↑↓ sammenlignet med i går på samme tid', thisMonth: 'Denne måned', thisYear: 'I år', countedSince: 'siden {date}',
   todayVoltage: 'Højeste spænding', voltageHint: 'Netspændingen er {volts} V. Solcelleinvertere kan koble fra ved cirka 253 V.',
   etaFull: 'fuldt ≈ {time}', etaEmpty: 'tomt ≈ {time}',

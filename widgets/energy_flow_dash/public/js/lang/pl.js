@@ -69,6 +69,7 @@ STRINGS.pl = {
   currentMax: 'maks. {amps} A',
   fuseHint: '{phase} pobiera {amps} A, blisko głównego bezpiecznika {fuse} A.',
   evSolarOf: 'z {total}', solarNow: 'Teraz z fotowoltaiki: {power}',
+  production: 'Produkcja', other_wind: 'Wiatr', other_chp: 'Mikrokogeneracja', other_other: 'Inne źródło', fromOwn: 'z własnej produkcji', selfConsumptionOwn: 'Własne zużycie', ownNow: 'Teraz z własnej produkcji: {power}',
   yesterdaySame: 'Wczoraj o tej porze: {value}', arrowsNote: '↑↓ w porównaniu z wczoraj o tej porze', thisMonth: 'Ten miesiąc', thisYear: 'Ten rok', countedSince: 'od {date}',
   todayVoltage: 'Najwyższe napięcie',
   voltageHint: 'Napięcie sieci wynosi {volts} V. Falowniki fotowoltaiczne mogą się wyłączyć przy około 253 V.',

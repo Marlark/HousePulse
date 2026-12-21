@@ -25,6 +25,7 @@ STRINGS.no = {
   todayDischarged: 'Utladet', detailsClose: 'Lukk detaljer', last24h: 'Siste 24 timer', loadingDetails: 'Henter…', detailsError: 'Kunne ikke hente detaljene.', noCurve: 'Ingen kurve ennå. Den fylles opp i løpet av 24 timer.', noDevice: 'Ingen enhet valgt.', reads: 'Verdier som leses', chargeLevel: 'Ladenivå', kwhMeters: 'kWh fra {caps}', kwhCalculated: 'kWh beregnes fra effekten', calculatedHome: 'Beregnet: nett + sol − batterilading − elbillader.', belowGrid: 'Under linjen: solgt.', belowBattery: 'Under linjen: utlading.',
   todayCurrent: 'Fasestrøm', currentMax: 'høyest {amps} A', fuseHint: '{phase} trekker {amps} A, nær hovedsikringen på {fuse} A.',
   evSolarOf: 'av {total}', solarNow: 'Sol akkurat nå: {power}',
+  production: 'Produksjon', other_wind: 'Vind', other_chp: 'Kraftvarme', other_other: 'Annen kilde', fromOwn: 'egen strøm', selfConsumptionOwn: 'Egenforbruk', ownNow: 'Egen strøm nå: {power}',
   yesterdaySame: 'I går på samme tid: {value}', arrowsNote: '↑↓ sammenlignet med i går på samme tid', thisMonth: 'Denne måneden', thisYear: 'I år', countedSince: 'siden {date}',
   todayVoltage: 'Høyeste spenning', voltageHint: 'Nettspenningen er {volts} V. Solcelleomformere kan koble ut ved omtrent 253 V.',
   etaFull: 'fullt ≈ {time}', etaEmpty: 'tomt ≈ {time}',

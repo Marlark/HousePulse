@@ -69,6 +69,7 @@ STRINGS.it = {
   currentMax: 'max {amps} A',
   fuseHint: '{phase} è a {amps} A, vicino al fusibile principale da {fuse} A.',
   evSolarOf: 'di {total}', solarNow: 'Solare ora: {power}',
+  production: 'Produzione', other_wind: 'Eolico', other_chp: 'Micro-cogenerazione', other_other: 'Altra fonte', fromOwn: 'propria', selfConsumptionOwn: 'Autoconsumo', ownNow: 'Propria ora: {power}',
   yesterdaySame: 'Ieri a quest\'ora: {value}', arrowsNote: '↑↓ rispetto a ieri alla stessa ora', thisMonth: 'Questo mese', thisYear: 'Quest\'anno', countedSince: 'dal {date}',
   todayVoltage: 'Tensione max',
   voltageHint: 'La tensione di rete è {volts} V. Gli inverter fotovoltaici possono spegnersi intorno a 253 V.',

@@ -18,6 +18,7 @@
   const ROLE_SETTINGS = {
     grid: ['grid_device'],
     solar: ['solar_device', 'solar_device_2'],
+    other: ['other_device'], // wind, micro-CHP …: shown in the solar node, counted as own production
     ev: ['ev_device', 'ev_device_2'],
     battery: ['battery_device', 'battery_device_2'],
     car: ['car_device'],
@@ -79,11 +80,17 @@
         : ROLE_SETTINGS[role].map((key) => settings[key]);
 
       // The same device in both extra fields counts once (it would be taken off Home twice).
-      const seen = new Set(role === 'extra2' ? roles.extra.map((item) => item.id) : []);
+      // The other production is never counted as solar too, also when the app suggests it as solar.
+      let taken = [];
+      if (role === 'extra2') taken = roles.extra.map((item) => item.id);
+      else if (role === 'solar' && isSet(settings, 'other_device')) taken = [settings.other_device.id];
+      const seen = new Set(taken);
+      // The same device as a whole and as one of its values would be counted twice.
+      const overlaps = (id) => taken.some((other) => id === other || id.startsWith(`${other}|`) || other.startsWith(`${id}|`));
       roles[role] = [];
       for (const item of picked) {
         const id = item && typeof item === 'object' ? item.id : null;
-        if (!id || id === NONE_ID || seen.has(id)) continue;
+        if (!id || id === NONE_ID || seen.has(id) || overlaps(id)) continue;
         seen.add(id);
         roles[role].push({ id, name: item.name || null });
       }
@@ -228,7 +235,7 @@
    */
   function calcHome(powers) {
     if (powers.grid === null || powers.grid === undefined) return null;
-    return powers.grid + (powers.solar || 0) - (powers.battery || 0) - (powers.ev || 0);
+    return powers.grid + (powers.solar || 0) + (powers.other || 0) - (powers.battery || 0) - (powers.ev || 0);
   }
 
   /**
@@ -268,8 +275,11 @@
    * The energy mix right now from role powers (W): the flows and `solarShare`, the solar part
    * (0–1) of what flows into the house. `batteryShare` is the solar share of the battery's contents.
    */
-  function energyMix({ grid, solar, ev, battery }, batteryShare = 0) {
-    const sun = Math.max(0, solar || 0);
+  // `solar` in the mix and in the totals means all own production: solar and `other`.
+  function energyMix({
+    grid, solar, other, ev, battery,
+  }, batteryShare = 0) {
+    const sun = Math.max(0, solar || 0) + Math.max(0, other || 0);
     const imp = Math.max(0, grid || 0);
     const exp = Math.max(0, -(grid || 0));
     const charge = Math.max(0, battery || 0);
@@ -377,14 +387,14 @@
    * has no value, nothing is taken off for it.
    */
   function homeCurve({
-    grid, solar = null, ev = null, battery = null, extra = null, extra2 = null,
+    grid, solar = null, other = null, ev = null, battery = null, extra = null, extra2 = null,
   }) {
     if (!grid) return null;
     return grid.map((_, i) => {
       const at = (curve) => (curve ? curve[i] : 0);
-      if ([grid, solar, ev, battery].some((curve) => at(curve) === null)) return null;
+      if ([grid, solar, other, ev, battery].some((curve) => at(curve) === null)) return null;
       const total = Math.max(0, calcHome({
-        grid: at(grid), solar: at(solar), ev: at(ev), battery: at(battery),
+        grid: at(grid), solar: at(solar), other: at(other), ev: at(ev), battery: at(battery),
       }));
       return extra || extra2 ? homeRest(total, at(extra), at(extra2)) : total;
     });

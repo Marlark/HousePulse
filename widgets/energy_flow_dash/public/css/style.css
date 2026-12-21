@@ -15,6 +15,7 @@
 
   --ef-grid: #3b82f6;
   --ef-solar: #f5a524;
+  --ef-other: #38bdf8; /* wind, micro-CHP */
   --ef-ev: #8b5cf6;
   --ef-battery: #1e9e6a;
   --ef-home: #64748b;
@@ -167,6 +168,17 @@ body {
   box-shadow: 0 0 0 4px rgba(128, 128, 128, 0.2);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent);
 }
+
+/* The production node with solar and another source: the ring is split by what each gives now. */
+.node.has-mix.is-active .node__ring {
+  background: conic-gradient(var(--ef-solar) calc(var(--sun-share, 0) * 1%), var(--ef-other) 0);
+}
+
+.node__icons { display: flex; gap: 2px; }
+.node__icon.node__icon--other { stroke: var(--ef-other); }
+/* "Solar 82 %" and "Wind 18 %" on a line each */
+.node--solar .node__status { white-space: pre-line; }
+.details__mix { display: flex; margin-bottom: 6px; }
 
 .node.has-soc .node__ring,
 .node.has-soc.is-active .node__ring {

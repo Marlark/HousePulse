@@ -2807,6 +2807,127 @@
           }
         },
         {
+          "id": "other_device",
+          "type": "autocomplete",
+          "title": {
+            "en": "Other production (optional)",
+            "sv": "Annan produktion (valfri)",
+            "no": "Annen produksjon (valgfri)",
+            "da": "Anden produktion (valgfri)",
+            "de": "Andere Erzeugung (optional)",
+            "nl": "Andere productie (optioneel)",
+            "fr": "Autre production (facultatif)",
+            "es": "Otra producción (opcional)",
+            "it": "Altra produzione (facoltativa)",
+            "pl": "Inna produkcja (opcjonalna)"
+          },
+          "hint": {
+            "en": "A wind turbine, micro-CHP or other source of your own besides solar. It is added to the production node and counts in self-sufficiency. Do not choose it as a solar inverter too.",
+            "sv": "En vindkraftverk, mikro-kraftvärme eller annan egen källa vid sidan om solceller. Den läggs till produktionsnoden och räknas i självförsörjningen. Välj den inte också som solcellsväxelriktare.",
+            "no": "Et vindkraftverk, mikro-kraftvarme eller en annen egen kilde ved siden av solceller. Den legges til produksjonsnoden og teller med i selvforsyningen. Ikke velg den også som solcelleomformer.",
+            "da": "Et vindmølle, mikro-kraftvarme eller en anden egen kilde ud over solceller. Den lægges til produktionsnoden og tæller med i selvforsyningen. Vælg den ikke også som solcelleinverter.",
+            "de": "Eine Windkraftanlage, ein Mikro-BHKW oder eine andere eigene Quelle neben Solar. Sie wird zum Erzeugungsknoten addiert und zählt zur Autarkie. Wähle sie nicht zusätzlich als Solar-Wechselrichter.",
+            "nl": "Een windturbine, micro-wkk of een andere eigen bron naast zonnepanelen. Die wordt bij het productieknooppunt opgeteld en telt mee voor de zelfvoorziening. Kies hem niet ook als zonne-omvormer.",
+            "fr": "Une éolienne, une micro-cogénération ou une autre source propre en plus du solaire. Elle est ajoutée au nœud de production et compte dans l'autosuffisance. Ne la choisissez pas aussi comme onduleur solaire.",
+            "es": "Un aerogenerador, una microcogeneración u otra fuente propia además de la solar. Se suma al nodo de producción y cuenta para la autosuficiencia. No la elijas también como inversor solar.",
+            "it": "Una turbina eolica, una micro-cogenerazione o un'altra fonte propria oltre al solare. Viene aggiunta al nodo di produzione e conta nell'autosufficienza. Non sceglierla anche come inverter fotovoltaico.",
+            "pl": "Turbina wiatrowa, mikrokogeneracja lub inne własne źródło oprócz fotowoltaiki. Jest dodawana do węzła produkcji i liczy się do samowystarczalności. Nie wybieraj jej też jako falownika fotowoltaicznego."
+          }
+        },
+        {
+          "id": "other_type",
+          "type": "dropdown",
+          "title": {
+            "en": "Type of other production",
+            "sv": "Typ av annan produktion",
+            "no": "Type annen produksjon",
+            "da": "Type anden produktion",
+            "de": "Art der anderen Erzeugung",
+            "nl": "Soort andere productie",
+            "fr": "Type d'autre production",
+            "es": "Tipo de otra producción",
+            "it": "Tipo di altra produzione",
+            "pl": "Typ innej produkcji"
+          },
+          "value": "wind",
+          "values": [
+            {
+              "id": "wind",
+              "title": {
+                "en": "Wind",
+                "sv": "Vind",
+                "no": "Vind",
+                "da": "Vind",
+                "de": "Wind",
+                "nl": "Wind",
+                "fr": "Éolien",
+                "es": "Eólica",
+                "it": "Eolico",
+                "pl": "Wiatr"
+              }
+            },
+            {
+              "id": "chp",
+              "title": {
+                "en": "Micro-CHP",
+                "sv": "Kraftvärme",
+                "no": "Kraftvarme",
+                "da": "Kraftvarme",
+                "de": "Mikro-BHKW",
+                "nl": "Micro-wkk",
+                "fr": "Micro-cogénération",
+                "es": "Microcogeneración",
+                "it": "Micro-cogenerazione",
+                "pl": "Mikrokogeneracja"
+              }
+            },
+            {
+              "id": "other",
+              "title": {
+                "en": "Other",
+                "sv": "Övrigt",
+                "no": "Annet",
+                "da": "Andet",
+                "de": "Sonstiges",
+                "nl": "Overig",
+                "fr": "Autre",
+                "es": "Otro",
+                "it": "Altro",
+                "pl": "Inne"
+              }
+            }
+          ]
+        },
+        {
+          "id": "other_name",
+          "type": "text",
+          "title": {
+            "en": "Name of the other production (optional)",
+            "sv": "Namn på annan produktion (valfri)",
+            "no": "Navn på annen produksjon (valgfri)",
+            "da": "Navn på anden produktion (valgfri)",
+            "de": "Name der anderen Erzeugung (optional)",
+            "nl": "Naam van de andere productie (optioneel)",
+            "fr": "Nom de l'autre production (facultatif)",
+            "es": "Nombre de la otra producción (opcional)",
+            "it": "Nome dell'altra produzione (facoltativo)",
+            "pl": "Nazwa innej produkcji (opcjonalna)"
+          },
+          "hint": {
+            "en": "Leave empty to use the type as the name.",
+            "sv": "Lämna tomt för att använda typen som namn.",
+            "no": "La stå tomt for å bruke typen som navn.",
+            "da": "Lad stå tomt for at bruge typen som navn.",
+            "de": "Leer lassen, um die Art als Namen zu verwenden.",
+            "nl": "Laat leeg om de soort als naam te gebruiken.",
+            "fr": "Laissez vide pour utiliser le type comme nom.",
+            "es": "Déjalo vacío para usar el tipo como nombre.",
+            "it": "Lascia vuoto per usare il tipo come nome.",
+            "pl": "Zostaw puste, aby użyć typu jako nazwy."
+          },
+          "value": ""
+        },
+        {
           "id": "ev_device",
           "type": "autocomplete",
           "title": {

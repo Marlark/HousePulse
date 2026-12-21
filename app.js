@@ -286,7 +286,7 @@ class HousePulseApp extends Homey.App {
     let splitKey = null;
     if (split && typeof split === 'object') {
       const own = { invert: split.invert };
-      for (const role of ['grid', 'solar', 'ev', 'battery']) {
+      for (const role of ['grid', 'solar', 'other', 'ev', 'battery']) {
         own[role] = Array.isArray(split[role]) ? split[role].filter((id) => wanted.has(id)) : [];
       }
       splitKey = this.split.configure(own, now);

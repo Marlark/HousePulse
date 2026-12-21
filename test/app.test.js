@@ -41,7 +41,7 @@ test('registers a device picker for every widget setting', async () => {
   const { autocomplete } = await createApp();
   assert.deepStrictEqual(Object.keys(autocomplete).sort(), [
     'battery_device', 'battery_device_2', 'car_device', 'current_device', 'ev_device', 'ev_device_2',
-    'extra2_device', 'extra_device', 'grid_device', 'home_device', 'solar_device', 'solar_device_2', 'voltage_device',
+    'extra2_device', 'extra_device', 'grid_device', 'home_device', 'other_device', 'solar_device', 'solar_device_2', 'voltage_device',
   ]);
 });
 
@@ -200,8 +200,8 @@ test('subscribe rejects bad input and ignores "None" and extra sources', async (
   const many = Array.from({ length: 20 }, (_, i) => `dev${i}`);
   const { sources } = await app.subscribeWidget({ instanceId: 'w1', sourceIds: ['__none__', 'grid', ...many] });
   assert.strictEqual(sources[0].id, 'grid');
-  assert.strictEqual(sources.length, 14, 'one widget has at most 11 devices; the limit stays small');
-  assert.strictEqual(MAX_SOURCES_PER_INSTANCE, 14);
+  assert.strictEqual(sources.length, 15, 'one widget has at most 12 devices; the limit stays small');
+  assert.strictEqual(MAX_SOURCES_PER_INSTANCE, 15);
 });
 
 /* ---------------- Suggestions and diagnostics ---------------- */

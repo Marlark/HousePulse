@@ -25,6 +25,7 @@ STRINGS.nl = {
   todayDischarged: 'Ontladen', detailsClose: 'Details sluiten', last24h: 'Laatste 24 uur', loadingDetails: 'Laden…', detailsError: 'Kon de details niet laden.', noCurve: 'Nog geen grafiek. Die vult zich in 24 uur.', noDevice: 'Geen apparaat gekozen.', reads: 'Gelezen waarden', chargeLevel: 'Laadniveau', kwhMeters: 'kWh uit {caps}', kwhCalculated: 'kWh berekend uit het vermogen', calculatedHome: 'Berekend: net + zon − batterij laden − laadpaal.', belowGrid: 'Onder de lijn: teruggeleverd.', belowBattery: 'Onder de lijn: ontladen.',
   todayCurrent: 'Fasestroom', currentMax: 'max. {amps} A', fuseHint: '{phase} staat op {amps} A, dicht bij de hoofdzekering van {fuse} A.',
   evSolarOf: 'van {total}', solarNow: 'Zon nu: {power}',
+  production: 'Productie', other_wind: 'Wind', other_chp: 'Micro-wkk', other_other: 'Overige bron', fromOwn: 'eigen', selfConsumptionOwn: 'Eigen verbruik', ownNow: 'Eigen stroom nu: {power}',
   yesterdaySame: 'Gisteren op dit tijdstip: {value}', arrowsNote: '↑↓ vergeleken met gisteren op dit tijdstip', thisMonth: 'Deze maand', thisYear: 'Dit jaar', countedSince: 'sinds {date}',
   todayVoltage: 'Hoogste spanning', voltageHint: 'De netspanning is {volts} V. Omvormers kunnen rond 253 V uitschakelen.',
   etaFull: 'vol ≈ {time}', etaEmpty: 'leeg ≈ {time}',
