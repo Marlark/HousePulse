@@ -140,7 +140,7 @@ Byggt 2026-12-11, efter 1.2.10 (med i version 1.3.0, som inte är publicerad i b
 - **Flödeskort för grundlast och rekord:** ett kort när nattens grundlast har stigit jämfört med veckan före, och ett när en dag slår ett rekord.
 - **Veckosammanfattning:** ett flödeskort som körs natten mot måndag med en färdig text att skicka som notis.
 
-Byggt 2026-12-21, inte släppt än:
+Byggt 2026-12-21, med i 1.4.0 (inte publicerad än):
 
 - **Annan produktion än sol (14):** en valfri källa (vind, mikro-kraftvärme eller övrigt) i Energiflöde. Toppnoden heter då Produktion, ringen delas mellan sol och den andra källan och ett tryck visar båda. Egen roll `other`: räknas som egen produktion i självförsörjning och egenanvändning, medan nattskydden gäller bara sol. Skisser i `docs/mockups/14-*.png`.
 - **Saknade värden i sammanfattningen (29):** dags- och veckosammanfattningen säger till när siffrorna är ofullständiga.
@@ -151,7 +151,7 @@ Byggt 2026-12-21, inte släppt än:
 - **Räckte batteriet natten? (21):** i Energy History-widgeten, och två nya kolumner i CSV-exporten. Natten är 18:00–08:00.
 - **Grid Rewards märks ut (23):** Dagens kurva skuggar när appen Tibber Grid Rewards styrde hembatteriet, och Batteriets flöden visar hur länge. Bara batteriets tillstånd läses.
 
-Byggt 2026-12-21 (inte släppt):
+Byggt 2026-12-21, med i 1.4.0:
 
 - **Hål i kurvorna efter installation eller Homey-uppdatering:** dagskurvan och 24-timmarskurvorna sparades en gång i timmen och räknade med sparningen vid stopp. De sparas nu var femte minut. Möjligt nästa steg: fyll även själva stopptiden från Homeys Insights efter start.
 
