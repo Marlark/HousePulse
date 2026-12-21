@@ -21,7 +21,7 @@ En gemensam ordning för idéerna nedan och optimeringarna (O-numren), uppdatera
 | 5 | **28. Säkerhetskopia av allt** | Skyddar det som appen har samlat. Större nytta när månaderna (24) sparas. | Medel |
 | 6 | **21. Räckte batteriet natten?** | Gräver djupare i batteriet, som är appens kärna. | Litet–medel |
 
-**Väntar på mätning:** O8 (räknarna i diagnostikrapporten är inlagda 2026-12-20) och O4 (anropen från widgetarna räknas redan). Visar siffrorna att vinsten är liten stryks de.
+**Strukna efter mätning 2026-12-21:** O8 och O4, se [Optimeringar](#optimeringar).
 
 **Övriga idéer** väntar tills någon ber om dem.
 
@@ -75,10 +75,12 @@ Idéerna är ordnade efter område. Numren är namn på idéerna och säger inge
 
 Idéer för att göra appen snabbare och lättare. Appen är redan väl optimerad på flera sätt: realtidsvärden skickas högst en gång per sekund, sparningen skriver bara det som har ändrats, widgetarna skriver bara till sidan när något har ändrats, och enhetslistan sparas i 30 sekunder. En användares rapport visade 26 MB minne efter 383 minuters drift. Vinsterna här är därför små, och mätningen (O1) är gjord och visas i diagnostikrapporten, så mät först. Numren O2–O11 är en egen lista (O1, O2, O3, O6, O7, O9, O10 och O11 är byggda) och hör inte ihop med numren ovan. Förslaget är från 2026-12-03.
 
-| Idé | Beskrivning | Arbete | Notering |
-|---|---|---|---|
-| O8. Samla hemuppdateringen | Varje värde från varje följd enhet kör åtta kontroller: effekttoppar, laddning, dagens toppar, solstopp och flödeskort. Kontrollerna körs högst en gång per sekund i stället. | Litet–medel | Effekttopparna räknas på tid och måste testas noga så att de inte blir fel. Mät först med diagnostikrapportens belastningssiffror. |
-| O4. Skicka en signal i stället för att fråga | Historik- och batteri-widgetarna hämtar data varje minut, även när inget har ändrats. Appen kan skicka en signal när siffrorna ändras. | Medel | Mer kod än O2 för ungefär samma vinst. O2 är byggd: bygg den här bara om den inte räcker. |
+Inga optimeringar väntar. O8 (köra hemuppdateringen högst en gång per sekund) och O4 (signal i stället för att widgeten frågar) ströks efter mätningen nedan.
+
+**Mätning 2026-12-21** (en användare, 1.3.0 med räknare, 32 timmar):
+- Hemuppdateringen kördes cirka 4 100 gånger per dygn, i snitt 1,0 ms per gång, tillsammans cirka 4 sekunder per dygn. Bara 89 av 5 469 (1,6 %) kom inom en sekund efter den förra, så O8 hade sparat under en tiondels sekund per dygn.
+- Historik- och batteri-widgetarna frågade vardera cirka 33 gånger per dygn. O4 skulle ge nästan ingenting.
+- Cirka 310 skrivningar till lagringen per dygn, 24 MB minne och inga fel.
 
 **Mätning 2026-12-06** (en användare, 11 timmar, dashboarden sällan öppen):
 - Cirka 8 500 realtidsmeddelanden per dygn. Mer än 98 % skickades när ingen widget lyssnade. Därför byggdes O6.
