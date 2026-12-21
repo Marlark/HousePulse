@@ -103,7 +103,7 @@ test('week summary: Monday to Sunday, summed, with the car\'s solar share and th
   home.sendWeekSummary('2026-06-08');
   const [card] = world.flowTriggers.filter((f) => f.id === 'week_summary');
   assert.deepStrictEqual(card.tokens, {
-    summary: 'Last week: bought 5.0 kWh, sold 5.0 kWh, solar 30.0 kWh, EV 40.0 kWh (50 % solar), self-sufficient 70 % (2 of 7 days counted). days with missing values: 2',
+    summary: 'Last week: bought 5.0 kWh, sold 5.0 kWh, solar 30.0 kWh, EV 40.0 kWh (50 % solar), self-sufficient 70 % (2 of 7 days counted). Days with missing values: 2',
     week_start: '2026-06-08', bought: 5, sold: 5, solar: 30, ev: 40, ev_solar_share: 50, self_sufficiency: 70, days: 2, incomplete_days: 2,
   });
   home.sendWeekSummary('2026-05-04');

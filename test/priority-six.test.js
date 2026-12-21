@@ -44,7 +44,7 @@ test('the summaries say when figures are incomplete', () => {
   assert.match(FlowTexts.daySummary({ bought: 1, gapMinutes: 0 }, 'en', { partial: true }), /not the whole day counted/);
   assert.doesNotMatch(FlowTexts.daySummary(row, 'en'), /missing/);
   const week = { bought: 1, days: 7, incompleteDays: 2 };
-  assert.match(FlowTexts.weekSummary(week, 'en'), /days with missing values: 2/);
+  assert.match(FlowTexts.weekSummary(week, 'en'), /\. Days with missing values: 2/);
   for (const language of Object.keys(FlowTexts.TEXTS)) {
     const text = FlowTexts.daySummary(row, language, { partial: true }) + FlowTexts.weekSummary(week, language);
     assert.doesNotMatch(text, /undefined|\{/, language);
@@ -168,7 +168,7 @@ test('what HousePulse cannot have written is not restored', () => {
   const app = empty();
   const text = file({
     days: {
-      '2026-06-00': { bought: 1, complete: 1 }, '2026-02-31': { bought: 1 }, '2026-06-02': { bought: -500, sold: 2, nightEmptyAt: 99999 },
+      '2026-06-00': { bought: 1, complete: 1 }, '2026-06-03': { bought: -1, complete: 1 }, '2026-02-31': { bought: 1 }, '2026-06-02': { bought: -500, sold: 2, nightEmptyAt: 99999 },
     },
     totals: {
       months: { '2026-13': { solar: 1 }, '2099-12': { solar: 1 }, '2026-05': { solar: -4, bought: 2 } },
