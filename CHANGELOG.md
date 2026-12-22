@@ -8,6 +8,11 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+### Fixed
+
+- The flow card for a device that **reports again** no longer runs when a silent device's app stops or the device becomes unavailable. It waits for a new value from the device.
+- Energy History widget: the **where the solar went** bar stopped short of the full width on days with less than 1 kWh of solar.
+
 ## [1.4.0] – 2026-12-21
 
 ### Added

@@ -719,9 +719,11 @@
         const block = el('div', 'use');
         const bar = el('div', 'use__bar');
         const shown = USES.filter(([key]) => parts[key] >= 0.05);
+        // Shares that sum to 1: with a flex-grow sum below 1 the bar would stop short of its width.
+        const drawn = shown.reduce((all, [key]) => all + parts[key], 0);
         bar.append(...shown.map(([key]) => {
           const segment = el('span', `use__segment use--${key}`);
-          segment.style.flexGrow = String(parts[key]);
+          segment.style.flexGrow = String(parts[key] / drawn);
           return segment;
         }));
         const legend = el('div', 'use__legend');

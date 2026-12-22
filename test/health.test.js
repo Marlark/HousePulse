@@ -155,6 +155,28 @@ test('a silent device: reconnect first, then the flow, then "reports again"', as
   assert.ok(types(app).includes('device_reporting'));
 });
 
+test('a silent device whose app stops or that goes unavailable is not reported as back', async () => {
+  const apps = running();
+  const { app, devices, flowTriggers } = await createApp({ devices: [dongle()], apps });
+  await app.subscribeWidget({ instanceId: 'w1', sourceIds: ['dongle|measure_power.solar'] });
+  const t0 = Date.now();
+  await app.checkHealth(t0 + 6 * MIN);
+  await app.checkHealth(t0 + 12 * MIN);
+
+  apps[SOLAR_APP].state = 'crashed';
+  await app.checkHealth(t0 + 18 * MIN);
+  apps[SOLAR_APP].state = 'running';
+  devices.dongle.setAvailable(false);
+  await app.checkHealth(t0 + 24 * MIN);
+  assert.deepStrictEqual(flowTriggers.map((f) => f.id), ['source_silent']);
+  assert.ok(!types(app).includes('device_reporting'));
+
+  devices.dongle.setAvailable(true);
+  devices.dongle.report('measure_power.solar', 2000, new Date(t0 + 26 * MIN));
+  await app.checkHealth(t0 + 30 * MIN);
+  assert.deepStrictEqual(flowTriggers.map((f) => f.id), ['source_silent', 'source_back']);
+});
+
 test('a device whose app is stopped is not reported as silent', async () => {
   const apps = running();
   apps[SOLAR_APP].state = 'stopped';
