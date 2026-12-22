@@ -61,6 +61,17 @@ test('pickSources: second slot only, duplicates removed, no suggestion available
 
 /* ---------------- Aggregation ---------------- */
 
+test('lacksPower: a missing, offline, unreported or stale power counts; rest and level-only do not', () => {
+  const lacks = (overrides) => F.lacksPower([source(), source(overrides)], 100000, 1000);
+  assert.strictEqual(lacks({ power: 500, powerTs: 99500 }), false, 'fresh');
+  assert.strictEqual(lacks({ power: 0 }), false, 'resting, however old');
+  assert.strictEqual(lacks({ hasPower: false, power: null, hasSoc: true }), false, 'charge level only');
+  assert.strictEqual(lacks({ power: 500 }), true, 'stale');
+  assert.strictEqual(lacks({ power: null }), true);
+  assert.strictEqual(lacks({ available: false }), true);
+  assert.strictEqual(lacks({ missing: true, hasPower: false, power: null }), true);
+});
+
 test('aggregateRole: sums power with the right sign per role', () => {
   const now = 1000;
   const grid = F.aggregateRole('grid', [source({ power: 1500 })], { now, invert: { grid: true } });

@@ -728,7 +728,9 @@
           toggleClass(node.root, 'is-offline', meter.allOffline);
           toggleClass(node.root, 'is-stale', meter.staleSince !== null);
           setTitle(node.root, meter.names.join(' · '));
-        } else if (powers.grid !== null) {
+        } else if (powers.grid !== null
+          // No figure rather than a wrong one. Not solar: many inverters sleep at night.
+          && !FlowLogic.lacksPower(['grid', 'other', 'battery', 'ev'].flatMap(listOf), now, staleMs)) {
           // Calculated: what comes in (grid import + solar + battery discharge) minus what goes
           // to the battery and the EV charger.
           const raw = FlowLogic.calcHome(powers);

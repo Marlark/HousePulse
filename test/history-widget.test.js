@@ -75,6 +75,20 @@ test('bars per day, today\'s figures, and another day when tapped', async () => 
   assert.strictEqual(w.all('#table tr').length, 8);
 });
 
+test('today tapped: after midnight the widget shows the new day, not the tapped date', async () => {
+  let answer = response();
+  const w = loadWidget({ result: () => answer });
+  await wait(50);
+  w.all('[data-chart="energy"] .hit')[6].dispatchEvent(new w.doc.defaultView.MouseEvent('click'));
+
+  const history = new DayHistory();
+  history.record('2026-06-16', { bought: 7.5 });
+  answer = { ...response(), days: history.list(30, '2026-06-16') };
+  w.doc.dispatchEvent(new w.doc.defaultView.Event('visibilitychange'));
+  await wait(50);
+  assert.match(w.$('#readout').textContent, /Idag.*Köpt 7,5 kWh/);
+});
+
 test('peaks and voltage can be turned off; 30 days shows 30', async () => {
   const shown = loadWidget({ result: () => response() });
   const hidden = loadWidget({ result: () => response(), settings: { show_peaks: false, days: '30' } });

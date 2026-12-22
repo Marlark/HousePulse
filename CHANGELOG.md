@@ -11,6 +11,10 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 ### Fixed
 
 - The flow card for a device that **reports again** no longer runs when a silent device's app stops or the device becomes unavailable. It waits for a new value from the device.
+- Energy Flow widget: the calculated **Home** shows — when the grid meter, the home battery, an EV charger or the other production has no current value, instead of counting it as 0 W. Solar without a value still counts as 0.
+- Energy History widget: after tapping today's column, the widget follows the new day after midnight.
+- A meter read only for the grid voltage or the phase currents is also reconnected when HousePulse misses its updates.
+- The main fuse setting of a widget not seen for a day is no longer kept in storage.
 - Energy History widget: the **where the solar went** bar stopped short of the full width on days with less than 1 kWh of solar.
 
 ## [1.4.0] – 2026-12-21

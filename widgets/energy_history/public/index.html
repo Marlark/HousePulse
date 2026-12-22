@@ -532,7 +532,8 @@
       }
 
       function select(date) {
-        selected = date;
+        // Today is not pinned by its date: after midnight the widget follows the new day.
+        selected = date === data.days[data.days.length - 1].date ? null : date;
         render();
       }
 

@@ -10,6 +10,7 @@ const assert = require('node:assert');
 const { FakeDevice, createApp, flush } = require('./helpers/fakeHomey');
 const EventLog = require('../lib/EventLog');
 const DeviceHealth = require('../lib/DeviceHealth');
+const HomeSetup = require('../lib/HomeSetup');
 const LANGUAGES = require('./helpers/languages');
 
 delete process.env.DEBUG;
@@ -253,6 +254,28 @@ test('a battery at rest that writes nothing for hours is not reconnected or repo
   await app.checkHealth(t0 + 12 * MIN);
   assert.strictEqual(flowTriggers.length, 0);
   assert.ok(!types(app).includes('reconnected') && !types(app).includes('device_silent'));
+});
+
+test('a meter read only for the grid voltage is reconnected when its updates are missed', async () => {
+  const grid = new FakeDevice({ id: 'grid', name: 'Grid', capabilities: { measure_power: 500 }, driverId: driver });
+  const meter = new FakeDevice({ id: 'dtsu', name: 'DTSU', capabilities: { 'measure_voltage.phase1': 231 }, driverId: driver });
+  const { app } = await createApp({ devices: [grid, meter], apps: running() });
+  await app.subscribeWidget({
+    instanceId: 'w1', sourceIds: ['grid'], split: { grid: ['grid'], solar: [], ev: [], battery: [], voltageDevice: 'dtsu' },
+  });
+  const t0 = Date.now();
+
+  meter.updateSilently('measure_voltage.phase1', 240, new Date(t0 + MIN));
+  await app.checkHealth(t0 + 6 * MIN);
+  assert.ok(app.eventLog.list().some((e) => e.type === 'reconnected' && /missed updates/.test(e.detail) && e.deviceId === 'dtsu'));
+});
+
+test('the main fuse of a widget not seen for a day is no longer saved', () => {
+  const setup = new HomeSetup({ now: 0 });
+  const roles = { grid: ['grid'], solar: [], ev: [], battery: [], mainFuse: 25 };
+  setup.offer(roles, 'old', 0);
+  setup.offer(roles, 'new', 25 * 60 * MIN);
+  assert.deepStrictEqual(setup.toJSON().fuses.map(([id]) => id), ['new']);
 });
 
 /* ---------------- A device that keeps changing availability ---------------- */

@@ -117,6 +117,15 @@
   }
 
   /**
+   * Whether one of these sources should have a power value but has no current one, so a figure
+   * worked out from them would count it as 0. A source chosen only for its charge level has none.
+   */
+  function lacksPower(list, now, staleMs = 0) {
+    return list.some((s) => !(s.hasSoc && !s.hasPower)
+      && (s.missing || !s.available || s.power === null || isStale(s, now, staleMs)));
+  }
+
+  /**
    * Combine the sources of one role into what the widget shows.
    * @param {string} role
    * @param {object[]} list Source states ({ missing, available, hasPower, power, powerTs, hasSoc, soc, name })
@@ -428,6 +437,7 @@
     batteryEta,
     normalise,
     isStale,
+    lacksPower,
     aggregateRole,
     statusKey,
     towardHome,
