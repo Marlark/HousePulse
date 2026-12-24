@@ -8,9 +8,18 @@ Före nya idéer: samla in felrapporter och synpunkter om det som är [byggt och
 
 ## Prioritetslista
 
-Listan är tom. De sex idéer som stod här (29, 19, 24, 20, 28 och 21) byggdes 2026-12-21, se [Byggt](#byggt-och-släppt-som-testversion). Gör en ny ordning när tråden på Homey Community har gett synpunkter.
+Ordningen är ett förslag från 2026-12-24. Den bygger på två saker: luckor i det som redan är släppt, och att appen ska gå djupare i hur elen fördelas. Tråden på Homey Community hade då inga synpunkter på 1.4.0, så ändra ordningen när de kommer.
 
 **Först, innan något nytt byggs:** samla in felrapporter. Det viktigaste att få bekräftat på riktiga hem är att kWh räknas rätt.
+
+| Ordning | Idé | Arbete | Varför just här |
+|---|---|---|---|
+| 1 | 33. Annan produktion i historiken | Medel | Rättar en lucka i en släppt funktion: historiken och widgetarna visar bara sol, men självförsörjningen räknar båda. |
+| 2 | 22. Värmepumpen i historiken | Medel | Visar vart elen går, dag för dag. Behöver nya fält i historiken, precis som nr 33, så gör dem efter varandra. |
+| 3 | 30. Laddningen i efterhand | Medel | Visar varifrån bilens el kom. Bygger vidare på laddhistoriken. |
+| 4 | 25. Gårdagen i Dagens kurva | Litet–medel | Synlig nytta för lite arbete. Första steget mot att spara kurvor i flera dagar. |
+| 5 | 26. Bästa timmarna för sol | Medel | Kräver kurvor för flera dagar, så den kommer efter nr 25. |
+| 6 | 27. Obalans mellan faserna | Litet | Litet arbete, men bara för den som har en mätare med ström per fas. |
 
 **Strukna efter mätning 2026-12-21:** O8 och O4, se [Optimeringar](#optimeringar).
 
@@ -18,7 +27,7 @@ Listan är tom. De sex idéer som stod här (29, 19, 24, 20, 28 och 21) byggdes 
 
 ## Kvar att bygga
 
-Idéerna är ordnade efter område. Numren är namn på idéerna och säger inget om ordningen: den står i [prioritetslistan](#prioritetslista). Arbetet är en grov uppskattning från idébeskrivningarna. Koden är inte genomgången för varje idé. Ingen användare har ännu bett om någon av idéerna.
+Idéerna är ordnade efter område. Numren är namn på idéerna och säger inget om ordningen: den står i [prioritetslistan](#prioritetslista). Arbetet är en grov uppskattning från idébeskrivningarna. Koden är inte genomgången för varje idé. Bara nr 34 kommer från en användare.
 
 ### Historik och uppföljning
 
@@ -54,6 +63,12 @@ Idéerna är ordnade efter område. Numren är namn på idéerna och säger inge
 | Idé | Beskrivning | Arbete | Varför den väntar / notering |
 |---|---|---|---|
 | 33. Annan produktion i historiken | Vind och kraftvärme (byggt i Energiflöde, nr 14) räknas även i Energihistorik, CSV, rekord, månads- och årssummor, sammanfattningar och de andra widgetarna. | Medel | Förslag 2026-12-21. Historiken behöver nya fält. Idag visar de bara sol, medan självförsörjningen räknar med båda. |
+
+### Visning utanför Homey
+
+| Idé | Beskrivning | Arbete | Varför den väntar / notering |
+|---|---|---|---|
+| 34. Webbversion | Visa HousePulse i en webbläsare eller i andra dashboards. | Inte uppskattat | En användare frågade i tråden 2026-12-08. Det är inte klart om det ska vara en hel webbsida eller widgetar att bädda in. |
 
 ## Optimeringar
 
