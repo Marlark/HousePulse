@@ -246,7 +246,7 @@ The best days so far: the **most solar in a day**, the **highest self-sufficienc
 ### Battery time, two weeks and two more cards
 
 - **Full or empty** (Energy Flow): with the battery's capacity set, the battery node shows about when it is full, or empty down to the reserve level, at the power it has now. Nothing shows below 100 W or more than a day away. It shows only with one battery: with two, their sizes and directions are not known.
-- **Week against week** (Energy History): the last 7 finished days against the 7 before. A figure shows only when all 14 days are whole (no hour or more missing) and have it.
+- **Week against week** (Energy History): the last 7 finished days against the 7 before. A figure shows only when all 14 days are whole (the app ran from start to end and no hour or more is missing) and have it.
 - **Base load card**: runs once after 05:00 when the night's base load is at least the chosen percentage above the average of the week before (at least three earlier nights with the same devices).
 - **Week summary card**: runs just after midnight on Monday for Monday to Sunday, with a text to send as a notification. Figures are the sum of the days counted.
 - **Record card**: runs after midnight when the day that ended beat a record. Not for the first value of a record, and not for imported days.

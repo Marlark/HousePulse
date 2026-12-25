@@ -36,10 +36,17 @@ test('week against week: only figures that all 14 days have, today left out', ()
     });
   }
   history.record('2026-06-15', { solar: 99 });
+  const compared = () => weekCompare(history.list(62, '2026-06-15'), '2026-06-15');
+  assert.strictEqual(compared(), null, 'the first of the 14 days may have started late');
+  history.record('2026-05-31', { complete: 1, solar: 10 }); // the app ran over the midnight before them
   const compare = weekCompare(history.list(62, '2026-06-15'), '2026-06-15');
   assert.deepStrictEqual(compare.solar, { now: 84, before: 70 });
   assert.deepStrictEqual(compare.selfSufficiency, { now: 0.7, before: 0.5 });
   assert.strictEqual(compare.bought, null, 'one day is missing');
+  history.record('2026-06-05', { solar: 10 });
+  assert.strictEqual(compared(), null, 'nor a day whose end, or start, the app did not see');
+  history.record('2026-06-05', { complete: 1, solar: 10 });
+  assert.ok(compared());
   history.record('2026-06-02', { complete: 1, solar: 10, gapMinutes: 360 });
   assert.strictEqual(weekCompare(history.list(62, '2026-06-15'), '2026-06-15'), null, 'a day cut short is not compared');
   assert.strictEqual(weekCompare(history.list(62, '2026-07-30'), '2026-07-30'), null);
