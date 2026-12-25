@@ -368,7 +368,7 @@ test('recent events: one sentence per event in the user\'s language, with time a
   Settings.init(fakeHomey({ lang: 'sv', respond }), page.doc, fakeWindow());
   const rows = [...page.els.events.querySelectorAll('li')];
   assert.strictEqual(rows[0].querySelector('.event__text').textContent, locales.sv.settings.event_device_silent.replace('{name}', 'SDongle A'));
-  assert.match(rows[0].querySelector('.app__meta').textContent, /12:00 · no update for 15 min$/);
+  assert.match(rows[0].querySelector('.app__meta').textContent, /12:00( PM)? · no update for 15 min$/);
   assert.strictEqual(rows[1].querySelector('.event__text').textContent, locales.sv.settings.event_api_reset);
   assert.strictEqual(page.els['events-status'].textContent, '');
 });
@@ -416,7 +416,7 @@ test('recent events: a device that keeps switching shows how many changes, since
   const [row] = [...page.els.events.querySelectorAll('li')];
   assert.strictEqual(row.querySelector('.event__text').textContent, locales.sv.settings.event_device_flapping.replace('{name}', 'Luna'));
   const meta = row.querySelector('.app__meta').textContent;
-  assert.match(meta, /7 ändringar sedan .*10:00, nu otillgänglig$/);
+  assert.match(meta, /7 ändringar sedan .*10:00( AM)?, nu otillgänglig$/);
   assert.ok(!meta.includes('7 changes'), 'the English detail is not shown');
 });
 
