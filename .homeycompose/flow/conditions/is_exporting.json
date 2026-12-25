@@ -13,7 +13,7 @@
   },
   "hint": {
     "en": "True while more than 10 W goes out to the grid, also when the battery sells. Uses the grid meter chosen in the HousePulse Energy Flow widget.",
-    "sv": "Sant medan mer än 10 W går ut på nätet, även när batteriet säljer. Använder nätmätaren som valts i widgeten HousePulse Energiflöde.",
+    "sv": "Sant medan mer än 10 W går ut på nätet, även när batteriet säljer. Använder elmätaren som valts i widgeten HousePulse Energiflöde.",
     "no": "Sann mens mer enn 10 W går ut på nettet, også når batteriet selger. Bruker nettmåleren som er valgt i widgeten HousePulse Energiflyt.",
     "da": "Sand mens mere end 10 W går ud på nettet, også når batteriet sælger. Bruger netmåleren, der er valgt i widgetten HousePulse Energiflow.",
     "de": "Wahr, solange mehr als 10 W ins Netz fließen, auch wenn der Speicher einspeist. Nutzt den Netzzähler, der im HousePulse-Widget Energiefluss gewählt ist.",

@@ -25,7 +25,7 @@
   },
   "hint": {
     "en": "Surplus is power sent to the grid that does not come from the home battery. It is true right now, with no waiting time. Uses the grid meter and solar inverter chosen in the HousePulse Energy Flow widget.",
-    "sv": "Överskott är el som skickas ut på nätet och inte kommer från hembatteriet. Gäller just nu, utan väntetid. Använder nätmätaren och solcellsväxelriktaren som valts i widgeten HousePulse Energiflöde.",
+    "sv": "Överskott är el som skickas ut på nätet och inte kommer från hembatteriet. Gäller just nu, utan väntetid. Använder elmätaren och solcellsväxelriktaren som valts i widgeten HousePulse Energiflöde.",
     "no": "Overskudd er strøm som sendes ut til nettet og ikke kommer fra hjemmebatteriet. Gjelder akkurat nå, uten ventetid. Bruker nettmåleren og solcelleomformeren som er valgt i widgeten HousePulse Energiflyt.",
     "da": "Overskud er strøm, der sendes ud til nettet og ikke kommer fra hjemmebatteriet. Gælder lige nu, uden ventetid. Bruger netmåleren og solcelleinverteren, der er valgt i widgetten HousePulse Energiflow.",
     "de": "Überschuss ist der Strom, der ins Netz eingespeist wird und nicht aus dem Heimspeicher kommt. Gilt sofort, ohne Wartezeit. Verwendet den Netzzähler und den Solar-Wechselrichter, die im HousePulse-Widget Energiefluss gewählt sind.",

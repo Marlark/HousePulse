@@ -1,7 +1,7 @@
 {
   "title": {
     "en": "Self-sufficiency !{{is|is not}} above a level",
-    "sv": "Egen försörjning !{{är|är inte}} över en nivå",
+    "sv": "Självförsörjning !{{är|är inte}} över en nivå",
     "no": "Egen forsyning !{{er|er ikke}} over et nivå",
     "da": "Egen forsyning !{{er|er ikke}} over et niveau",
     "de": "Die Autarkie !{{ist|ist nicht}} über einem Niveau",
@@ -13,7 +13,7 @@
   },
   "titleFormatted": {
     "en": "Self-sufficiency [[period]] !{{is|is not}} above [[percent]] %",
-    "sv": "Egen försörjning [[period]] !{{är|är inte}} över [[percent]] %",
+    "sv": "Självförsörjning [[period]] !{{är|är inte}} över [[percent]] %",
     "no": "Egen forsyning [[period]] !{{er|er ikke}} over [[percent]] %",
     "da": "Egen forsyning [[period]] !{{er|er ikke}} over [[percent]] %",
     "de": "Die Autarkie [[period]] !{{ist|ist nicht}} über [[percent]] %",
@@ -24,16 +24,16 @@
     "pl": "Samowystarczalność [[period]] !{{jest|nie jest}} powyżej [[percent]] %"
   },
   "hint": {
-    "en": "Share of the home's use, including EV charging, that your own solar covers, directly or via the home battery. Needs a grid meter and a solar inverter chosen in the HousePulse Energy Flow widget.",
-    "sv": "Andelen av hemmets användning, inklusive laddning av elbil, som den egna solelen täcker, direkt eller via hembatteriet. Kräver en nätmätare och en solcellsväxelriktare som valts i widgeten HousePulse Energiflöde.",
-    "no": "Andelen av husets forbruk, inkludert lading av elbil, som egen solstrøm dekker, direkte eller via hjemmebatteriet. Krever en nettmåler og en solcelleomformer som er valgt i widgeten HousePulse Energiflyt.",
-    "da": "Andelen af husets forbrug, inklusive opladning af elbil, som egen solstrøm dækker, direkte eller via hjemmebatteriet. Kræver en netmåler og en solcelleinverter, der er valgt i widgetten HousePulse Energiflow.",
-    "de": "Anteil des Hausverbrauchs, einschließlich Wallbox, den der eigene Solarstrom direkt oder über den Heimspeicher deckt. Benötigt einen Netzzähler und einen Solar-Wechselrichter, die im HousePulse-Widget Energiefluss gewählt sind.",
-    "nl": "Het deel van het huisverbruik, inclusief laden van de elektrische auto, dat je eigen zonne-energie dekt, direct of via de thuisbatterij. Heeft een energiemeter en een omvormer van zonnepanelen nodig die in de widget HousePulse Energiestroom zijn gekozen.",
-    "fr": "Part de la consommation du domicile, y compris la recharge de la voiture électrique, couverte par votre propre solaire, directement ou via la batterie domestique. Nécessite un compteur de réseau et un onduleur solaire choisis dans le widget HousePulse Flux énergétique.",
-    "es": "Parte del consumo de la casa, incluida la carga del coche eléctrico, que cubre tu propia energía solar, directamente o a través de la batería de casa. Necesita un contador de red y un inversor solar elegidos en el widget Flujo de energía de HousePulse.",
-    "it": "Quota del consumo della casa, ricarica dell'auto inclusa, che coprono i tuoi pannelli solari, direttamente o tramite la batteria di casa. Servono un contatore di rete e un inverter fotovoltaico scelti nel widget Flusso energetico di HousePulse.",
-    "pl": "Udział zużycia domu, w tym ładowania EV, który pokrywa własna energia słoneczna, bezpośrednio lub przez baterię domową. Wymaga licznika sieci i falownika fotowoltaicznego wybranych w widżecie Przepływ energii HousePulse."
+    "en": "Share of the home's use, including EV charging, that your own production (solar, wind or micro-CHP) covers, directly or via the home battery. Needs a grid meter and a solar inverter or other production chosen in the HousePulse Energy Flow widget.",
+    "sv": "Andelen av hemmets användning, inklusive laddning av elbil, som den egna produktionen (sol, vind eller kraftvärme) täcker, direkt eller via hembatteriet. Kräver att elmätare och solcellsväxelriktare eller annan produktion är valda i widgeten HousePulse Energiflöde.",
+    "no": "Andelen av husets forbruk, inkludert lading av elbil, som egen produksjon (sol, vind eller kraftvarme) dekker, direkte eller via hjemmebatteriet. Krever en nettmåler og en solcelleomformer eller annen produksjon som er valgt i widgeten HousePulse Energiflyt.",
+    "da": "Andelen af husets forbrug, inklusive opladning af elbil, som egen produktion (sol, vind eller kraftvarme) dækker, direkte eller via hjemmebatteriet. Kræver en netmåler og en solcelleinverter eller anden produktion, der er valgt i widgetten HousePulse Energiflow.",
+    "de": "Anteil des Hausverbrauchs, einschließlich Wallbox, den die eigene Erzeugung (Solar, Wind oder Mikro-BHKW) direkt oder über den Heimspeicher deckt. Benötigt einen Netzzähler und einen Solar-Wechselrichter oder eine andere Erzeugung, die im HousePulse-Widget Energiefluss gewählt sind.",
+    "nl": "Het deel van het huisverbruik, inclusief laden van de elektrische auto, dat je eigen productie (zon, wind of micro-wkk) dekt, direct of via de thuisbatterij. Heeft een energiemeter en een omvormer van zonnepanelen of andere productie nodig die in de widget HousePulse Energiestroom zijn gekozen.",
+    "fr": "Part de la consommation du domicile, y compris la recharge de la voiture électrique, couverte par votre propre production (solaire, éolien ou micro-cogénération), directement ou via la batterie domestique. Nécessite un compteur de réseau et un onduleur solaire ou une autre production choisis dans le widget HousePulse Flux énergétique.",
+    "es": "Parte del consumo de la casa, incluida la carga del coche eléctrico, que cubre tu propia producción (solar, eólica o microcogeneración), directamente o a través de la batería de casa. Necesita un contador de red y un inversor solar u otra producción elegidos en el widget Flujo de energía de HousePulse.",
+    "it": "Quota del consumo della casa, ricarica dell'auto inclusa, coperta dalla tua produzione (solare, eolica o micro-cogenerazione), direttamente o tramite la batteria di casa. Servono un contatore di rete e un inverter fotovoltaico o un'altra produzione scelti nel widget Flusso energetico di HousePulse.",
+    "pl": "Udział zużycia domu, w tym ładowania EV, który pokrywa własna produkcja (fotowoltaika, wiatr lub mikrokogeneracja), bezpośrednio lub przez baterię domową. Wymaga licznika sieci oraz falownika fotowoltaicznego lub innego źródła wybranych w widżecie Przepływ energii HousePulse."
   },
   "args": [
     {

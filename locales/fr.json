@@ -151,7 +151,7 @@
     "importLine_bad_number": "Ligne {line} : un nombre n'est pas valide ou dépasse ce qu'un jour peut avoir.",
     "importLine_no_figures": "Ligne {line} : le jour n'a aucune valeur.",
     "resetTitle": "Réinitialiser les records",
-    "resetText": "Supprime les records du widget Records. Le comptage recommence à partir de demain. Cette action est irréversible : fais donc une sauvegarde d'abord si tu veux les garder.",
+    "resetText": "Supprime les records du widget Records. Le comptage recommence à partir de demain. Cette action est irréversible : faites donc d'abord une sauvegarde si vous voulez les conserver.",
     "resetButton": "Réinitialiser les records",
     "resetConfirm": "Oui, supprimer les records",
     "resetCancel": "Annuler",

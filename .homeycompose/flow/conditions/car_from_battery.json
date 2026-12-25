@@ -25,7 +25,7 @@
   },
   "hint": {
     "en": "It is an estimate: everything that uses power gets the same mix of solar, grid and battery. It is true right now, with no waiting time. HousePulse does not pause or control the charger. Uses the grid meter, EV charger and home battery chosen in the HousePulse Energy Flow widget.",
-    "sv": "Det är en uppskattning: allt som använder el får samma blandning av sol, nät och batteri. Gäller just nu, utan väntetid. HousePulse pausar eller styr inte laddaren. Använder nätmätaren, laddboxen och hembatteriet som valts i widgeten HousePulse Energiflöde.",
+    "sv": "Det är en uppskattning: allt som använder el får samma blandning av sol, nät och batteri. Gäller just nu, utan väntetid. HousePulse pausar eller styr inte laddaren. Använder elmätaren, laddboxen och hembatteriet som valts i widgeten HousePulse Energiflöde.",
     "no": "Det er et anslag: alt som bruker strøm får samme blanding av sol, nett og batteri. Gjelder akkurat nå, uten ventetid. HousePulse stopper eller styrer ikke laderen. Bruker nettmåleren, elbilladeren og hjemmebatteriet som er valgt i widgeten HousePulse Energiflyt.",
     "da": "Det er et skøn: alt, der bruger strøm, får samme blanding af sol, net og batteri. Gælder lige nu, uden ventetid. HousePulse stopper eller styrer ikke laderen. Bruger netmåleren, elbilladeren og husbatteriet, der er valgt i widgetten HousePulse Energiflow.",
     "de": "Es ist eine Schätzung: Alles, was Strom verbraucht, bekommt den gleichen Mix aus Solar, Netz und Speicher. Gilt sofort, ohne Wartezeit. HousePulse pausiert oder steuert die Wallbox nicht. Nutzt den Netzzähler, die Wallbox und den Heimspeicher, die im Widget HousePulse Energiefluss gewählt sind.",

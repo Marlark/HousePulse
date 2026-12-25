@@ -8,6 +8,11 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+### Fixed
+
+- **Explanations of three Flow cards** now say what the app does: "The EV has finished charging" (a charger that only stops reporting can delay the card by about 4 hours), "An energy device stopped reporting" (6 hours for a device at rest) and "Self-sufficiency" (wind and micro-CHP count too).
+- **Translations:** the weekly summary card no longer says that it sends a notification itself. Dutch now says Flow where it said electricity ("stroom"). Smaller errors are fixed in Swedish, French and Dutch.
+
 ## [1.4.2] – 2026-12-25
 
 ### Fixed

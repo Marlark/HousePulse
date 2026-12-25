@@ -132,7 +132,7 @@
       },
       "hint": {
         "en": "A wind turbine, micro-CHP or other source of your own besides solar. It is added to the production node and counts in self-sufficiency. Do not choose it as a solar inverter too.",
-        "sv": "En vindkraftverk, mikro-kraftvärme eller annan egen källa vid sidan om solceller. Den läggs till produktionsnoden och räknas i självförsörjningen. Välj den inte också som solcellsväxelriktare.",
+        "sv": "Ett vindkraftverk, mikro-kraftvärme eller annan egen källa vid sidan om solceller. Den läggs till produktionsnoden och räknas i självförsörjningen. Välj den inte också som solcellsväxelriktare.",
         "no": "Et vindkraftverk, mikro-kraftvarme eller en annen egen kilde ved siden av solceller. Den legges til produksjonsnoden og teller med i selvforsyningen. Ikke velg den også som solcelleomformer.",
         "da": "Et vindmølle, mikro-kraftvarme eller en anden egen kilde ud over solceller. Den lægges til produktionsnoden og tæller med i selvforsyningen. Vælg den ikke også som solcelleinverter.",
         "de": "Eine Windkraftanlage, ein Mikro-BHKW oder eine andere eigene Quelle neben Solar. Sie wird zum Erzeugungsknoten addiert und zählt zur Autarkie. Wähle sie nicht zusätzlich als Solar-Wechselrichter.",
