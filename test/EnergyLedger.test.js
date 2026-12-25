@@ -229,3 +229,23 @@ test('meter: after days without readings, only the share of the day before is re
   close(late[0][2], 20, '24 of the 72 hours');
   close(ledger.get('grid').inKwh, 10);
 });
+
+test('midnight: what was counted after the history row was written is reported for the ended day', () => {
+  const late = [];
+  const ledger = new EnergyLedger({ getTimezone, onLate: (...args) => late.push(args) });
+  ledger.configure('grid', { in: 'meter_power', out: null });
+  ledger.configure('ev', { in: null, out: null });
+  ledger.onMeter('grid', 'meter_power', 100, T('2026-11-08T23:00:00+01:00'));
+  ledger.onPower('ev', 6000, T('2026-11-08T23:58:00+01:00'));
+  ledger.onMeter('grid', 'meter_power', 101, T('2026-11-08T23:59:00+01:00'));
+  ledger.tick(T('2026-11-08T23:59:00+01:00'));
+  ledger.markRecorded(ledger.today(T('2026-11-08T23:59:00+01:00')));
+  ledger.onMeter('grid', 'meter_power', 101.5, T('2026-11-08T23:59:40+01:00'));
+  ledger.tick(T('2026-11-09T00:00:00+01:00') + 30e3);
+  assert.deepStrictEqual(late.map(([id, dir, , date]) => [id, dir, date]),
+    [['grid', 'in', '2026-11-08'], ['ev', 'in', '2026-11-08']]);
+  close(late[0][2], 0.5);
+  close(late[1][2], 0.1, 'the last minute of 6 kW');
+  ledger.tick(T('2026-11-09T00:01:00+01:00'));
+  assert.strictEqual(late.length, 2, 'only once');
+});

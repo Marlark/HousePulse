@@ -16,6 +16,7 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 - **CSV import** no longer counts imported days twice in the month and year totals. It happened when the days were newer than the last day already counted, for example on the day of the install. Totals that were doubled by an earlier import stay as they are.
 - **The battery's solar share** no longer stays too high when the battery's capacity is entered. Charging losses built up to 40 kWh of solar charge that the battery did not hold.
 - **Energy around midnight** is no longer lost with a kWh meter that reports seldom. The part of the increase from before midnight is added to the day that ended, and to its month and year. The day summary sent at midnight does not include it.
+- **The day's last minute** is no longer lost: energy counted just before midnight is now added to the day that ended, and to its month and year.
 - **Week against week** no longer compares a day the app did not see from its start, for example the day it was installed. The comparison therefore needs one more day of history.
 - **The anonymized diagnostics report** no longer shows device and zone names or device ids in the list of recent errors and in the events' details.
 

@@ -265,6 +265,20 @@ test('history keeps yesterday after midnight, and is saved', async () => {
   assert.strictEqual(store.dayHistory['2026-06-15'].bought, 7);
 });
 
+test('history: energy reported in the last minute before midnight is on the day that ended', async () => {
+  const {
+    app, devices, pass,
+  } = await setUp();
+  await pass(2, { grid: 1000, sun: 500, bat: 0 });
+  // Up to the last tick before midnight (22:00 UTC), then a reading after it.
+  await pass(Math.floor((Date.parse('2026-06-15T22:00:00Z') - Date.now()) / MIN) - 1);
+  devices.grid.report('meter_power', 107);
+  await pass(3);
+  const [yesterday, today] = app.getHistory().days.slice(-2);
+  assert.strictEqual(yesterday.date, '2026-06-15');
+  assert.deepStrictEqual([yesterday.bought, today.bought], [7, 0]);
+});
+
 test('the followed devices are still listened to after weeks without a dashboard, also after a restart', async () => {
   const world = await setUp();
   mock.timers.tick(30 * 24 * HOUR);
