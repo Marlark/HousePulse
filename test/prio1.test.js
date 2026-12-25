@@ -275,3 +275,16 @@ test('every tag of the new card is sent', async () => {
   const card = require('../.homeycompose/flow/triggers/ev_from_battery.json');
   assert.deepStrictEqual(Object.keys(fired('ev_from_battery')[0].tokens).sort(), card.tokens.map((t) => t.name).sort());
 });
+
+test('the EV from battery condition accepts a 20 minute old grid value, the trigger does not', async () => {
+  const world = await batteryCard();
+  await world.pass(2, {
+    grid: 0, sun: 0, bat: -3000, car: 2000,
+  });
+  mock.timers.tick(20 * MIN);
+  for (const [id, value] of [['sun', 0], ['bat', -3000], ['car', 2000]]) {
+    world.devices[id].report('measure_power', value, new Date());
+  }
+  assert.strictEqual(await world.flowCard('car_from_battery').run({ watts: 1000 }), true);
+  assert.strictEqual(world.app.evFromBattery(), null);
+});

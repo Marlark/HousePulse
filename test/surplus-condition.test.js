@@ -62,3 +62,14 @@ test('what a selling battery sends out is not surplus', async () => {
   assert.strictEqual(await above(150), true);
   assert.strictEqual(await above(250), false);
 });
+
+test('a grid value 20 minutes old still answers the condition, but does not start the trigger', async () => {
+  const { app, devices, report, above } = await setUp();
+  report(-2000, 3000);
+  devices.bat.report('measure_power', 0, new Date());
+  mock.timers.tick(20 * MIN); // a meter that only reports changes
+  assert.strictEqual(await above(1500), true);
+  assert.strictEqual(app.solarSurplus(), null, 'the trigger keeps the 10 minute limit');
+  mock.timers.tick(15 * MIN);
+  await assert.rejects(above(50), 'over 30 minutes is too old');
+});
