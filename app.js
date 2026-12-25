@@ -15,7 +15,6 @@ const BatteryCapacity = require('./lib/BatteryCapacity');
 const BaseLoad = require('./lib/BaseLoad');
 const DayCurve = require('./lib/DayCurve');
 const Records = require('./lib/Records');
-const { mondayOf } = require('./lib/DayHistory');
 const DayHistory = require('./lib/DayHistory');
 const ThresholdWatch = require('./lib/ThresholdWatch');
 const ChargeSession = require('./lib/ChargeSession');
@@ -31,7 +30,7 @@ const {
   TICK_INTERVAL_MS, SAVE_INTERVAL_MS, HOURLY_SAVE_KEYS, HOURLY_SAVE_MS, CURVE_SAVE_KEYS, CURVE_SAVE_MS, MAX_RECENT_ERRORS, HOUR_MS, EVENT_LOG_SETTING, DEBUG_ENABLED,
   DEBUG_STATUS_INTERVAL_MS, NONE_ID, HOME_SETUP_SETTING, PEAKS_SETTING, VOLTAGE_SETTING, HISTORY_SETTING,
   CHARGE_SETTING, POWER_HISTORY_SETTING, CURRENT_SETTING, CHARGE_LOG_SETTING, PERIOD_TOTALS_SETTING, BATTERY_NIGHT_SETTING,
-  DAY_PEAKS_SETTING, DAY_GAPS_SETTING, DAY_SNAPSHOTS_SETTING, CAPACITY_SETTING, BASE_LOAD_SETTING, PHASE_HISTORY_SETTING, DAY_CURVE_SETTING, RECORDS_SETTING, BASE_ALARM_SETTING, STOPPED_SETTING,
+  DAY_PEAKS_SETTING, DAY_GAPS_SETTING, DAY_SNAPSHOTS_SETTING, CAPACITY_SETTING, BASE_LOAD_SETTING, PHASE_HISTORY_SETTING, DAY_CURVE_SETTING, RECORDS_SETTING, BASE_ALARM_SETTING, SUMMARY_DAY_SETTING, STOPPED_SETTING,
 } = require('./lib/app/constants');
 
 // The app's methods, one module per responsibility (see the header of each file).
@@ -140,6 +139,8 @@ class HousePulseApp extends Homey.App {
     // For the base load card, so it runs once per night.
     // { date, since }: the night looked at last, and the day the devices changed last.
     this.baseAlarm = { date: null, since: null, ...this.homey.settings.get(BASE_ALARM_SETTING) };
+    // The last day the summaries were seen to (see sendDueSummaries), or null before the first.
+    this.summaryDay = this.homey.settings.get(SUMMARY_DAY_SETTING) || null;
     this.flowArgs = new Map(); // trigger card id -> the arguments the user's flows use
     this.voltageKeys = new Set(); // "<deviceId>|<capability>" currently read as grid voltage
     this.currentKeys = new Set(); // the same for the phase currents
@@ -444,13 +445,11 @@ class HousePulseApp extends Homey.App {
       if (!this.isStarting) {
         step('close day', () => this.history.close(endedDate));
         step('records', () => this.foldRecords(now)); // before the save below
-        step('day summary', () => this.sendDaySummary(endedDate));
-        if (mondayOf(endedDate) !== mondayOf(date)) step('week summary', () => this.sendWeekSummary(mondayOf(endedDate)));
-        // The ended day was added to its month by this tick (see recordHistory).
-        if (endedDate.slice(0, 7) !== date.slice(0, 7)) step('month summary', () => this.sendMonthSummary(endedDate.slice(0, 7)));
       }
-      step('save', () => this.saveState());
     }
+    // Not only at midnight: also after a start, for a day that ended while the app was down.
+    step('summaries', () => this.sendDueSummaries(now));
+    if (newDay) step('save', () => this.saveState());
     step('today values', () => {
       for (const watcher of this.watchers.values()) {
         for (const [sourceId, source] of watcher.sources) {

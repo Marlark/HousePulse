@@ -553,3 +553,46 @@ test('light renewal: keeps a known widget alive without a snapshot, and tells an
   assert.strictEqual((await app.subscribeWidget({ instanceId: 'never-seen', light: true })).light, false);
   await pass(1);
 });
+
+/* ---------------- Down over midnight ---------------- */
+
+/** One hour of use on Monday 2026-06-15, a save, and a start of the app again at `at`. */
+async function restartAt(at) {
+  const first = await setUp();
+  await first.pass(60, {
+    grid: 1000, sun: 0, bat: 0, car: 0,
+  });
+  first.app.saveState();
+  const start = async (time) => {
+    mock.timers.setTime(Date.parse(time));
+    const world = await createApp({ devices: Object.values(first.devices), homeMeters: [], store: first.store });
+    await world.app.startupPromise;
+    await flush();
+    world.app.onTick();
+    world.app.onTick();
+    await flush();
+    return (id) => world.flowTriggers.filter((f) => f.id === id).map((f) => f.tokens);
+  };
+  return { start, fired: await start(at) };
+}
+
+test('down over midnight: yesterday\'s summary comes after the start, once, and says it is incomplete', async () => {
+  const { start, fired } = await restartAt('2026-06-16T07:00:00Z');
+  const [summary, ...more] = fired('day_summary');
+  assert.deepStrictEqual(more, []);
+  assert.strictEqual(summary.date, '2026-06-15');
+  near(summary.bought, 1, 0.1);
+  assert.match(summary.summary, /not the whole day counted/);
+  assert.strictEqual(fired('week_summary').length, 0, 'the week is not over');
+  assert.strictEqual((await start('2026-06-16T08:00:00Z'))('day_summary').length, 0, 'not again');
+});
+
+test('down over a week and a month shift: last week\'s and last month\'s summaries, nothing older as "yesterday"', async () => {
+  const week = await restartAt('2026-06-23T07:00:00Z');
+  assert.deepStrictEqual(week.fired('week_summary').map((tokens) => tokens.week_start), ['2026-06-15']);
+  assert.strictEqual(week.fired('day_summary').length, 0, 'the 15th was not yesterday');
+  assert.strictEqual(week.fired('month_summary').length, 0);
+  const month = await week.start('2026-07-02T07:00:00Z');
+  assert.deepStrictEqual(month('month_summary').map((tokens) => tokens.month), ['2026-06']);
+  assert.deepStrictEqual(month('week_summary').map((tokens) => tokens.week_start), ['2026-06-22']);
+});
