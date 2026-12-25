@@ -10,6 +10,8 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ### Fixed
 
+- **Flow triggers no longer run again after a restart** of the app or an update, for example when the solar surplus is still above the limit or a device is still silent. A limit that ran more than 12 hours ago counts as new.
+- The flow card for a device that **reports again** now also runs when the app was restarted while the device was silent.
 - **The Flow conditions "Solar surplus is above" and "EV charging from the home battery"** accept a grid value up to 30 minutes old, like the other conditions (before: 10 minutes). The triggers are unchanged.
 - **Day Curve and Compact Energy** no longer lose solar (and in the curve the battery and the EV) when only the grid value is missing.
 - **Day, week and month summaries** are no longer lost when the app isn't running at midnight. The flow cards run after the next start, for yesterday, last week and last month. Nothing older is sent.

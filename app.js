@@ -30,7 +30,7 @@ const {
   TICK_INTERVAL_MS, SAVE_INTERVAL_MS, HOURLY_SAVE_KEYS, HOURLY_SAVE_MS, CURVE_SAVE_KEYS, CURVE_SAVE_MS, MAX_RECENT_ERRORS, HOUR_MS, EVENT_LOG_SETTING, DEBUG_ENABLED,
   DEBUG_STATUS_INTERVAL_MS, NONE_ID, HOME_SETUP_SETTING, PEAKS_SETTING, VOLTAGE_SETTING, HISTORY_SETTING,
   CHARGE_SETTING, POWER_HISTORY_SETTING, CURRENT_SETTING, CHARGE_LOG_SETTING, PERIOD_TOTALS_SETTING, BATTERY_NIGHT_SETTING,
-  DAY_PEAKS_SETTING, DAY_GAPS_SETTING, DAY_SNAPSHOTS_SETTING, CAPACITY_SETTING, BASE_LOAD_SETTING, PHASE_HISTORY_SETTING, DAY_CURVE_SETTING, RECORDS_SETTING, BASE_ALARM_SETTING, SUMMARY_DAY_SETTING, STOPPED_SETTING,
+  DAY_PEAKS_SETTING, DAY_GAPS_SETTING, DAY_SNAPSHOTS_SETTING, CAPACITY_SETTING, BASE_LOAD_SETTING, PHASE_HISTORY_SETTING, DAY_CURVE_SETTING, RECORDS_SETTING, BASE_ALARM_SETTING, SUMMARY_DAY_SETTING, FLOW_MEMORY_SETTING, STOPPED_SETTING,
 } = require('./lib/app/constants');
 
 // The app's methods, one module per responsibility (see the header of each file).
@@ -118,9 +118,10 @@ class HousePulseApp extends Homey.App {
     this.peaks = new PowerPeaks({ today, data: this.homey.settings.get(PEAKS_SETTING) });
     this.voltage = new GridVoltage({ today, data: this.homey.settings.get(VOLTAGE_SETTING) });
     this.phases = new PhaseCurrent({ today, data: this.homey.settings.get(CURRENT_SETTING) });
-    this.solarDropout = new SolarDropout({ today });
+    const flowMemory = this.homey.settings.get(FLOW_MEMORY_SETTING) || {};
+    this.solarDropout = new SolarDropout({ today, data: flowMemory.solarStopped });
     this.history = new DayHistory({ data: this.homey.settings.get(HISTORY_SETTING) });
-    this.thresholds = new ThresholdWatch();
+    this.thresholds = new ThresholdWatch({ data: flowMemory.thresholds });
     this.charge = new ChargeSession({ data: this.homey.settings.get(CHARGE_SETTING) });
     this.powerHistory = new PowerHistory({ data: this.homey.settings.get(POWER_HISTORY_SETTING) });
     // The current of each phase over 24 hours, in tenths of an ampere (see tickPhaseHistory).
@@ -146,10 +147,11 @@ class HousePulseApp extends Homey.App {
     this.currentKeys = new Set(); // the same for the phase currents
     this.lastCurrentSentAt = 0;
     this.meterDevices = new Map(); // chosen voltage/current meter -> when it was last looked for
-    this.peakHours = new Map(); // peak flow limit -> start of the hour it last ran in
+    this.peakHours = new Map(flowMemory.peakHours); // peak flow limit -> start of the hour it last ran in
     // What happened to the devices (diagnostics), and the watchdog's state per device.
     this.eventLog = new EventLog({ data: this.homey.settings.get(EVENT_LOG_SETTING) });
     this.health = new Map(); // deviceId -> see healthOf()
+    this.restoreSilences(flowMemory.silent);
     this.appStates = new Map(); // appId -> last seen state
     this.lastHealthCheck = Date.now();
     this.healthBusy = false;
