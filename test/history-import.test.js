@@ -163,6 +163,19 @@ test('days imported a day after the install reach the month and year totals, eac
   assert.deepStrictEqual([totals.month('2026-06').bought, totals.month('2026-06').days], [5, 2]);
 });
 
+test('days newer than the last one counted are counted once, also on the day of the install', async () => {
+  const { app } = await setUp();
+  const month = () => [app.periodTotals.month('2026-06').bought, app.periodTotals.month('2026-06').days];
+  // Nothing counted yet.
+  assert.strictEqual(app.periodTotals.through, null);
+  app.importHistoryCsv('date,bought_kwh\n2026-06-10,10\n2026-06-11,10\n', { dryRun: false });
+  assert.deepStrictEqual(month(), [20, 2]);
+  // Days both before and after the last one counted, in one file.
+  app.importHistoryCsv('date,bought_kwh\n2026-06-09,5\n2026-06-12,7\n', { dryRun: false });
+  assert.deepStrictEqual(month(), [32, 4]);
+  assert.strictEqual(app.periodTotals.current(TODAY, null).year.bought, 32);
+});
+
 test('a day of 25 hours, very large days and odd number forms: the app\'s own file is read, other forms are not', () => {
   const long = historyCsv([{ date: '2026-06-10', batteryLowMinutes: 1500, offGridMinutes: 1500, gapMinutes: 1500, bought: 5000 }], TODAY).csv;
   assert.strictEqual(parseHistoryCsv(long).ok, true);

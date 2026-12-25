@@ -35,8 +35,8 @@ test('needs grid and solar; EV and battery are optional', () => {
 });
 
 /** Run hourly steps of { grid, sun, ev, bat } (W) through a split; returns the totals. */
-function runHours(hours, { isNight = () => false } = {}) {
-  const split = new SolarSplit({ today: () => '2026-11-10', isNight });
+function runHours(hours, { isNight = () => false, capacityOf } = {}) {
+  const split = new SolarSplit({ today: () => '2026-11-10', isNight, capacityOf });
   const key = split.configure(CONFIG, T0);
   // Devices report every 5 minutes; each hour holds its values.
   let current = hours[0];
@@ -110,6 +110,17 @@ test('the battery\'s contents are capped, keeping the share, and survive a resta
   close(split.get(key, T0).batterySolarShare, 1);
   const restored = new SolarSplit({ today: () => '2026-11-10', data: JSON.parse(JSON.stringify(split.toJSON())) });
   close(restored.entries.get(key).store.kwh, SolarSplit.BATTERY_STORE_MAX_KWH);
+});
+
+test('with the capacity entered, charging losses do not pile up beyond it', () => {
+  const cycle = [
+    { grid: -1000, sun: 11000, bat: 10000 }, // 10 kWh solar in
+    { grid: -9000, bat: -9000 }, // 9 kWh out: the rest was lost
+  ];
+  const hours = [...Array.from({ length: 40 }, () => cycle).flat(), { grid: -9000, bat: -9000 }, { grid: 10000, bat: 10000 }];
+  const { split, key } = runHours(hours, { capacityOf: () => 10 });
+  close(split.entries.get(key).store.kwh, 10);
+  assert.ok(split.get(key, T0).batterySolarShare < 0.11);
 });
 
 test('the same roles in another order give the same entry', () => {

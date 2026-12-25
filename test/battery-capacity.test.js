@@ -98,6 +98,8 @@ test('the app follows the battery\'s charges and saves the estimate; the capacit
   };
   await app.subscribeWidget({ instanceId: 'w1', sourceIds: ['grid', 'bat'], split });
   await flush();
+  assert.strictEqual(app.split.capacityOf({ battery: ['bat'] }), 15, 'caps what the split counts into this battery');
+  assert.strictEqual(app.split.capacityOf({ battery: ['other'] }), undefined, 'not another battery');
   const bat = devices[1];
   // 20 % → 80 % of a 10 kWh battery, 0.5 % a minute, then a long pause.
   let exact = 20.4;

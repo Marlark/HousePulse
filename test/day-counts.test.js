@@ -131,3 +131,32 @@ test('the CSV export has the new day figures as the last columns', () => {
   assert.strictEqual(lines.length, 3);
   assert.match(lines[1], /,95,12\.5,40,,,,$/);
 });
+
+test('meter energy reported after midnight is added to the day that ended and to its month, once', async () => {
+  const start = Date.parse('2026-06-30T23:00:00+02:00');
+  mock.timers.enable({ apis: ['Date'], now: start });
+  const grid = device('grid', { measure_power: 500, meter_power: 100 });
+  grid.capabilitiesObj.meter_power.lastUpdated = new Date(start);
+  const { app, homey } = await createApp({ devices: [grid], homeMeters: [] });
+  app.homey.clock.getTimezone = () => 'Europe/Stockholm';
+  const split = { grid: ['grid'], solar: [], battery: [], ev: [], invert: {} };
+  await app.subscribeWidget({ instanceId: 'w1', sourceIds: ['grid'], split });
+  await flush();
+  grid.report('meter_power', 100, new Date());
+  app.onTick();
+  mock.timers.tick(30 * MIN); // 23:30
+  grid.report('meter_power', 101, new Date());
+  mock.timers.tick(29 * MIN);
+  app.onTick();
+  mock.timers.tick(2 * MIN); // 00:01
+  app.onTick();
+  assert.strictEqual(app.history.days.get('2026-06-30').bought, 1);
+
+  mock.timers.tick(29 * MIN); // 00:30, an hour after the last reading
+  grid.report('meter_power', 105, new Date());
+  app.onTick();
+  assert.strictEqual(app.history.days.get('2026-06-30').bought, 3, 'half of the 4 kWh');
+  assert.strictEqual(app.periodTotals.month('2026-06').bought, 3);
+  assert.strictEqual(app.ledger.get('grid').inKwh, 2);
+  assert.strictEqual(homey.settings.get('dayHistory')['2026-06-30'].bought, 3, 'saved at once');
+});

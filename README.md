@@ -483,7 +483,7 @@ The full justification for Athom's review is in [`docs/PERMISSIONS.md`](docs/PER
 - **Two devices per role are added up.** Power and today's kWh are summed; the state of charge of two batteries is averaged.
 - **The "today" figures need grid and solar.** Without a solar device only the figures for right now are shown. Self-consumption is hidden while the solar panels produce nothing.
 - **Self-sufficiency, self-consumption and charged from solar are calculated from power.** They use the live power of grid, solar, EV and battery, so they are estimates even when the kWh totals come from meters. Devices that haven't reported for 30 minutes are left out. After an update or a new setup they start counting from that moment.
-- **The battery's solar share is an estimate.** The app counts what goes in and out (at most 40 kWh), without knowing the battery's real contents or losses.
+- **The battery's solar share is an estimate.** The app counts what goes in and out (at most the capacity you have entered, otherwise 40 kWh), without knowing the battery's real contents or losses.
 - **HousePulse's own meter is never read.** The [virtual home meter](#virtual-home-meter) isn't offered as a source.
 - **Not a billing meter.** Figures come from your devices and may differ slightly from your electricity company's.
 

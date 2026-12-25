@@ -204,3 +204,28 @@ test('midnight: power held across it counts only from midnight in the new day', 
   ledger.tick(t0 + 150e3);
   close(ledger.get('ev').inKwh, 6 * 90 / 3600);
 });
+
+test('meter: the part of the midnight increase before midnight is reported for the day that ended', () => {
+  const late = [];
+  const ledger = new EnergyLedger({ getTimezone, onLate: (...args) => late.push(args) });
+  ledger.configure('grid', { in: 'meter_power', out: null });
+  ledger.onMeter('grid', 'meter_power', 100, T('2026-11-08T23:00:00+01:00'));
+  ledger.onMeter('grid', 'meter_power', 104, T('2026-11-09T01:00:00+01:00'));
+  close(ledger.get('grid').inKwh, 2);
+  assert.strictEqual(late.length, 1);
+  assert.deepStrictEqual([late[0][0], late[0][1], late[0][3]], ['grid', 'in', '2026-11-08']);
+  close(late[0][2], 2);
+  ledger.onMeter('grid', 'meter_power', 105, T('2026-11-09T02:00:00+01:00'));
+  assert.strictEqual(late.length, 1, 'only once');
+});
+
+test('meter: after days without readings, only the share of the day before is reported', () => {
+  const late = [];
+  const ledger = new EnergyLedger({ getTimezone, onLate: (...args) => late.push(args) });
+  ledger.configure('grid', { in: 'meter_power', out: null });
+  ledger.onMeter('grid', 'meter_power', 100, T('2026-11-06T12:00:00+01:00'));
+  ledger.onMeter('grid', 'meter_power', 160, T('2026-11-09T00:00:00+01:00') + 12 * 3600e3); // 72 h, 60 kWh
+  assert.strictEqual(late[0][3], '2026-11-08');
+  close(late[0][2], 20, '24 of the 72 hours');
+  close(ledger.get('grid').inKwh, 10);
+});

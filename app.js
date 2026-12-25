@@ -96,6 +96,7 @@ class HousePulseApp extends Homey.App {
 
     this.ledger = new EnergyLedger({
       getTimezone: () => this.homey.clock.getTimezone(),
+      onLate: (sourceId, dir, kwh, date) => this.addLateEnergy(sourceId, dir, kwh, date),
       data: this.homey.settings.get('ledger'),
     });
     // How much of today's EV and battery charging came from solar, per widget role setup.
@@ -103,6 +104,11 @@ class HousePulseApp extends Homey.App {
       today: (now) => this.ledger.today(now),
       startOfDay: (now) => this.ledger.startOfDay(now),
       isNight: (now) => this.isNight(now),
+      // The entered capacity is that of the home's battery, not of another widget's choice.
+      capacityOf: ({ battery }) => {
+        const home = this.homeSetup.config;
+        return home && String(home.battery) === String(battery) ? home.batteryCapacity : undefined;
+      },
       data: this.homey.settings.get('solarSplit'),
     });
     // key -> totals last sent to the widgets
