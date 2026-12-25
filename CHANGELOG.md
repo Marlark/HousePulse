@@ -10,6 +10,7 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ### Fixed
 
+- **Calculated (≈) kWh** of a device without a kWh meter no longer grow for ever when the device stops reporting: its last power value is counted for at most 2 hours. A device with a steady power for longer than that, without a new report, is counted too low.
 - **Flow triggers no longer run again after a restart** of the app or an update, for example when the solar surplus is still above the limit or a device is still silent. A limit that ran more than 12 hours ago counts as new.
 - The flow card for a device that **reports again** now also runs when the app was restarted while the device was silent.
 - **The Flow conditions "Solar surplus is above" and "EV charging from the home battery"** accept a grid value up to 30 minutes old, like the other conditions (before: 10 minutes). The triggers are unchanged.

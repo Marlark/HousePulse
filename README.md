@@ -379,7 +379,7 @@ Today's kWh are counted by the app, per device and direction, and reset at midni
 | Source | When |
 |---|---|
 | **The device's kWh meter** (exact) | The device has one: chosen from the driver's energy settings, otherwise from common names (`meter_power.imported`, `.exported`, `.charged`, `.discharged`, `meter_power`) |
-| **Calculated from power** (marked ≈) | The device has no kWh meter for that direction, or a power sub-value is used. The last reported power is held until the next report. |
+| **Calculated from power** (marked ≈) | The device has no kWh meter for that direction, or a power sub-value is used. The last reported power is held until the next report, for at most 2 hours. |
 
 - **Midnight:** the meter reading at midnight is estimated between the last reading before and the first one after, so the day boundary is right even when a meter reports rarely.
 - **Restarts:** totals and meter readings are saved, so today's figures continue after Homey or the app restarts. Time when the app wasn't running is covered by kWh meters, but not by calculated (≈) figures: gaps longer than 10 minutes are not guessed.

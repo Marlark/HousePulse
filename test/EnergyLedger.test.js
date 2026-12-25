@@ -168,6 +168,23 @@ test('power: a stored value keeps the time it was measured', () => {
   assert.strictEqual(ledger.getPower('inv').ts, now + 60e3);
 });
 
+test('power: a held value counts for two hours after it was reported', () => {
+  const ledger = new EnergyLedger({ getTimezone });
+  ledger.configure('ev', { in: null, out: null });
+  const t0 = T('2026-11-10T10:00:00+01:00');
+  ledger.onPower('ev', 3000, t0);
+  for (let m = 1; m <= 240; m++) ledger.tick(t0 + m * 60e3);
+  close(ledger.get('ev').inKwh, 6, '3 kW for 2 of the 4 silent hours');
+  ledger.onPower('ev', 3000, t0 + 240 * 60e3);
+  ledger.tick(t0 + 245 * 60e3);
+  close(ledger.get('ev').inKwh, 6.25, 'a new report counts again');
+
+  ledger.configure('old', { in: null, out: null });
+  ledger.onPower('old', 3000, t0, t0 - 110 * 60e3); // stored value, 110 minutes old
+  for (let m = 1; m <= 60; m++) ledger.tick(t0 + m * 60e3);
+  close(ledger.get('old').inKwh, 0.5, 'only what is left of its two hours');
+});
+
 test('released sources: the entry is dropped on a later day, kept when the source comes back', () => {
   const ledger = new EnergyLedger({ getTimezone });
   const tracked = new Set(['a', 'b']);
