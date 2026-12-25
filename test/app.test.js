@@ -232,6 +232,28 @@ test('diagnostics: names hidden when anonymized, drivers and errors included', a
   assert.ok(report.recentErrors.some((e) => e.message.includes('missing-device')));
 });
 
+test('diagnostics: errors and event details are anonymized too', async () => {
+  const uuid = '1b4e28ba-2fa1-11d2-883f-0016d3cca427';
+  const { app } = await createApp({ devices: [gridMeter(), car()], zones: { z1: { name: 'Secret garage' } } });
+  await app.subscribeWidget({ instanceId: 'w1', sourceIds: ['grid', 'missing-device'] });
+  app.error(`Error handling measure_power of Main meter:`, `no value in Secret garage for ${uuid}`);
+  app.error('Error destroying capability listener for missing-device:', 'timeout');
+  app.logEvent('device_missing', null, { detail: 'Device not found: missing-device (was Main meter)' });
+  app.logEvent('device_missing', { deviceId: 'gone', name: 'Old heater' }, { detail: 'deleted' });
+  app.error('Could not reach Old heater');
+
+  const report = await app.buildDiagnostics({ anonymize: true });
+  const text = JSON.stringify([report.recentErrors, report.events]);
+  for (const secret of ['Main meter', 'Secret garage', 'missing-device', 'Old heater', uuid]) {
+    assert.ok(!text.includes(secret), secret);
+  }
+  assert.match(text, /measure_power of Device \d/, 'the message still says which device');
+  assert.ok(text.includes('no value in Zone 1'), 'only whole names are replaced');
+
+  const plain = JSON.stringify((await app.buildDiagnostics({ anonymize: false })).recentErrors);
+  assert.ok(plain.includes('Main meter') && plain.includes(uuid));
+});
+
 /* ---------------- Optimisations ---------------- */
 
 test('live values are sent at most once per second; the latest value always arrives', async () => {
