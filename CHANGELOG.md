@@ -10,6 +10,7 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ### Fixed
 
+- **Day Curve and Compact Energy** no longer lose solar (and in the curve the battery and the EV) when only the grid value is missing.
 - **Day, week and month summaries** are no longer lost when the app isn't running at midnight. The flow cards run after the next start, for yesterday, last week and last month. Nothing older is sent.
 - **CSV import** no longer counts imported days twice in the month and year totals. It happened when the days were newer than the last day already counted, for example on the day of the install. Totals that were doubled by an earlier import stay as they are.
 - **The battery's solar share** no longer stays too high when the battery's capacity is entered. Charging losses built up to 40 kWh of solar charge that the battery did not hold.

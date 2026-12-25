@@ -592,6 +592,17 @@ test('minute readings: one device without a value stops the home figure, not gri
   assert.deepStrictEqual(app.minuteReadings(), { grid: 400, solar: 1000, home: null, battery: null, ev: null });
 });
 
+test('minute readings: without a grid value, solar and battery are still read', async () => {
+  const { app, devices } = await setUpHome();
+  devices.sun.report('measure_power', 1000, new Date());
+  devices.bat.report('measure_power', 200, new Date());
+  devices.grid.setAvailable(false);
+  await flush();
+  assert.deepStrictEqual(app.minuteReadings(), { grid: null, solar: 1000, home: null, battery: 200, ev: null });
+  const compact = app.getCompactView();
+  assert.deepStrictEqual([compact.grid, compact.solar, compact.home], [null, 1000, null]);
+});
+
 /* ---------------- Records ---------------- */
 
 test('records: the best complete days, kept when the day is gone, and nothing from a day with missing values', () => {
