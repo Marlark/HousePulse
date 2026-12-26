@@ -226,5 +226,17 @@
     "es": "Correcciones: kWh más precisos alrededor de la medianoche y en dispositivos sin contador de kWh, una proporción solar de la batería doméstica más correcta y sin doble recuento al importar CSV. Los activadores de Flow ya no se repiten tras un reinicio, y los resúmenes perdidos durante una parada se envían después.",
     "it": "Correzioni: kWh più precisi intorno a mezzanotte e per i dispositivi senza contatore kWh, una quota solare della batteria di casa più corretta e nessun doppio conteggio nell’importazione CSV. I trigger Flow non si ripetono più dopo un riavvio, e i riepiloghi persi durante un’interruzione vengono inviati dopo.",
     "pl": "Poprawki: dokładniejsze kWh w okolicy północy i dla urządzeń bez licznika kWh, poprawniejszy udział energii słonecznej w domowej baterii i brak podwójnego liczenia przy imporcie CSV. Wyzwalacze Flow nie uruchamiają się już ponownie po restarcie, a podsumowania pominięte podczas przerwy są wysyłane później."
+  },
+  "1.4.3": {
+    "en": "The Energy Flow widget is now called HousePulse Live. Your dashboards and settings stay as they are. Clearer explanations of three Flow cards and better translations.",
+    "sv": "Widgeten Energiflöde heter nu HousePulse Live. Dina dashboards och inställningar är kvar som förut. Tydligare förklaringar till tre Flow-kort och bättre översättningar.",
+    "no": "Widgeten Energiflyt heter nå HousePulse Live. Dashboardene og innstillingene dine er som før. Tydeligere forklaringer til tre Flow-kort og bedre oversettelser.",
+    "da": "Widgetten Energiflow hedder nu HousePulse Live. Dine dashboards og indstillinger er som før. Tydeligere forklaringer til tre Flow-kort og bedre oversættelser.",
+    "de": "Das Widget Energiefluss heißt jetzt HousePulse Live. Deine Dashboards und Einstellungen bleiben erhalten. Verständlichere Erklärungen zu drei Flow-Karten und bessere Übersetzungen.",
+    "nl": "De widget Energiestroom heet nu HousePulse Live. Je dashboards en instellingen blijven zoals ze zijn. Duidelijkere uitleg bij drie Flow-kaarten en betere vertalingen.",
+    "fr": "Le widget Flux énergétique s’appelle désormais HousePulse Live. Vos tableaux de bord et réglages sont conservés. Explications plus claires pour trois cartes Flow et meilleures traductions.",
+    "es": "El widget Flujo de energía ahora se llama HousePulse Live. Tus paneles y ajustes se mantienen. Explicaciones más claras en tres tarjetas Flow y mejores traducciones.",
+    "it": "Il widget Flusso energetico ora si chiama HousePulse Live. Le tue dashboard e impostazioni restano invariate. Spiegazioni più chiare per tre carte Flow e traduzioni migliori.",
+    "pl": "Widżet Przepływ energii nazywa się teraz HousePulse Live. Twoje pulpity i ustawienia pozostają bez zmian. Jaśniejsze opisy trzech kart Flow i lepsze tłumaczenia."
   }
 }
