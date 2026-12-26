@@ -12,15 +12,15 @@
     "pl": "Dom !{{sprzedaje prąd|nie sprzedaje prądu}} do sieci"
   },
   "hint": {
-    "en": "True while more than 10 W goes out to the grid, also when the battery sells. Uses the grid meter chosen in the HousePulse Energy Flow widget.",
-    "sv": "Sant medan mer än 10 W går ut på nätet, även när batteriet säljer. Använder elmätaren som valts i widgeten HousePulse Energiflöde.",
-    "no": "Sann mens mer enn 10 W går ut på nettet, også når batteriet selger. Bruker nettmåleren som er valgt i widgeten HousePulse Energiflyt.",
-    "da": "Sand mens mere end 10 W går ud på nettet, også når batteriet sælger. Bruger netmåleren, der er valgt i widgetten HousePulse Energiflow.",
-    "de": "Wahr, solange mehr als 10 W ins Netz fließen, auch wenn der Speicher einspeist. Nutzt den Netzzähler, der im HousePulse-Widget Energiefluss gewählt ist.",
-    "nl": "Waar zolang meer dan 10 W naar het net gaat, ook wanneer de batterij levert. Gebruikt de energiemeter die in de widget HousePulse Energiestroom is gekozen.",
-    "fr": "Vrai tant que plus de 10 W sortent vers le réseau, y compris quand la batterie vend. Utilise le compteur de réseau choisi dans le widget HousePulse Flux énergétique.",
-    "es": "Se cumple mientras salgan más de 10 W a la red, también cuando la batería vende. Usa el contador de red elegido en el widget Flujo de energía de HousePulse.",
-    "it": "Vero mentre più di 10 W escono verso la rete, anche quando la batteria vende. Usa il contatore di rete scelto nel widget Flusso energetico di HousePulse.",
-    "pl": "Prawda, gdy na sieć wychodzi więcej niż 10 W, także gdy bateria sprzedaje. Używa licznika sieci wybranego w widżecie Przepływ energii HousePulse."
+    "en": "True while more than 10 W goes out to the grid, also when the battery sells. Uses the grid meter chosen in the HousePulse Live widget.",
+    "sv": "Sant medan mer än 10 W går ut på nätet, även när batteriet säljer. Använder elmätaren som valts i widgeten HousePulse Live.",
+    "no": "Sann mens mer enn 10 W går ut på nettet, også når batteriet selger. Bruker nettmåleren som er valgt i widgeten HousePulse Live.",
+    "da": "Sand mens mere end 10 W går ud på nettet, også når batteriet sælger. Bruger netmåleren, der er valgt i widgetten HousePulse Live.",
+    "de": "Wahr, solange mehr als 10 W ins Netz fließen, auch wenn der Speicher einspeist. Nutzt den Netzzähler, der im Widget HousePulse Live gewählt ist.",
+    "nl": "Waar zolang meer dan 10 W naar het net gaat, ook wanneer de batterij levert. Gebruikt de energiemeter die in de widget HousePulse Live is gekozen.",
+    "fr": "Vrai tant que plus de 10 W sortent vers le réseau, y compris quand la batterie vend. Utilise le compteur de réseau choisi dans le widget HousePulse Live.",
+    "es": "Se cumple mientras salgan más de 10 W a la red, también cuando la batería vende. Usa el contador de red elegido en el widget HousePulse Live de HousePulse.",
+    "it": "Vero mentre più di 10 W escono verso la rete, anche quando la batteria vende. Usa il contatore di rete scelto nel widget HousePulse Live di HousePulse.",
+    "pl": "Prawda, gdy na sieć wychodzi więcej niż 10 W, także gdy bateria sprzedaje. Używa licznika sieci wybranego w widżecie HousePulse Live."
   }
 }

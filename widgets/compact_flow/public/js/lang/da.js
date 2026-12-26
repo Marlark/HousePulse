@@ -5,7 +5,7 @@ STRINGS.da = {
   loading: 'Henter…',
   starting: 'HousePulse starter…',
   error: 'Kunne ikke hente værdierne. Prøver igen om lidt…',
-  notConfigured: 'Tilføj widgetten Energiflow og vælg en elmåler. Denne widget følger dens enheder.',
+  notConfigured: 'Tilføj widgetten HousePulse Live og vælg en elmåler. Denne widget følger dens enheder.',
   grid: 'Net',
   solar: 'Sol',
   home: 'Hjem',

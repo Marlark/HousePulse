@@ -5,7 +5,7 @@ STRINGS.it = {
   loading: 'Caricamento…',
   starting: 'HousePulse si sta avviando…',
   error: 'Impossibile caricare i valori. Nuovo tentativo a breve…',
-  notConfigured: 'Aggiungi il widget Flusso energetico e scegli un contatore di rete. Questo widget segue i suoi dispositivi.',
+  notConfigured: 'Aggiungi il widget HousePulse Live e scegli un contatore di rete. Questo widget segue i suoi dispositivi.',
   empty: "Oggi ancora nessuna curva. Si riempie man mano che HousePulse misura, un punto ogni quarto d'ora.",
   grid: 'Rete', solar: 'Solare', home: 'Casa',
   buying: 'prelievo', selling: 'immissione',

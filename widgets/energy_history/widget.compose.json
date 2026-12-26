@@ -109,16 +109,16 @@
       },
       "value": true,
       "hint": {
-        "en": "Efficiency (out ÷ in) over the last week and 30 days, from finished days. Set the battery's capacity in the Energy Flow widget to also see full cycles.",
-        "sv": "Verkningsgrad (ut ÷ in) för senaste veckan och 30 dagarna, från avslutade dagar. Ange batteriets kapacitet i widgeten Energiflöde för att även se hela cykler.",
-        "no": "Virkningsgrad (ut ÷ inn) for siste uke og 30 dager, fra avsluttede dager. Angi batteriets kapasitet i widgeten Energiflyt for også å se hele sykluser.",
-        "da": "Virkningsgrad (ud ÷ ind) for den seneste uge og 30 dage, fra afsluttede dage. Angiv batteriets kapacitet i widgetten Energiflow for også at se hele cyklusser.",
-        "de": "Wirkungsgrad (raus ÷ rein) der letzten Woche und 30 Tage, aus abgeschlossenen Tagen. Trage die Speicherkapazität im Widget Energiefluss ein, um auch Vollzyklen zu sehen.",
-        "nl": "Rendement (uit ÷ in) over de laatste week en 30 dagen, uit afgeronde dagen. Vul de batterijcapaciteit in de widget Energiestroom in om ook volledige cycli te zien.",
-        "fr": "Rendement (sortie ÷ entrée) sur la dernière semaine et les 30 derniers jours, à partir des jours terminés. Indiquez la capacité de la batterie dans le widget Flux énergétique pour voir aussi les cycles complets.",
-        "es": "Eficiencia (salida ÷ entrada) de la última semana y de los últimos 30 días, a partir de días terminados. Indica la capacidad de la batería en el widget Flujo de energía para ver también los ciclos completos.",
-        "it": "Rendimento (uscita ÷ entrata) dell'ultima settimana e degli ultimi 30 giorni, dai giorni conclusi. Imposta la capacità della batteria nel widget Flusso energetico per vedere anche i cicli completi.",
-        "pl": "Sprawność (wyjście ÷ wejście) za ostatni tydzień i 30 dni, z zakończonych dni. Ustaw pojemność baterii w widżecie Przepływ energii, aby widzieć też pełne cykle."
+        "en": "Efficiency (out ÷ in) over the last week and 30 days, from finished days. Set the battery's capacity in the HousePulse Live widget to also see full cycles.",
+        "sv": "Verkningsgrad (ut ÷ in) för senaste veckan och 30 dagarna, från avslutade dagar. Ange batteriets kapacitet i widgeten HousePulse Live för att även se hela cykler.",
+        "no": "Virkningsgrad (ut ÷ inn) for siste uke og 30 dager, fra avsluttede dager. Angi batteriets kapasitet i widgeten HousePulse Live for også å se hele sykluser.",
+        "da": "Virkningsgrad (ud ÷ ind) for den seneste uge og 30 dage, fra afsluttede dage. Angiv batteriets kapacitet i widgetten HousePulse Live for også at se hele cyklusser.",
+        "de": "Wirkungsgrad (raus ÷ rein) der letzten Woche und 30 Tage, aus abgeschlossenen Tagen. Trage die Speicherkapazität im Widget HousePulse Live ein, um auch Vollzyklen zu sehen.",
+        "nl": "Rendement (uit ÷ in) over de laatste week en 30 dagen, uit afgeronde dagen. Vul de batterijcapaciteit in de widget HousePulse Live in om ook volledige cycli te zien.",
+        "fr": "Rendement (sortie ÷ entrée) sur la dernière semaine et les 30 derniers jours, à partir des jours terminés. Indiquez la capacité de la batterie dans le widget HousePulse Live pour voir aussi les cycles complets.",
+        "es": "Eficiencia (salida ÷ entrada) de la última semana y de los últimos 30 días, a partir de días terminados. Indica la capacidad de la batería en el widget HousePulse Live para ver también los ciclos completos.",
+        "it": "Rendimento (uscita ÷ entrata) dell'ultima settimana e degli ultimi 30 giorni, dai giorni conclusi. Imposta la capacità della batteria nel widget HousePulse Live per vedere anche i cicli completi.",
+        "pl": "Sprawność (wyjście ÷ wejście) za ostatni tydzień i 30 dni, z zakończonych dni. Ustaw pojemność baterii w widżecie HousePulse Live, aby widzieć też pełne cykle."
       }
     }
   ],

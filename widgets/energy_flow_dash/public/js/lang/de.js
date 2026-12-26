@@ -1,6 +1,6 @@
 'use strict';
 
-// The de texts of the Energy Flow widget. Loaded on demand by index.html (see loadLanguage).
+// The de texts of the HousePulse Live widget. Loaded on demand by index.html (see loadLanguage).
 STRINGS.de = {
   searchingTitle: 'Suche nach Energiegeräten…',
   waitingTitle: 'Warte auf Apps…',

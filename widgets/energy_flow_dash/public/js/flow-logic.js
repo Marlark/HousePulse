@@ -1,5 +1,5 @@
 /*
- * HousePulse – Energy Flow widget logic.
+ * HousePulse – HousePulse Live widget logic.
  *
  * Pure functions with no DOM access, shared by the widget (window.FlowLogic) and the tests
  * (require). Keep it free of browser- or Node-only APIs.

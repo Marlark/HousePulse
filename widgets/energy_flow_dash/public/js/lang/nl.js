@@ -1,6 +1,6 @@
 'use strict';
 
-// The nl texts of the Energy Flow widget. Loaded on demand by index.html (see loadLanguage).
+// The nl texts of the HousePulse Live widget. Loaded on demand by index.html (see loadLanguage).
 STRINGS.nl = {
   searchingTitle: 'Zoeken naar energieapparaten…',
   waitingTitle: 'Wachten op apps…',

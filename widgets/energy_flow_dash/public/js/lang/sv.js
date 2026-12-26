@@ -1,6 +1,6 @@
 'use strict';
 
-// The sv texts of the Energy Flow widget. Loaded on demand by index.html (see loadLanguage).
+// The sv texts of the HousePulse Live widget. Loaded on demand by index.html (see loadLanguage).
 STRINGS.sv = {
   searchingTitle: 'Letar efter energienheter…',
   waitingTitle: 'Väntar på appar…',

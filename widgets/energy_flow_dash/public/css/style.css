@@ -1,5 +1,5 @@
 /*
- * HousePulse – Energy Flow widget
+ * HousePulse – HousePulse Live widget
  * Uses Homey's injected widget CSS variables where available, with fallbacks
  * so the widget also renders correctly outside the dashboard (e.g. in previews).
  */

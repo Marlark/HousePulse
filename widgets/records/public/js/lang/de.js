@@ -5,7 +5,7 @@ STRINGS.de = {
   loading: 'Wird geladen…',
   starting: 'HousePulse startet…',
   error: 'Werte konnten nicht geladen werden. Neuer Versuch in Kürze…',
-  notConfigured: 'Füge das Widget Energiefluss hinzu und wähle einen Stromzähler. Dieses Widget folgt dessen Geräten.',
+  notConfigured: 'Füge das Widget HousePulse Live hinzu und wähle einen Stromzähler. Dieses Widget folgt dessen Geräten.',
   empty: 'Noch kein Rekord. Ein Tag zählt, wenn HousePulse ihn von Anfang bis Ende verfolgt hat. Der erste kommt nach Mitternacht.',
   solar: 'Meiste Solarenergie an einem Tag',
   self: 'Höchste Eigenversorgung',

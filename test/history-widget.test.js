@@ -103,7 +103,7 @@ test('without followed devices it says what to do', async () => {
   const w = loadWidget({ result: () => response({ configured: false, filled: false }), language: 'en' });
   await wait(50);
   assert.strictEqual(w.$('#content').hidden, true);
-  assert.match(w.$('#message').textContent, /Add the Energy Flow widget/);
+  assert.match(w.$('#message').textContent, /Add the HousePulse Live widget/);
 });
 
 test('battery health: efficiency and cycles, why one is missing, and it can be turned off', async () => {

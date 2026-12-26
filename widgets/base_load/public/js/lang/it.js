@@ -5,7 +5,7 @@ STRINGS.it = {
   loading: 'Caricamento…',
   starting: 'HousePulse si sta avviando…',
   error: 'Impossibile caricare i valori. Nuovo tentativo a breve…',
-  notConfigured: 'Aggiungi il widget Flusso energetico e scegli un contatore di rete. Questo widget segue i suoi dispositivi.',
+  notConfigured: 'Aggiungi il widget HousePulse Live e scegli un contatore di rete. Questo widget segue i suoi dispositivi.',
   empty: 'Nessuna notte ancora contata. Il primo valore appare dopo le 05:00, quando è stato possibile calcolare il consumo della casa per almeno due ore della notte.',
   lastNight: 'Stanotte',
   weekBefore: 'Settimana prima',

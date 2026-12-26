@@ -1,6 +1,6 @@
 'use strict';
 
-// The no texts of the Energy Flow widget. Loaded on demand by index.html (see loadLanguage).
+// The no texts of the HousePulse Live widget. Loaded on demand by index.html (see loadLanguage).
 STRINGS.no = {
   searchingTitle: 'Leter etter energienheter…',
   waitingTitle: 'Venter på apper…',

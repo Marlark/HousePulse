@@ -5,7 +5,7 @@ STRINGS.sv = {
   loading: 'Hämtar…',
   starting: 'HousePulse startar…',
   error: 'Kunde inte hämta värdena. Försöker igen strax…',
-  notConfigured: 'Lägg till widgeten Energiflöde och välj en elmätare. Den här widgeten följer dess enheter.',
+  notConfigured: 'Lägg till widgeten HousePulse Live och välj en elmätare. Den här widgeten följer dess enheter.',
   empty: 'Ingen kurva ännu idag. Den fylls på när HousePulse mäter, en punkt var kvart.',
   grid: 'Nät', solar: 'Sol', home: 'Hem',
   buying: 'köper', selling: 'säljer',

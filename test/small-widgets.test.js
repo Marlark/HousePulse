@@ -150,7 +150,7 @@ test('phase widget: says what to do without a setup, without currents and withou
     }],
   }), { language: 'sv' });
   await wait(20);
-  assert.match(none.$('#message').textContent, /Add the Energy Flow widget/);
+  assert.match(none.$('#message').textContent, /Add the HousePulse Live widget/);
   assert.match(empty.$('#message').textContent, /No phase currents yet/);
   assert.strictEqual(noFuse.$('#warning').hidden, true);
   assert.strictEqual(noFuse.$('.phase__limit'), null);
@@ -215,7 +215,7 @@ test('compact widget: three sizes, the grid\'s direction, and no solar node with
   assert.match(medium.$('.node--grid').textContent, /1\.15 kW.*Grid · selling/);
   assert.strictEqual(medium.$('#today').hidden, true);
   assert.match(large.$('#today').textContent, /Bought 39\.1 kWh.*Sold 2\.2 kWh.*Solar 0\.0 kWh/);
-  assert.match(none.$('#message').textContent, /Add the Energy Flow widget/);
+  assert.match(none.$('#message').textContent, /Add the HousePulse Live widget/);
 });
 
 /* ---------------- Base load ---------------- */
@@ -269,7 +269,7 @@ test('base load widget: last night against the week before, a trend, and an empt
   assert.match(empty.$('#message').textContent, /No night counted yet/);
 });
 
-test('the small widgets keep the followed devices, without taking over from an Energy Flow widget', () => {
+test('the small widgets keep the followed devices, without taking over from a HousePulse Live widget', () => {
   const DAY = 24 * 60 * MIN;
   const raw = {
     grid: ['grid'], solar: [], battery: [], ev: [], invert: {},
@@ -538,7 +538,7 @@ test('day curve widget: legend, a tap shows the quarter hour, a gap stays a gap,
   assert.match(w.$('#readout').textContent, /Tap the chart/);
   assert.match(w.$('#totals').textContent, /Today.*Bought 8\.1 kWh.*Sold 2\.2 kWh.*Solar 12\.3 kWh/);
   assert.match(empty.$('#message').textContent, /No curve yet today/);
-  assert.match(none.$('#message').textContent, /Energy Flow widget/);
+  assert.match(none.$('#message').textContent, /HousePulse Live widget/);
   assert.strictEqual(w.$('#legend').textContent.includes('Solar'), true);
 
   // Taps: a tap shows the quarter hour, the same tap again closes it, and a drag is not undone by its click.

@@ -5,7 +5,7 @@ STRINGS.no = {
   loading: 'Henter…',
   starting: 'HousePulse starter…',
   error: 'Kunne ikke hente verdiene. Prøver igjen snart…',
-  notConfigured: 'Legg til widgeten Energiflyt og velg en strømmåler. Denne widgeten følger enhetene der.',
+  notConfigured: 'Legg til widgeten HousePulse Live og velg en strømmåler. Denne widgeten følger enhetene der.',
   empty: 'Ingen natt er talt ennå. Den første verdien vises etter kl. 05, når husets forbruk har kunnet regnes ut i minst to timer av natten.',
   lastNight: 'I natt',
   weekBefore: 'Uken før',

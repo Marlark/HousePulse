@@ -8,6 +8,10 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+### Changed
+
+- The **Energy Flow** widget is now called **HousePulse Live**, in every language. It is the same widget: dashboards and settings are not affected.
+
 ### Fixed
 
 - **Explanations of three Flow cards** now say what the app does: "The EV has finished charging" (a charger that only stops reporting can delay the card by about 4 hours), "An energy device stopped reporting" (6 hours for a device at rest) and "Self-sufficiency" (wind and micro-CHP count too).

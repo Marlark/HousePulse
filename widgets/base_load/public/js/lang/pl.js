@@ -5,7 +5,7 @@ STRINGS.pl = {
   loading: 'Ładowanie…',
   starting: 'HousePulse się uruchamia…',
   error: 'Nie udało się pobrać wartości. Ponowna próba za chwilę…',
-  notConfigured: 'Dodaj widżet Przepływ energii i wybierz licznik sieciowy. Ten widżet korzysta z jego urządzeń.',
+  notConfigured: 'Dodaj widżet HousePulse Live i wybierz licznik sieciowy. Ten widżet korzysta z jego urządzeń.',
   empty: 'Nie policzono jeszcze żadnej nocy. Pierwsza wartość pojawi się po 05:00, gdy zużycie domu uda się obliczyć przez co najmniej dwie godziny nocy.',
   lastNight: 'Ostatnia noc',
   weekBefore: 'Tydzień wcześniej',

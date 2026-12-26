@@ -1,6 +1,6 @@
 'use strict';
 
-// The it texts of the Energy Flow widget. Loaded on demand by index.html (see loadLanguage).
+// The it texts of the HousePulse Live widget. Loaded on demand by index.html (see loadLanguage).
 STRINGS.it = {
   todayShort: 'oggi',
   ev: 'Wallbox',

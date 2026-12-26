@@ -1,6 +1,6 @@
 'use strict';
 
-// The es texts of the Energy Flow widget. Loaded on demand by index.html (see loadLanguage).
+// The es texts of the HousePulse Live widget. Loaded on demand by index.html (see loadLanguage).
 STRINGS.es = {
   todayShort: 'hoy',
   ev: 'Cargador del coche',

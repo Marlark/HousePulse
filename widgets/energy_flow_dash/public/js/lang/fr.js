@@ -1,6 +1,6 @@
 'use strict';
 
-// The fr texts of the Energy Flow widget. Loaded on demand by index.html (see loadLanguage).
+// The fr texts of the HousePulse Live widget. Loaded on demand by index.html (see loadLanguage).
 STRINGS.fr = {
   todayShort: 'aujourd\'hui',
   ev: 'Borne de recharge',

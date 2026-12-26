@@ -5,7 +5,7 @@ STRINGS.fr = {
   loading: 'Chargement…',
   starting: 'HousePulse démarre…',
   error: 'Impossible de charger les valeurs. Nouvel essai bientôt…',
-  notConfigured: 'Ajoutez le widget Flux énergétique et choisissez un compteur de réseau. Ce widget suit ses appareils.',
+  notConfigured: 'Ajoutez le widget HousePulse Live et choisissez un compteur de réseau. Ce widget suit ses appareils.',
   grid: 'Réseau',
   solar: 'Solaire',
   home: 'Maison',

@@ -5,7 +5,7 @@ STRINGS.pl = {
   loading: 'Ładowanie…',
   starting: 'HousePulse się uruchamia…',
   error: 'Nie udało się pobrać wartości. Ponowna próba za chwilę…',
-  notConfigured: 'Dodaj widżet Przepływ energii i wybierz licznik sieciowy. Ten widżet korzysta z jego urządzeń.',
+  notConfigured: 'Dodaj widżet HousePulse Live i wybierz licznik sieciowy. Ten widżet korzysta z jego urządzeń.',
   empty: 'Dzisiaj jeszcze nie ma krzywej. Wypełnia się w miarę pomiarów HousePulse, jeden punkt co kwadrans.',
   grid: 'Sieć', solar: 'Słońce', home: 'Dom',
   buying: 'pobór', selling: 'oddawanie',

@@ -5,7 +5,7 @@ STRINGS.pl = {
   loading: 'Ładowanie…',
   starting: 'HousePulse się uruchamia…',
   error: 'Nie udało się pobrać wartości. Ponowna próba za chwilę…',
-  notConfigured: 'Dodaj widżet Przepływ energii i wybierz licznik sieciowy. Ten widżet korzysta z jego urządzeń.',
+  notConfigured: 'Dodaj widżet HousePulse Live i wybierz licznik sieciowy. Ten widżet korzysta z jego urządzeń.',
   empty: 'Jeszcze nie ma rekordu. Dzień się liczy, gdy HousePulse śledził go od początku do końca. Pierwszy pojawi się po północy.',
   solar: 'Najwięcej słońca w dniu',
   self: 'Najwyższa samowystarczalność',

@@ -1,15 +1,15 @@
 {
   "name": {
-    "en": "Energy Flow",
-    "sv": "Energiflöde",
-    "no": "Energiflyt",
-    "da": "Energiflow",
-    "de": "Energiefluss",
-    "nl": "Energiestroom",
-    "fr": "Flux énergétique",
-    "es": "Flujo de energía",
-    "it": "Flusso energetico",
-    "pl": "Przepływ energii"
+    "en": "HousePulse Live",
+    "sv": "HousePulse Live",
+    "no": "HousePulse Live",
+    "da": "HousePulse Live",
+    "de": "HousePulse Live",
+    "nl": "HousePulse Live",
+    "fr": "HousePulse Live",
+    "es": "HousePulse Live",
+    "it": "HousePulse Live",
+    "pl": "HousePulse Live"
   },
   "height": 400,
   "transparent": false,

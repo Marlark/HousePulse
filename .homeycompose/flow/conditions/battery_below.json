@@ -24,16 +24,16 @@
     "pl": "Bateria domowa !{{jest|nie jest}} poniżej [[percent]] %"
   },
   "hint": {
-    "en": "Average charge level of the home batteries chosen in the HousePulse Energy Flow widget.",
-    "sv": "Medelvärdet av laddnivån för de hembatterier som valts i widgeten HousePulse Energiflöde.",
-    "no": "Gjennomsnittlig ladenivå for hjemmebatteriene som er valgt i widgeten HousePulse Energiflyt.",
-    "da": "Gennemsnitligt ladeniveau for de hjemmebatterier, der er valgt i widgetten HousePulse Energiflow.",
-    "de": "Durchschnittlicher Ladestand der Heimspeicher, die im HousePulse-Widget Energiefluss gewählt sind.",
-    "nl": "Gemiddeld laadniveau van de thuisbatterijen die in de widget HousePulse Energiestroom zijn gekozen.",
-    "fr": "Niveau de charge moyen des batteries domestiques choisies dans le widget HousePulse Flux énergétique.",
-    "es": "Nivel medio de carga de las baterías de casa elegidas en el widget Flujo de energía de HousePulse.",
-    "it": "Livello medio di carica delle batterie di casa scelte nel widget Flusso energetico di HousePulse.",
-    "pl": "Średni poziom naładowania domowych baterii wybranych w widżecie Przepływ energii HousePulse."
+    "en": "Average charge level of the home batteries chosen in the HousePulse Live widget.",
+    "sv": "Medelvärdet av laddnivån för de hembatterier som valts i widgeten HousePulse Live.",
+    "no": "Gjennomsnittlig ladenivå for hjemmebatteriene som er valgt i widgeten HousePulse Live.",
+    "da": "Gennemsnitligt ladeniveau for de hjemmebatterier, der er valgt i widgetten HousePulse Live.",
+    "de": "Durchschnittlicher Ladestand der Heimspeicher, die im Widget HousePulse Live gewählt sind.",
+    "nl": "Gemiddeld laadniveau van de thuisbatterijen die in de widget HousePulse Live zijn gekozen.",
+    "fr": "Niveau de charge moyen des batteries domestiques choisies dans le widget HousePulse Live.",
+    "es": "Nivel medio de carga de las baterías de casa elegidas en el widget HousePulse Live de HousePulse.",
+    "it": "Livello medio di carica delle batterie di casa scelte nel widget HousePulse Live di HousePulse.",
+    "pl": "Średni poziom naładowania domowych baterii wybranych w widżecie HousePulse Live."
   },
   "args": [
     {

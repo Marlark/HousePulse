@@ -5,7 +5,7 @@ STRINGS.es = {
   loading: 'Cargando…',
   starting: 'HousePulse se está iniciando…',
   error: 'No se pudieron cargar los valores. Se reintentará en breve…',
-  notConfigured: 'Añade el widget Flujo de energía y elige un contador de red. Este widget sigue sus dispositivos.',
+  notConfigured: 'Añade el widget HousePulse Live y elige un contador de red. Este widget sigue sus dispositivos.',
   empty: 'Aún no hay récord. Un día cuenta cuando HousePulse lo ha seguido de principio a fin. El primero llega después de medianoche.',
   solar: 'Más solar en un día',
   self: 'Mayor autosuficiencia',

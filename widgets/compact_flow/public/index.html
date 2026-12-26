@@ -33,7 +33,7 @@
         loading: 'Loading…',
         starting: 'HousePulse is starting…',
         error: 'Could not load the figures. Retrying shortly…',
-        notConfigured: 'Add the Energy Flow widget and choose a grid meter. This widget follows its devices.',
+        notConfigured: 'Add the HousePulse Live widget and choose a grid meter. This widget follows its devices.',
         grid: 'Grid',
         solar: 'Solar',
         home: 'Home',
@@ -122,7 +122,7 @@
         if (typeof Homey.setHeight === 'function') Homey.setHeight(height);
       }
 
-      const IDLE_W = 10; // as in the Energy Flow widget
+      const IDLE_W = 10; // as in the HousePulse Live widget
       const settings = (Homey.getSettings && Homey.getSettings()) || {};
       const size = ['small', 'medium', 'large'].includes(settings.size) ? settings.size : 'medium';
       $('nodes').classList.add(`nodes--${size}`);

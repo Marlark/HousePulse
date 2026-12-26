@@ -5,7 +5,7 @@ STRINGS.nl = {
   loading: 'Laden…',
   starting: 'HousePulse start…',
   error: 'Kon de waarden niet laden. Zo meteen opnieuw…',
-  notConfigured: 'Voeg de widget Energiestroom toe en kies een energiemeter. Deze widget volgt die apparaten.',
+  notConfigured: 'Voeg de widget HousePulse Live toe en kies een energiemeter. Deze widget volgt die apparaten.',
   empty: 'Nog geen nacht geteld. De eerste waarde verschijnt na 05:00, als het verbruik van het huis minstens twee uur van de nacht kon worden berekend.',
   lastNight: 'Vannacht',
   weekBefore: 'Week ervoor',

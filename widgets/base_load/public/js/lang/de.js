@@ -5,7 +5,7 @@ STRINGS.de = {
   loading: 'Wird geladen…',
   starting: 'HousePulse startet…',
   error: 'Werte konnten nicht geladen werden. Neuer Versuch in Kürze…',
-  notConfigured: 'Füge das Widget Energiefluss hinzu und wähle einen Stromzähler. Dieses Widget folgt dessen Geräten.',
+  notConfigured: 'Füge das Widget HousePulse Live hinzu und wähle einen Stromzähler. Dieses Widget folgt dessen Geräten.',
   empty: 'Noch keine Nacht gezählt. Der erste Wert erscheint nach 05:00, wenn der Hausverbrauch mindestens zwei Stunden der Nacht berechnet werden konnte.',
   lastNight: 'Letzte Nacht',
   weekBefore: 'Woche davor',
