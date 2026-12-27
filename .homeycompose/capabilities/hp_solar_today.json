@@ -24,6 +24,7 @@
     "it": "kWh",
     "pl": "kWh"
   },
+  "icon": "/assets/capabilities/solar.svg",
   "decimals": 1,
   "getable": true,
   "setable": false,

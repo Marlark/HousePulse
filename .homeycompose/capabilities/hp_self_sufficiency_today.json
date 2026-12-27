@@ -24,6 +24,7 @@
     "it": "%",
     "pl": "%"
   },
+  "icon": "/assets/capabilities/self_sufficiency.svg",
   "decimals": 0,
   "getable": true,
   "setable": false,

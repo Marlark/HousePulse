@@ -24,6 +24,7 @@
     "it": "%",
     "pl": "%"
   },
+  "icon": "/assets/capabilities/ev_solar_share.svg",
   "decimals": 0,
   "getable": true,
   "setable": false,

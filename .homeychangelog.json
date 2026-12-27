@@ -238,5 +238,17 @@
     "es": "El widget Flujo de energía ahora se llama HousePulse Live. Tus paneles y ajustes se mantienen. Explicaciones más claras en tres tarjetas Flow y mejores traducciones.",
     "it": "Il widget Flusso energetico ora si chiama HousePulse Live. Le tue dashboard e impostazioni restano invariate. Spiegazioni più chiare per tre carte Flow e traduzioni migliori.",
     "pl": "Widżet Przepływ energii nazywa się teraz HousePulse Live. Twoje pulpity i ustawienia pozostają bez zmian. Jaśniejsze opisy trzech kart Flow i lepsze tłumaczenia."
+  },
+  "1.4.4": {
+    "en": "The values of the HousePulse today device now have icons.",
+    "sv": "Värdena på enheten HousePulse idag har nu ikoner.",
+    "no": "Verdiene på enheten HousePulse i dag har nå ikoner.",
+    "da": "Værdierne på enheden HousePulse i dag har nu ikoner.",
+    "de": "Die Werte des Geräts HousePulse heute haben jetzt Symbole.",
+    "nl": "De waarden van het apparaat HousePulse vandaag hebben nu pictogrammen.",
+    "fr": "Les valeurs de l’appareil HousePulse aujourd’hui ont désormais des icônes.",
+    "es": "Los valores del dispositivo HousePulse hoy ahora tienen iconos.",
+    "it": "I valori del dispositivo HousePulse oggi ora hanno le icone.",
+    "pl": "Wartości urządzenia HousePulse dziś mają teraz ikony."
   }
 }

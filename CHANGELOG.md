@@ -8,6 +8,12 @@ People from the [Homey Community](https://community.homey.app/t/163021) who help
 
 ## [Unreleased]
 
+## [1.4.4] – 2026-12-27
+
+### Fixed
+
+- The values of the **HousePulse today** device have icons. Homey showed an empty box instead.
+
 ## [1.4.3] – 2026-12-26
 
 ### Changed
@@ -340,7 +346,8 @@ First build, uploaded to the Homey developer portal for testing (not published i
 - Light and dark mode; English, Swedish, Norwegian, Danish, German and Dutch.
 - Tests (node:test and jsdom) and a GitHub Actions workflow running them and Homey's publish validation.
 
-[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.4.3...HEAD
+[Unreleased]: https://github.com/Marlark/HousePulse/compare/v1.4.4...HEAD
+[1.4.4]: https://github.com/Marlark/HousePulse/compare/v1.4.3...v1.4.4
 [1.4.3]: https://github.com/Marlark/HousePulse/compare/v1.4.2...v1.4.3
 [1.4.2]: https://github.com/Marlark/HousePulse/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/Marlark/HousePulse/compare/v1.4.0...v1.4.1
